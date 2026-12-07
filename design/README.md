@@ -1,0 +1,169 @@
+# Hoboken Grace design system
+
+Start here when you build a page, an internal tool, or an email. V0 shares design tokens, which are named values for colors, fonts, and layout. It uses the website and the email template from workers PR #47 (open; visually approved) as references. The brand palette still needs approval.
+
+Open [the style guide](./index.html) in a browser from a local checkout. No build step is required. The guide loads Lato and Oswald from Google Fonts and uses system fonts if they are unavailable.
+
+* [tokens.css](./tokens.css) for browsers.
+* [tokens.json](./tokens.json) for build tools and templates. It uses a DTCG-style shape (not fully spec-compliant yet): nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, and CSS variable name. Values are literal, so templates and email can read them directly. Every token in the CSS has a JSON token with the same value.
+
+## Use the tokens
+
+A consuming repo copies `design/tokens.css` and `design/tokens.json` from the hq repo at a pinned commit; it does not import this repo at runtime. For the website, `design-tokens/` is a good home. Record the hq commit you copied from in a comment in the consuming repo. The snippets below use `./design-tokens/`.
+
+### Website (Tailwind)
+
+The site already defines its colors from `content/data/style.json` in `tailwind.config.js`. Keep those names. Do not add a parallel `hg-*` color set where a site name already exists.
+
+| Role | Site utility |
+| --- | --- |
+| Background and surface | `bg-light` |
+| Muted surface | `bg-secondary` |
+| Text | `text-on-light` |
+| Muted text | `text-on-secondary` |
+| Primary button | `bg-primary-strong text-on-primary hover:bg-dark` |
+| Secondary button | `border border-main bg-light text-on-light hover:bg-secondary` |
+| Accent (large text, fills, icons, rules) | `bg-primary` or `text-primary` |
+| Accent on dark | No site utility; use `#E58A3A` on `#202526` for small text (email header, guide masthead) |
+| Inline link | `underline hover:no-underline` in the current text color |
+| Standalone action link | `font-bold text-primary-strong` on white only |
+| Divider | `border-main` |
+| Field border | `border-on-secondary` |
+| Focus ring | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary` |
+
+When a build step needs a token, read its `$value` and keep the existing name:
+
+```js
+// tailwind.config.js
+// Copied from HobokenGrace/hq at <hq-commit>.
+const tokens = require('./design-tokens/tokens.json');
+const value = (token) => token.$value;
+
+theme: {
+    extend: {
+        colors: {
+            // The same names and values as content/data/style.json.
+            main: value(tokens.color.palette.main),
+            light: value(tokens.color.palette.light),
+            'on-light': value(tokens.color.palette['on-light']),
+            dark: value(tokens.color.palette.dark),
+            'on-dark': value(tokens.color.palette['on-dark']),
+            primary: value(tokens.color.palette.primary),
+            'on-primary': value(tokens.color.palette['on-primary']),
+            'primary-strong': value(tokens.color.palette['primary-strong']),
+            secondary: value(tokens.color.palette.secondary),
+            'on-secondary': value(tokens.color.palette['on-secondary']),
+            complementary: value(tokens.color.palette.complementary),
+            'on-complementary': value(tokens.color.palette['on-complementary'])
+        }
+    }
+}
+```
+
+Tailwind's default radii already match the tokens: `rounded` 4px, `rounded-md` 6px, `rounded-lg` 8px, and `rounded-xl` 12px. No override is needed.
+
+Use literal values for media queries, such as `768px`. CSS custom properties do not work in a media query condition.
+
+### Internal tools
+
+Import `tokens.css` in the shared app stylesheet. Use the role names in component styles:
+
+```css
+/* Copied from HobokenGrace/hq at <hq-commit>. */
+@import './design-tokens/tokens.css';
+
+body {
+    background: var(--hg-color-background);
+    color: var(--hg-color-text);
+    font-family: var(--hg-font-body);
+}
+
+.card {
+    padding: var(--hg-space-4);
+    background: var(--hg-color-surface);
+    border: 1px solid var(--hg-color-border);
+    border-radius: var(--hg-radius-lg);
+}
+
+.muted {
+    color: var(--hg-color-text-muted);
+}
+```
+
+Use `surface-muted` for quiet panels. The secondary button uses `secondary`, `on-secondary`, `secondary-border`, and `secondary-hover`. The focus outline is 2px `focus` with a 2px offset.
+
+Use Lato for body text and most headings. Use Bison for short display text. The repo does not host Bison, so the display stack falls back to Oswald. If you load web fonts, use the [Google Fonts link](https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Oswald:wght@500;700&display=swap) from the guide.
+
+### Logo
+
+Use [`design/logo/hg-logo.svg`](./logo/hg-logo.svg) on white or another light surface, such as `surface-muted`. Keep at least half the wordmark height clear on all sides. Do not place it on `#202526`; the gray fill is about 2.9:1 there. The SVG is an unmodified Figma export; do not edit it. A reversed version for dark backgrounds is still needed.
+
+### Email
+
+Copy the outer table in the [email example](./index.html#email). Use literal colors, sizes, and fonts in `style` attributes, with `bgcolor` on table cells as a fallback. Leave the area around the card unpainted.
+
+The guide example omits parts of the real shell. Also copy `<meta name="color-scheme" content="light only">`, the font `<link>` inside `<!--[if !mso]><!-->...<!--<![endif]-->`, `body{margin:0;padding:0}`, the hidden preheader div, and a plain-text version. The full shell is the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved).
+
+The template from workers PR #47 (open; visually approved) uses a 560px white card with a 12px radius and an `#E5E5E5` border. The header is `#202526` with white 13px/900 `HOBOKEN GRACE` text, a 34px/40px uppercase display title, and a 13px/700 `#E58A3A` uppercase eyebrow. Body text is 16px/26px `#202526`. The host panel is `#F3F3F3` with a 10px radius. The full-width CTA is `#D06F1A` with white 22px/28px bold display text, a 6px radius, and 14px 24px padding. Small links are `#BC5A12`; the footer is 12px `#6E6E6E`.
+
+Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial,sans-serif` for body and `'Oswald','Helvetica Neue',Helvetica,Arial,sans-serif` for display. Gmail can ignore web fonts, so the fallbacks must work. Include absolute links. Rounded corners and full-width button clicks can vary by mail client.
+
+## Rules
+
+* Meet [WCAG AA contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): at least 4.5:1 for normal text and 3:1 for large text and non-text UI. Large text starts at 24px regular or 18.67px bold.
+* Use `primary` with `on-primary` for primary actions. Hover uses `primary-hover`. Use `accent` only for large text, fills, icons, and decorative rules; it reaches 3.52:1 on white. Use `accent-on-dark` for small text on `#202526`.
+* The secondary button is white with a `#E0E0E0` border, dark text, and a `#F3F3F3` hover. It is not the site's gray `secondary` palette color.
+* Inline links use the text color with an underline; hover removes the underline. `link-strong` is for bold standalone links on white only. Do not use it on `surface-muted`; it reaches 4.22:1 there.
+* Use `border` for dividers and `border-control` for fields and checkboxes. Keep the focus outline visible: 2px `#D06F1A` with a 2px offset. It passes 3:1 on white, `#F3F3F3`, and `#202526`.
+* Use the committed logo on light backgrounds only. A dark-background version is still needed. Keep clear space of at least half the wordmark height.
+* Give standalone links, buttons, and controls a target of at least 44 × 44 CSS px. Include the label in the clickable area for a checkbox.
+* Use words as well as color for errors and statuses. Pair error text with its field and tell people how to fix the problem.
+* Write in plain English. Use short labels that name the action, such as “Save changes.” Use sentence case for controls and headings.
+* On the site, show event times in Eastern time, such as `Dec 12 · 4:00 - 5:30pm`. Use a short month, a middle dot with spaces, a spaced hyphen, and a 12-hour clock that always shows minutes. Use lowercase `am` and `pm`. Show the meridiem once when both ends share it (`4:00 - 5:30pm`); show both when they differ (`10:30am - 1:00pm`). Add the year only when the event is outside the current Eastern year, such as `Dec 12, 2027 · 4:00 - 5:30pm`. Use `Dec 12 · All day` for one all-day event, `Feb 6 - 8 · All day` for a same-month all-day range, and `Jan 30 - Feb 2 · All day` for a range across months. Use `Jun 5 · 8:00pm - Jun 6 · 10:00am` when a timed event crosses a day.
+* In event emails, follow the workers PR #47 format (open; visually approved): `Saturday, December 12 at 4pm to 5:30pm`. Use the full weekday, month, and day, `at` before the start time, and `to` before the end. Omit minutes when they are zero. For an all-day event, write `Saturday, December 12, all day`. For an event that ends on the next day, write `Saturday, December 12 at 4pm to Sunday, December 13 at 10am`. Omit the time zone and year.
+
+## Token sources
+
+“Confirmed” means the value or pair appears in the cited code. “Inferred” means v0 chose the role, scale, or value. Neither label means brand approval.
+
+| Tokens | Source and decision |
+| --- | --- |
+| `color.palette.*` (except the logo fills) | Confirmed in website [`content/data/style.json`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/content/data/style.json). `palette-link` records the legacy `link.color`; no component reads it. The site exposes the palette in [`tailwind.config.js`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |
+| `color.palette.logo-orange`, `color.palette.logo-gray` | Confirmed from [`design/logo/hg-logo.svg`](./logo/hg-logo.svg), an unmodified Figma export from the shared Brand folder. These are logo fills, not UI roles. |
+| `scheme.*` | Confirmed pairs from `.colors-a` to `.colors-h` in website [`src/css/main.css`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). B, D, E, and G are legacy large-text pairs. |
+| `color.background`, `color.surface`, `color.surface-muted`, `color.text`, `color.text-muted` | Confirmed values: white page and `.colors-a`, `light` surface, `secondary` muted surface, `onLight` text, and `onSecondary` muted text. The role names are v0. |
+| `color.primary`, `color.on-primary`, `color.primary-hover` | Confirmed in website [`EventDetailActions.tsx`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/components/events/EventDetailActions.tsx): primary buttons use `bg-primary-strong text-on-primary hover:bg-dark`. |
+| `color.secondary`, `color.on-secondary`, `color.secondary-hover`, `color.secondary-border` | Confirmed in the same file: secondary pills use `border border-main bg-light text-on-light hover:bg-secondary`. The token names describe the button, not the site's `secondary` palette color. |
+| `color.accent`, `color.on-accent` | Confirmed: `primary` in `style.json` and `.colors-e` in `main.css`; the email CTA uses it. Brand orange is for large text and non-text use only. |
+| `color.accent-on-dark` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved) as the header accent. |
+| `color.link`, `color.link-strong` | Inferred for `link`: site markdown links (`.sb-markdown a` in `main.css`) are underlined and inherit the surrounding text color; v0 fixes the token to the text color `#202526`. Inferred for `link-strong`: a v0 role using `primaryStrong` for bold standalone links on white only. |
+| `color.border`, `color.border-control`, `color.focus` | Confirmed for `border` (`main`) and `focus` (`outline-primary`, 2px, offset 2px). Inferred for `border-control`: a v0 choice using `onSecondary` for a 3:1 field border. |
+| `color.info*`, `color.success*`, `color.warning*`, `color.error*` | Inferred pairs for notices and form feedback. Each text-on-surface pair meets AA. |
+| `font.body`, `font.display` | Lato and Bison are confirmed in website [`tailwind.config.js`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js) and [`src/css/font.css`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/font.css). The fallback stacks are inferred: body fallbacks follow the [workers PR #47 bodyFont at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved); display fallbacks are Oswald (from PR #47) plus Arial Narrow and Impact as condensed stand-ins. |
+| `type.weight.regular`, `type.weight.bold`, `type.weight.black` | `regular` (400) and `bold` (700) are confirmed in [`content/data/style.json`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/content/data/style.json): h1-h3 use normal, h4-h6 use bold. `black` (900) is confirmed from the [workers PR #47 wordmark at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved). |
+| `type.size.*`, `type.line.*` | Inferred six-step scale from the site's Tailwind `sm`, `base`, `xl`, `2xl`, `4xl`, and `7xl` sizes. Line heights follow Tailwind normal, relaxed, and snug, plus the site's `1.15` heading value in `main.css`. |
+| `space.*`, `space.target-min`, `space.field-height` | Inferred 4px subset of the Tailwind spacing scale. 44px buttons and 3.125rem fields are confirmed in [`main.css`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). |
+| `radius.*`, `shadow.*` | `md` is confirmed from `style.json` (`buttonPrimary.borderRadius` "md"); `lg` from `EventDetailActions`; `xl` from the [workers PR #47 card at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved); `pill` from event action pills; `sm` is a v0 choice. `shadow.md` is the Tailwind 3 default used by the web config; the drop shadows are defined in `tailwind.config.js`. |
+| `breakpoint.*`, `aspect.*` | `breakpoint.*` and `aspect.video` are Tailwind 3 defaults used by the web config. The site adds 9:16, 2:3, and 4:3 in [`tailwind.config.js`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |
+| `email.*` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved): 560px white card, 12px radius, `#E5E5E5` border, `#202526` header, `#E58A3A` accent, `#F3F3F3` host panel with a 10px radius, `#D06F1A` CTA with a 6px radius and 22px bold display text, `#BC5A12` links, `#6E6E6E` footer, and the Lato/Oswald stacks. |
+
+The website references are from `origin/prod` at `ce7e84327`. See the site's [`format-date.ts`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/events/format-date.ts) and the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved) for the two event date formats.
+
+## Propose a change
+
+In a proposal for this repo, name the screen or email that needs the change. Include before-and-after screenshots and any affected contrast ratios. Update the CSS, JSON, guide, and source notes together. Get review before teams adopt the change.
+
+## Open questions
+
+* **Logo:** Committed at `design/logo/hg-logo.svg` as an unmodified Figma export from the shared Brand folder (SHA-256 `f826b091b983fa502c1d5a4c3981424797f605ef5910bda313eb0811438c25c4`). A dark-background (reversed) version is still needed.
+* **Brand orange:** The logo orange is `#E26C1D`; the site orange is `#D06F1A`. Which is the official brand orange?
+* **Palette:** Which colors and pairings belong in the official brand palette? Review the v0 role choices, the logo colors, the legacy schemes, and the notice colors.
+* **Bison licence:** Who can confirm where we can use and host it? The public guide names Bison but does not include the font file.
+* **Oswald stand-in:** Is Oswald approved as the Bison stand-in in email and the guide? The template from workers PR #47 (open; visually approved) already uses it.
+* **DTCG compliance:** Before adopting DTCG tooling, v1 should use spec types: shadow objects, fontFamily arrays, and no `string` type.
+* **Email link orange:** The email uses `#BC5A12` for small links (4.56:1); the site uses `#B45C12` (4.69:1). Align in v1?
+* **Button shape:** `style.json` uses `rounded-md` (6px) for buttons; event action pills use `rounded-full`. Which shape is the system default?
+* **Secondary button border:** The border is `#E0E0E0` on white (1.32:1) from the site's secondary style. It is hard to spot; review the boundary in v1.
+* **Email Share event target:** The `Share event` link is under 44px tall, matching the template from workers PR #47 (open; visually approved). Review the target size in v1.
+* **Legacy link color:** `palette-link` `#B31097` is in `style.json`, but no component reads it. Keep it for compatibility or retire it?
+* **Notice colors:** The info, success, warning, and error pairs are v0 choices. Confirm them with brand and accessibility review.

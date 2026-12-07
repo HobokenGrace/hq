@@ -32,6 +32,7 @@ Standards and guides for our engineering volunteers.
 * [Coding Guidelines](./engineering/guidelines.md)
 * [Git Workflow & PRs](./engineering/git-workflow.md)
 * [Internal Architecture](./engineering/architecture-notes.md)
+* [Design System](./design/README.md)
 
 ### 4. Processes & Operations
 
