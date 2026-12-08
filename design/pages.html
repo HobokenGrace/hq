@@ -10,6 +10,118 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        /* Page wireframe. Neutral boxes only: no real content. */
+        .wire {
+            display: grid;
+            gap: 6px;
+            padding: 10px;
+            border: 1px dashed var(--hg-color-border-control);
+            border-radius: var(--hg-radius-lg);
+            background: var(--hg-color-surface-muted);
+        }
+        .wire-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px dashed var(--hg-color-border-control);
+            border-radius: var(--hg-radius-md);
+            background: var(--hg-color-surface);
+            font-size: 0.8125rem;
+            font-weight: var(--hg-weight-bold);
+        }
+        .wire-note {
+            color: var(--hg-color-text-muted);
+            font-size: 0.6875rem;
+            font-weight: var(--hg-weight-regular);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .wire-logo { width: 64px; height: 12px; border-radius: 2px; background: #c9c9c9; }
+        .wire-nav { display: inline-flex; gap: 8px; }
+        .wire-nav i { display: block; width: 26px; height: 7px; border-radius: 2px; background: #dcdcdc; }
+        .wire-pill { width: 58px; height: 18px; border-radius: 4px; background: var(--hg-color-accent); opacity: 0.35; }
+
+        .wire-hero {
+            display: block;
+            min-height: 176px;
+            padding: 12px;
+            background: #e4e4e4;
+        }
+        .wire-corner {
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            color: #4b4b4b;
+            font-size: 0.6875rem;
+            font-weight: var(--hg-weight-bold);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .wire-hero-body {
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 14px;
+            display: grid;
+            gap: 6px;
+        }
+        .wire-eyebrow { font-family: var(--hg-font-display); font-size: 0.75rem; letter-spacing: 0.08em; color: #6e6e6e; }
+        .wire-title { font-size: 1.5rem; font-weight: 400; letter-spacing: -0.01em; color: #4b4b4b; }
+        .wire-buttons { display: flex; gap: 6px; }
+        .wire-buttons i { display: block; width: 66px; height: 18px; border-radius: 4px; background: #bdbdbd; }
+        .wire-buttons i:first-child { background: var(--hg-color-accent); opacity: 0.45; }
+        .wire-section { min-height: 52px; background: repeating-linear-gradient(135deg, #fff 0 6px, #f7f7f7 6px 12px); }
+        .wire-footer { background: var(--hg-color-palette-dark); border-color: var(--hg-color-palette-dark); color: var(--hg-color-palette-on-dark); }
+        .wire-footer .wire-note { color: #b9b9b9; }
+        .wire-header { padding-top: 30px; }
+        .wire-corner--right { left: auto; right: 12px; }
+        .wire-figure { margin-top: var(--hg-space-6); }
+        .wire-figure figcaption { margin-top: var(--hg-space-3); }
+
+        /* Page rules. */
+        .rules { display: grid; gap: var(--hg-space-2); padding: 0; margin: 0; list-style: none; }
+        .rule {
+            display: grid;
+            gap: 2px;
+            padding: var(--hg-space-3) var(--hg-space-4);
+            border: 1px solid var(--hg-color-border);
+            border-radius: var(--hg-radius-lg);
+        }
+        .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
+        .rule-head strong { font-size: 1rem; }
+        .rule p { color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
+        .chip--target { border-color: var(--hg-color-warning); color: var(--hg-color-warning); }
+        .status-key { margin-top: var(--hg-space-3); }
+
+        .keyword {
+            display: inline-block;
+            padding: 0 4px;
+            border-radius: var(--hg-radius-sm);
+            background: var(--hg-color-surface-muted);
+            font-size: 0.9em;
+        }
+        .types-table td:first-child { white-space: nowrap; font-weight: var(--hg-weight-bold); }
+        .types-table { min-width: 32rem; }
+        .note { margin-top: var(--hg-space-3); }
+        .callout {
+            margin-top: var(--hg-space-5);
+            padding: var(--hg-space-4);
+            border-inline-start: var(--hg-space-1) solid var(--hg-color-accent);
+            border-radius: var(--hg-radius-md);
+            background: var(--hg-color-surface-muted);
+        }
+        .callout strong { display: block; margin-bottom: var(--hg-space-1); }
+        @media (max-width: 639px) {
+            .types-table { min-width: 0; }
+            .types-table td:first-child { white-space: normal; }
+            .types-table th, .types-table td { padding: var(--hg-space-2); font-size: 0.9375rem; }
+        }
+    </style>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -26,9 +138,79 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="pages-title">Pages</h2>
-                <p>How website pages are built.</p>
+                <p>Every page is a stack. A header, a hero, full-width sections, a footer.</p>
             </header>
-            <p class="muted">Coming soon.</p>
+
+            <h3 class="subhead">Page anatomy</h3>
+            <p class="fine muted">One page, top to bottom. Boxes are labelled, not filled.</p>
+            <figure class="wire-figure">
+                <div class="wire" role="img" aria-label="Wireframe: header, hero, three stacked full-width sections, footer">
+                    <div class="wire-box wire-header">
+                        <span class="wire-corner wire-corner--right">Header · sticky</span>
+                        <span class="wire-logo"></span>
+                        <span class="wire-nav" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                        <span class="wire-pill"></span>
+                    </div>
+                    <div class="wire-box wire-hero">
+                        <span class="wire-corner">Hero · image or video · full width</span>
+                        <div class="wire-hero-body">
+                            <span class="wire-eyebrow">Eyebrow</span>
+                            <span class="wire-title">Page title</span>
+                            <span class="wire-buttons" aria-hidden="true"><i></i><i></i></span>
+                        </div>
+                    </div>
+                    <div class="wire-box wire-section">Section 1 <span class="wire-note">full width · colors-a to h</span></div>
+                    <div class="wire-box wire-section">Section 2 <span class="wire-note">full width · colors-a to h</span></div>
+                    <div class="wire-box wire-section">Section 3 <span class="wire-note">full width · colors-a to h</span></div>
+                    <div class="wire-box wire-footer">Footer <span class="wire-note">logo · links · address</span></div>
+                </div>
+                <figcaption class="fine muted">Sections own their background color and padding. The page owns the order.</figcaption>
+            </figure>
+
+            <h3 class="subhead">Page rules</h3>
+            <div class="callout">
+                <strong>Every page starts with a hero.</strong>
+                <p class="fine">A full-width image or video at the top, with the page title and actions over it. <span class="keyword">/give</span> is the one exception: it starts with the giving section.</p>
+            </div>
+            <ul class="rules">
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>Start with a hero</strong></div>
+                    <p>Image or video behind a badge, the title, and one or two buttons. Hero height is 70% of the screen on mobile and at least 560px on desktop. Applies to CMS pages.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>Stack sections full width</strong></div>
+                    <p>Each section runs edge to edge. Content sits in a container inside it. No cards around whole sections.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>Use one h1 per page</strong></div>
+                    <p>Today the page layout renders one screen-reader-only h1 with the page title. Section titles are all h2. Keep it that way; do not add a second h1 in a section.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="chip chip--target">Target</span><strong>Make the h1 visible</strong></div>
+                    <p>Hero and section titles should stay h2 in the markup, with a visible h1 from the page shell. The page title should be readable, not only announced.</p>
+                </li>
+            </ul>
+            <p class="fine muted status-key">Current: true on the site today. Target: where we want it to go.</p>
+
+            <h3 class="subhead">Page types today</h3>
+            <div class="table-scroll">
+                <table class="data-table types-table">
+                    <caption class="fine muted">What sits at the top of each page type.</caption>
+                    <thead>
+                        <tr><th scope="col">Page type</th><th scope="col">Starts with</th><th scope="col">Notes</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Standard page</td><td>Hero section</td><td>Sections come from the CMS, top to bottom</td></tr>
+                        <tr><td>Post</td><td>Title header</td><td>Featured image follows the title, then the body</td></tr>
+                        <tr><td>Story</td><td>Title header</td><td>No image at the top, then the story body</td></tr>
+                        <tr><td>Message</td><td>Header image banner</td><td>Series, video, and notes</td></tr>
+                        <tr><td>Feed pages</td><td>Feed title (h1)</td><td>Card grid with pages: blog, stories, messages</td></tr>
+                        <tr><td>Event detail</td><td>Event details</td><td>Built per date, not from CMS sections</td></tr>
+                        <tr><td><span class="keyword">/give</span></td><td>Giving section</td><td>Exception: no hero</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="fine muted note">Today, only standard CMS pages start with the shared hero. Posts, stories, messages, feeds, and event pages render their own headers. The hero rule is the target for all of them.</p>
         </section>
         </main>
     </div>
