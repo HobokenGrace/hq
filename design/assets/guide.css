@@ -368,7 +368,8 @@ h1 {
 .data-table { width: 100%; border-collapse: collapse; text-align: left; }
 .data-table caption { caption-side: top; padding-bottom: var(--hg-space-2); text-align: left; }
 .data-table th, .data-table td {
-    padding: var(--hg-space-2) var(--hg-space-3);
+    padding: var(--hg-space-1) var(--hg-space-3);
+    line-height: var(--hg-line-small);
     border: 1px solid var(--hg-color-border);
 }
 .data-table thead { background: var(--hg-color-surface-muted); }
