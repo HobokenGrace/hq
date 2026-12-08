@@ -10,6 +10,26 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        .heading-table th,
+        .heading-table td {
+            padding: var(--hg-space-2) var(--hg-space-1);
+            vertical-align: top;
+        }
+        .heading-table .sample-cell { width: 19rem; }
+        .heading-table .sample {
+            display: block;
+            font-size: var(--s);
+            font-weight: var(--w);
+            line-height: var(--l);
+            letter-spacing: var(--t, normal);
+        }
+        .heading-table .sample--lato { font-family: var(--hg-font-body); }
+        .heading-table .sample--bison {
+            font-family: var(--hg-font-display);
+            text-transform: uppercase;
+        }
+    </style>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -28,6 +48,87 @@
                 <h2 id="type-title">Typography</h2>
                 <p>Use Lato for body text and most headings. Use Bison for short display text. This guide shows Oswald when Bison is unavailable. The weights are Lato 400, 700, and 900, and Oswald 500 and 700.</p>
             </header>
+            <div class="subhead" style="margin-top: 0">
+                <h3>Headings h1 to h6</h3>
+                <p>These are the heading sizes on the website today. Each sample shows the 640px and up size.</p>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Website heading sizes" tabindex="0">
+                <table class="data-table heading-table">
+                    <caption class="fine muted">Heading sizes on the website today</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Tag</th>
+                            <th scope="col">Mobile</th>
+                            <th scope="col">640px and up</th>
+                            <th scope="col">Weight</th>
+                            <th scope="col">Line height</th>
+                            <th scope="col">Lato sample</th>
+                            <th scope="col">Bison sample</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="--s: 4.5rem; --w: 400; --l: 1.15">
+                            <th scope="row">h1</th>
+                            <td>2.25rem (36px)</td>
+                            <td>4.5rem (72px)</td>
+                            <td>400</td>
+                            <td>1.15</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                        </tr>
+                        <tr style="--s: 3.75rem; --w: 400; --l: 1.15">
+                            <th scope="row">h2</th>
+                            <td>2.25rem (36px)</td>
+                            <td>3.75rem (60px)</td>
+                            <td>400</td>
+                            <td>1.15</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                        </tr>
+                        <tr style="--s: 1.875rem; --w: 400; --l: 1.375">
+                            <th scope="row">h3</th>
+                            <td>1.25rem (20px)</td>
+                            <td>1.875rem (30px)</td>
+                            <td>400</td>
+                            <td>1.375</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                        </tr>
+                        <tr style="--s: 1.5rem; --w: 700; --l: 1.375; --t: 0.05em">
+                            <th scope="row">h4</th>
+                            <td>1.25rem (20px)</td>
+                            <td>1.5rem (24px)</td>
+                            <td>700</td>
+                            <td>1.375, tracking wider</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                        </tr>
+                        <tr style="--s: 1.25rem; --w: 700; --l: 1.375; --t: 0.05em">
+                            <th scope="row">h5</th>
+                            <td>1.125rem (18px)</td>
+                            <td>1.25rem (20px)</td>
+                            <td>700</td>
+                            <td>1.375, tracking wider</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                        </tr>
+                        <tr style="--s: 1.125rem; --w: 700; --l: 1.375; --t: 0.05em">
+                            <th scope="row">h6</th>
+                            <td>1rem (16px)</td>
+                            <td>1.125rem (18px)</td>
+                            <td>700</td>
+                            <td>1.375, tracking wider</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="fine muted" style="margin-top: var(--hg-space-3)">Either font works for any heading. Today the site uses Lato for h1 to h3 and Bison for h4 to h6, buttons, and hero titles. Bison shows as Oswald here until the Bison licence is settled.</p>
+
+            <div class="subhead">
+                <h3>Type scale</h3>
+            </div>
             <dl class="type-specimens">
                 <div style="--size: var(--hg-type-display); --leading: var(--hg-line-display)">
                     <dt class="spec muted">Display · 72px</dt>
