@@ -301,8 +301,8 @@ h1 {
 .field label { display: block; margin-bottom: var(--hg-space-1); font-weight: var(--hg-weight-bold); }
 .field input, .field select {
     width: 100%;
-    min-height: var(--hg-field-height);
-    padding: var(--hg-space-2) var(--hg-space-3);
+    min-height: var(--hg-target-min);
+    padding: var(--hg-space-1) var(--hg-space-3);
     border: 1px solid var(--hg-color-border-control);
     border-radius: var(--hg-radius-md);
     background: var(--hg-color-surface);
@@ -326,8 +326,7 @@ h1 {
     margin: 0;
     accent-color: var(--hg-color-primary);
 }
-.check-label:focus-within { outline: 2px solid var(--hg-color-focus); outline-offset: 2px; }
-.check-label input:focus-visible { outline: none; }
+.check-label input:focus-visible { outline: 2px solid var(--hg-color-focus); outline-offset: 2px; }
 
 .event-card {
     padding: var(--hg-space-4);
