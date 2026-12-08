@@ -10,6 +10,326 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        /* Review page for card shapes. Rebuilds use tokens, not Tailwind. */
+        .review-note {
+            display: grid;
+            gap: var(--hg-space-1);
+            margin-bottom: var(--hg-space-6);
+            padding: var(--hg-space-3) var(--hg-space-4);
+            border-inline-start: var(--hg-space-1) solid var(--hg-color-accent);
+            border-radius: var(--hg-radius-sm);
+            background: var(--hg-color-surface-muted);
+        }
+        .group-label {
+            margin: var(--hg-space-8) 0 var(--hg-space-3);
+            color: var(--hg-color-text-muted);
+            font-size: 0.75rem;
+            font-weight: var(--hg-weight-bold);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .review-note + .group-label { margin-top: 0; }
+        .panel + .panel { margin-top: var(--hg-space-4); }
+
+        /* Demo stage and placeholder block. */
+        .demo {
+            padding: var(--hg-space-4);
+            border: 1px dashed var(--hg-color-border-control);
+            border-radius: var(--hg-radius-lg);
+            background: var(--hg-color-surface);
+        }
+        .demo--medium { max-width: 34rem; }
+        .demo--narrow { max-width: 24rem; }
+        .ph {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            background: var(--hg-color-surface-muted);
+            color: var(--hg-color-text-muted);
+            font-size: var(--hg-type-small);
+        }
+        .ph--video { aspect-ratio: var(--hg-aspect-video); }
+        .ph--square { aspect-ratio: 1; }
+
+        /* Spec list. */
+        .spec-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--hg-space-3) var(--hg-space-4);
+            margin-top: var(--hg-space-4);
+            padding-top: var(--hg-space-3);
+            border-top: 1px solid var(--hg-color-border);
+            font-size: var(--hg-type-small);
+            line-height: var(--hg-line-small);
+        }
+        @media (min-width: 640px) {
+            .spec-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        .spec-list dt {
+            margin-bottom: 2px;
+            color: var(--hg-color-text-muted);
+            font-size: 0.75rem;
+            font-weight: var(--hg-weight-bold);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+        .spec-list dd { margin: 0; }
+
+        /* 1. Featured event card. */
+        .ev-featured {
+            overflow: hidden;
+            border: 1px solid var(--hg-color-border);
+            border-radius: var(--hg-radius-lg);
+            background: var(--hg-color-surface);
+        }
+        .ev-featured-copy {
+            padding: var(--hg-space-4);
+            background: var(--hg-color-text);
+            color: var(--hg-color-palette-on-dark);
+        }
+        .ev-featured-copy .ev-date {
+            margin: 0;
+            font-size: var(--hg-type-small);
+            font-weight: var(--hg-weight-bold);
+            line-height: var(--hg-line-small);
+        }
+        .ev-featured-copy h4 {
+            margin: var(--hg-space-2) 0 0;
+            font-size: var(--hg-type-heading);
+            font-weight: var(--hg-weight-bold);
+            line-height: var(--hg-line-heading);
+        }
+        .ev-featured-copy .ev-place { margin: var(--hg-space-1) 0 0; }
+        .ev-view {
+            display: inline-block;
+            margin-top: var(--hg-space-3);
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+        }
+        .ev-actions {
+            display: flex;
+            justify-content: flex-end;
+            border-top: 1px solid var(--hg-color-border);
+            padding-inline: var(--hg-space-3);
+        }
+        .ev-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: var(--hg-target-min);
+            height: var(--hg-target-min);
+            font-size: var(--hg-type-lead);
+            line-height: 1;
+        }
+
+        /* 2. Event grid card. */
+        .ev-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--hg-space-3);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .ev-grid-card {
+            overflow: hidden;
+            border: 1px solid var(--hg-color-border);
+            border-radius: var(--hg-radius-lg);
+        }
+        .ev-grid-copy { padding: var(--hg-space-3); }
+        .ev-grid-copy p { margin: 0; }
+        .ev-grid-copy .ev-date {
+            color: var(--hg-color-text-muted);
+            font-size: var(--hg-type-small);
+            line-height: var(--hg-line-small);
+        }
+        .ev-grid-title {
+            margin-top: var(--hg-space-1) !important;
+            font-weight: var(--hg-weight-bold);
+        }
+        @media (min-width: 640px) {
+            .ev-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1024px) {
+            .ev-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+
+        /* 3. Event list row. */
+        .ev-list {
+            margin: 0;
+            padding: 0;
+            border-bottom: 1px solid var(--hg-color-border);
+            list-style: none;
+        }
+        .ev-list-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--hg-space-1) var(--hg-space-3);
+            padding-block: var(--hg-space-3);
+            border-top: 1px solid var(--hg-color-border);
+        }
+        .ev-thumb {
+            flex: none;
+            width: 84px;
+            overflow: hidden;
+            border-radius: var(--hg-radius-md);
+            background: var(--hg-color-surface-muted);
+        }
+        .ev-list-body { flex: 1 1 auto; min-width: 0; }
+        .ev-list-body h4 {
+            margin: 0;
+            font-size: var(--hg-type-body);
+            font-weight: var(--hg-weight-bold);
+        }
+        .ev-list-body p {
+            margin-top: var(--hg-space-1);
+            color: var(--hg-color-text-muted);
+            font-size: var(--hg-type-small);
+            line-height: var(--hg-line-small);
+        }
+        .ev-list-actions { display: flex; justify-content: flex-end; width: 100%; }
+        @media (min-width: 640px) {
+            .ev-list-row { flex-wrap: nowrap; gap: var(--hg-space-4); }
+            .ev-thumb { width: 120px; }
+            .ev-list-actions { width: auto; }
+        }
+
+        /* 4. Post card A. */
+        .post-grid--a {
+            display: grid;
+            gap: var(--hg-space-6);
+        }
+        .post-a-media { overflow: hidden; margin-bottom: var(--hg-space-6); }
+        .post-a h4,
+        .post-b h4 {
+            font-size: var(--hg-type-heading);
+            line-height: var(--hg-line-heading);
+            font-weight: var(--hg-weight-regular);
+        }
+        .post-a-date { margin-top: var(--hg-space-2); }
+        .post-a-excerpt { margin-top: var(--hg-space-6); }
+        .post-media-img { transition: transform 0.5s ease; }
+        .post-a:hover .post-media-img,
+        .post-b:hover .post-media-img,
+        .post-c:hover .post-media-img,
+        .msg-card:hover .post-media-img { transform: scale(1.05); }
+        @media (min-width: 768px) {
+            .post-grid--a {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: var(--hg-space-12) var(--hg-space-8);
+            }
+        }
+
+        /* 5. Post card B. */
+        .post-grid--b {
+            display: grid;
+            gap: var(--hg-space-6);
+        }
+        .post-b-media { overflow: hidden; margin-bottom: var(--hg-space-6); }
+        @media (min-width: 768px) {
+            .post-grid--b {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+                gap: var(--hg-space-12) var(--hg-space-8);
+            }
+            .post-b--wide { grid-column: span 3; }
+            .post-b--narrow { grid-column: span 2; }
+            .post-b-media { height: 16rem; margin-bottom: 0; }
+            .post-b-media .ph { height: 100%; aspect-ratio: auto; }
+        }
+        @media (min-width: 1024px) {
+            .post-b-media { height: 24rem; margin-bottom: var(--hg-space-10); }
+        }
+
+        /* 6. Post card C. */
+        .post-grid--c {
+            display: grid;
+            gap: var(--hg-space-6);
+        }
+        .post-c {
+            overflow: hidden;
+            border: 1px solid currentColor;
+            border-radius: 0;
+            background: var(--hg-color-surface);
+        }
+        .post-c-body { padding: var(--hg-space-6) var(--hg-space-4) var(--hg-space-8); }
+        .post-c-date { margin-bottom: var(--hg-space-2); }
+        .post-c h4 {
+            font-size: var(--hg-type-heading);
+            line-height: var(--hg-line-heading);
+            font-weight: var(--hg-weight-regular);
+        }
+        .post-c-excerpt { margin-top: var(--hg-space-3); }
+        .post-c-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--hg-space-3);
+            margin-top: var(--hg-space-3);
+            font-weight: var(--hg-weight-bold);
+            text-transform: uppercase;
+        }
+        @media (min-width: 640px) {
+            .post-c-body { padding-inline: var(--hg-space-6); }
+        }
+        @media (min-width: 768px) {
+            .post-grid--c {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: var(--hg-space-8);
+            }
+        }
+
+        /* 7. Person card. */
+        .person {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--hg-space-8);
+        }
+        .person-photo { flex: none; width: 100%; max-width: 16rem; overflow: hidden; }
+        .person-body { display: flex; flex-direction: column; gap: var(--hg-space-2); }
+        .person-name {
+            margin: 0;
+            font-size: 1.875rem;
+            line-height: 1.2;
+            font-weight: 600;
+        }
+        .person-role { margin: 0; font-size: 1.125rem; line-height: 1.5; opacity: 0.8; }
+        .person-bio { margin: 0; line-height: var(--hg-line-body); opacity: 0.9; }
+        @media (min-width: 640px) {
+            .person { flex-direction: row; }
+        }
+
+        /* 8. Message series card. */
+        .msg-card { max-width: 26rem; }
+        .msg-media { overflow: hidden; margin-bottom: var(--hg-space-2); }
+        .msg-card h4 {
+            margin-top: var(--hg-space-4);
+            font-size: var(--hg-type-heading);
+            line-height: var(--hg-line-heading);
+            font-weight: var(--hg-weight-regular);
+        }
+
+        /* 9. Featured item. */
+        .ft-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: var(--hg-space-4);
+            min-height: 10rem;
+        }
+        .ft-media { overflow: hidden; }
+        .ft-media .ph { transition: transform 0.5s ease; }
+        .ft-item:hover .ft-media .ph { transform: scale(1.05); }
+        .ft-copy { display: flex; flex-direction: column; gap: var(--hg-space-2); }
+        .ft-title {
+            margin: 0;
+            font-size: 3rem;
+            line-height: 1.1;
+            font-weight: var(--hg-weight-regular);
+        }
+        .ft-sub { margin: 0; font-size: 1.875rem; line-height: 1.2; }
+    </style>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -28,15 +348,327 @@
                 <h2 id="cards-title">Cards</h2>
                 <p>Cards group one item: an event, a post, or a person.</p>
             </header>
+
+            <div class="review-note">
+                <p>Review: pick one standard card and its variants. Today the site has 10 card shapes.</p>
+            </div>
+
+            <p class="group-label">Events</p>
+
+            <div class="panel" id="featured-event-card">
+                <h3>Featured event card</h3>
+                <p class="fine muted">Used in: events page, featured view.</p>
+                <div class="demo demo--medium">
+                    <article class="ev-featured">
+                        <div class="ph ph--video">16:9</div>
+                        <div class="ev-featured-copy">
+                            <p class="ev-date">Sat, Dec 12 · 6:00 pm</p>
+                            <h4>Community dinner</h4>
+                            <p class="ev-place">The Loft · 118 Bloomfield St</p>
+                            <span class="ev-view">View event</span>
+                        </div>
+                        <div class="ev-actions">
+                            <span class="ev-action" aria-hidden="true">+</span>
+                            <span class="ev-action" aria-hidden="true">↗</span>
+                            <span class="ev-action" aria-hidden="true">◎</span>
+                        </div>
+                    </article>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>8px</dd></div>
+                    <div><dt>Border</dt><dd>1px #e0e0e0</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>16px copy, 12px footer</dd></div>
+                    <div><dt>Image ratio</dt><dd>16:9</dd></div>
+                    <div><dt>Title</dt><dd>24px bold on dark</dd></div>
+                </dl>
+            </div>
+
+            <div class="panel" id="event-grid-card">
+                <h3>Event grid card</h3>
+                <p class="fine muted">Used in: events page, grid view.</p>
+                <div class="demo">
+                    <ul class="ev-grid">
+                        <li class="ev-grid-card">
+                            <div class="ph ph--video">16:9</div>
+                            <div class="ev-grid-copy">
+                                <p class="ev-date">Sat, Dec 12</p>
+                                <p class="ev-grid-title">Community dinner</p>
+                            </div>
+                        </li>
+                        <li class="ev-grid-card">
+                            <div class="ph ph--video">16:9</div>
+                            <div class="ev-grid-copy">
+                                <p class="ev-date">Sun, Dec 13</p>
+                                <p class="ev-grid-title">Serve the city</p>
+                            </div>
+                        </li>
+                        <li class="ev-grid-card">
+                            <div class="ph ph--video">16:9</div>
+                            <div class="ev-grid-copy">
+                                <p class="ev-date">Tue, Dec 15</p>
+                                <p class="ev-grid-title">Groups night</p>
+                            </div>
+                        </li>
+                        <li class="ev-grid-card">
+                            <div class="ph ph--video">16:9</div>
+                            <div class="ev-grid-copy">
+                                <p class="ev-date">Thu, Dec 17</p>
+                                <p class="ev-grid-title">Christmas choir</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>8px</dd></div>
+                    <div><dt>Border</dt><dd>1px #e0e0e0</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>12px copy</dd></div>
+                    <div><dt>Image ratio</dt><dd>16:9</dd></div>
+                    <div><dt>Title</dt><dd>16px bold</dd></div>
+                </dl>
+            </div>
+
+            <div class="panel" id="event-list-row">
+                <h3>Event list row</h3>
+                <p class="fine muted">Used in: events page, list view.</p>
+                <div class="demo">
+                    <ul class="ev-list">
+                        <li class="ev-list-row">
+                            <div class="ev-thumb ph ph--video" aria-hidden="true"></div>
+                            <div class="ev-list-body">
+                                <h4>Community dinner</h4>
+                                <p>Sat, Dec 12 · The Loft</p>
+                            </div>
+                            <div class="ev-list-actions">
+                                <span class="ev-action" aria-hidden="true">+</span>
+                            </div>
+                        </li>
+                        <li class="ev-list-row">
+                            <div class="ev-thumb ph ph--video" aria-hidden="true"></div>
+                            <div class="ev-list-body">
+                                <h4>Serve the city</h4>
+                                <p>Sun, Dec 13 · Online</p>
+                            </div>
+                            <div class="ev-list-actions">
+                                <span class="ev-action" aria-hidden="true">+</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>0, thumb 6px</dd></div>
+                    <div><dt>Border</dt><dd>1px top divider</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>12px block</dd></div>
+                    <div><dt>Image ratio</dt><dd>16:9, 84px / 120px</dd></div>
+                    <div><dt>Title</dt><dd>16px bold</dd></div>
+                </dl>
+            </div>
+
+            <p class="group-label">Posts</p>
+
+            <div class="panel" id="post-card-a">
+                <h3>Post card A</h3>
+                <p class="fine muted">Used in: post feed section, variant A.</p>
+                <div class="demo">
+                    <div class="post-grid--a">
+                        <article class="post-a">
+                            <div class="post-a-media"><div class="ph ph--video post-media-img">16:9</div></div>
+                            <h4>Three small habits that make room for people</h4>
+                            <p class="post-a-date">December 5, 2026</p>
+                            <p class="post-a-excerpt">A short excerpt of the post, about two lines of text on the page.</p>
+                        </article>
+                        <article class="post-a">
+                            <div class="post-a-media"><div class="ph ph--video post-media-img">16:9</div></div>
+                            <h4>A table with room for one more</h4>
+                            <p class="post-a-date">November 28, 2026</p>
+                            <p class="post-a-excerpt">A short excerpt of the post, about two lines of text on the page.</p>
+                        </article>
+                        <article class="post-a">
+                            <div class="post-a-media"><div class="ph ph--video post-media-img">16:9</div></div>
+                            <h4>What we learned serving this fall</h4>
+                            <p class="post-a-date">November 20, 2026</p>
+                            <p class="post-a-excerpt">A short excerpt of the post, about two lines of text on the page.</p>
+                        </article>
+                    </div>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>0</dd></div>
+                    <div><dt>Border</dt><dd>None</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>None</dd></div>
+                    <div><dt>Image ratio</dt><dd>16:9, 24px below</dd></div>
+                    <div><dt>Title</dt><dd>24px regular</dd></div>
+                </dl>
+            </div>
+
+            <div class="panel" id="post-card-b">
+                <h3>Post card B</h3>
+                <p class="fine muted">Used in: post feed section, variant B.</p>
+                <div class="demo">
+                    <div class="post-grid--b">
+                        <article class="post-b post-b--wide">
+                            <div class="post-b-media"><div class="ph ph--video post-media-img">Wide image</div></div>
+                            <h4>Three small habits that make room for people</h4>
+                            <p class="post-a-date">December 5, 2026</p>
+                            <p class="post-a-excerpt">A short excerpt of the post, about two lines of text on the page.</p>
+                        </article>
+                        <article class="post-b post-b--narrow">
+                            <div class="post-b-media"><div class="ph ph--video post-media-img">Image</div></div>
+                            <h4>A table with room for one more</h4>
+                            <p class="post-a-date">November 28, 2026</p>
+                            <p class="post-a-excerpt">A short excerpt of the post, about two lines of text on the page.</p>
+                        </article>
+                    </div>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>0</dd></div>
+                    <div><dt>Border</dt><dd>None</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>None</dd></div>
+                    <div><dt>Image size</dt><dd>16:9, then 256px / 384px tall</dd></div>
+                    <div><dt>Title</dt><dd>24px regular</dd></div>
+                    <div><dt>Grid</dt><dd>5 columns, 3 / 2</dd></div>
+                </dl>
+            </div>
+
+            <div class="panel" id="post-card-c">
+                <h3>Post card C</h3>
+                <p class="fine muted">Used in: post feed section, variant C.</p>
+                <div class="demo">
+                    <div class="post-grid--c">
+                        <article class="post-c">
+                            <div class="ph ph--video post-media-img">16:9</div>
+                            <div class="post-c-body">
+                                <p class="post-c-date">December 5, 2026</p>
+                                <h4>Three small habits that make room for people</h4>
+                                <p class="post-c-excerpt">A short excerpt of the post, about two lines of text on the page.</p>
+                                <span class="post-c-link">Read post <span aria-hidden="true">→</span></span>
+                            </div>
+                        </article>
+                        <article class="post-c">
+                            <div class="ph ph--video post-media-img">16:9</div>
+                            <div class="post-c-body">
+                                <p class="post-c-date">November 28, 2026</p>
+                                <h4>A table with room for one more</h4>
+                                <p class="post-c-excerpt">A short excerpt of the post, about two lines of text on the page.</p>
+                                <span class="post-c-link">Read post <span aria-hidden="true">→</span></span>
+                            </div>
+                        </article>
+                        <article class="post-c">
+                            <div class="ph ph--video post-media-img">16:9</div>
+                            <div class="post-c-body">
+                                <p class="post-c-date">November 20, 2026</p>
+                                <h4>What we learned serving this fall</h4>
+                                <p class="post-c-excerpt">A short excerpt of the post, about two lines of text on the page.</p>
+                                <span class="post-c-link">Read post <span aria-hidden="true">→</span></span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>0</dd></div>
+                    <div><dt>Border</dt><dd>1px currentColor</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>24px 16px 32px, 24px sides at 640</dd></div>
+                    <div><dt>Image ratio</dt><dd>16:9</dd></div>
+                    <div><dt>Title</dt><dd>24px regular</dd></div>
+                </dl>
+            </div>
+
+            <p class="group-label">People</p>
+
+            <div class="panel" id="person-card">
+                <h3>Person card</h3>
+                <p class="fine muted">Used in: featured people section.</p>
+                <div class="demo">
+                    <article class="person">
+                        <div class="person-photo"><div class="ph ph--square">1:1</div></div>
+                        <div class="person-body">
+                            <h4 class="person-name">Sam Rivera</h4>
+                            <p class="person-role">Care and counseling</p>
+                            <p class="person-bio">A short bio sits under the name and role. It can run to a few lines and wraps beside the photo.</p>
+                        </div>
+                    </article>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>0</dd></div>
+                    <div><dt>Border</dt><dd>None</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>None, 32px gap</dd></div>
+                    <div><dt>Image ratio</dt><dd>1:1, max 256px</dd></div>
+                    <div><dt>Title</dt><dd>30px semibold</dd></div>
+                </dl>
+            </div>
+
+            <p class="group-label">Messages</p>
+
+            <div class="panel" id="message-series-card">
+                <h3>Message series card</h3>
+                <p class="fine muted">Used in: message series section.</p>
+                <div class="demo demo--medium">
+                    <article class="msg-card">
+                        <div class="msg-media"><div class="ph ph--video post-media-img">16:9</div></div>
+                        <h4>A hope that holds</h4>
+                    </article>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>0</dd></div>
+                    <div><dt>Border</dt><dd>None</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>None</dd></div>
+                    <div><dt>Image ratio</dt><dd>16:9</dd></div>
+                    <div><dt>Title</dt><dd>24px regular, 16px above</dd></div>
+                </dl>
+            </div>
+
+            <p class="group-label">Featured item</p>
+
+            <div class="panel" id="featured-item">
+                <h3>Featured item</h3>
+                <p class="fine muted">Used in: featured items section.</p>
+                <div class="demo demo--medium">
+                    <article class="ft-item">
+                        <div class="ft-media"><div class="ph ph--video">16:9</div></div>
+                        <div class="ft-copy">
+                            <h4 class="ft-title">Find your people</h4>
+                            <p class="ft-sub">Groups start this month</p>
+                        </div>
+                    </article>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>0, unless set</dd></div>
+                    <div><dt>Border</dt><dd>None, unless set</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>None, unless set</dd></div>
+                    <div><dt>Image ratio</dt><dd>Natural, cover, zoom 1.05</dd></div>
+                    <div><dt>Title</dt><dd>48px, subtitle 30px</dd></div>
+                </dl>
+            </div>
+
+            <p class="group-label">Guide draft</p>
+
             <div class="panel" id="event-card">
-                <h3>Card and badge</h3>
-                <article class="event-card">
-                    <span class="badge">Open</span>
-                    <h4>Community dinner</h4>
-                    <p class="date">Dec 12 · 4:00 - 5:30pm</p>
-                    <p>Share a meal and meet people from the neighborhood.</p>
-                    <a class="link-strong" href="./email.html">See details</a>
-                </article>
+                <h3>Guide event card (v0 draft)</h3>
+                <p class="fine muted">Used in: this guide only. Not on the site.</p>
+                <div class="demo demo--narrow">
+                    <article class="event-card">
+                        <span class="badge">Open</span>
+                        <h4>Community dinner</h4>
+                        <p class="date">Dec 12 · 4:00 - 5:30pm</p>
+                        <p>Share a meal and meet people from the neighborhood.</p>
+                        <a class="link-strong" href="#event-card">See details</a>
+                    </article>
+                </div>
+                <dl class="spec-list">
+                    <div><dt>Radius</dt><dd>8px</dd></div>
+                    <div><dt>Border</dt><dd>1px #e0e0e0, 4px accent top</dd></div>
+                    <div><dt>Shadow</dt><dd>None</dd></div>
+                    <div><dt>Padding</dt><dd>16px</dd></div>
+                    <div><dt>Image ratio</dt><dd>None</dd></div>
+                    <div><dt>Title</dt><dd>24px</dd></div>
+                </dl>
             </div>
         </section>
         </main>
