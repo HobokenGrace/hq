@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Email. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Email · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="email" aria-labelledby="email-title">
+            <header class="section-heading">
+                <p class="section-number">Email</p>
+                <h2 id="email-title">Email</h2>
+                <p>This example mirrors the shell from workers PR #47 (open; visually approved). It uses tables, inline styles, literal hex values, and <code>bgcolor</code> fallbacks. The area around the card stays unpainted. The guide omits parts of the real shell; copy them from the pinned template.</p>
+            </header>
+            <ul class="email-copy">
+                <li><code>&lt;meta name="color-scheme" content="light only"&gt;</code></li>
+                <li>the font <code>&lt;link&gt;</code> inside <code>&lt;!--[if !mso]&gt;&lt;!--&gt;...&lt;!--&lt;![endif]--&gt;</code></li>
+                <li><code>body{margin:0;padding:0}</code></li>
+                <li>the hidden preheader div</li>
+                <li>a plain-text version</li>
+            </ul>
+            <p class="fine muted email-copy-note">Full shell: <a href="https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts">workers PR #47 template at 20accca</a> (open; visually approved).</p>
+            <div class="email-example">
+                <!-- Copy from this outer table. In email, resolve tokens to literal values. -->
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                    <tr><td align="center" style="padding:16px 12px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" align="center" style="max-width:560px;background:#ffffff;border-radius:12px;border:1px solid #E5E5E5;box-sizing:border-box;">
+                            <tr><td bgcolor="#202526" style="background:#202526;padding:24px 24px 0 24px;border-radius:12px 12px 0 0;font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;">
+                                <span style="font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:900;line-height:18px;letter-spacing:.14em;color:#ffffff;">HOBOKEN GRACE</span>
+                                <div style="margin:16px 0 0 0;font-family:'Oswald','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:34px;line-height:40px;font-weight:400;text-transform:uppercase;color:#ffffff;word-break:break-word;word-wrap:break-word;overflow-wrap:break-word;">Community dinner</div>
+                                <div style="margin:10px 0 0 0;font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:13px;font-weight:700;line-height:20px;letter-spacing:.1em;text-transform:uppercase;color:#E58A3A;word-break:break-word;word-wrap:break-word;overflow-wrap:break-word;">Saturday, December 12 at 4pm to 5:30pm</div>
+                                <div style="margin:10px 0 0 0;font-family:'Oswald','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:45px;line-height:54px;font-weight:400;text-transform:uppercase;color:#2E3537;text-align:right;mso-hide:all;word-break:break-word;word-wrap:break-word;overflow-wrap:break-word;" aria-hidden="true">You're in</div>
+                            </td></tr>
+                            <tr><td style="padding:24px 24px 32px 24px;font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:26px;color:#202526;word-break:break-word;word-wrap:break-word;overflow-wrap:break-word;">
+                                <p style="margin:0 0 16px 0;">Hi Jordan, you're signed up for <strong style="color:#202526;">Community dinner</strong>. We're glad you're coming.</p>
+                                <p style="margin:0 0 10px 0;"><strong style="color:#202526;">When:</strong> Saturday, December 12 at 4pm to 5:30pm</p>
+                                <p style="margin:0 0 10px 0;"><strong style="color:#202526;">Where:</strong> The Loft, 700 1st St · <a href="https://www.google.com/maps/search/?api=1&amp;query=The%20Loft%20Hoboken" style="font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;color:#BC5A12;font-weight:700;text-decoration:none;">Open map</a></p>
+                                <div style="height:8px;line-height:8px;">&nbsp;</div>
+                                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#F3F3F3" style="background:#F3F3F3;border-radius:10px;margin:0 0 20px 0;"><tr>
+                                    <td width="48" valign="middle" style="width:48px;padding:12px 0 12px 12px;"><table role="presentation" width="48" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:48px;background:#ffffff;border-radius:50%;"><tr>
+                                        <td align="center" valign="middle" style="padding:12px 0;font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:20px;line-height:24px;font-weight:900;color:#D06F1A;">S</td>
+                                    </tr></table></td>
+                                    <td valign="middle" style="padding:12px;font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;word-break:break-word;word-wrap:break-word;overflow-wrap:break-word;"><div style="font-size:11px;font-weight:700;line-height:16px;letter-spacing:.1em;text-transform:uppercase;color:#6E6E6E;">Who to look for</div><div style="font-size:16px;font-weight:700;line-height:24px;color:#202526;">Sam Rivera</div></td>
+                                </tr></table>
+                                <p style="margin:0 0 16px 0;">We're passionate that life is better together. Invite a friend to join you at this event. There's always room at the table.</p>
+                                <div style="margin:8px 0 20px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px 0;"><tr>
+                                    <td align="center" bgcolor="#D06F1A" style="background:#D06F1A;border-radius:6px;mso-padding-alt:14px 24px;">
+                                        <a href="https://hobokengrace.com/events/community-dinner-2026-12-12.ics" style="display:block;background:#D06F1A;padding:14px 24px;font-family:'Oswald','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:22px;line-height:28px;font-weight:700;letter-spacing:.025em;color:#ffffff;text-decoration:none;border-radius:6px;">Add to calendar</a>
+                                    </td>
+                                </tr></table><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+                                    <td align="center" style="padding:0;font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;"><a href="https://hobokengrace.com/events/community-dinner-2026-12-12" style="font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#BC5A12;text-decoration:none;">Share event</a></td>
+                                </tr></table></div>
+                                <p style="margin:0 0 16px 0;">Questions? Just reply to this email.</p>
+                                <p style="margin:24px 0 0 0;">See you there,<br><strong style="color:#202526;">Sam Rivera</strong></p>
+                            </td></tr>
+                        </table>
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" align="center" style="width:100%;max-width:560px;">
+                            <tr><td style="padding:16px 4px 0 4px;font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;color:#6E6E6E;text-align:center;word-break:break-word;word-wrap:break-word;overflow-wrap:break-word;">Hoboken Grace · <a href="https://hobokengrace.com" style="font-family:'Lato','Helvetica Neue',Helvetica,Arial,sans-serif;color:#6E6E6E;">hobokengrace.com</a></td></tr>
+                        </table>
+                    </td></tr>
+                </table>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>

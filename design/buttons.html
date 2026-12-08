@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Buttons and links. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buttons and links · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="buttons" aria-labelledby="buttons-title">
+            <header class="section-heading">
+                <p class="section-number">Components</p>
+                <h2 id="buttons-title">Buttons and links</h2>
+                <p>Use a button for an action and a link for navigation. Every target is at least 44px. Tab through to see focus.</p>
+            </header>
+            <div class="panel">
+                <h3>Buttons and links</h3>
+                <p class="fine muted">All sizes keep a 44px target. The focus ring is 2px #d06f1a with a 2px offset.</p>
+                <p class="row-label">Small</p>
+                <div class="button-row">
+                    <button class="button button--primary button--sm" type="button">Primary</button>
+                    <button class="button button--secondary button--sm" type="button">Secondary</button>
+                    <button class="button button--ghost button--sm" type="button">Ghost</button>
+                </div>
+                <p class="row-label">Default</p>
+                <div class="button-row">
+                    <button class="button button--primary" type="button">Primary</button>
+                    <button class="button button--secondary" type="button">Secondary</button>
+                    <button class="button button--ghost" type="button">Ghost</button>
+                </div>
+                <p class="row-label">Large</p>
+                <div class="button-row">
+                    <button class="button button--primary button--lg" type="button">Primary</button>
+                    <button class="button button--secondary button--lg" type="button">Secondary</button>
+                    <button class="button button--ghost button--lg" type="button">Ghost</button>
+                </div>
+                <p class="row-label">Disabled and focus</p>
+                <div class="button-row">
+                    <button class="button button--primary" type="button" disabled>Disabled</button>
+                    <button class="button button--secondary" type="button" disabled>Disabled</button>
+                    <button class="button button--secondary focus-example" type="button">Focus ring</button>
+                </div>
+                <div class="link-list fine">
+                    <p>Inline links are underlined. <a class="inline-link" href="#event-card">View the event card</a>.</p>
+                    <p><a class="link-strong" href="#event-card">Browse all events</a> on white only.</p>
+                </div>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>
