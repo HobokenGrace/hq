@@ -76,6 +76,19 @@
         .mini-actions { display: inline-flex; gap: 4px; margin-left: auto; }
         .mini-actions i { width: 44px; height: 14px; border-radius: 3px; background: var(--hg-color-primary); }
         .mini-actions i + i { background: var(--hg-color-border); }
+        .anatomy-bgtext {
+            position: absolute;
+            top: -0.1em;
+            left: 4px;
+            font-family: var(--hg-font-display);
+            font-size: clamp(4rem, 12vw, 9rem);
+            line-height: 0.8;
+            text-transform: uppercase;
+            opacity: 0.07;
+            pointer-events: none;
+        }
+        .layers { display: grid; gap: 10px; margin: 24px 0 12px; position: relative; }
+        .slot--optional { opacity: 0.6; border-style: dotted !important; }
         .anatomy-figure { margin-top: var(--hg-space-6); }
         .anatomy-figure figcaption { margin-top: var(--hg-space-3); }
 
@@ -225,31 +238,34 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="sections-title">Sections</h2>
-                <p>Every section is the same frame with the same slots. Change the color pair and the width. Keep the order.</p>
+                <p>Every section is the same frame. Change the color pair, width, and position. Keep the blocks in order.</p>
             </header>
 
             <h3 class="subhead">Anatomy of a section</h3>
-            <p class="fine muted">A blank section fills the width of the page. Content sits in one container, in this order.</p>
+            <p class="fine muted">Built from the website's text section (<code>TextSection</code>). Every other section uses the same frame.</p>
             <figure class="anatomy-figure">
                 <div class="anatomy">
-                    <span class="anatomy-label">Section · full width</span>
-                    <span class="anatomy-label anatomy-label--right">48px top and bottom</span>
+                    <span class="anatomy-bgtext" aria-hidden="true">Gather</span>
+                    <span class="anatomy-label">Section · full width · color pair · 48px top and bottom, 16px sides</span>
+                    <div class="layers">
+                        <div class="slot slot--optional"><b>Background image</b><span>optional · fills the section, behind everything</span></div>
+                        <div class="slot slot--optional"><b>Background text</b><span>optional · one huge faded word, top left (shown behind this box)</span></div>
+                    </div>
                     <div class="anatomy-inner">
-                        <span class="anatomy-label">Container · max width 768 / 1280 / 100%</span>
+                        <span class="anatomy-label">Container · max width 768 / 1280 / 100% · placed left, center, or right</span>
                         <div class="slots">
-                            <div class="slot"><b>Eyebrow</b><span>display font · 30px</span></div>
-                            <div class="slot slot--title"><b>Title</b><span>h2</span></div>
-                            <div class="slot"><b>Subtitle</b><span>h3 · 16px below the title</span></div>
-                            <div class="slot slot--body"><b>Body</b><span>18px · 24px below</span></div>
+                            <div class="slot slot--optional"><b>Countdown</b><span>optional · only when an end time is set</span></div>
+                            <div class="slot slot--title"><b>Title</b><span>h2 · 40px above</span></div>
+                            <div class="slot"><b>Subtitle</b><span>h3 · 24px above</span></div>
+                            <div class="slot slot--body"><b>Text</b><span>paragraphs and lists · 24px above</span></div>
                             <div class="slot slot--actions">
-                                <b>Actions</b><span>32px below · buttons 44px tall</span>
+                                <b>Actions</b><span>buttons · 32px above</span>
                                 <span class="mini-actions" aria-hidden="true"><i></i><i></i></span>
                             </div>
-                            <div class="slot slot--media"><b>Media</b><span>image or video</span></div>
                         </div>
                     </div>
                 </div>
-                <figcaption class="fine muted">Dashed lines mark the edges, not the design. The outer box carries the anchor id and the color pair. Sides have 16px of padding, so the container never touches the screen edge.</figcaption>
+                <figcaption class="fine muted">Dashed lines mark the edges, not the design. Light boxes are optional. Every block can be left out; the spacing above it goes with it.</figcaption>
             </figure>
 
             <h3 class="subhead">The shell</h3>
@@ -262,10 +278,10 @@
                     <tbody>
                         <tr><td>Padding</td><td>48px top and bottom · 16px sides</td><td><code>py-12 px-4</code></td></tr>
                         <tr><td>Max width</td><td>Narrow 768px · wide 1280px · full 100%</td><td><code>wide</code></td></tr>
-                        <tr><td>Height</td><td>As tall as the content, or at least the screen</td><td><code>auto</code></td></tr>
+                        <tr><td>Height</td><td>As tall as the content, or at least the screen height below 1024px</td><td><code>auto</code></td></tr>
                         <tr><td>Color pair</td><td>Background and text color, <code>colors-a</code> to <code>colors-h</code></td><td><code>colors-a</code></td></tr>
                         <tr><td>Anchor</td><td>Optional <code>id</code> on the outer box, used by links</td><td>None</td></tr>
-                        <tr><td>Content position</td><td>Vertically centered, or set by the section style</td><td><code>center</code></td></tr>
+                        <tr><td>Container position</td><td>Left, center, or right inside the section</td><td><code>center</code></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -279,16 +295,17 @@
                         <tr><th scope="col">Block</th><th scope="col">What it is</th><th scope="col">Element</th><th scope="col">Size</th><th scope="col">Space above</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Eyebrow</td><td data-label="What">One short line above the title</td><td data-label="Element"><code>div</code></td><td data-label="Size">Display font, 30px, orange</td><td data-label="Above">0</td></tr>
-                        <tr><td>Title</td><td data-label="What">The section headline</td><td data-label="Element"><code>h2</code></td><td data-label="Size">36px mobile, 60px desktop</td><td data-label="Above">0</td></tr>
-                        <tr><td>Subtitle</td><td data-label="What">A second line under the title</td><td data-label="Element"><code>h3</code></td><td data-label="Size">20px mobile, 30px desktop</td><td data-label="Above">16px</td></tr>
-                        <tr><td>Body</td><td data-label="What">Paragraphs and lists</td><td data-label="Element">markdown</td><td data-label="Size">16px, 18px from 640px</td><td data-label="Above">24px</td></tr>
-                        <tr><td>Actions</td><td data-label="What">One or two buttons</td><td data-label="Element"><code>div</code></td><td data-label="Size">44px tall, display font</td><td data-label="Above">32px</td></tr>
-                        <tr><td>Media</td><td data-label="What">An image or a video</td><td data-label="Element">image or video</td><td data-label="Size">16:9 or its own ratio</td><td data-label="Above">32px gap, 40px stacked</td></tr>
+                        <tr><td>Background image</td><td data-label="What">A photo behind the whole section</td><td data-label="Element">image</td><td data-label="Size">Covers the section</td><td data-label="Above">Behind</td></tr>
+                        <tr><td>Background text</td><td data-label="What">One huge faded word</td><td data-label="Element"><code>p</code></td><td data-label="Size">Display font, 17% of screen width (24% below 800px), 7% opacity</td><td data-label="Above">Behind, top left</td></tr>
+                        <tr><td>Countdown</td><td data-label="What">A timer to a date</td><td data-label="Element"><code>countdown-timer</code></td><td data-label="Size">Centered, 125% from 640px</td><td data-label="Above">0</td></tr>
+                        <tr><td>Title</td><td data-label="What">The section headline</td><td data-label="Element"><code>h2</code></td><td data-label="Size">36px, 60px from 640px</td><td data-label="Above">40px</td></tr>
+                        <tr><td>Subtitle</td><td data-label="What">A second line under the title</td><td data-label="Element"><code>h3</code></td><td data-label="Size">20px, 30px from 640px</td><td data-label="Above">24px</td></tr>
+                        <tr><td>Text</td><td data-label="What">Paragraphs and lists</td><td data-label="Element">markdown</td><td data-label="Size">16px, 18px from 640px</td><td data-label="Above">24px</td></tr>
+                        <tr><td>Actions</td><td data-label="What">One or more buttons or links</td><td data-label="Element"><code>div</code></td><td data-label="Size">Buttons 44px tall, stacked on phones</td><td data-label="Above">32px</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted note">Not every section has every block. The one-column text section has no eyebrow or media today. Titles and body copy use Lato. The eyebrow and buttons use the display font.</p>
+            <p class="fine muted note">Spacing above comes from the site's heading margins and the <code>mt-6</code> and <code>mt-8</code> classes. Other sections add a badge above the title (hero) or a media column (two columns).</p>
 
             <h3 class="subhead">Color pairs</h3>
             <p class="fine">Put body text on a, c, f, or h. Pairs b, d, e, and g are legacy pairs for large text only.</p>
@@ -304,13 +321,13 @@
             </ul>
 
             <h3 class="subhead">Example: one column</h3>
-            <p class="fine muted">The text sits in one column. Align it left or center.</p>
+            <p class="fine muted">The text section: title, subtitle, text, actions. Place it left or center. The left one shows background text.</p>
             <div class="two-up">
                 <div class="demo-wrap">
                     <p class="demo-label">Left · colors-a</p>
                     <div class="demo">
-                        <div class="demo-panel pair-a">
-                            <p class="demo-badge">Gather</p>
+                        <div class="demo-panel pair-a" style="position: relative; overflow: hidden">
+                            <span class="anatomy-bgtext" aria-hidden="true">Gather</span>
                             <p class="demo-title">Sunday gatherings</p>
                             <p class="demo-sub">Sundays at 10am</p>
                             <p class="demo-body">Come as you are for music, a short talk, and coffee. Kids have their own rooms, so bring the whole family.</p>
@@ -325,7 +342,6 @@
                     <p class="demo-label">Center · colors-a</p>
                     <div class="demo">
                         <div class="demo-panel pair-a demo-panel--center">
-                            <p class="demo-badge">Serve</p>
                             <p class="demo-title">Serve this month</p>
                             <p class="demo-body">Pick one Sunday and join a team. We will show you the ropes.</p>
                             <div class="demo-actions">
