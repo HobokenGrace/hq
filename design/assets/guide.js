@@ -6,8 +6,7 @@
         ['Brand', [['colors.html', 'Colors'], ['logo.html', 'Logo'], ['department-logos.html', 'Department logos']]],
         ['Foundations', [['typography.html', 'Typography'], ['layout.html', 'Spacing, corners, shadows']]],
         ['Components', [['buttons.html', 'Buttons and links'], ['cards.html', 'Cards'], ['forms.html', 'Forms'], ['badges.html', 'Badges and notices'], ['tables.html', 'Tables']]],
-        ['Website', [['sections.html', 'Sections'], ['pages.html', 'Pages']]],
-        ['Email', [['email.html', 'Email']]]
+        ['Website', [['sections.html', 'Sections'], ['pages.html', 'Pages']]]
     ];
     var nav = document.querySelector('[data-sidebar]');
     if (!nav) return;

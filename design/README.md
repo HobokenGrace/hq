@@ -102,7 +102,7 @@ Use [`design/logo/hg-logo.svg`](./logo/hg-logo.svg) on white or another light su
 
 ### Email
 
-Copy the outer table in the [email example](./email.html). Use literal colors, sizes, and fonts in `style` attributes, with `bgcolor` on table cells as a fallback. Leave the area around the card unpainted.
+Copy the outer table from the workers PR #47 template linked below (the guide page is removed for now). Use literal colors, sizes, and fonts in `style` attributes, with `bgcolor` on table cells as a fallback. Leave the area around the card unpainted.
 
 The guide example omits parts of the real shell. Also copy `<meta name="color-scheme" content="light only">`, the font `<link>` inside `<!--[if !mso]><!-->...<!--<![endif]-->`, `body{margin:0;padding:0}`, the hidden preheader div, and a plain-text version. The full shell is the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved).
 
