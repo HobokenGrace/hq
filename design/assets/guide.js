@@ -3,7 +3,7 @@
 (function () {
     var NAV = [
         ['Start', [['index.html', 'Overview']]],
-        ['Brand', [['colors.html', 'Colors'], ['logo.html', 'Logo'], ['department-logos.html', 'Department logos']]],
+        ['Brand', [['colors.html', 'Colors'], ['logo.html', 'Logos']]],
         ['Foundations', [['typography.html', 'Typography'], ['layout.html', 'Spacing, corners, shadows']]],
         ['Components', [['buttons.html', 'Buttons and links'], ['cards.html', 'Cards'], ['forms.html', 'Forms'], ['badges.html', 'Badges and notices'], ['tables.html', 'Tables']]],
         ['Website', [['sections.html', 'Sections'], ['pages.html', 'Pages']]]
