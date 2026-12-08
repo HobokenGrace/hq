@@ -46,6 +46,7 @@
             color: var(--hg-color-text);
         }
         .skip:focus { transform: none; }
+        .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
         .brandbar {
             padding-block: var(--hg-space-3);
@@ -154,6 +155,17 @@
         }
         .swatch-label { display: grid; gap: var(--hg-space-1); padding: var(--hg-space-3); }
         .swatch-label strong { font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
+        .swatch-button {
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+        }
+        .swatch:has(.swatch-button:hover) { border-color: var(--hg-color-border-control); }
+        .copied { color: var(--hg-color-success); font-weight: var(--hg-weight-bold); }
 
         .type-specimens > div {
             display: grid;
@@ -435,7 +447,7 @@
             <header class="section-heading">
                 <p class="section-number">01 / Color</p>
                 <h2 id="colors-title">Brand colors</h2>
-                <p>The official palette. Copy the hex code or the CSS variable.</p>
+                <p>The official palette. Click a color to copy its hex code.</p>
             </header>
             <div class="subhead" style="margin-top: 0">
                 <h3>Core</h3>
@@ -443,28 +455,34 @@
             </div>
             <ul class="swatches" role="list">
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-primary)"></span>
-                    <div class="swatch-label">
-                        <strong>Primary</strong>
-                        <p class="fine"><code>#D06F1A</code></p>
-                        <p class="fine muted"><code>--hg-brand-primary</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#D06F1A" aria-label="Copy Primary hex #D06F1A">
+                        <span class="swatch-color" style="background: var(--hg-primary)"></span>
+                        <span class="swatch-label">
+                            <strong>Primary</strong>
+                            <span class="fine"><code>#D06F1A</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-primary</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-accent-dark)"></span>
-                    <div class="swatch-label">
-                        <strong>Accent dark</strong>
-                        <p class="fine"><code>#993300</code></p>
-                        <p class="fine muted"><code>--hg-brand-accent-dark</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#993300" aria-label="Copy Accent dark hex #993300">
+                        <span class="swatch-color" style="background: var(--hg-accent-dark)"></span>
+                        <span class="swatch-label">
+                            <strong>Accent dark</strong>
+                            <span class="fine"><code>#993300</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-accent-dark</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-accent-light)"></span>
-                    <div class="swatch-label">
-                        <strong>Accent light</strong>
-                        <p class="fine"><code>#F9A41C</code></p>
-                        <p class="fine muted"><code>--hg-brand-accent-light</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#F9A41C" aria-label="Copy Accent light hex #F9A41C">
+                        <span class="swatch-color" style="background: var(--hg-accent-light)"></span>
+                        <span class="swatch-label">
+                            <strong>Accent light</strong>
+                            <span class="fine"><code>#F9A41C</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-accent-light</code></span>
+                        </span>
+                    </button>
                 </li>
             </ul>
             <div class="subhead">
@@ -473,36 +491,44 @@
             </div>
             <ul class="swatches" role="list">
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-grey-darkest)"></span>
-                    <div class="swatch-label">
-                        <strong>Grey darkest</strong>
-                        <p class="fine"><code>#231F20</code></p>
-                        <p class="fine muted"><code>--hg-brand-grey-darkest</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#231F20" aria-label="Copy Grey darkest hex #231F20">
+                        <span class="swatch-color" style="background: var(--hg-grey-darkest)"></span>
+                        <span class="swatch-label">
+                            <strong>Grey darkest</strong>
+                            <span class="fine"><code>#231F20</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-grey-darkest</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-grey-dark)"></span>
-                    <div class="swatch-label">
-                        <strong>Grey dark</strong>
-                        <p class="fine"><code>#696A6B</code></p>
-                        <p class="fine muted"><code>--hg-brand-grey-dark</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#696A6B" aria-label="Copy Grey dark hex #696A6B">
+                        <span class="swatch-color" style="background: var(--hg-grey-dark)"></span>
+                        <span class="swatch-label">
+                            <strong>Grey dark</strong>
+                            <span class="fine"><code>#696A6B</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-grey-dark</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-grey-medium)"></span>
-                    <div class="swatch-label">
-                        <strong>Grey medium</strong>
-                        <p class="fine"><code>#8C8D8E</code></p>
-                        <p class="fine muted"><code>--hg-brand-grey-medium</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#8C8D8E" aria-label="Copy Grey medium hex #8C8D8E">
+                        <span class="swatch-color" style="background: var(--hg-grey-medium)"></span>
+                        <span class="swatch-label">
+                            <strong>Grey medium</strong>
+                            <span class="fine"><code>#8C8D8E</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-grey-medium</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-grey-light)"></span>
-                    <div class="swatch-label">
-                        <strong>Grey light</strong>
-                        <p class="fine"><code>#B0B0B1</code></p>
-                        <p class="fine muted"><code>--hg-brand-grey-light</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#B0B0B1" aria-label="Copy Grey light hex #B0B0B1">
+                        <span class="swatch-color" style="background: var(--hg-grey-light)"></span>
+                        <span class="swatch-label">
+                            <strong>Grey light</strong>
+                            <span class="fine"><code>#B0B0B1</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-grey-light</code></span>
+                        </span>
+                    </button>
                 </li>
             </ul>
             <div class="subhead">
@@ -511,84 +537,104 @@
             </div>
             <ul class="swatches" role="list">
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-home-green)"></span>
-                    <div class="swatch-label">
-                        <strong>Home green</strong>
-                        <p class="fine"><code>#062D1D</code></p>
-                        <p class="fine muted"><code>--hg-brand-home-green</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#062D1D" aria-label="Copy Home green hex #062D1D">
+                        <span class="swatch-color" style="background: var(--hg-home-green)"></span>
+                        <span class="swatch-label">
+                            <strong>Home green</strong>
+                            <span class="fine"><code>#062D1D</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-home-green</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-home-green-accent)"></span>
-                    <div class="swatch-label">
-                        <strong>Home green accent</strong>
-                        <p class="fine"><code>#4B6621</code></p>
-                        <p class="fine muted"><code>--hg-brand-home-green-accent</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#4B6621" aria-label="Copy Home green accent hex #4B6621">
+                        <span class="swatch-color" style="background: var(--hg-home-green-accent)"></span>
+                        <span class="swatch-label">
+                            <strong>Home green accent</strong>
+                            <span class="fine"><code>#4B6621</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-home-green-accent</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-teams-red)"></span>
-                    <div class="swatch-label">
-                        <strong>Teams red</strong>
-                        <p class="fine"><code>#791A15</code></p>
-                        <p class="fine muted"><code>--hg-brand-teams-red</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#791A15" aria-label="Copy Teams red hex #791A15">
+                        <span class="swatch-color" style="background: var(--hg-teams-red)"></span>
+                        <span class="swatch-label">
+                            <strong>Teams red</strong>
+                            <span class="fine"><code>#791A15</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-teams-red</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-teams-red-accent)"></span>
-                    <div class="swatch-label">
-                        <strong>Teams red accent</strong>
-                        <p class="fine"><code>#9E230E</code></p>
-                        <p class="fine muted"><code>--hg-brand-teams-red-accent</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#9E230E" aria-label="Copy Teams red accent hex #9E230E">
+                        <span class="swatch-color" style="background: var(--hg-teams-red-accent)"></span>
+                        <span class="swatch-label">
+                            <strong>Teams red accent</strong>
+                            <span class="fine"><code>#9E230E</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-teams-red-accent</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-groups-blue)"></span>
-                    <div class="swatch-label">
-                        <strong>Groups blue</strong>
-                        <p class="fine"><code>#005A64</code></p>
-                        <p class="fine muted"><code>--hg-brand-groups-blue</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#005A64" aria-label="Copy Groups blue hex #005A64">
+                        <span class="swatch-color" style="background: var(--hg-groups-blue)"></span>
+                        <span class="swatch-label">
+                            <strong>Groups blue</strong>
+                            <span class="fine"><code>#005A64</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-groups-blue</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-groups-blue-accent)"></span>
-                    <div class="swatch-label">
-                        <strong>Groups blue accent</strong>
-                        <p class="fine"><code>#10B29A</code></p>
-                        <p class="fine muted"><code>--hg-brand-groups-blue-accent</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#10B29A" aria-label="Copy Groups blue accent hex #10B29A">
+                        <span class="swatch-color" style="background: var(--hg-groups-blue-accent)"></span>
+                        <span class="swatch-label">
+                            <strong>Groups blue accent</strong>
+                            <span class="fine"><code>#10B29A</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-groups-blue-accent</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-events-greige)"></span>
-                    <div class="swatch-label">
-                        <strong>Events greige</strong>
-                        <p class="fine"><code>#CDC7BE</code></p>
-                        <p class="fine muted"><code>--hg-brand-events-greige</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#CDC7BE" aria-label="Copy Events greige hex #CDC7BE">
+                        <span class="swatch-color" style="background: var(--hg-events-greige)"></span>
+                        <span class="swatch-label">
+                            <strong>Events greige</strong>
+                            <span class="fine"><code>#CDC7BE</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-events-greige</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-fawn)"></span>
-                    <div class="swatch-label">
-                        <strong>Fawn</strong>
-                        <p class="fine"><code>#AA835A</code></p>
-                        <p class="fine muted"><code>--hg-brand-fawn</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#AA835A" aria-label="Copy Fawn hex #AA835A">
+                        <span class="swatch-color" style="background: var(--hg-fawn)"></span>
+                        <span class="swatch-label">
+                            <strong>Fawn</strong>
+                            <span class="fine"><code>#AA835A</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-fawn</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-chocolate)"></span>
-                    <div class="swatch-label">
-                        <strong>Chocolate</strong>
-                        <p class="fine"><code>#704019</code></p>
-                        <p class="fine muted"><code>--hg-brand-chocolate</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#704019" aria-label="Copy Chocolate hex #704019">
+                        <span class="swatch-color" style="background: var(--hg-chocolate)"></span>
+                        <span class="swatch-label">
+                            <strong>Chocolate</strong>
+                            <span class="fine"><code>#704019</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-chocolate</code></span>
+                        </span>
+                    </button>
                 </li>
                 <li class="swatch">
-                    <span class="swatch-color" style="background: var(--hg-brand-grace-kids-blue)"></span>
-                    <div class="swatch-label">
-                        <strong>Grace Kids blue</strong>
-                        <p class="fine"><code>#C9D9E3</code></p>
-                        <p class="fine muted"><code>--hg-brand-grace-kids-blue</code></p>
-                    </div>
+                    <button class="swatch-button" type="button" data-copy="#C9D9E3" aria-label="Copy Grace Kids blue hex #C9D9E3">
+                        <span class="swatch-color" style="background: var(--hg-grace-kids-blue)"></span>
+                        <span class="swatch-label">
+                            <strong>Grace Kids blue</strong>
+                            <span class="fine"><code>#C9D9E3</code> <span class="copied" data-copied></span></span>
+                            <span class="fine muted"><code>--hg-grace-kids-blue</code></span>
+                        </span>
+                    </button>
                 </li>
             </ul>
         </section>
@@ -857,5 +903,46 @@
         </section>
     </main>
     <footer><p class="wrap fine">Hoboken Grace Tech HQ · Design system v0 · <a href="./README.md">Usage and token sources</a></p></footer>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script>
+        // Copies a swatch's hex code. Falls back to execCommand where the Clipboard API is blocked.
+        (function () {
+            var status = document.getElementById('copy-status');
+            function copy(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text).catch(function () { return fallback(text); });
+                }
+                return Promise.resolve(fallback(text));
+            }
+            function fallback(text) {
+                var area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                var ok = document.execCommand('copy');
+                area.remove();
+                if (!ok) throw new Error('copy failed');
+            }
+            document.querySelectorAll('[data-copy]').forEach(function (button) {
+                var label = button.querySelector('[data-copied]');
+                var timer;
+                button.addEventListener('click', function () {
+                    var hex = button.dataset.copy;
+                    copy(hex).then(function () {
+                        label.textContent = 'Copied';
+                        status.textContent = hex + ' copied';
+                    }, function () {
+                        label.textContent = 'Copy failed';
+                    }).finally(function () {
+                        clearTimeout(timer);
+                        timer = setTimeout(function () { label.textContent = ''; }, 1500);
+                    });
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
