@@ -1,0 +1,60 @@
+// Builds the sidebar from one list so every page shares it.
+// To add a page: create the HTML file, then add it to NAV.
+(function () {
+    var NAV = [
+        ['Start', [['index.html', 'Overview']]],
+        ['Brand', [['colors.html', 'Colors'], ['logo.html', 'Logo'], ['department-logos.html', 'Department logos']]],
+        ['Foundations', [['typography.html', 'Typography'], ['layout.html', 'Spacing, corners, shadows']]],
+        ['Components', [['buttons.html', 'Buttons and links'], ['cards.html', 'Cards'], ['forms.html', 'Forms'], ['badges.html', 'Badges and notices'], ['tables.html', 'Tables']]],
+        ['Website', [['sections.html', 'Sections'], ['pages.html', 'Pages']]],
+        ['Email', [['email.html', 'Email']]]
+    ];
+    var nav = document.querySelector('[data-sidebar]');
+    if (!nav) return;
+    var here = location.pathname.split('/').pop() || 'index.html';
+    nav.innerHTML = NAV.map(function (group) {
+        return '<div class="sidebar-group"><p>' + group[0] + '</p><ul>' + group[1].map(function (item) {
+            var current = item[0] === here ? ' aria-current="page"' : '';
+            return '<li><a href="./' + item[0] + '"' + current + '>' + item[1] + '</a></li>';
+        }).join('') + '</ul></div>';
+    }).join('');
+})();
+
+// Copies a swatch's hex code. Falls back to execCommand where the Clipboard API is blocked.
+    (function () {
+        var status = document.getElementById('copy-status');
+        function copy(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text).catch(function () { return fallback(text); });
+            }
+            return Promise.resolve(fallback(text));
+        }
+        function fallback(text) {
+            var area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            var ok = document.execCommand('copy');
+            area.remove();
+            if (!ok) throw new Error('copy failed');
+        }
+        document.querySelectorAll('[data-copy]').forEach(function (button) {
+            var label = button.querySelector('[data-copied]');
+            var timer;
+            button.addEventListener('click', function () {
+                var hex = button.dataset.copy;
+                copy(hex).then(function () {
+                    label.textContent = 'Copied';
+                    status.textContent = hex + ' copied';
+                }, function () {
+                    label.textContent = 'Copy failed';
+                }).finally(function () {
+                    clearTimeout(timer);
+                    timer = setTimeout(function () { label.textContent = ''; }, 1500);
+                });
+            });
+        });
+    })();

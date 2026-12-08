@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Forms. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Forms · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="forms" aria-labelledby="forms-title">
+            <header class="section-heading">
+                <p class="section-number">Components</p>
+                <h2 id="forms-title">Forms</h2>
+                <p>Label every field. Show errors under the field in words.</p>
+            </header>
+            <div class="panel">
+                <h3>Form fields</h3>
+                <div class="fields">
+                    <div class="field">
+                        <label for="guest-name">Full name</label>
+                        <input id="guest-name" name="name" type="text" autocomplete="name" value="Jordan Lee">
+                    </div>
+                    <div class="field">
+                        <label for="guest-group">Attending</label>
+                        <select id="guest-group" name="attending">
+                            <option>Just me</option>
+                            <option>Me and a guest</option>
+                        </select>
+                    </div>
+                    <label class="check-label"><input type="checkbox" checked> Send me an event reminder</label>
+                    <div class="field">
+                        <label for="guest-email">Email address</label>
+                        <input id="guest-email" name="email" type="email" autocomplete="email" value="jordan@" aria-invalid="true" aria-describedby="guest-email-error">
+                        <p class="field-error" id="guest-email-error">Enter a full email address, like jordan@example.com.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>

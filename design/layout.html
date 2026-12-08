@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Spacing, corners, shadows. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spacing, corners, shadows · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="layout" aria-labelledby="layout-title">
+            <header class="section-heading">
+                <p class="section-number">Foundations</p>
+                <h2 id="layout-title">Spacing, corners, and depth</h2>
+                <p>Use 4px increments for most spacing. Start with a border on cards and add a shadow only to show depth.</p>
+            </header>
+            <h3>Spacing</h3>
+            <dl class="tiles">
+                <div class="tile" style="--sample-space: var(--hg-space-1)"><dt><code>space-1</code></dt><dd><span class="space-bar" aria-hidden="true"></span>4px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-2)"><dt><code>space-2</code></dt><dd><span class="space-bar" aria-hidden="true"></span>8px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-3)"><dt><code>space-3</code></dt><dd><span class="space-bar" aria-hidden="true"></span>12px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-4)"><dt><code>space-4</code></dt><dd><span class="space-bar" aria-hidden="true"></span>16px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-5)"><dt><code>space-5</code></dt><dd><span class="space-bar" aria-hidden="true"></span>20px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-6)"><dt><code>space-6</code></dt><dd><span class="space-bar" aria-hidden="true"></span>24px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-7)"><dt><code>space-7</code></dt><dd><span class="space-bar" aria-hidden="true"></span>28px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-8)"><dt><code>space-8</code></dt><dd><span class="space-bar" aria-hidden="true"></span>32px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-10)"><dt><code>space-10</code></dt><dd><span class="space-bar" aria-hidden="true"></span>40px</dd></div>
+                <div class="tile" style="--sample-space: var(--hg-space-12)"><dt><code>space-12</code></dt><dd><span class="space-bar" aria-hidden="true"></span>48px</dd></div>
+            </dl>
+            <div class="two-up">
+                <div>
+                    <h3 class="subhead">Corner radius</h3>
+                    <dl class="tiles">
+                        <div class="tile"><dt><code>sm</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-sm)" aria-hidden="true"></span>4px</dd></div>
+                        <div class="tile"><dt><code>md</code></dt><dd><span class="shape" aria-hidden="true"></span>6px</dd></div>
+                        <div class="tile"><dt><code>lg</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-lg)" aria-hidden="true"></span>8px</dd></div>
+                        <div class="tile"><dt><code>xl</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-xl)" aria-hidden="true"></span>12px</dd></div>
+                        <div class="tile"><dt><code>pill</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-pill)" aria-hidden="true"></span>9999px</dd></div>
+                    </dl>
+                </div>
+                <div>
+                    <h3 class="subhead">Shadows</h3>
+                    <dl class="tiles tiles--wide">
+                        <div class="tile"><dt><code>shadow-none</code></dt><dd><span class="shape" style="box-shadow: var(--hg-shadow-none)" aria-hidden="true"></span>Flat</dd></div>
+                        <div class="tile"><dt><code>shadow-md</code></dt><dd><span class="shape" style="box-shadow: var(--hg-shadow-md)" aria-hidden="true"></span>Box</dd></div>
+                        <div class="tile"><dt><code>drop-shadow-md</code></dt><dd><span class="shape shape--shadow" aria-hidden="true"></span>Filter</dd></div>
+                        <div class="tile"><dt><code>drop-shadow-lg</code></dt><dd><span class="shape" style="filter: drop-shadow(var(--hg-drop-shadow-lg))" aria-hidden="true"></span>Filter</dd></div>
+                    </dl>
+                </div>
+            </div>
+            <div class="subhead">
+                <h3>Breakpoints and image ratios</h3>
+                <div class="chips">
+                    <span class="chip"><code>sm</code> 640px</span>
+                    <span class="chip"><code>md</code> 768px</span>
+                    <span class="chip"><code>lg</code> 1024px</span>
+                    <span class="chip"><code>xl</code> 1280px</span>
+                    <span class="chip"><code>2xl</code> 1536px</span>
+                </div>
+                <p class="fine muted" style="margin-top: var(--hg-space-3)">Image ratios: <code>16:9</code> video · <code>9:16</code> portrait · <code>2:3</code> · <code>4:3</code></p>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>

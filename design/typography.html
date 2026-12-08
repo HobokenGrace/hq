@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Typography. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Typography · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="type" aria-labelledby="type-title">
+            <header class="section-heading">
+                <p class="section-number">Foundations</p>
+                <h2 id="type-title">Typography</h2>
+                <p>Use Lato for body text and most headings. Use Bison for short display text. This guide shows Oswald when Bison is unavailable. The weights are Lato 400, 700, and 900, and Oswald 500 and 700.</p>
+            </header>
+            <dl class="type-specimens">
+                <div style="--size: var(--hg-type-display); --leading: var(--hg-line-display)">
+                    <dt class="spec muted">Display · 72px</dt>
+                    <dd class="display">Life together</dd>
+                </div>
+                <div style="--size: var(--hg-type-title); --leading: var(--hg-line-display)">
+                    <dt class="spec muted">Title · 36px</dt>
+                    <dd>Find your next step</dd>
+                </div>
+                <div style="--size: var(--hg-type-heading); --leading: var(--hg-line-heading)">
+                    <dt class="spec muted">Heading · 24px</dt>
+                    <dd><strong>Upcoming events</strong></dd>
+                </div>
+                <div style="--size: var(--hg-type-lead); --leading: var(--hg-line-heading)">
+                    <dt class="spec muted">Lead · 20px</dt>
+                    <dd>There’s room for you at the table.</dd>
+                </div>
+                <div style="--size: var(--hg-type-body); --leading: var(--hg-line-body)">
+                    <dt class="spec muted">Body · 16px</dt>
+                    <dd>Join us for dinner and meet people in your neighborhood.</dd>
+                </div>
+                <div style="--size: var(--hg-type-small); --leading: var(--hg-line-small)">
+                    <dt class="spec muted">Small · 14px</dt>
+                    <dd>Dec 12 · 4:00 - 5:30pm</dd>
+                </div>
+            </dl>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>
