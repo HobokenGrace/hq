@@ -156,7 +156,6 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 ## Open questions
 
 * **Logo:** Committed at `design/logo/hg-logo.svg` as an unmodified Figma export from the shared Brand folder (SHA-256 `f826b091b983fa502c1d5a4c3981424797f605ef5910bda313eb0811438c25c4`). A dark-background (reversed) version is still needed.
-* **Brand orange:** The logo orange is `#E26C1D`; the site orange is `#D06F1A`. Which is the official brand orange?
 * **Palette:** Which colors and pairings belong in the official brand palette? Review the v0 role choices, the logo colors, the legacy schemes, and the notice colors.
 * **Bison licence:** Who can confirm where we can use and host it? The public guide names Bison but does not include the font file.
 * **Oswald stand-in:** Is Oswald approved as the Bison stand-in in email and the guide? The template from workers PR #47 (open; visually approved) already uses it.
