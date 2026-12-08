@@ -1,5 +1,24 @@
 /* Hoboken Grace design tokens, v0. See README.md for sources and usage. */
 :root {
+    /* Brand palette. The official Hoboken Grace colors. */
+    --hg-brand-primary: #d06f1a;
+    --hg-brand-accent-dark: #993300;
+    --hg-brand-accent-light: #f9a41c;
+    --hg-brand-grey-darkest: #231f20;
+    --hg-brand-grey-dark: #696a6b;
+    --hg-brand-grey-medium: #8c8d8e;
+    --hg-brand-grey-light: #b0b0b1;
+    --hg-brand-home-green: #cdc7be;
+    --hg-brand-home-green-accent: #4b6621;
+    --hg-brand-teams-red: #791a15;
+    --hg-brand-teams-red-accent: #9e230e;
+    --hg-brand-groups-blue: #005a64;
+    --hg-brand-groups-blue-accent: #10b29a;
+    --hg-brand-events-greige: #cdc7be;
+    --hg-brand-fawn: #aa835a;
+    --hg-brand-chocolate: #704019;
+    --hg-brand-grace-kids-blue: #c9d9e3;
+
     /* Palette. Confirmed in the website's content/data/style.json, except the logo fills below. */
     --hg-color-palette-main: #e0e0e0;
     --hg-color-palette-light: #ffffff;

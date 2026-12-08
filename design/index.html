@@ -131,7 +131,7 @@
         .muted { color: var(--hg-color-text-muted); }
         .fine { font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
 
-        /* Color swatches. Ratios are filled by the script at the end of the page. */
+        /* Color swatches. */
         .swatches {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
@@ -149,40 +149,11 @@
         .swatch-color {
             display: flex;
             align-items: center;
-            min-height: var(--hg-space-12);
-            padding-inline: var(--hg-space-3);
-            background: var(--sample-background, var(--hg-color-surface));
-            color: var(--sample-text, var(--hg-color-text));
-            font-size: var(--hg-type-title);
-            line-height: 1;
+            min-height: 5rem;
+            border-bottom: 1px solid var(--hg-color-border);
         }
         .swatch-label { display: grid; gap: var(--hg-space-1); padding: var(--hg-space-3); }
         .swatch-label strong { font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
-        .hex { display: flex; flex-wrap: wrap; column-gap: var(--hg-space-2); }
-        .hex span { white-space: nowrap; }
-        .verdict { font-weight: var(--hg-weight-bold); }
-        .verdict.pass { color: var(--hg-color-success); }
-        .verdict.large { color: var(--hg-color-warning); }
-        .verdict.fail { color: var(--hg-color-error); }
-        .tag {
-            display: inline-block;
-            padding: 0 var(--hg-space-2);
-            border-radius: var(--hg-radius-pill);
-            background: var(--hg-color-warning-surface);
-            color: var(--hg-color-warning);
-            font-size: 0.75rem;
-            font-weight: var(--hg-weight-bold);
-            letter-spacing: 0;
-            text-transform: none;
-        }
-        .ui-sample { justify-content: center; }
-        .ui-shape {
-            display: block;
-            width: var(--hg-space-8);
-            height: var(--hg-space-8);
-            border: var(--hg-space-1) solid currentColor;
-            border-radius: var(--hg-radius-sm);
-        }
 
         .type-specimens > div {
             display: grid;
@@ -463,291 +434,160 @@
         <section class="guide-section" id="colors" aria-labelledby="colors-title">
             <header class="section-heading">
                 <p class="section-number">01 / Color</p>
-                <h2 id="colors-title">Colors and contrast</h2>
-                <p>Ratios are calculated in your browser from the colors shown. AA means 4.5:1 or more for normal text. AA large only means 3:1 or more, for text at least 24px regular or 18.67px bold.</p>
+                <h2 id="colors-title">Brand colors</h2>
+                <p>The official palette. Copy the hex code or the CSS variable.</p>
             </header>
-            <noscript><p class="notice" style="--status-surface: var(--hg-color-warning-surface); --status-text: var(--hg-color-warning)"><strong>Notice:</strong> Turn on JavaScript to calculate the contrast ratios.</p></noscript>
+            <div class="subhead" style="margin-top: 0">
+                <h3>Core</h3>
+                <p>The main brand colors.</p>
+            </div>
             <ul class="swatches" role="list">
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-background" data-fg="--hg-color-text">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-primary)"></span>
                     <div class="swatch-label">
-                        <strong>Text on background</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Primary</strong>
+                        <p class="fine"><code>#D06F1A</code></p>
+                        <p class="fine muted"><code>--hg-brand-primary</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-surface" data-fg="--hg-color-text">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-accent-dark)"></span>
                     <div class="swatch-label">
-                        <strong>Text on surface</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Accent dark</strong>
+                        <p class="fine"><code>#993300</code></p>
+                        <p class="fine muted"><code>--hg-brand-accent-dark</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-surface-muted" data-fg="--hg-color-text">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-accent-light)"></span>
                     <div class="swatch-label">
-                        <strong>Text on surface-muted</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-surface" data-fg="--hg-color-text-muted">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>Muted text on surface</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-surface-muted" data-fg="--hg-color-text-muted">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>Muted text on surface-muted</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-primary" data-fg="--hg-color-on-primary">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>On-primary on primary</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-primary-hover" data-fg="--hg-color-on-primary">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>On-primary on primary hover</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-secondary" data-fg="--hg-color-on-secondary">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>On-secondary on secondary</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-surface" data-fg="--hg-color-accent">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>Accent on surface</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-accent" data-fg="--hg-color-on-accent">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>On-accent on accent</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-palette-dark" data-fg="--hg-color-accent-on-dark">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>Accent on dark</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-surface" data-fg="--hg-color-link">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>Link on surface</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-surface" data-fg="--hg-color-link-strong">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>Link-strong on surface</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Accent light</strong>
+                        <p class="fine"><code>#F9A41C</code></p>
+                        <p class="fine muted"><code>--hg-brand-accent-light</code></p>
                     </div>
                 </li>
             </ul>
-
             <div class="subhead">
-                <h3>Status colors</h3>
-                <p>Use words as well as color. Each pair meets AA for normal text.</p>
+                <h3>Greys</h3>
+                <p>Text, lines, and quiet surfaces.</p>
             </div>
             <ul class="swatches" role="list">
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-info-surface" data-fg="--hg-color-info">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-grey-darkest)"></span>
                     <div class="swatch-label">
-                        <strong>Info</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Grey darkest</strong>
+                        <p class="fine"><code>#231F20</code></p>
+                        <p class="fine muted"><code>--hg-brand-grey-darkest</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-success-surface" data-fg="--hg-color-success">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-grey-dark)"></span>
                     <div class="swatch-label">
-                        <strong>Success</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Grey dark</strong>
+                        <p class="fine"><code>#696A6B</code></p>
+                        <p class="fine muted"><code>--hg-brand-grey-dark</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-warning-surface" data-fg="--hg-color-warning">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-grey-medium)"></span>
                     <div class="swatch-label">
-                        <strong>Warning</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Grey medium</strong>
+                        <p class="fine"><code>#8C8D8E</code></p>
+                        <p class="fine muted"><code>--hg-brand-grey-medium</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-color-error-surface" data-fg="--hg-color-error">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-grey-light)"></span>
                     <div class="swatch-label">
-                        <strong>Error</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Grey light</strong>
+                        <p class="fine"><code>#B0B0B1</code></p>
+                        <p class="fine muted"><code>--hg-brand-grey-light</code></p>
                     </div>
                 </li>
             </ul>
-
             <div class="subhead">
-                <h3>Borders and focus</h3>
-                <p>These colors are for non-text UI. Each needs at least 3:1 against the color beside it.</p>
+                <h3>Ministry colors</h3>
+                <p>Colors for each ministry area.</p>
             </div>
             <ul class="swatches" role="list">
-                <li class="swatch" data-swatch data-kind="ui" data-bg="--hg-color-surface" data-fg="--hg-color-border-control">
-                    <span class="swatch-color ui-sample" aria-hidden="true"><span class="ui-shape"></span></span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-home-green)"></span>
                     <div class="swatch-label">
-                        <strong>Control border on surface</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Home green</strong>
+                        <p class="fine"><code>#CDC7BE</code></p>
+                        <p class="fine muted"><code>--hg-brand-home-green</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="ui" data-bg="--hg-color-surface" data-fg="--hg-color-focus">
-                    <span class="swatch-color ui-sample" aria-hidden="true"><span class="ui-shape"></span></span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-home-green-accent)"></span>
                     <div class="swatch-label">
-                        <strong>Focus ring on surface</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Home green accent</strong>
+                        <p class="fine"><code>#4B6621</code></p>
+                        <p class="fine muted"><code>--hg-brand-home-green-accent</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="ui" data-bg="--hg-color-surface-muted" data-fg="--hg-color-focus">
-                    <span class="swatch-color ui-sample" aria-hidden="true"><span class="ui-shape"></span></span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-teams-red)"></span>
                     <div class="swatch-label">
-                        <strong>Focus ring on surface-muted</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Teams red</strong>
+                        <p class="fine"><code>#791A15</code></p>
+                        <p class="fine muted"><code>--hg-brand-teams-red</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="ui" data-bg="--hg-color-palette-dark" data-fg="--hg-color-focus">
-                    <span class="swatch-color ui-sample" aria-hidden="true"><span class="ui-shape"></span></span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-teams-red-accent)"></span>
                     <div class="swatch-label">
-                        <strong>Focus ring on dark</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Teams red accent</strong>
+                        <p class="fine"><code>#9E230E</code></p>
+                        <p class="fine muted"><code>--hg-brand-teams-red-accent</code></p>
                     </div>
                 </li>
-            </ul>
-
-            <div class="subhead">
-                <h3>Website section schemes</h3>
-                <p>The site's original <code>colors-a</code> to <code>colors-h</code> pairs. B, D, E, and G are legacy pairs for large text only.</p>
-            </div>
-            <ul class="swatches" role="list">
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-scheme-a-background" data-fg="--hg-scheme-a-text">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-groups-blue)"></span>
                     <div class="swatch-label">
-                        <strong>colors-a</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Groups blue</strong>
+                        <p class="fine"><code>#005A64</code></p>
+                        <p class="fine muted"><code>--hg-brand-groups-blue</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-scheme-b-background" data-fg="--hg-scheme-b-text" data-legacy="true">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-groups-blue-accent)"></span>
                     <div class="swatch-label">
-                        <strong>colors-b <span class="tag">Legacy</span></strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                        <p class="fine muted" data-legacy-note></p>
+                        <strong>Groups blue accent</strong>
+                        <p class="fine"><code>#10B29A</code></p>
+                        <p class="fine muted"><code>--hg-brand-groups-blue-accent</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-scheme-c-background" data-fg="--hg-scheme-c-text">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-events-greige)"></span>
                     <div class="swatch-label">
-                        <strong>colors-c</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
+                        <strong>Events greige</strong>
+                        <p class="fine"><code>#CDC7BE</code></p>
+                        <p class="fine muted"><code>--hg-brand-events-greige</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-scheme-d-background" data-fg="--hg-scheme-d-text" data-legacy="true">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-fawn)"></span>
                     <div class="swatch-label">
-                        <strong>colors-d <span class="tag">Legacy</span></strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                        <p class="fine muted" data-legacy-note></p>
+                        <strong>Fawn</strong>
+                        <p class="fine"><code>#AA835A</code></p>
+                        <p class="fine muted"><code>--hg-brand-fawn</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-scheme-e-background" data-fg="--hg-scheme-e-text" data-legacy="true">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-chocolate)"></span>
                     <div class="swatch-label">
-                        <strong>colors-e <span class="tag">Legacy</span></strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                        <p class="fine muted" data-legacy-note></p>
+                        <strong>Chocolate</strong>
+                        <p class="fine"><code>#704019</code></p>
+                        <p class="fine muted"><code>--hg-brand-chocolate</code></p>
                     </div>
                 </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-scheme-f-background" data-fg="--hg-scheme-f-text">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
+                <li class="swatch">
+                    <span class="swatch-color" style="background: var(--hg-brand-grace-kids-blue)"></span>
                     <div class="swatch-label">
-                        <strong>colors-f</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-scheme-g-background" data-fg="--hg-scheme-g-text" data-legacy="true">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>colors-g <span class="tag">Legacy</span></strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                        <p class="fine muted" data-legacy-note></p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="text" data-bg="--hg-scheme-h-background" data-fg="--hg-scheme-h-text">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>colors-h</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                    </div>
-                </li>
-            </ul>
-
-            <div class="subhead">
-                <h3>Logo colors</h3>
-                <p>Two fills from the committed wordmark. They are logo colors, not UI roles. Logos are exempt from WCAG contrast; the ratios are informational.</p>
-            </div>
-            <ul class="swatches" role="list">
-                <li class="swatch" data-swatch data-kind="ui" data-bg="--hg-color-surface" data-fg="--hg-color-palette-logo-orange">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>Logo orange on white</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                        <p class="fine muted">Logo fill, not text.</p>
-                    </div>
-                </li>
-                <li class="swatch" data-swatch data-kind="ui" data-bg="--hg-color-surface" data-fg="--hg-color-palette-logo-gray">
-                    <span class="swatch-color" aria-hidden="true">Aa</span>
-                    <div class="swatch-label">
-                        <strong>Logo gray on white</strong>
-                        <p class="hex fine"><span data-hex></span></p>
-                        <p class="fine muted"><span class="verdict" data-verdict></span> <span data-ratio></span></p>
-                        <p class="fine muted">Logo fill, not text.</p>
+                        <strong>Grace Kids blue</strong>
+                        <p class="fine"><code>#C9D9E3</code></p>
+                        <p class="fine muted"><code>--hg-brand-grace-kids-blue</code></p>
                     </div>
                 </li>
             </ul>
@@ -1017,82 +857,5 @@
         </section>
     </main>
     <footer><p class="wrap fine">Hoboken Grace Tech HQ · Design system v0 · <a href="./README.md">Usage and token sources</a></p></footer>
-    <script>
-        (function () {
-            var root = getComputedStyle(document.documentElement);
-            var probe = document.createElement('span');
-            probe.style.position = 'absolute';
-            probe.style.visibility = 'hidden';
-            probe.style.pointerEvents = 'none';
-            document.body.appendChild(probe);
-
-            function rgb(color) {
-                probe.style.color = color;
-                var parts = getComputedStyle(probe).color.match(/[\d.]+/g);
-                return parts ? parts.slice(0, 3).map(Number) : null;
-            }
-            function hex(channels) {
-                return '#' + channels.map(function (channel) {
-                    return Math.round(channel).toString(16).padStart(2, '0');
-                }).join('');
-            }
-            function luminance(channels) {
-                var values = channels.map(function (channel) {
-                    var value = channel / 255;
-                    return value <= 0.04045 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
-                });
-                return 0.2126 * values[0] + 0.7152 * values[1] + 0.0722 * values[2];
-            }
-            function contrast(a, b) {
-                var first = luminance(a);
-                var second = luminance(b);
-                return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
-            }
-
-            document.querySelectorAll('[data-swatch]').forEach(function (swatch) {
-                var backgroundValue = root.getPropertyValue(swatch.dataset.bg).trim();
-                var foregroundValue = root.getPropertyValue(swatch.dataset.fg).trim();
-                var background = rgb(backgroundValue);
-                var foreground = rgb(foregroundValue);
-                if (!background || !foreground) return;
-
-                swatch.style.setProperty('--sample-background', backgroundValue);
-                swatch.style.setProperty('--sample-text', foregroundValue);
-
-                var ratio = contrast(background, foreground);
-                var isUi = swatch.dataset.kind === 'ui';
-                var verdict;
-                var tone;
-                if (isUi) {
-                    verdict = ratio >= 3 ? 'Passes 3:1' : 'Fails 3:1';
-                    tone = ratio >= 3 ? 'pass' : 'fail';
-                } else {
-                    verdict = ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA large only' : 'Fails';
-                    tone = ratio >= 4.5 ? 'pass' : ratio >= 3 ? 'large' : 'fail';
-                }
-
-                var hexText = swatch.querySelector('[data-hex]');
-                if (hexText) hexText.textContent = hex(background) + ' / ' + hex(foreground);
-                var ratioText = swatch.querySelector('[data-ratio]');
-                if (ratioText) ratioText.textContent = ratio.toFixed(2) + ':1';
-                var verdictText = swatch.querySelector('[data-verdict]');
-                if (verdictText) {
-                    verdictText.textContent = verdict;
-                    verdictText.className = 'verdict ' + tone;
-                }
-
-                if (swatch.dataset.legacy === 'true') {
-                    var note = swatch.querySelector('[data-legacy-note]');
-                    if (note) {
-                        note.textContent = ratio >= 3 && ratio < 4.5
-                            ? 'Legacy pair: large text only'
-                            : ratio >= 4.5 ? 'Legacy pair: passes AA' : 'Legacy pair: fails 3:1';
-                    }
-                }
-            });
-
-            probe.remove();
-        })();
-    </script>
 </body>
 </html>
