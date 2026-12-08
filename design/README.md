@@ -2,7 +2,7 @@
 
 Start here when you build a page, an internal tool, or an email. V0 shares design tokens, which are named values for colors, fonts, and layout. It uses the website and the email template from workers PR #47 (open; visually approved) as references. The brand palette still needs approval.
 
-Open [the style guide](./index.html) in a browser from a local checkout. No build step is required. The guide loads Lato and Oswald from Google Fonts and uses system fonts if they are unavailable.
+Open [the style guide](./index.html) in a browser from a local checkout. No build step is required. Each topic has its own page; the sidebar comes from the `NAV` list in [`assets/guide.js`](./assets/guide.js). To add a page, copy an existing one and add it to `NAV`. The guide loads Lato and Oswald from Google Fonts and uses system fonts if they are unavailable.
 
 * [tokens.css](./tokens.css) for browsers.
 * [tokens.json](./tokens.json) for build tools and templates. It uses a DTCG-style shape (not fully spec-compliant yet): nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, and CSS variable name. Values are literal, so templates and email can read them directly. Every token in the CSS has a JSON token with the same value.
@@ -96,11 +96,13 @@ Use Lato for body text and most headings. Use Bison for short display text. The 
 
 ### Logo
 
+The main logo is [`logo/hg-logo.svg`](./logo/hg-logo.svg), from the shared Brand folder. Department logos are in [`logo/departments/`](./logo/departments/).
+
 Use [`design/logo/hg-logo.svg`](./logo/hg-logo.svg) on white or another light surface, such as `surface-muted`. Keep at least half the wordmark height clear on all sides. Do not place it on `#202526`; the gray fill is about 2.9:1 there. The SVG is an unmodified Figma export; do not edit it. A reversed version for dark backgrounds is still needed.
 
 ### Email
 
-Copy the outer table in the [email example](./index.html#email). Use literal colors, sizes, and fonts in `style` attributes, with `bgcolor` on table cells as a fallback. Leave the area around the card unpainted.
+Copy the outer table in the [email example](./email.html). Use literal colors, sizes, and fonts in `style` attributes, with `bgcolor` on table cells as a fallback. Leave the area around the card unpainted.
 
 The guide example omits parts of the real shell. Also copy `<meta name="color-scheme" content="light only">`, the font `<link>` inside `<!--[if !mso]><!-->...<!--<![endif]-->`, `body{margin:0;padding:0}`, the hidden preheader div, and a plain-text version. The full shell is the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved).
 
@@ -155,7 +157,7 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 
 ## Open questions
 
-* **Logo:** Committed at `design/logo/hg-logo.svg` as an unmodified Figma export from the shared Brand folder (SHA-256 `f826b091b983fa502c1d5a4c3981424797f605ef5910bda313eb0811438c25c4`). A dark-background (reversed) version is still needed.
+* **Logo:** Committed at `design/logo/hg-logo.svg` as an unmodified Figma export from the shared Brand folder (SHA-256 `d473d39f2b14bac17a90662a356f02a82e4566b47ac622b28d9e65524f4290a2`). A dark-background (reversed) version is still needed.
 * **Palette:** Which colors and pairings belong in the official brand palette? Review the v0 role choices, the logo colors, the legacy schemes, and the notice colors.
 * **Bison licence:** Who can confirm where we can use and host it? The public guide names Bison but does not include the font file.
 * **Oswald stand-in:** Is Oswald approved as the Bison stand-in in email and the guide? The template from workers PR #47 (open; visually approved) already uses it.
