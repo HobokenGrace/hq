@@ -236,7 +236,7 @@
             .pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
         @media (max-width: 639px) {
-            .spec-table th, .spec-table td { padding: var(--hg-space-2); font-size: 0.9375rem; }
+            .spec-table th, .spec-table td { padding: var(--hg-space-2); }
             .spec-table--wide, .spec-table--wide tbody, .spec-table--wide tr, .spec-table--wide td { display: block; width: 100%; }
             .spec-table--wide { min-width: 0; }
             .spec-table--wide thead { display: none; }
@@ -244,7 +244,6 @@
             .spec-table--wide tr { padding-block: var(--hg-space-2); border-bottom: 1px solid var(--hg-color-border); }
             .spec-table--wide td { border: 0; padding: 1px 0; }
             .spec-table--wide td::before { content: attr(data-label) ": "; color: var(--hg-color-text-muted); font-weight: var(--hg-weight-bold); }
-            .spec-table--wide td:first-child { font-size: 1rem; }
             .spec-table--wide td:first-child::before { content: none; }
         }
     </style>
