@@ -356,6 +356,32 @@
             <div class="panel" id="featured-event-card">
                 <h3>Featured event card</h3>
                 <p class="fine muted">Used in: events page, featured view.</p>
+                <figure class="diagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="60 80 720 720" role="img" aria-labelledby="card-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
+                        <title id="card-anatomy-title">A card whose top image shares its 8px corners</title>
+                        <rect x="100" y="120" width="640" height="616" rx="32"/>
+                        <g opacity="0.32">
+                            <path d="M100 480H740"/>
+                            <path d="M132 480V544 M128 484L136 476 M128 548L136 540"/>
+                            <path d="M100 616H164 M96 620L104 612 M160 620L168 612"/>
+                            <path d="M132 544H164"/>
+                            <path d="M730.6 129.4L698 156"/>
+                        </g>
+                        <rect x="164" y="544" width="512" height="128" opacity="0.14"/>
+                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.72">
+                            <text x="420" y="300" text-anchor="middle">image</text>
+                            <text x="172" y="600">Community dinner</text>
+                        </g>
+                        <g fill="currentColor" stroke="none" opacity="0.5">
+                            <text x="172" y="568" font-size="11">Dec 12 · 4:00 pm</text>
+                            <text x="172" y="632" font-size="11">The Loft · 118 Bloomfield St</text>
+                            <text x="144" y="516" font-size="12">16px</text>
+                            <text x="132" y="608" text-anchor="middle" font-size="12">16px</text>
+                            <text x="688" y="160" text-anchor="end" font-size="11">8px radius</text>
+                        </g>
+                    </svg>
+                    <figcaption class="fine muted">An event card's 8px corners clip its top image, and the body padding holds the content 16px inside.</figcaption>
+                </figure>
                 <div class="demo demo--medium">
                     <article class="ev-featured">
                         <div class="ph ph--video">16:9</div>

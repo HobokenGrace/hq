@@ -124,6 +124,10 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 * On the site, show event times in Eastern time, such as `Dec 12 · 4:00 - 5:30pm`. Use a short month, a middle dot with spaces, a spaced hyphen, and a 12-hour clock that always shows minutes. Use lowercase `am` and `pm`. Show the meridiem once when both ends share it (`4:00 - 5:30pm`); show both when they differ (`10:30am - 1:00pm`). Add the year only when the event is outside the current Eastern year, such as `Dec 12, 2027 · 4:00 - 5:30pm`. Use `Dec 12 · All day` for one all-day event, `Feb 6 - 8 · All day` for a same-month all-day range, and `Jan 30 - Feb 2 · All day` for a range across months. Use `Jun 5 · 8:00pm - Jun 6 · 10:00am` when a timed event crosses a day.
 * In event emails, follow the workers PR #47 format (open; visually approved): `Saturday, December 12 at 4pm to 5:30pm`. Use the full weekday, month, and day, `at` before the start time, and `to` before the end. Omit minutes when they are zero. For an all-day event, write `Saturday, December 12, all day`. For an event that ends on the next day, write `Saturday, December 12 at 4pm to Sunday, December 13 at 10am`. Omit the time zone and year.
 
+## Diagrams
+
+The anatomy diagrams on the buttons, forms, and cards pages are inline SVG drawn by hand in the visual grammar of [Plotter](https://github.com/pasqualevitiello/plotter) (MIT): flat, one ink (`currentColor`), 1-unit strokes, opacity for hierarchy, and a few true dimensions. They use Lato instead of Plotter's label font. They are drawn at 4 SVG units per CSS pixel, so check every label against the CSS when a value changes.
+
 ## Token sources
 
 “Confirmed” means the value or pair appears in the cited code. “Inferred” means v0 chose the role, scale, or value. Neither label means brand approval.

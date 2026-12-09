@@ -473,3 +473,12 @@ footer a { color: var(--hg-color-text); }
     }
     .content { padding-inline: var(--hg-space-12); }
 }
+
+/* Anatomy diagrams. Inline SVG ink follows the page text color. */
+.diagram {
+    max-width: 36rem;
+    margin: var(--hg-space-4) 0 var(--hg-space-6);
+    color: var(--hg-color-text);
+}
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram figcaption { margin-top: var(--hg-space-2); }
