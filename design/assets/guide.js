@@ -19,7 +19,9 @@
     }).join('');
 })();
 
-// Copies a swatch's hex code. Falls back to execCommand where the Clipboard API is blocked.
+// Copies a swatch's hex code (data-copy) or a file's text, such as a logo SVG (data-copy-src).
+// Files are fetched up front so the copy runs inside the click; the execCommand fallback
+// (used where the Clipboard API is blocked, e.g. plain http) needs that user gesture.
     (function () {
         var status = document.getElementById('copy-status');
         function copy(text) {
@@ -40,14 +42,21 @@
             area.remove();
             if (!ok) throw new Error('copy failed');
         }
-        document.querySelectorAll('[data-copy]').forEach(function (button) {
-            var label = button.querySelector('[data-copied]');
+        document.querySelectorAll('[data-copy-src]').forEach(function (button) {
+            fetch(button.dataset.copySrc).then(function (response) {
+                if (!response.ok) throw new Error(response.status);
+                return response.text();
+            }).then(function (text) { button.dataset.copy = text; }, function () {});
+        });
+        document.querySelectorAll('[data-copy], [data-copy-src]').forEach(function (button) {
+            var label = button.querySelector('[data-copied]') || button.parentElement.querySelector('[data-copied]');
             var timer;
             button.addEventListener('click', function () {
-                var hex = button.dataset.copy;
-                copy(hex).then(function () {
+                var text = button.dataset.copy;
+                var name = button.dataset.copySrc ? button.dataset.copySrc.split('/').pop() : text;
+                (text ? copy(text) : Promise.reject(new Error('not loaded'))).then(function () {
                     label.textContent = 'Copied';
-                    status.textContent = hex + ' copied';
+                    status.textContent = name + ' copied';
                 }, function () {
                     label.textContent = 'Copy failed';
                 }).finally(function () {
