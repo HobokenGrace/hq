@@ -11,48 +11,42 @@
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
-        /* Page demo: a scaled-down page in the real color pairs and slants.
-           cqw stands in for the site's vw, so the slant keeps the site's proportions at any width. */
+        /* Page preview, drawn inside the responsive preview (guide.css .vp). 1cqw is 1% of the
+           preview window, like 1vw on the site. Heights are shortened; widths and slants are real. */
         .pair-a { background: var(--hg-scheme-a-background); color: var(--hg-scheme-a-text); }
         .pair-c { background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); }
         .pair-e { background: var(--hg-scheme-e-background); color: var(--hg-scheme-e-text); }
-        .page-demo {
-            container-type: inline-size;
-            overflow: hidden;
-            border: 1px solid var(--hg-color-border);
-            border-radius: var(--hg-radius-lg);
-            background: #fff;
-        }
-        .ps {
+        /* Current: the rise is 6vw at every width. Proposed: the same up to 800px, then capped at 48px. */
+        .pv { --slant: 6cqw; --slant-pad: 9cqw; }
+        [data-view="proposed"] .pv { --slant: min(6cqw, 3rem); --slant-pad: min(9cqw, 4.5rem); }
+        .pv-s {
             position: relative;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            min-height: 72px;
-            padding: 16px;
-            font-size: 0.8125rem;
-            font-weight: var(--hg-weight-bold);
-        }
-        .ps small { font-size: 0.6875rem; font-weight: var(--hg-weight-regular); opacity: 0.8; text-transform: uppercase; }
-        .ps--bottom { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 6cqw)); padding-bottom: calc(6cqw + 16px); }
-        .ps--top { clip-path: polygon(0 0, 100% 6cqw, 100% 100%, 0 100%); padding-top: 9cqw; margin-bottom: -1px; }
-        .ps--top.ps--bottom { clip-path: polygon(0 0, 100% 6cqw, 100% 100%, 0 calc(100% - 6cqw)); }
-        .ps--bottom + .ps--top { margin-top: -6cqw; }
-        .ps--header { min-height: 44px; border-bottom: 1px solid var(--hg-color-border); }
-        .ps--hero {
-            align-items: flex-end;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
             min-height: 160px;
-            background: linear-gradient(160deg, #3a3f40, #202526);
-            color: #fff;
+            padding: 48px 16px;
+            font-size: 1.25rem;
+            font-weight: var(--hg-weight-bold);
+            line-height: 1.3;
         }
-        .ps--footer { min-height: 56px; border-top: 1px solid var(--hg-color-border); }
-        .demo-figure { margin-top: var(--hg-space-6); }
+        .pv-s > * { width: 100%; max-width: 1280px; margin-inline: auto; }
+        .pv-s small { font-size: 0.875rem; font-weight: var(--hg-weight-regular); opacity: 0.8; text-transform: uppercase; }
+        .pv-s--bottom { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--slant))); padding-bottom: calc(var(--slant) + 48px); }
+        .pv-s--top { clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 100%); padding-top: var(--slant-pad); margin-bottom: -1px; }
+        .pv-s--top.pv-s--bottom { clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 calc(100% - var(--slant))); }
+        .pv-s--bottom + .pv-s--top { margin-top: calc(var(--slant) * -1); }
+        .pv-s--header { flex-direction: row; align-items: center; justify-content: space-between; min-height: 64px; padding-block: 0; border-bottom: 1px solid var(--hg-color-border); }
+        .pv-s--header > * { width: auto; margin: 0; }
+        .pv-s--hero { justify-content: flex-end; min-height: 280px; background: linear-gradient(160deg, #3a3f40, #202526); color: #fff; }
+        .pv-s--footer { min-height: 120px; border-top: 1px solid var(--hg-color-border); }
+        .pv-seam .pv-s { min-height: 200px; }
+        /* Invisible ruler: its height is the current rise, read by the script below for the label. */
+        .pv-ruler { position: absolute; width: 0; height: var(--slant); }
+        .demo-figure { margin-top: var(--hg-space-4); }
         .demo-figure figcaption { margin-top: var(--hg-space-3); }
-
-        /* Slant close-up: one seam, drawn large. */
-        .seam { container-type: inline-size; overflow: hidden; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
-        .seam .ps { min-height: 120px; }
+        .chip--proposal { border-color: var(--hg-color-info); color: var(--hg-color-info); }
 
         /* Color rhythm strip: the real home page order. */
         .rhythm { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: var(--hg-space-3) 0 0; list-style: none; }
@@ -127,7 +121,7 @@
     <div class="docs">
         <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
         <main id="main" class="content">
-        <section class="guide-section" id="pages" aria-labelledby="pages-title">
+        <section class="guide-section" id="pages" aria-labelledby="pages-title" data-view="proposed">
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="pages-title">Pages</h2>
@@ -135,33 +129,43 @@
             </header>
 
             <h3 class="subhead">Page anatomy</h3>
-            <p class="fine muted">One page, top to bottom, in the real color pairs and slants.</p>
+            <p class="fine muted">One page, top to bottom, in the real color pairs and slants. Pick a breakpoint or drag the handle to resize the window. Past 1920px the page frame stops and the hatching shows the window around it. Heights are shortened.</p>
             <figure class="demo-figure">
-                <div class="page-demo" role="img" aria-label="A page in miniature: white header, dark image hero, then white, dark, orange, and white sections joined by slanted seams, then a white footer">
-                    <div class="ps ps--header pair-a">Header <small>colors-a · sticky</small></div>
-                    <div class="ps ps--hero">Hero · image or video <small>flat bottom</small></div>
-                    <div class="ps pair-a ps--bottom">Section <small>colors-a · bottom slant</small></div>
-                    <div class="ps pair-c ps--top ps--bottom">Section <small>colors-c · top and bottom slant</small></div>
-                    <div class="ps pair-e ps--top ps--bottom">Featured band <small>colors-e · top and bottom slant</small></div>
-                    <div class="ps pair-a ps--top">Section <small>colors-a · top slant</small></div>
-                    <div class="ps ps--footer pair-a">Footer <small>colors-a · flat</small></div>
+                <div class="vp" data-vp data-vp-width="1280">
+                    <div class="vp-tools" role="group" aria-label="Slant"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed slant</button><button type="button" data-view-set="current" aria-pressed="false">Current slant</button></div>
+                    <div class="vp-stage"><div class="vp-screen"><div class="vp-frame pv" role="img" aria-label="A page: white header, dark image hero, then white, dark, orange, and white sections joined by slanted seams, then a white footer">
+                        <div class="pv-s pv-s--header pair-a"><span>Header</span><small>colors-a · sticky</small></div>
+                        <div class="pv-s pv-s--hero"><span>Hero · image or video</span><small>flat bottom</small></div>
+                        <div class="pv-s pair-a pv-s--bottom"><span>Section</span><small>colors-a · bottom slant</small></div>
+                        <div class="pv-s pair-c pv-s--top pv-s--bottom"><span>Section</span><small>colors-c · top and bottom slant</small></div>
+                        <div class="pv-s pair-e pv-s--top pv-s--bottom"><span>Featured band</span><small>colors-e · top and bottom slant</small></div>
+                        <div class="pv-s pair-a pv-s--top"><span>Section</span><small>colors-a · top slant</small></div>
+                        <div class="pv-s pv-s--footer pair-a"><span>Footer</span><small>colors-a · flat</small></div>
+                    </div></div></div>
                 </div>
-                <figcaption class="fine muted">Drawn with the site's own slant rules, scaled to this box. Sections own their color and padding. The page owns the order and the seams.</figcaption>
+                <figcaption class="fine muted">Sections own their color and padding. The page owns the order and the seams.</figcaption>
             </figure>
 
             <h3 class="subhead" id="slants">Slants</h3>
             <p class="fine">The diagonal seam between two sections is the site's signature. Every seam has the same slope: high on the left, falling to the right.</p>
             <figure class="demo-figure">
-                <div class="seam" role="img" aria-label="Close-up of one seam: a white section with a bottom slant meeting a dark section with a top slant">
-                    <div class="ps pair-a ps--bottom">Upper section <small>bottom slant</small></div>
-                    <div class="ps pair-c ps--top">Lower section <small>top slant · 9vw top padding</small></div>
+                <div class="vp" data-vp data-vp-width="1440">
+                    <div class="vp-tools" role="group" aria-label="Slant"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed slant</button><button type="button" data-view-set="current" aria-pressed="false">Current slant</button></div>
+                    <div class="vp-stage"><div class="vp-screen"><div class="vp-frame pv pv-seam" role="img" aria-label="Close-up of one seam: a white section with a bottom slant meeting a dark section with a top slant">
+                        <div class="pv-s pair-a pv-s--bottom"><span class="pv-ruler" aria-hidden="true"></span><span>Upper section</span><small>bottom slant · rise <span data-slant-px>…</span></small></div>
+                        <div class="pv-s pair-c pv-s--top"><span>Lower section</span><small>top slant · 1.5 × rise of top padding</small></div>
+                    </div></div></div>
                 </div>
-                <figcaption class="fine muted">The rise is 6% of the screen width: 86px on a 1440px screen, 23px on a 390px phone. The angle stays about 3.4° at every size.</figcaption>
+                <figcaption class="fine muted">Current: the rise is 6% of the window, 86px at 1440px and 23px at 390px, so the angle stays about 3.4° and the seam eats more height as the screen grows. Proposed: the same 6% up to 800px, then the rise holds at 48px, so wide screens get a flatter seam and more room for content.</figcaption>
             </figure>
             <ul class="rules" style="margin-top: var(--hg-space-4)">
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>One slope, never mirrored</strong></div>
                     <p>Every seam falls from left to right by 6vw. Do not flip the direction, change the angle, or zigzag between sections.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Cap the rise on wide screens</strong></div>
+                    <p>Keep 6vw up to 800px, then hold the rise at 48px: <code>min(6vw, 3rem)</code>. Phones look the same as today. On a 1440px screen the seam drops from 86px to 48px. The top padding follows at 1.5 times the rise: <code>min(9vw, 4.5rem)</code>.</p>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>A seam takes two sections</strong></div>
@@ -186,6 +190,7 @@
 .top-background-slant.bottom-background-slant { clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 calc(100% - 6vw)); }
 .top-background-slant.top-background-slant { padding-top: 9vw; }
 .bottom-background-slant + .top-background-slant { margin-top: -6vw; }</code></pre>
+            <p class="fine muted note">The proposal swaps every <code>6vw</code> for <code>min(6vw, 3rem)</code> and <code>9vw</code> for <code>min(9vw, 4.5rem)</code>.</p>
 
             <h3 class="subhead" id="color-rhythm">Color rhythm</h3>
             <p class="fine">Pages alternate light and dark. Most sections are white (<code>colors-a</code>) or near-black (<code>colors-c</code>). Orange (<code>colors-e</code>) is the accent band.</p>
@@ -265,5 +270,13 @@
     </div>
     <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
     <script src="./assets/guide.js"></script>
+    <script>
+        // Shows the seam's current rise in px next to the close-up.
+        document.querySelectorAll('.pv-ruler').forEach(function (ruler) {
+            var label = ruler.closest('.pv-s').querySelector('[data-slant-px]');
+            function update() { label.textContent = ruler.offsetHeight + 'px'; }
+            new ResizeObserver(update).observe(ruler);
+        });
+    </script>
 </body>
 </html>

@@ -23,6 +23,27 @@
             font-family: var(--hg-font-display);
             text-transform: uppercase;
         }
+        /* Live preview: the site's heading and body sizes inside the responsive preview (guide.css .vp).
+           @container vp stands in for the site's 640px media query. */
+        .tp { display: grid; gap: 20px; padding: 40px 16px; }
+        .tp-row { display: grid; gap: 4px; }
+        .tp-meta { color: var(--hg-color-text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+        .tp-h1, .tp-h2 { font-size: 2.25rem; line-height: 1.15; font-weight: 400; }
+        .tp-h3 { font-size: 1.25rem; line-height: 1.375; font-weight: 400; }
+        .tp-h4 { font-size: 1.25rem; line-height: 1.375; font-weight: 700; }
+        .tp-h5 { font-size: 1.125rem; line-height: 1.375; font-weight: 700; }
+        .tp-h6 { font-size: 1rem; line-height: 1.375; font-weight: 700; }
+        .tp-body { font-size: 1rem; line-height: 1.5; }
+        .tp-h4, .tp-h5, .tp-h6 { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; }
+        @container vp (min-width: 640px) {
+            .tp-h1 { font-size: 4.5rem; }
+            .tp-h2 { font-size: 3.75rem; }
+            .tp-h3 { font-size: 1.875rem; }
+            .tp-h4 { font-size: 1.5rem; }
+            .tp-h5 { font-size: 1.25rem; }
+            .tp-h6 { font-size: 1.125rem; }
+            .tp-body { font-size: 1.125rem; }
+        }
     </style>
 </head>
 <body>
@@ -67,8 +88,8 @@
                             <td>4.5rem (72px)</td>
                             <td>400</td>
                             <td>1.15</td>
-                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
                         </tr>
                         <tr style="--s: 3.75rem; --w: 400; --l: 1.15">
                             <th scope="row">h2</th>
@@ -76,8 +97,8 @@
                             <td>3.75rem (60px)</td>
                             <td>400</td>
                             <td>1.15</td>
-                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
                         </tr>
                         <tr style="--s: 1.875rem; --w: 400; --l: 1.375">
                             <th scope="row">h3</th>
@@ -85,8 +106,8 @@
                             <td>1.875rem (30px)</td>
                             <td>400</td>
                             <td>1.375</td>
-                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
                         </tr>
                         <tr style="--s: 1.5rem; --w: 700; --l: 1.375">
                             <th scope="row">h4</th>
@@ -94,8 +115,8 @@
                             <td>1.5rem (24px)</td>
                             <td>700</td>
                             <td>1.375</td>
-                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
                         </tr>
                         <tr style="--s: 1.25rem; --w: 700; --l: 1.375">
                             <th scope="row">h5</th>
@@ -103,8 +124,8 @@
                             <td>1.25rem (20px)</td>
                             <td>700</td>
                             <td>1.375</td>
-                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
                         </tr>
                         <tr style="--s: 1.125rem; --w: 700; --l: 1.375">
                             <th scope="row">h6</th>
@@ -112,8 +133,8 @@
                             <td>1.125rem (18px)</td>
                             <td>700</td>
                             <td>1.375</td>
-                            <td class="sample-cell"><span class="sample sample--lato">Life together</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Life together</span></td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
                         </tr>
                         <tr style="--s: 1.125rem; --w: 400; --l: 1.5">
                             <th scope="row">Body</th>
@@ -121,7 +142,7 @@
                             <td>1.125rem (18px)</td>
                             <td>400</td>
                             <td>1.5</td>
-                            <td class="sample-cell"><span class="sample sample--lato">Come as you are for music and coffee.</span></td>
+                            <td class="sample-cell"><span class="sample sample--lato">Body text</span></td>
                             <td class="muted">Never. Body text is always Lato.</td>
                         </tr>
                     </tbody>
@@ -129,33 +150,52 @@
             </div>
             <p class="fine muted" style="margin-top: var(--hg-space-3)">Letter spacing is always normal; do not add tracking. Body text is always Lato. Either font works for any heading. Today the site uses Lato for h1 to h3 and Bison for h4 to h6, buttons, and hero titles. Bison shows as Oswald here until the Bison licence is settled.</p>
 
+
+            <div class="subhead">
+                <h3>Live preview</h3>
+                <p>The same sizes at any width. Pick a breakpoint or drag the handle: every size steps up at 640px. Lato for h1 to h3 and body, Bison for h4 to h6, as on the site today.</p>
+            </div>
+            <div class="vp" data-vp data-vp-width="375">
+                <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                    <div class="tp">
+                        <div class="tp-row"><span class="tp-meta">h1 · 36px, 72px from 640px · now <span data-live-size>…</span></span><p class="tp-h1">Heading 1</p></div>
+                        <div class="tp-row"><span class="tp-meta">h2 · 36px, 60px from 640px · now <span data-live-size>…</span></span><p class="tp-h2">Heading 2</p></div>
+                        <div class="tp-row"><span class="tp-meta">h3 · 20px, 30px from 640px · now <span data-live-size>…</span></span><p class="tp-h3">Heading 3</p></div>
+                        <div class="tp-row"><span class="tp-meta">h4 · 20px, 24px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h4">Heading 4</p></div>
+                        <div class="tp-row"><span class="tp-meta">h5 · 18px, 20px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h5">Heading 5</p></div>
+                        <div class="tp-row"><span class="tp-meta">h6 · 16px, 18px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h6">Heading 6</p></div>
+                        <div class="tp-row"><span class="tp-meta">Body · 16px, 18px from 640px · now <span data-live-size>…</span></span><p class="tp-body">Body text</p></div>
+                    </div>
+                </div></div></div>
+            </div>
+
             <div class="subhead">
                 <h3>Type scale</h3>
             </div>
             <dl class="type-specimens">
                 <div style="--size: var(--hg-type-display); --leading: var(--hg-line-display)">
                     <dt class="spec muted">Display · 72px</dt>
-                    <dd class="display">Life together</dd>
+                    <dd class="display">Display</dd>
                 </div>
                 <div style="--size: var(--hg-type-title); --leading: var(--hg-line-display)">
                     <dt class="spec muted">Title · 36px</dt>
-                    <dd>Find your next step</dd>
+                    <dd>Title</dd>
                 </div>
                 <div style="--size: var(--hg-type-heading); --leading: var(--hg-line-heading)">
                     <dt class="spec muted">Heading · 24px</dt>
-                    <dd><strong>Upcoming events</strong></dd>
+                    <dd><strong>Heading</strong></dd>
                 </div>
                 <div style="--size: var(--hg-type-lead); --leading: var(--hg-line-heading)">
                     <dt class="spec muted">Lead · 20px</dt>
-                    <dd>There’s room for you at the table.</dd>
+                    <dd>Lead text</dd>
                 </div>
                 <div style="--size: var(--hg-type-body); --leading: var(--hg-line-body)">
                     <dt class="spec muted">Body · 16px</dt>
-                    <dd>Join us for dinner and meet people in your neighborhood.</dd>
+                    <dd>Body text</dd>
                 </div>
                 <div style="--size: var(--hg-type-small); --leading: var(--hg-line-small)">
                     <dt class="spec muted">Small · 14px</dt>
-                    <dd>Dec 12 · 4:00 - 5:30pm</dd>
+                    <dd>Small text</dd>
                 </div>
             </dl>
         </section>
@@ -163,5 +203,15 @@
     </div>
     <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
     <script src="./assets/guide.js"></script>
+    <script>
+        // Shows each preview line's current font size.
+        document.querySelectorAll('.tp-row').forEach(function (row) {
+            var text = row.querySelector('p');
+            var label = row.querySelector('[data-live-size]');
+            function update() { label.textContent = parseFloat(getComputedStyle(text).fontSize) + 'px'; }
+            new ResizeObserver(update).observe(text);
+            update();
+        });
+    </script>
 </body>
 </html>
