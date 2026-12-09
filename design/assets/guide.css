@@ -306,10 +306,10 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .button--xl { font-size: var(--hg-type-lead); }
 
 /* Sizes. Height, vertical and side padding, and icon size per size. */
-.button { --h: 38px; --py: 4px; --px: 20px; --icon: 20px; }
+.button { --h: 36px; --py: 4px; --px: 20px; --icon: 20px; }
 .button--sm { --h: 30px; --py: 2px; --px: 16px; --icon: 16px; }
 .button--lg { --h: 42px; --py: 4px; --px: 22px; --icon: 22px; }
-.button--xl { --h: 46px; --py: 4px; --px: 24px; --icon: 24px; }
+.button--xl { --h: 48px; --py: 4px; --px: 24px; --icon: 24px; }
 
 /* Bison (display) buttons, as on the website. Bison is condensed and all caps, so it runs 4px larger than Lato
    (18 / 20 / 24px against 14 / 16 / 20px) to read at about the same size in the same button.
