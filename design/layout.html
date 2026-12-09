@@ -62,6 +62,53 @@
                     </dl>
                 </div>
             </div>
+
+            <div class="subhead">
+                <h3 id="radius-use">When to use which radius</h3>
+                <p>The bigger the thing, the bigger the corner, up to cards. Anything that runs edge to edge stays square. <strong>Current</strong> is true on the website today. <strong>Proposed</strong> is the rule we want.</p>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Radius by use" tabindex="0">
+                <table class="data-table">
+                    <caption class="fine muted">Radius by use</caption>
+                    <thead><tr><th scope="col">Use</th><th scope="col">Radius</th><th scope="col">Status</th><th scope="col">Site today</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Sections, full-width images, featured bands</th><td>0, square</td><td>Current</td><td><code>rounded-none</code> on section wrappers and featured items</td></tr>
+                        <tr><th scope="row">Badges, chips, tooltips, inline code, loading skeletons</th><td><code>sm</code> 4px</td><td>Proposed</td><td><code>rounded</code> on the video play overlay and the giving skeleton</td></tr>
+                        <tr><th scope="row">Buttons, fields, selects, search</th><td><code>md</code> 6px</td><td>Current</td><td>Every button (<code>style.json</code>) and search</td></tr>
+                        <tr><th scope="row">Cards, panels, embedded forms, notices</th><td><code>lg</code> 8px</td><td>Proposed</td><td>Mixed: cards are square with a border; the form embed is 8px</td></tr>
+                        <tr><th scope="row">Email card, dialogs</th><td><code>xl</code> 12px</td><td>Proposed</td><td>Email template only</td></tr>
+                        <tr><th scope="row">Icon buttons, avatars, status pills</th><td><code>pill</code></td><td>Current</td><td>Social icons, carousel arrows, event action pills</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="fine" style="margin-top: var(--hg-space-3)">
+                <li>An image inside a rounded card takes the card's radius on the corners it touches. The site already does this with <code>rounded-[inherit]</code>.</li>
+                <li>Do not use 2px, 16px, or 24px. The CMS accepts them today, but nothing on the site needs them.</li>
+                <li>The CMS radius and shadow fields are free text. Limit them to the names on this page (Proposed).</li>
+            </ul>
+
+            <div class="subhead">
+                <h3 id="shadow-use">When to use a shadow</h3>
+                <p>Start flat with a border. A shadow means "this sits above something": text over a photo, or a menu over the page.</p>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Shadow by use" tabindex="0">
+                <table class="data-table">
+                    <caption class="fine muted">Shadow by use</caption>
+                    <thead><tr><th scope="col">Use</th><th scope="col">Shadow</th><th scope="col">Status</th><th scope="col">Site today</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Sections, cards in a grid, panels, fields</th><td>None, use a 1px border</td><td>Proposed</td><td>Mixed: most cards are flat; the home contact section uses <code>shadow-2xl</code></td></tr>
+                        <tr><th scope="row">Text and buttons over a photo or video</th><td><code>drop-shadow-md</code></td><td>Current</td><td>Hero titles, featured items, form blocks</td></tr>
+                        <tr><th scope="row">Buttons on a solid color</th><td>None</td><td>Proposed</td><td>Every button gets <code>drop-shadow-md</code> today</td></tr>
+                        <tr><th scope="row">Menus, dropdowns, search results, popovers</th><td><code>shadow-md</code></td><td>Proposed</td><td>Search uses <code>drop-shadow-xl</code></td></tr>
+                        <tr><th scope="row">Focus</th><td>Never a shadow; use the 2px focus ring</td><td>Proposed</td><td>The header removes focus outlines</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <ul class="fine" style="margin-top: var(--hg-space-3)">
+                <li>Retire <code>drop-shadow-lg</code>, <code>shadow-2xl</code>, and <code>drop-shadow-xl</code> (Proposed). The first is unused; the other two are one-offs.</li>
+                <li>Hover does not add a shadow. Buttons fade slightly on hover today; keep that.</li>
+            </ul>
+
             <div class="subhead">
                 <h3>Breakpoints and image ratios</h3>
                 <div class="chips">
