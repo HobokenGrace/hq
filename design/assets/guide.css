@@ -311,14 +311,14 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .button--lg { --h: 42px; --py: 4px; --px: 22px; --icon: 22px; }
 .button--xl { --h: 48px; --py: 4px; --px: 24px; --icon: 24px; }
 
-/* Bison (display) buttons, as on the website. Bison is condensed and all caps, so it runs 4px larger than Lato
-   (18 / 20 / 24px against 14 / 16 / 20px) to read at about the same size in the same button.
+/* Bison (display) buttons, as on the website. Bison is condensed and all caps, so it runs 4px larger than Lato (6px at extra large)
+   (18 / 20 / 22 / 26px against 14 / 16 / 18 / 20px) to read at about the same size in the same button.
    Its caps sit low in the line box, so the label is lifted 0.025em (0.5px at 20px) by adding 0.05em to the
    bottom padding; icons are moved back down by the same amount so they stay centered. */
 .button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.25rem; padding-bottom: calc(var(--py) + 0.05em); }
 .button--display.button--sm { font-size: 1.125rem; }
 .button--display.button--lg { font-size: 1.375rem; }
-.button--display.button--xl { font-size: 1.5rem; }
+.button--display.button--xl { font-size: 1.625rem; }
 .button--display > svg { position: relative; top: 0.025em; }
 
 /* Icons sit 8px from the label. The side with the icon gets 4px less padding so both sides look even.
@@ -326,6 +326,9 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .button > svg { flex: none; width: var(--icon); height: var(--icon); }
 .button--icon-start { padding-left: calc(var(--px) - 4px); }
 .button--icon-end { padding-right: calc(var(--px) - 4px); }
+/* A trailing arrow starts with a thin shaft tip about 4px inside its box, so it reads farther from the label
+   than a leading icon does. Pull it in by 10% of the icon size (2px at 20px). */
+.button--icon-end > svg { margin-left: calc(var(--icon) * -0.1); }
 .button--icon { width: var(--h); padding: 0; }
 .button--icon > svg { top: 0; }
 .button:disabled {
