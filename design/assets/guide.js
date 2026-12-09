@@ -114,6 +114,7 @@
         var width = Number(vp.dataset.vpWidth) || 1280;
         var scale = 1;
         var offset = 0;
+        var bezel = parseFloat(getComputedStyle(vp).getPropertyValue('--vp-bezel')) || 0;
 
         var bar = document.createElement('div');
         bar.className = 'vp-bar';
@@ -146,16 +147,18 @@
         stage.appendChild(handle);
 
         function layout() {
-            var available = Math.max(stage.clientWidth - HANDLE, 1);
+            var available = Math.max(stage.clientWidth - HANDLE - 2 * bezel, 1);
             scale = Math.min(MAX_SCALE, available / width);
             screen.style.width = width + 'px';
             screen.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
+            screen.style.setProperty('--vp-scale', scale);
             // A window narrower than the column sits in the middle, like a device preview.
             offset = Math.max(0, (available - width * scale) / 2);
             screen.style.marginLeft = offset + 'px';
             var height = Math.ceil(screen.offsetHeight * scale);
+            height += 2 * bezel;
             if (stage.style.height !== height + 'px') stage.style.height = height + 'px';
-            handle.style.left = (offset + width * scale) + 'px';
+            handle.style.left = (2 * bezel + offset + width * scale) + 'px';
             handle.setAttribute('aria-valuenow', width);
             var text = width + 'px · ' + breakpointName(width);
             if (width > FRAME) text += ' · frame stops at ' + FRAME + 'px';
