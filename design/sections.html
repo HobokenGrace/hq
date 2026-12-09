@@ -21,61 +21,98 @@
         .pair-g { background: var(--hg-scheme-g-background); color: var(--hg-scheme-g-text); }
         .pair-h { background: var(--hg-scheme-h-background); color: var(--hg-scheme-h-text); }
 
-        /* Anatomy diagram. */
+        /* Anatomy: a real section on the right, notes on the left. Gap rows use the site's real px values. */
         .anatomy {
-            position: relative;
-            padding: 32px 16px 16px;
-            border: 2px dashed var(--hg-color-border-control);
-            border-radius: var(--hg-radius-lg);
+            --mark: #d6336c;
+            display: grid;
+            grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr);
+            container-type: inline-size;
+            container-name: demo;
         }
-        .anatomy-label {
-            position: absolute;
-            top: 0;
-            left: 12px;
-            transform: translateY(-50%);
-            padding-inline: 6px;
-            background: var(--hg-scheme-a-background);
-            color: var(--hg-color-text-muted);
+        .anatomy-section {
+            grid-column: 2;
+            grid-row: 1 / span 10;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--hg-radius-lg);
+            outline: 1px solid rgba(0, 0, 0, 0.14);
+        }
+        .anatomy-note {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 0;
+            color: var(--mark);
             font-size: 0.75rem;
             font-weight: var(--hg-weight-bold);
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+            line-height: 1.25;
+            text-align: right;
         }
-        .anatomy-label--right { left: auto; right: 12px; }
-        .anatomy-inner {
+        .anatomy-note span { flex: 0 1 auto; }
+        .anatomy-note::after {
+            content: "";
+            flex: 1 0 12px;
+            height: 1px;
+            margin-right: 4px;
+            background: var(--mark);
+        }
+        /* Arrowhead pointing at the section edge. */
+        .anatomy-note::before {
+            content: "";
+            order: 2;
+            flex: none;
+            width: 5px;
+            height: 7px;
+            margin-left: -10px;
+            margin-right: 4px;
+            background: var(--mark);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+        .anatomy-cell {
+            grid-column: 2;
             position: relative;
-            margin-top: 12px;
-            padding: 28px 12px 12px;
-            border: 1px dashed var(--hg-color-border-control);
-            border-radius: var(--hg-radius-md);
-            background: var(--hg-color-surface);
+            z-index: 1;
+            padding-inline: 16px;
         }
-        .slots { display: grid; gap: 10px; margin-top: 5px; }
-        .slot {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: baseline;
-            gap: 2px 10px;
-            padding: 10px 12px;
-            border: 1px dashed var(--hg-color-border-control);
-            border-radius: var(--hg-radius-md);
-            background: var(--hg-color-surface-muted);
+        .anatomy-gap { position: relative; z-index: 1; grid-column: 2; }
+        /* Vertical measure with arrowheads, at the content edge. */
+        .anatomy-gap::before {
+            content: "";
+            position: absolute;
+            inset: 1px auto 1px 24px;
+            width: 1px;
+            background: var(--mark);
         }
-        .slot b { font-size: 0.9375rem; }
-        .slot span { color: var(--hg-color-text-muted); font-size: 0.75rem; }
-        .slot--title { padding-block: 20px; }
-        .slot--title b { font-size: 1.5rem; font-weight: var(--hg-weight-regular); }
-        .slot--media {
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2px;
-            min-height: 120px;
-            background: #ececec;
+        .anatomy-gap::after {
+            content: attr(data-gap);
+            position: absolute;
+            top: 50%;
+            left: 30px;
+            transform: translateY(-50%);
+            color: var(--mark);
+            font-size: 0.6875rem;
+            font-weight: var(--hg-weight-bold);
+            line-height: 1;
         }
-        .mini-actions { display: inline-flex; gap: 4px; margin-left: auto; }
-        .mini-actions i { width: 44px; height: 14px; border-radius: 3px; background: var(--hg-color-primary); }
-        .mini-actions i + i { background: var(--hg-color-border); }
+        .anatomy-gap i {
+            position: absolute;
+            left: 21px;
+            width: 7px;
+            height: 4px;
+            background: var(--mark);
+        }
+        .anatomy-gap i:first-child { top: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+        .anatomy-gap i:last-child { bottom: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+        .anatomy-section .demo-title,
+        .anatomy-section .demo-sub,
+        .anatomy-section .demo-body,
+        .anatomy-section .demo-actions { margin: 0; }
+        .anatomy-section .anatomy-bgtext { z-index: 0; }
+        @media (max-width: 639px) {
+            .anatomy { grid-template-columns: 6.5rem minmax(0, 1fr); }
+            .anatomy-note { font-size: 0.6875rem; }
+        }
         .anatomy-bgtext {
             position: absolute;
             top: -0.1em;
@@ -87,8 +124,6 @@
             opacity: 0.07;
             pointer-events: none;
         }
-        .layers { display: grid; gap: 10px; margin: 24px 0 12px; position: relative; }
-        .slot--optional { opacity: 0.6; border-style: dotted !important; }
         .anatomy-figure { margin-top: var(--hg-space-6); }
         .anatomy-figure figcaption { margin-top: var(--hg-space-3); }
 
@@ -123,7 +158,7 @@
         /* Section previews. Each demo is its own container so it responds to its width. */
         .demo { container-type: inline-size; container-name: demo; }
         .demo + .demo-label,
-        .demo-label { margin: 0 0 var(--hg-space-2); color: var(--hg-color-text-muted); font-size: 0.75rem; font-weight: var(--hg-weight-bold); letter-spacing: 0.06em; text-transform: uppercase; }
+        .demo-label { margin: 0 0 var(--hg-space-2); color: var(--hg-color-text-muted); font-size: 0.75rem; font-weight: var(--hg-weight-bold); text-transform: uppercase; }
         .demo-wrap + .demo-wrap { margin-top: var(--hg-space-5); }
         .demo-panel {
             padding: clamp(20px, 5cqw, 48px) clamp(16px, 4cqw, 48px);
@@ -134,7 +169,6 @@
             font-family: var(--hg-font-display);
             font-size: clamp(1rem, 2.4cqw, 1.875rem);
             font-weight: 500;
-            letter-spacing: 0.05em;
             text-transform: uppercase;
             color: var(--hg-color-accent);
         }
@@ -144,7 +178,6 @@
             font-size: clamp(1.5rem, 4.4cqw, 3rem);
             font-weight: var(--hg-weight-regular);
             line-height: 1.12;
-            letter-spacing: -0.01em;
         }
         .demo-sub {
             margin-top: 12px;
@@ -162,7 +195,6 @@
             font-family: var(--hg-font-display);
             font-size: clamp(1.125rem, 2.2cqw, 1.5rem);
             font-weight: 500;
-            letter-spacing: 0.03em;
             min-height: 44px;
             padding: 4px 24px;
             border-radius: var(--hg-radius-md);
@@ -182,22 +214,16 @@
             color: #4b4b4b;
             font-size: 0.75rem;
             font-weight: var(--hg-weight-bold);
-            letter-spacing: 0.06em;
             text-transform: uppercase;
             text-align: center;
             padding: 8px;
         }
         .demo-panel--dark .demo-media { background: #3a3a3a; border-color: #6e6e6e; color: #cfcfcf; }
 
-        /* The switch mirrors the site: two columns from 1024px of section width. */
-        @container demo (min-width: 1024px) {
+        /* The site switches at a 1024px screen. The guide column is narrower, so previews switch at 640px of their own width. */
+        @container demo (min-width: 640px) {
             .demo-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
             .demo-cols--flip .demo-media { order: -1; }
-        }
-
-        /* Let the two-column previews use the full content column so both states are visible here. */
-        @media (min-width: 900px) {
-            .demo--bleed .demo { margin-inline: calc(var(--hg-space-12) * -1); }
         }
 
         .spec-table td:first-child { white-space: nowrap; font-weight: var(--hg-weight-bold); }
@@ -245,27 +271,29 @@
             <p class="fine muted">Built from the website's text section (<code>TextSection</code>). Every other section uses the same frame.</p>
             <figure class="anatomy-figure">
                 <div class="anatomy">
-                    <span class="anatomy-bgtext" aria-hidden="true">Gather</span>
-                    <span class="anatomy-label">Section · full width · color pair · 48px top and bottom, 16px sides</span>
-                    <div class="layers">
-                        <div class="slot slot--optional"><b>Background image</b><span>optional · fills the section, behind everything</span></div>
-                        <div class="slot slot--optional"><b>Background text</b><span>optional · one huge faded word, top left (shown behind this box)</span></div>
-                    </div>
-                    <div class="anatomy-inner">
-                        <span class="anatomy-label">Container · max width 768 / 1280 / 100% · placed left, center, or right</span>
-                        <div class="slots">
-                            <div class="slot slot--optional"><b>Countdown</b><span>optional · only when an end time is set</span></div>
-                            <div class="slot slot--title"><b>Title</b><span>h2 · 40px above</span></div>
-                            <div class="slot"><b>Subtitle</b><span>h3 · 24px above</span></div>
-                            <div class="slot slot--body"><b>Text</b><span>paragraphs and lists · 24px above</span></div>
-                            <div class="slot slot--actions">
-                                <b>Actions</b><span>buttons · 32px above</span>
-                                <span class="mini-actions" aria-hidden="true"><i></i><i></i></span>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Gather</span></div>
+                    <p style="grid-row: 1" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px top</span></p>
+                    <div class="anatomy-gap" style="grid-row: 1; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 2" class="anatomy-note anatomy-note--gap"><span>Title margin · 40px</span></p>
+                    <div class="anatomy-gap" style="grid-row: 2; height: 40px" data-gap="40" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 3" class="anatomy-note"><span>Title · h2 · 36px, 60px from 640px</span></p>
+                    <div class="anatomy-cell" style="grid-row: 3"><p class="demo-title">Sunday gatherings</p></div>
+                    <p style="grid-row: 4" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
+                    <div class="anatomy-gap" style="grid-row: 4; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 5" class="anatomy-note"><span>Subtitle · h3 · 20px, 30px from 640px</span></p>
+                    <div class="anatomy-cell" style="grid-row: 5"><p class="demo-sub">Sundays at 10am</p></div>
+                    <p style="grid-row: 6" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
+                    <div class="anatomy-gap" style="grid-row: 6; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 7" class="anatomy-note"><span>Text · 16px, 18px from 640px</span></p>
+                    <div class="anatomy-cell" style="grid-row: 7"><p class="demo-body">Come as you are for music, a short talk, and coffee. Kids have their own rooms, so bring the whole family.</p></div>
+                    <p style="grid-row: 8" class="anatomy-note anatomy-note--gap"><span>32px</span></p>
+                    <div class="anatomy-gap" style="grid-row: 8; height: 32px" data-gap="32" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 9" class="anatomy-note"><span>Actions · buttons 44px tall</span></p>
+                    <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary demo-btn" href="#sections">Plan a visit</a><a class="button button--secondary demo-btn" href="#sections">Watch online</a></div></div>
+                    <p style="grid-row: 10" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px bottom</span></p>
+                    <div class="anatomy-gap" style="grid-row: 10; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
                 </div>
-                <figcaption class="fine muted">Dashed lines mark the edges, not the design. Light boxes are optional. Every block can be left out; the spacing above it goes with it.</figcaption>
+                <figcaption class="fine muted">A text section in <code>colors-a</code>, at the site's real spacing. Sides are 16px; the container is 768px, 1280px, or full width, placed left, center, or right. Optional blocks: a background image, the faded background text (top left), and a countdown above the title. Leave out any block and the space above it goes with it.</figcaption>
             </figure>
 
             <h3 class="subhead">The shell</h3>
@@ -355,7 +383,7 @@
             <h3 class="subhead">Example: two columns</h3>
             <p class="fine muted">Two equal columns from 1024px. Below that, the columns stack. Text comes first. Flip it to put media first.</p>
 
-            <div class="demo-wrap demo--bleed">
+            <div class="demo-wrap">
                 <p class="demo-label">Text left · colors-a</p>
                 <div class="demo">
                     <div class="demo-panel pair-a">
@@ -375,7 +403,7 @@
                 </div>
             </div>
 
-            <div class="demo-wrap demo--bleed">
+            <div class="demo-wrap">
                 <p class="demo-label">Media left, flipped · colors-c</p>
                 <div class="demo">
                     <div class="demo-panel pair-c">
