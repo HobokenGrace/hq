@@ -356,6 +356,40 @@
             <div class="panel" id="featured-event-card">
                 <h3>Featured event card</h3>
                 <p class="fine muted">Used in: events page, featured view.</p>
+                <figure class="diagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 560" role="img" aria-labelledby="card-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
+                        <title id="card-anatomy-title">Featured event card anatomy: clipped image corners, copy padding, and footer</title>
+
+                        <rect x="130" y="326.75" width="508" height="162" fill="currentColor" fill-opacity="0.055" stroke="none"/>
+                        <rect x="129" y="40" width="510" height="494.75" rx="8"/>
+
+                        <g opacity="0.32">
+                            <path d="M130 326.75H638"/>
+                            <path d="M130 488.75H638"/>
+                            <path d="M636.7 42.7L655 22"/>
+                            <path d="M130 345H146 M128 347L132 343 M144 347L148 343"/>
+                            <path d="M626 524H638 M624 526L628 522 M636 526L640 522"/>
+                        </g>
+
+                        <g fill="currentColor" stroke="none">
+                            <text x="146" y="360" font-size="14" font-weight="700">Sat, Dec 12 · 6:00 pm</text>
+                            <text x="146" y="400" font-size="24" font-weight="700">Community dinner</text>
+                            <text x="146" y="430" font-size="16" font-weight="400">The Loft · 118 Bloomfield St</text>
+                            <text x="146" y="468" font-size="16" font-weight="400">View event</text>
+                            <text x="516" y="511.75" text-anchor="middle" dominant-baseline="central" font-size="20">+</text>
+                            <text x="560" y="511.75" text-anchor="middle" dominant-baseline="central" font-size="20">↗</text>
+                            <text x="604" y="511.75" text-anchor="middle" dominant-baseline="central" font-size="20">◎</text>
+                        </g>
+                        <path d="M146 471.5H224.1"/>
+
+                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.5">
+                            <text x="662" y="18">8px radius</text>
+                            <text x="121" y="349" text-anchor="end">16px</text>
+                            <text x="646" y="528">12px</text>
+                        </g>
+                    </svg>
+                    <figcaption class="fine muted">The card's 8px corners clip its 16:9 image, the copy is inset 16px, and the footer keeps 12px of right padding.</figcaption>
+                </figure>
                 <div class="demo demo--medium">
                     <article class="ev-featured">
                         <div class="ph ph--video">16:9</div>
