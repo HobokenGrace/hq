@@ -11,75 +11,70 @@
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
-        /* Page wireframe. Neutral boxes only: no real content. */
-        .wire {
-            display: grid;
-            gap: 6px;
-            padding: 10px;
-            border: 1px dashed var(--hg-color-border-control);
+        /* Page demo: a scaled-down page in the real color pairs and slants.
+           cqw stands in for the site's vw, so the slant keeps the site's proportions at any width. */
+        .pair-a { background: var(--hg-scheme-a-background); color: var(--hg-scheme-a-text); }
+        .pair-c { background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); }
+        .pair-e { background: var(--hg-scheme-e-background); color: var(--hg-scheme-e-text); }
+        .page-demo {
+            container-type: inline-size;
+            overflow: hidden;
+            border: 1px solid var(--hg-color-border);
             border-radius: var(--hg-radius-lg);
-            background: var(--hg-color-surface-muted);
+            background: #fff;
         }
-        .wire-box {
+        .ps {
             position: relative;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            min-height: 44px;
-            padding: 10px 12px;
-            border: 1px dashed var(--hg-color-border-control);
-            border-radius: var(--hg-radius-md);
-            background: var(--hg-color-surface);
+            min-height: 72px;
+            padding: 16px;
             font-size: 0.8125rem;
             font-weight: var(--hg-weight-bold);
         }
-        .wire-note {
-            color: var(--hg-color-text-muted);
-            font-size: 0.6875rem;
-            font-weight: var(--hg-weight-regular);
-            text-transform: uppercase;
+        .ps small { font-size: 0.6875rem; font-weight: var(--hg-weight-regular); opacity: 0.8; text-transform: uppercase; }
+        .ps--bottom { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 6cqw)); padding-bottom: calc(6cqw + 16px); }
+        .ps--top { clip-path: polygon(0 0, 100% 6cqw, 100% 100%, 0 100%); padding-top: 9cqw; margin-bottom: -1px; }
+        .ps--top.ps--bottom { clip-path: polygon(0 0, 100% 6cqw, 100% 100%, 0 calc(100% - 6cqw)); }
+        .ps--bottom + .ps--top { margin-top: -6cqw; }
+        .ps--header { min-height: 44px; border-bottom: 1px solid var(--hg-color-border); }
+        .ps--hero {
+            align-items: flex-end;
+            min-height: 160px;
+            background: linear-gradient(160deg, #3a3f40, #202526);
+            color: #fff;
         }
-        .wire-logo { width: 64px; height: 12px; border-radius: 2px; background: #c9c9c9; }
-        .wire-nav { display: inline-flex; gap: 8px; }
-        .wire-nav i { display: block; width: 26px; height: 7px; border-radius: 2px; background: #dcdcdc; }
-        .wire-pill { width: 58px; height: 18px; border-radius: 4px; background: var(--hg-color-accent); opacity: 0.35; }
+        .ps--footer { min-height: 56px; border-top: 1px solid var(--hg-color-border); }
+        .demo-figure { margin-top: var(--hg-space-6); }
+        .demo-figure figcaption { margin-top: var(--hg-space-3); }
 
-        .wire-hero {
-            display: block;
-            min-height: 176px;
-            padding: 12px;
-            background: #e4e4e4;
-        }
-        .wire-corner {
-            position: absolute;
-            top: 10px;
-            left: 12px;
-            color: #4b4b4b;
-            font-size: 0.6875rem;
-            font-weight: var(--hg-weight-bold);
-            text-transform: uppercase;
-        }
-        .wire-hero-body {
-            position: absolute;
-            left: 12px;
-            right: 12px;
-            bottom: 14px;
+        /* Slant close-up: one seam, drawn large. */
+        .seam { container-type: inline-size; overflow: hidden; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
+        .seam .ps { min-height: 120px; }
+
+        /* Color rhythm strip: the real home page order. */
+        .rhythm { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: var(--hg-space-3) 0 0; list-style: none; }
+        .rhythm li {
             display: grid;
-            gap: 6px;
+            place-items: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border: 1px solid var(--hg-color-border);
+            border-radius: var(--hg-radius-md);
+            font-size: 0.8125rem;
+            font-weight: var(--hg-weight-bold);
         }
-        .wire-eyebrow { font-family: var(--hg-font-display); font-size: 0.75rem; color: #6e6e6e; }
-        .wire-title { font-size: 1.5rem; font-weight: 400; color: #4b4b4b; }
-        .wire-buttons { display: flex; gap: 6px; }
-        .wire-buttons i { display: block; width: 66px; height: 18px; border-radius: 4px; background: #bdbdbd; }
-        .wire-buttons i:first-child { background: var(--hg-color-accent); opacity: 0.45; }
-        .wire-section { min-height: 52px; background: repeating-linear-gradient(135deg, #fff 0 6px, #f7f7f7 6px 12px); }
-        .wire-footer { background: var(--hg-color-palette-dark); border-color: var(--hg-color-palette-dark); color: var(--hg-color-palette-on-dark); }
-        .wire-footer .wire-note { color: #b9b9b9; }
-        .wire-header { padding-top: 30px; }
-        .wire-corner--right { left: auto; right: 12px; }
-        .wire-figure { margin-top: var(--hg-space-6); }
-        .wire-figure figcaption { margin-top: var(--hg-space-3); }
+        .code-block {
+            overflow-x: auto;
+            margin-top: var(--hg-space-3);
+            padding: var(--hg-space-3) var(--hg-space-4);
+            border-radius: var(--hg-radius-md);
+            background: var(--hg-color-surface-muted);
+            font-size: 0.8125rem;
+            line-height: 1.5;
+        }
 
         /* Page rules. */
         .rules { display: grid; gap: var(--hg-space-2); padding: 0; margin: 0; list-style: none; }
@@ -136,34 +131,90 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="pages-title">Pages</h2>
-                <p>Every page is a stack. A header, a hero, full-width sections, a footer.</p>
+                <p>Every page is a stack: a header, a hero, full-width sections, a footer. Sections alternate color and meet at a slant. That rhythm is the site's look.</p>
             </header>
 
             <h3 class="subhead">Page anatomy</h3>
-            <p class="fine muted">One page, top to bottom. Boxes are labelled, not filled.</p>
-            <figure class="wire-figure">
-                <div class="wire" role="img" aria-label="Wireframe: header, hero, three stacked full-width sections, footer">
-                    <div class="wire-box wire-header">
-                        <span class="wire-corner wire-corner--right">Header · sticky</span>
-                        <span class="wire-logo"></span>
-                        <span class="wire-nav" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                        <span class="wire-pill"></span>
-                    </div>
-                    <div class="wire-box wire-hero">
-                        <span class="wire-corner">Hero · image or video · full width</span>
-                        <div class="wire-hero-body">
-                            <span class="wire-eyebrow">Eyebrow</span>
-                            <span class="wire-title">Page title</span>
-                            <span class="wire-buttons" aria-hidden="true"><i></i><i></i></span>
-                        </div>
-                    </div>
-                    <div class="wire-box wire-section">Section 1 <span class="wire-note">full width · colors-a to h</span></div>
-                    <div class="wire-box wire-section">Section 2 <span class="wire-note">full width · colors-a to h</span></div>
-                    <div class="wire-box wire-section">Section 3 <span class="wire-note">full width · colors-a to h</span></div>
-                    <div class="wire-box wire-footer">Footer <span class="wire-note">logo · links · address</span></div>
+            <p class="fine muted">One page, top to bottom, in the real color pairs and slants.</p>
+            <figure class="demo-figure">
+                <div class="page-demo" role="img" aria-label="A page in miniature: white header, dark image hero, then white, dark, orange, and white sections joined by slanted seams, then a white footer">
+                    <div class="ps ps--header pair-a">Header <small>colors-a · sticky</small></div>
+                    <div class="ps ps--hero">Hero · image or video <small>flat bottom</small></div>
+                    <div class="ps pair-a ps--bottom">Section <small>colors-a · bottom slant</small></div>
+                    <div class="ps pair-c ps--top ps--bottom">Section <small>colors-c · top and bottom slant</small></div>
+                    <div class="ps pair-e ps--top ps--bottom">Featured band <small>colors-e · top and bottom slant</small></div>
+                    <div class="ps pair-a ps--top">Section <small>colors-a · top slant</small></div>
+                    <div class="ps ps--footer pair-a">Footer <small>colors-a · flat</small></div>
                 </div>
-                <figcaption class="fine muted">Sections own their background color and padding. The page owns the order.</figcaption>
+                <figcaption class="fine muted">Drawn with the site's own slant rules, scaled to this box. Sections own their color and padding. The page owns the order and the seams.</figcaption>
             </figure>
+
+            <h3 class="subhead" id="slants">Slants</h3>
+            <p class="fine">The diagonal seam between two sections is the site's signature. Every seam has the same slope: high on the left, falling to the right.</p>
+            <figure class="demo-figure">
+                <div class="seam" role="img" aria-label="Close-up of one seam: a white section with a bottom slant meeting a dark section with a top slant">
+                    <div class="ps pair-a ps--bottom">Upper section <small>bottom slant</small></div>
+                    <div class="ps pair-c ps--top">Lower section <small>top slant · 9vw top padding</small></div>
+                </div>
+                <figcaption class="fine muted">The rise is 6% of the screen width: 86px on a 1440px screen, 23px on a 390px phone. The angle stays about 3.4° at every size.</figcaption>
+            </figure>
+            <ul class="rules" style="margin-top: var(--hg-space-4)">
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>One slope, never mirrored</strong></div>
+                    <p>Every seam falls from left to right by 6vw. Do not flip the direction, change the angle, or zigzag between sections.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>A seam takes two sections</strong></div>
+                    <p>Turn on a bottom slant on the upper section and a top slant on the lower one. The lower section moves up 6vw so the two edges lock together. With only one of the two, use neither: the edge stays flat.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>Header, hero top, and footer stay flat</strong></div>
+                    <p>The page opens flat under the header and closes flat into the footer. Slants live between content sections.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="chip chip--target">Target</span><strong>Slant only where the color changes</strong></div>
+                    <p>A seam between two sections of the same color is invisible. Use a flat edge there, and save the slant for a change, such as white to dark or dark to orange.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>Leave room for the cut</strong></div>
+                    <p>A top slant sets the top padding to 9vw. Give a bottom-slanted section at least 80px (<code>pb-20</code>) of bottom padding. Background images and background text are cut by the slant, so keep faces and words out of the corners.</p>
+                </li>
+            </ul>
+            <p class="fine muted note">In the CMS these are the <strong>Top background slant</strong> and <strong>Bottom background slant</strong> switches on every section. The CSS:</p>
+<pre class="code-block"><code>.bottom-background-slant { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 6vw)); }
+.top-background-slant { clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%); margin-bottom: -1px; }
+.top-background-slant.bottom-background-slant { clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 calc(100% - 6vw)); }
+.top-background-slant.top-background-slant { padding-top: 9vw; }
+.bottom-background-slant + .top-background-slant { margin-top: -6vw; }</code></pre>
+
+            <h3 class="subhead" id="color-rhythm">Color rhythm</h3>
+            <p class="fine">Pages alternate light and dark. Most sections are white (<code>colors-a</code>) or near-black (<code>colors-c</code>). Orange (<code>colors-e</code>) is the accent band.</p>
+            <ul class="rhythm" aria-label="Section colors on the home page, top to bottom: c, a, c, c, a, e, c, a, c, c, a, c">
+                <li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-e">e</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li>
+            </ul>
+            <p class="fine muted note">The home page today, top to bottom. <span class="keyword">/groups</span> and <span class="keyword">/serve</span> use the same order.</p>
+            <ul class="rules" style="margin-top: var(--hg-space-4)">
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>Alternate white and near-black</strong></div>
+                    <p>Switch between <code>colors-a</code> and <code>colors-c</code> as you go down the page. The change in color is what separates one section from the next.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>Use orange as a band, not a background</strong></div>
+                    <p>Put <code>colors-e</code> on a full-width featured band, about once per page. White text on orange is for large text only.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="badge">Current</span><strong>Header and footer are white</strong></div>
+                    <p>Both use <code>colors-a</code>. The hero is an image or video, usually over dark.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="chip chip--target">Target</span><strong>Repeat a color only to group</strong></div>
+                    <p>Two same-color sections in a row read as one block. Do it on purpose, for example a video and its related posts, and join them with a flat edge.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="chip chip--target">Target</span><strong>Keep to a, c, and e on pages</strong></div>
+                    <p>Live pages use only these three pairs. Pairs b, d, f, g, and h stay in the CMS for older content.</p>
+                </li>
+            </ul>
 
             <h3 class="subhead">Page rules</h3>
             <div class="callout">
