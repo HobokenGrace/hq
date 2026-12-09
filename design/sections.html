@@ -238,7 +238,7 @@
         @media (max-width: 639px) {
             .spec-table th, .spec-table td { padding: var(--hg-space-2); }
             .spec-table--wide, .spec-table--wide tbody, .spec-table--wide tr, .spec-table--wide td { display: block; width: 100%; }
-            .spec-table--wide { min-width: 0; }
+            .spec-table--wide { min-width: 0; border: 0; border-radius: 0; }
             .spec-table--wide thead { display: none; }
             .spec-table--wide caption { display: block; width: 100%; }
             .spec-table--wide tr { padding-block: var(--hg-space-2); border-bottom: 1px solid var(--hg-color-border); }
@@ -270,25 +270,25 @@
             <p class="fine muted">Built from the website's text section (<code>TextSection</code>). Every other section uses the same frame.</p>
             <figure class="anatomy-figure">
                 <div class="anatomy">
-                    <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Gather</span></div>
+                    <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Background text</span></div>
                     <p style="grid-row: 1" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px top</span></p>
                     <div class="anatomy-gap" style="grid-row: 1; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 2" class="anatomy-note anatomy-note--gap"><span>Title margin · 40px</span></p>
                     <div class="anatomy-gap" style="grid-row: 2; height: 40px" data-gap="40" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 3" class="anatomy-note"><span>Title · h2 · 36px, 60px from 640px</span></p>
-                    <div class="anatomy-cell" style="grid-row: 3"><p class="demo-title">Sunday gatherings</p></div>
+                    <div class="anatomy-cell" style="grid-row: 3"><p class="demo-title">Title</p></div>
                     <p style="grid-row: 4" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
                     <div class="anatomy-gap" style="grid-row: 4; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 5" class="anatomy-note"><span>Subtitle · h3 · 20px, 30px from 640px</span></p>
-                    <div class="anatomy-cell" style="grid-row: 5"><p class="demo-sub">Sundays at 10am</p></div>
+                    <div class="anatomy-cell" style="grid-row: 5"><p class="demo-sub">Subtitle</p></div>
                     <p style="grid-row: 6" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
                     <div class="anatomy-gap" style="grid-row: 6; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 7" class="anatomy-note"><span>Text · 16px, 18px from 640px</span></p>
-                    <div class="anatomy-cell" style="grid-row: 7"><p class="demo-body">Come as you are for music, a short talk, and coffee. Kids have their own rooms, so bring the whole family.</p></div>
+                    <div class="anatomy-cell" style="grid-row: 7"><p class="demo-body">Body text</p></div>
                     <p style="grid-row: 8" class="anatomy-note anatomy-note--gap"><span>32px</span></p>
                     <div class="anatomy-gap" style="grid-row: 8; height: 32px" data-gap="32" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 9" class="anatomy-note"><span>Actions · buttons 44px tall</span></p>
-                    <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary demo-btn" href="#sections">Plan a visit</a><a class="button button--secondary demo-btn" href="#sections">Watch online</a></div></div>
+                    <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div></div>
                     <p style="grid-row: 10" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px bottom</span></p>
                     <div class="anatomy-gap" style="grid-row: 10; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
                 </div>
@@ -354,13 +354,13 @@
                     <p class="demo-label">Left · colors-a</p>
                     <div class="demo">
                         <div class="demo-panel pair-a" style="position: relative; overflow: hidden">
-                            <span class="anatomy-bgtext" aria-hidden="true">Gather</span>
-                            <p class="demo-title">Sunday gatherings</p>
-                            <p class="demo-sub">Sundays at 10am</p>
-                            <p class="demo-body">Come as you are for music, a short talk, and coffee. Kids have their own rooms, so bring the whole family.</p>
+                            <span class="anatomy-bgtext" aria-hidden="true">Background text</span>
+                            <p class="demo-title">Title</p>
+                            <p class="demo-sub">Subtitle</p>
+                            <p class="demo-body">Body text</p>
                             <div class="demo-actions">
-                                <a class="button button--primary demo-btn" href="#sections">Plan a visit</a>
-                                <a class="button button--secondary demo-btn" href="#sections">Watch online</a>
+                                <a class="button button--primary demo-btn" href="#sections">Primary</a>
+                                <a class="button button--secondary demo-btn" href="#sections">Secondary</a>
                             </div>
                         </div>
                     </div>
@@ -369,10 +369,10 @@
                     <p class="demo-label">Center · colors-a</p>
                     <div class="demo">
                         <div class="demo-panel pair-a demo-panel--center">
-                            <p class="demo-title">Serve this month</p>
-                            <p class="demo-body">Pick one Sunday and join a team. We will show you the ropes.</p>
+                            <p class="demo-title">Title</p>
+                            <p class="demo-body">Body text</p>
                             <div class="demo-actions">
-                                <a class="button button--primary demo-btn" href="#sections">Sign up</a>
+                                <a class="button button--primary demo-btn" href="#sections">Primary</a>
                             </div>
                         </div>
                     </div>
@@ -388,12 +388,12 @@
                     <div class="demo-panel pair-a">
                         <div class="demo-cols">
                             <div>
-                                <p class="demo-badge">Community</p>
-                                <p class="demo-title">Find your people</p>
-                                <p class="demo-sub">Small groups meet all week</p>
-                                <p class="demo-body">A group is six to ten people who eat together, pray together, and check in on each other. New groups start every month.</p>
+                                <p class="demo-badge">Badge</p>
+                                <p class="demo-title">Title</p>
+                                <p class="demo-sub">Subtitle</p>
+                                <p class="demo-body">Body text</p>
                                 <div class="demo-actions">
-                                    <a class="button button--primary demo-btn" href="#sections">Find a group</a>
+                                    <a class="button button--primary demo-btn" href="#sections">Primary</a>
                                 </div>
                             </div>
                             <div class="demo-media">Image or video · 16:9</div>
@@ -408,13 +408,13 @@
                     <div class="demo-panel pair-c">
                         <div class="demo-cols demo-cols--flip">
                             <div>
-                                <p class="demo-badge">Next step</p>
-                                <p class="demo-title">Take the class</p>
-                                <p class="demo-sub">Four weeks, one hour each</p>
-                                <p class="demo-body">Meet the team, learn what we believe, and see where you fit. No pressure to sign anything.</p>
+                                <p class="demo-badge">Badge</p>
+                                <p class="demo-title">Title</p>
+                                <p class="demo-sub">Subtitle</p>
+                                <p class="demo-body">Body text</p>
                                 <div class="demo-actions">
-                                    <a class="button button--primary demo-btn" href="#sections">Save a seat</a>
-                                    <a class="button button--secondary demo-btn" href="#sections">Ask a question</a>
+                                    <a class="button button--primary demo-btn" href="#sections">Primary</a>
+                                    <a class="button button--secondary demo-btn" href="#sections">Secondary</a>
                                 </div>
                             </div>
                             <div class="demo-media">Image or video · 16:9</div>
