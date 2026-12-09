@@ -302,12 +302,14 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     position: absolute;
     inset: calc(var(--hit-overhang-y) * -1) calc(var(--hit-overhang-x) * -1);
 }
-.button--lg { font-size: var(--hg-type-lead); }
+.button--lg { font-size: 1.125rem; }
+.button--xl { font-size: var(--hg-type-lead); }
 
 /* Sizes. Height, vertical and side padding, and icon size per size. */
 .button { --h: 38px; --py: 4px; --px: 20px; --icon: 20px; }
 .button--sm { --h: 30px; --py: 2px; --px: 16px; --icon: 16px; }
-.button--lg { --h: 46px; --py: 4px; --px: 24px; --icon: 24px; }
+.button--lg { --h: 42px; --py: 4px; --px: 22px; --icon: 22px; }
+.button--xl { --h: 46px; --py: 4px; --px: 24px; --icon: 24px; }
 
 /* Bison (display) buttons, as on the website. Bison is condensed and all caps, so it runs 4px larger than Lato
    (18 / 20 / 24px against 14 / 16 / 20px) to read at about the same size in the same button.
@@ -315,7 +317,8 @@ button.logo-stage:focus-visible::after { opacity: 1; }
    bottom padding; icons are moved back down by the same amount so they stay centered. */
 .button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.25rem; padding-bottom: calc(var(--py) + 0.05em); }
 .button--display.button--sm { font-size: 1.125rem; }
-.button--display.button--lg { font-size: 1.5rem; }
+.button--display.button--lg { font-size: 1.375rem; }
+.button--display.button--xl { font-size: 1.5rem; }
 .button--display > svg { position: relative; top: 0.025em; }
 
 /* Icons sit 8px from the label. The side with the icon gets 4px less padding so both sides look even.

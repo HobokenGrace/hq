@@ -126,7 +126,7 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 
 ## Diagrams
 
-The anatomy diagrams on the buttons, forms, and cards pages are inline SVG drawn by hand in the visual grammar of [Plotter](https://github.com/pasqualevitiello/plotter) (MIT): flat, one ink (`currentColor`), 1-unit strokes, opacity for hierarchy, and a few true dimensions. They use Lato instead of Plotter's label font. They are drawn at 4 SVG units per CSS pixel, so check every label against the CSS when a value changes.
+The anatomy diagrams on the buttons, forms, and cards pages are inline SVG drawn by hand in the visual grammar of [Plotter](https://github.com/pasqualevitiello/plotter) (MIT): flat, one ink (`currentColor`), 1-unit strokes, opacity for hierarchy, and a few true dimensions. They use Lato instead of Plotter's label font. They are drawn at 1:1, one SVG unit per CSS pixel, so check every label against the CSS when a value changes.
 
 ## Token sources
 
