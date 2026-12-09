@@ -264,9 +264,9 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: var(--hg-target-min);
-    min-height: var(--hg-target-min);
-    padding: var(--hg-space-2) var(--hg-space-4);
+    position: relative;
+    min-height: 40px;
+    padding: var(--hg-space-1) var(--hg-space-5);
     border: 1px solid transparent;
     border-radius: var(--hg-radius-sm);
     background: var(--hg-color-primary);
@@ -289,10 +289,20 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .button--secondary:hover:not(:disabled) { background: var(--hg-color-secondary-hover); }
 .button--ghost { background: transparent; color: var(--hg-color-text); border-color: transparent; }
 .button--ghost:hover:not(:disabled) { background: var(--hg-color-surface-muted); }
-.button--sm { padding: var(--hg-space-1) var(--hg-space-3); font-size: var(--hg-type-small); }
+.button--sm { min-height: 32px; padding: 2px var(--hg-space-4); font-size: var(--hg-type-small); }
+/* Small buttons look compact but keep a 44px touch target with an invisible hit area. */
+.button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--hg-target-min));
+    height: max(100%, var(--hg-target-min));
+    transform: translate(-50%, -50%);
+}
 .button--lg {
     min-height: 48px;
-    padding: var(--hg-space-2) var(--hg-space-6);
+    padding: var(--hg-space-1) var(--hg-space-6);
     font-size: var(--hg-type-lead);
 }
 /* Bison (display) buttons, as on the website. Condensed, so one step larger than Lato. */
