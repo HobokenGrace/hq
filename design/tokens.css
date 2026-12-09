@@ -145,7 +145,7 @@
     /* Email. Confirmed in the workers PR #47 template (open; visually approved). */
     --hg-email-card-width: 560px;
     --hg-email-card-border: #e5e5e5;
-    --hg-email-card-radius: 12px;
+    --hg-email-card-radius: 8px;
     --hg-email-header-bg: #202526;
     --hg-email-header-accent: #e58a3a;
     --hg-email-cta-bg: #d06f1a;
@@ -154,7 +154,7 @@
     --hg-email-text: #202526;
     --hg-email-muted: #6e6e6e;
     --hg-email-panel: #f3f3f3;
-    --hg-email-panel-radius: 10px;
+    --hg-email-panel-radius: 8px;
     --hg-email-font-body: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --hg-email-font-display: "Oswald", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
