@@ -230,6 +230,8 @@ h1 {
 .logo-stage img { display: block; width: 240px; max-width: 100%; height: auto; }
 .logo-stage--white { background: var(--hg-color-surface); }
 .logo-stage--muted { background: var(--hg-color-surface-muted); }
+button.logo-stage { font: inherit; color: inherit; cursor: copy; }
+button.logo-stage:hover { border-style: solid; }
 
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
 .row-label {
