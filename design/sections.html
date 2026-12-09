@@ -155,24 +155,7 @@
         }
         .pair-meta b { display: block; font-size: 0.8125rem; }
 
-        /* Section previews. Each demo is its own container so it responds to its width. */
-        .demo { container-type: inline-size; container-name: demo; }
-        .demo + .demo-label,
-        .demo-label { margin: 0 0 var(--hg-space-2); color: var(--hg-color-text-muted); font-size: 0.75rem; font-weight: var(--hg-weight-bold); text-transform: uppercase; }
-        .demo-wrap + .demo-wrap { margin-top: var(--hg-space-5); }
-        .demo-panel {
-            padding: clamp(20px, 5cqw, 48px) clamp(16px, 4cqw, 48px);
-            border: 1px solid rgba(0, 0, 0, 0.14);
-            border-radius: var(--hg-radius-lg);
-        }
-        .demo-badge {
-            font-family: var(--hg-font-display);
-            font-size: clamp(1rem, 2.4cqw, 1.875rem);
-            font-weight: 500;
-            text-transform: uppercase;
-            color: var(--hg-color-accent);
-        }
-        .pair-e .demo-badge { color: var(--hg-scheme-e-text); }
+        /* Anatomy text styles. */
         .demo-title {
             margin-top: 4px;
             font-size: clamp(1.5rem, 4.4cqw, 3rem);
@@ -199,12 +182,46 @@
             padding: 4px 24px;
             border-radius: var(--hg-radius-sm);
         }
-        .demo-panel--center { text-align: center; }
-        .demo-panel--center .demo-body { margin-inline: auto; }
-        .demo-panel--center .demo-actions { justify-content: center; }
-
-        .demo-cols { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
-        .demo-media {
+        /* Live sections inside the responsive preview (guide.css .vp). Real site values:
+           cqw is the window width (vw on the site) and @container vp stands in for media queries. */
+        .sx { position: relative; overflow: hidden; padding: 48px 16px; }
+        .sx-in { position: relative; z-index: 1; max-width: 1280px; }
+        .sx--narrow .sx-in { max-width: 768px; }
+        .sx--center .sx-in { margin-inline: auto; text-align: center; }
+        .sx--center .sx-actions { justify-content: center; }
+        .sx-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            padding: 2px 6px;
+            border-radius: var(--hg-radius-sm);
+            background: rgba(127, 127, 127, 0.18);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12px;
+        }
+        .sx-bg {
+            position: absolute;
+            top: -0.1em;
+            left: 4px;
+            font-family: var(--hg-font-display);
+            font-size: 24cqw;
+            line-height: 0.8;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0.07;
+            pointer-events: none;
+        }
+        .sx-badge { font-family: var(--hg-font-display); font-size: 1.25rem; font-weight: 500; text-transform: uppercase; color: var(--hg-color-accent); }
+        .pair-c .sx-badge, .pair-e .sx-badge { color: inherit; }
+        .sx-title { margin-top: 40px; font-size: 2.25rem; font-weight: var(--hg-weight-regular); line-height: 1.15; }
+        .sx-badge + .sx-title { margin-top: 8px; }
+        .sx-sub { margin-top: 24px; font-size: 1.25rem; line-height: 1.375; }
+        .sx-text { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
+        .sx-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+        .sx-actions .demo-btn { font-size: 1.25rem; }
+        .sx-cols { display: grid; gap: 32px; }
+        .sx-media {
             display: grid;
             place-items: center;
             aspect-ratio: 16 / 9;
@@ -212,26 +229,27 @@
             border-radius: var(--hg-radius-sm);
             background: #d7d7d7;
             color: #4b4b4b;
-            font-size: 0.75rem;
+            font-size: 0.875rem;
             font-weight: var(--hg-weight-bold);
             text-transform: uppercase;
-            text-align: center;
-            padding: 8px;
         }
-        .demo-panel--dark .demo-media { background: #3a3a3a; border-color: #6e6e6e; color: #cfcfcf; }
-
-        /* The site switches at a 1024px screen. The guide column is narrower, so previews switch at 640px of their own width. */
-        @container demo (min-width: 640px) {
-            .demo-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-            .demo-cols--flip .demo-media { order: -1; }
+        .pair-c .sx-media { background: #3a3a3a; border-color: #6e6e6e; color: #cfcfcf; }
+        @container vp (min-width: 640px) {
+            .sx-title { font-size: 3.75rem; }
+            .sx-sub { font-size: 1.875rem; }
+            .sx-text { font-size: 1.125rem; }
+            .sx-badge { font-size: 1.875rem; }
+            .sx-actions { flex-direction: row; flex-wrap: wrap; }
+        }
+        @container vp (min-width: 800px) { .sx-bg { font-size: 17cqw; } }
+        @container vp (min-width: 1024px) {
+            .sx-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+            .sx-cols--flip .sx-media { order: -1; }
         }
 
         .spec-table td:first-child { white-space: nowrap; font-weight: var(--hg-weight-bold); }
         .spec-table--wide { min-width: 32rem; }
         .note { margin-top: var(--hg-space-3); }
-        .two-up .demo-wrap { display: flex; flex-direction: column; }
-        .two-up .demo { flex: 1; }
-        .two-up .demo-panel { height: 100%; }
         @media (min-width: 640px) {
             .pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
@@ -347,80 +365,55 @@
                 <li class="pair"><div class="pair-face pair-h">Aa</div><div class="pair-meta"><b>h · grey</b>Mid grey, dark text</div></li>
             </ul>
 
-            <h3 class="subhead">Example: one column</h3>
-            <p class="fine muted">The text section: title, subtitle, text, actions. Place it left or center. The left one shows background text.</p>
-            <div class="two-up">
-                <div class="demo-wrap">
-                    <p class="demo-label">Left · colors-a</p>
-                    <div class="demo">
-                        <div class="demo-panel pair-a" style="position: relative; overflow: hidden">
-                            <span class="anatomy-bgtext" aria-hidden="true">Background text</span>
-                            <p class="demo-title">Title</p>
-                            <p class="demo-sub">Subtitle</p>
-                            <p class="demo-body">Body text</p>
-                            <div class="demo-actions">
-                                <a class="button button--primary demo-btn" href="#sections">Primary</a>
-                                <a class="button button--secondary demo-btn" href="#sections">Secondary</a>
-                            </div>
+            <h3 class="subhead">Examples</h3>
+            <p class="fine muted">Real sections at the site's sizes. Pick a breakpoint or drag the handle: titles grow at 640px, buttons stop stacking at 640px, and two columns sit side by side from 1024px. Text comes first; flip it to put media first.</p>
+            <div class="vp" data-vp data-vp-width="1280">
+                <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                    <section class="sx pair-a" aria-label="Example: text section, left, colors-a">
+                        <span class="sx-tag">text · left · wide · colors-a</span>
+                        <p class="sx-bg" aria-hidden="true">Background text</p>
+                        <div class="sx-in">
+                            <p class="sx-title">Title</p>
+                            <p class="sx-sub">Subtitle</p>
+                            <p class="sx-text">Body text</p>
+                            <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div>
                         </div>
-                    </div>
-                </div>
-                <div class="demo-wrap">
-                    <p class="demo-label">Center · colors-a</p>
-                    <div class="demo">
-                        <div class="demo-panel pair-a demo-panel--center">
-                            <p class="demo-title">Title</p>
-                            <p class="demo-body">Body text</p>
-                            <div class="demo-actions">
-                                <a class="button button--primary demo-btn" href="#sections">Primary</a>
-                            </div>
+                    </section>
+                    <section class="sx pair-c sx--narrow sx--center" aria-label="Example: text section, centered, colors-c">
+                        <span class="sx-tag">text · center · narrow · colors-c</span>
+                        <div class="sx-in">
+                            <p class="sx-title">Title</p>
+                            <p class="sx-text">Body text</p>
+                            <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a></div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <h3 class="subhead">Example: two columns</h3>
-            <p class="fine muted">Two equal columns from 1024px. Below that, the columns stack. Text comes first. Flip it to put media first.</p>
-
-            <div class="demo-wrap">
-                <p class="demo-label">Text left · colors-a</p>
-                <div class="demo">
-                    <div class="demo-panel pair-a">
-                        <div class="demo-cols">
+                    </section>
+                    <section class="sx pair-a" aria-label="Example: two columns, text left, colors-a">
+                        <span class="sx-tag">two columns · text left · colors-a</span>
+                        <div class="sx-in sx-cols">
                             <div>
-                                <p class="demo-badge">Badge</p>
-                                <p class="demo-title">Title</p>
-                                <p class="demo-sub">Subtitle</p>
-                                <p class="demo-body">Body text</p>
-                                <div class="demo-actions">
-                                    <a class="button button--primary demo-btn" href="#sections">Primary</a>
-                                </div>
+                                <p class="sx-badge">Badge</p>
+                                <p class="sx-title">Title</p>
+                                <p class="sx-sub">Subtitle</p>
+                                <p class="sx-text">Body text</p>
+                                <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a></div>
                             </div>
-                            <div class="demo-media">Image or video · 16:9</div>
+                            <div class="sx-media">Image or video · 16:9</div>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="demo-wrap">
-                <p class="demo-label">Media left, flipped · colors-c</p>
-                <div class="demo">
-                    <div class="demo-panel pair-c">
-                        <div class="demo-cols demo-cols--flip">
+                    </section>
+                    <section class="sx pair-c" aria-label="Example: two columns, media left, colors-c">
+                        <span class="sx-tag">two columns · media left · colors-c</span>
+                        <div class="sx-in sx-cols sx-cols--flip">
                             <div>
-                                <p class="demo-badge">Badge</p>
-                                <p class="demo-title">Title</p>
-                                <p class="demo-sub">Subtitle</p>
-                                <p class="demo-body">Body text</p>
-                                <div class="demo-actions">
-                                    <a class="button button--primary demo-btn" href="#sections">Primary</a>
-                                    <a class="button button--secondary demo-btn" href="#sections">Secondary</a>
-                                </div>
+                                <p class="sx-badge">Badge</p>
+                                <p class="sx-title">Title</p>
+                                <p class="sx-sub">Subtitle</p>
+                                <p class="sx-text">Body text</p>
+                                <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div>
                             </div>
-                            <div class="demo-media">Image or video · 16:9</div>
+                            <div class="sx-media">Image or video · 16:9</div>
                         </div>
-                    </div>
-                </div>
+                    </section>
+                </div></div></div>
             </div>
         </section>
         </main>

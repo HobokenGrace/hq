@@ -81,9 +81,129 @@
         if (!scope) return;
         button.addEventListener('click', function () {
             scope.dataset.view = button.dataset.viewSet;
+            // Several switch groups can share one scope, so match by value, not by element.
             scope.querySelectorAll('[data-view-set]').forEach(function (other) {
-                other.setAttribute('aria-pressed', String(other === button));
+                other.setAttribute('aria-pressed', String(other.dataset.viewSet === button.dataset.viewSet));
             });
         });
+    });
+})();
+
+// Responsive preview. Markup: [data-vp] > .vp-stage > .vp-screen > .vp-frame > content,
+// with an optional .vp-tools element (extra buttons) anywhere inside [data-vp].
+// data-vp-width sets the starting width in px. The screen is drawn at its real width and
+// scaled down to fit; the handle on its right edge resizes it (drag, or arrow keys with Shift for 100px).
+(function () {
+    var BREAKPOINTS = [['xs', 375], ['sm', 640], ['md', 768], ['lg', 1024], ['xl', 1280], ['2xl', 1536], ['3xl', 1920]];
+    var MIN = 320;
+    var MAX = 2560;
+    var FRAME = 1920;
+    var HANDLE = 16;
+
+    function breakpointName(width) {
+        var name = 'xs';
+        BREAKPOINTS.forEach(function (bp) { if (bp[1] >= 640 && width >= bp[1]) name = bp[0]; });
+        return name;
+    }
+
+    document.querySelectorAll('[data-vp]').forEach(function (vp) {
+        var stage = vp.querySelector('.vp-stage');
+        var screen = vp.querySelector('.vp-screen');
+        if (!stage || !screen) return;
+        var width = Number(vp.dataset.vpWidth) || 1280;
+        var scale = 1;
+        var offset = 0;
+
+        var bar = document.createElement('div');
+        bar.className = 'vp-bar';
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('aria-label', 'Preview width');
+        var buttons = BREAKPOINTS.map(function (bp) {
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.innerHTML = bp[0] + '<small>' + bp[1] + '</small>';
+            button.setAttribute('aria-label', bp[0] + ', ' + bp[1] + ' pixels' + (bp[1] === FRAME ? ', where the page frame stops' : ''));
+            button.addEventListener('click', function () { setWidth(bp[1]); });
+            bar.appendChild(button);
+            return button;
+        });
+        var tools = vp.querySelector('.vp-tools');
+        if (tools) bar.appendChild(tools);
+        var readout = document.createElement('span');
+        readout.className = 'vp-readout';
+        readout.setAttribute('aria-live', 'polite');
+        bar.appendChild(readout);
+        stage.parentNode.insertBefore(bar, stage);
+
+        var handle = document.createElement('div');
+        handle.className = 'vp-handle';
+        handle.tabIndex = 0;
+        handle.setAttribute('role', 'slider');
+        handle.setAttribute('aria-label', 'Preview width in pixels');
+        handle.setAttribute('aria-valuemin', MIN);
+        handle.setAttribute('aria-valuemax', MAX);
+        stage.appendChild(handle);
+
+        function layout() {
+            var available = Math.max(stage.clientWidth - HANDLE, 1);
+            scale = Math.min(1, available / width);
+            screen.style.width = width + 'px';
+            screen.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
+            // A window narrower than the column sits in the middle, like a device preview.
+            offset = Math.max(0, (available - width * scale) / 2);
+            screen.style.marginLeft = offset + 'px';
+            var height = Math.ceil(screen.offsetHeight * scale);
+            if (stage.style.height !== height + 'px') stage.style.height = height + 'px';
+            handle.style.left = (offset + width * scale) + 'px';
+            handle.setAttribute('aria-valuenow', width);
+            var text = width + 'px · ' + breakpointName(width);
+            if (width > FRAME) text += ' · frame stops at ' + FRAME + 'px';
+            if (scale < 1) text += ' · shown at ' + Math.round(scale * 100) + '%';
+            readout.textContent = text;
+            handle.setAttribute('aria-valuetext', text);
+            buttons.forEach(function (button, i) {
+                button.setAttribute('aria-pressed', String(BREAKPOINTS[i][1] === width));
+            });
+        }
+        function setWidth(next) {
+            width = Math.round(Math.min(MAX, Math.max(MIN, next)));
+            layout();
+        }
+
+        // Drag in screen pixels, converted to preview pixels at the current scale. While the window is
+        // centered it grows on both sides, so each pixel of drag adds two; past the column width the
+        // handle stays at the edge and the preview shrinks instead.
+        var lastX = null;
+        var exact = width;
+        handle.addEventListener('pointerdown', function (event) {
+            lastX = event.clientX;
+            exact = width;
+            try { handle.setPointerCapture(event.pointerId); } catch (error) { /* synthetic events have no capture */ }
+            event.preventDefault();
+        });
+        handle.addEventListener('pointermove', function (event) {
+            if (lastX === null) return;
+            var perPixel = offset > 0 ? 2 : 1 / scale;
+            exact = Math.min(MAX, Math.max(MIN, exact + (event.clientX - lastX) * perPixel));
+            lastX = event.clientX;
+            setWidth(exact);
+        });
+        function stop() { lastX = null; }
+        handle.addEventListener('pointerup', stop);
+        handle.addEventListener('pointercancel', stop);
+        handle.addEventListener('keydown', function (event) {
+            var step = event.shiftKey ? 100 : 10;
+            var keys = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
+            if (event.key in keys) setWidth(width + keys[event.key]);
+            else if (event.key === 'Home') setWidth(MIN);
+            else if (event.key === 'End') setWidth(MAX);
+            else return;
+            event.preventDefault();
+        });
+
+        if ('ResizeObserver' in window) new ResizeObserver(layout).observe(stage);
+        if ('ResizeObserver' in window) new ResizeObserver(layout).observe(screen);
+        document.fonts && document.fonts.ready.then(layout);
+        layout();
     });
 })();

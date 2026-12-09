@@ -128,6 +128,10 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 
 The anatomy diagrams on the buttons, forms, and cards pages are inline SVG drawn by hand in the visual grammar of [Plotter](https://github.com/pasqualevitiello/plotter) (MIT): flat, one ink (`currentColor`, except the focus ring in its real color), 1-unit strokes, opacity for hierarchy, and a few true dimensions. They use Lato instead of Plotter's label font. They are drawn at 1:1, one SVG unit per CSS pixel, so check every label against the CSS when a value changes.
 
+## Responsive previews
+
+The Typography, Sections, and Pages guides show live previews in a pretend browser window. Pick a breakpoint (xs 375, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 3xl 1920) or drag the handle; arrow keys move it 10px, or 100px with Shift. The window is drawn at its real width and scaled to fit the column. Past 1920px the page frame stops, and hatching shows the window around it. Inside a preview, `cqw` stands in for the site's `vw`, and `@container vp (min-width: ...)` stands in for its media queries. The markup and script are in `assets/guide.css` and `assets/guide.js`.
+
 ## Token sources
 
 “Confirmed” means the value or pair appears in the cited code. “Inferred” means v0 chose the role, scale, or value. Neither label means brand approval.
