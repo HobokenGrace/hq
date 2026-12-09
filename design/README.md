@@ -60,7 +60,7 @@ theme: {
 }
 ```
 
-Tailwind's default radii already match the tokens: `rounded` 4px, `rounded-md` 6px, `rounded-lg` 8px, and `rounded-xl` 12px. No override is needed.
+The radius scale is `none` 0, `sm` 4px, `lg` 8px, and `pill`. Tailwind's defaults already match: `rounded-none`, `rounded` (4px), `rounded-lg`, and `rounded-full`. Use `sm` for controls such as buttons and fields, `lg` for cards and panels, and `pill` rarely. Do not use `rounded-md` or `rounded-xl`. Keep components flat; `shadow-md` is only for menus and popovers that float over the page. The guide's layout page shows each rule next to what the site does today.
 
 Use literal values for media queries, such as `768px`. CSS custom properties do not work in a media query condition.
 
@@ -145,7 +145,7 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 | `type.weight.regular`, `type.weight.bold`, `type.weight.black` | `regular` (400) and `bold` (700) are confirmed in [`content/data/style.json`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/content/data/style.json): h1-h3 use normal, h4-h6 use bold. `black` (900) is confirmed from the [workers PR #47 wordmark at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved). |
 | `type.size.*`, `type.line.*` | Inferred six-step scale from the site's Tailwind `sm`, `base`, `xl`, `2xl`, `4xl`, and `7xl` sizes. Line heights follow Tailwind normal, relaxed, and snug, plus the site's `1.15` heading value in `main.css`. |
 | `space.*`, `space.target-min`, `space.field-height` | Inferred 4px subset of the Tailwind spacing scale. 44px buttons and 3.125rem fields are confirmed in [`main.css`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). |
-| `radius.*`, `shadow.*` | `md` is confirmed from `style.json` (`buttonPrimary.borderRadius` "md"); `lg` from `EventDetailActions`; `xl` from the [workers PR #47 card at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved); `pill` from event action pills; `sm` is a v0 choice. `shadow.md` is the Tailwind 3 default used by the web config; the drop shadows are defined in `tailwind.config.js`. |
+| `radius.*`, `shadow.*` | `none` matches `rounded-none` on the site's sections. `sm` (4px for all controls) and `lg` (8px, from `EventDetailActions`) are the v0 scale chosen in review; the site's 6px buttons (`style.json` "md") and the 12px email card are not in the scale. `pill` is from event action pills. `shadow.md` is the Tailwind 3 default used by the web config. The site's drop shadows are not tokens: components stay flat. |
 | `breakpoint.*`, `aspect.*` | `breakpoint.*` and `aspect.video` are Tailwind 3 defaults used by the web config. The site adds 9:16, 2:3, and 4:3 in [`tailwind.config.js`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |
 | `email.*` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved): 560px white card, 12px radius, `#E5E5E5` border, `#202526` header, `#E58A3A` accent, `#F3F3F3` host panel with a 10px radius, `#D06F1A` CTA with a 6px radius and 22px bold display text, `#BC5A12` links, `#6E6E6E` footer, and the Lato/Oswald stacks. |
 
@@ -163,7 +163,6 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Oswald stand-in:** Is Oswald approved as the Bison stand-in in email and the guide? The template from workers PR #47 (open; visually approved) already uses it.
 * **DTCG compliance:** Before adopting DTCG tooling, v1 should use spec types: shadow objects, fontFamily arrays, and no `string` type.
 * **Email link orange:** The email uses `#BC5A12` for small links (4.56:1); the site uses `#B45C12` (4.69:1). Align in v1?
-* **Button shape:** `style.json` uses `rounded-md` (6px) for buttons; event action pills use `rounded-full`. Which shape is the system default?
 * **Secondary button border:** The border is `#E0E0E0` on white (1.32:1) from the site's secondary style. It is hard to spot; review the boundary in v1.
 * **Email Share event target:** The `Share event` link is under 44px tall, matching the template from workers PR #47 (open; visually approved). Review the target size in v1.
 * **Legacy link color:** `palette-link` `#B31097` is in `style.json`, but no component reads it. Keep it for compatibility or retire it?
