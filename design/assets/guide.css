@@ -294,15 +294,13 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .button--ghost { background: transparent; color: var(--hg-color-text); border-color: transparent; }
 .button--ghost:hover:not(:disabled) { background: var(--hg-color-surface-muted); }
 .button--sm { font-size: var(--hg-type-small); }
-/* Small buttons look compact but keep a 44px touch target with an invisible hit area. */
+/* The touch target is 20% larger than the button in both directions: an invisible hit area that overhangs
+   each edge by 10%. Change --hit-overhang to resize it. */
+.button { --hit-overhang: 10%; }
 .button::after {
     content: "";
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: max(100%, var(--hg-target-min));
-    height: max(100%, var(--hg-target-min));
-    transform: translate(-50%, -50%);
+    inset: calc(var(--hit-overhang) * -1);
 }
 .button--lg { font-size: var(--hg-type-lead); }
 
@@ -313,12 +311,12 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 
 /* Bison (display) buttons, as on the website. Bison is condensed and all caps, so it runs 4px larger than Lato
    (18 / 20 / 24px against 14 / 16 / 20px) to read at about the same size in the same button.
-   Its caps sit low in the line box, so the label is lifted 0.05em (1px at 20px) by adding 0.1em to the
+   Its caps sit low in the line box, so the label is lifted 0.025em (0.5px at 20px) by adding 0.05em to the
    bottom padding; icons are moved back down by the same amount so they stay centered. */
-.button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.25rem; padding-bottom: calc(var(--py) + 0.1em); }
+.button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.25rem; padding-bottom: calc(var(--py) + 0.05em); }
 .button--display.button--sm { font-size: 1.125rem; }
 .button--display.button--lg { font-size: 1.5rem; }
-.button--display > svg { position: relative; top: 0.05em; }
+.button--display > svg { position: relative; top: 0.025em; }
 
 /* Icons sit 8px from the label. The side with the icon gets 4px less padding so both sides look even.
    Icon-only buttons are square and need an aria-label. */
