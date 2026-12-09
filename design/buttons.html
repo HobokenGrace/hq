@@ -32,31 +32,64 @@
                 <h3>Buttons</h3>
                 <p class="fine muted">Small is 32px tall, default 40px, large 48px. Every button keeps a 44px touch target. Use Bison on the website, Lato in tools and email. The focus ring is 2px #d06f1a with a 2px offset.</p>
                 <figure class="diagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 40 620 280" role="img" aria-labelledby="button-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
-                        <title id="button-anatomy-title">A 40px button inside a 44px touch target</title>
-                        <rect x="200" y="102" width="400" height="176" opacity="0.32" stroke-dasharray="3 5"/>
-                        <g opacity="0.32">
-                            <path d="M160 110V270 M156 114L164 106 M156 274L164 266"/>
-                            <path d="M640 102V278 M636 106L644 98 M636 282L644 274"/>
-                            <path d="M200 150H280 M196 154L204 146 M276 154L284 146"/>
-                            <path d="M595.3 114.7L588 132"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 350" role="img" aria-labelledby="button-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
+                        <title id="button-anatomy-title">Button sizes and typefaces: Lato and Bison at small, default, and large</title>
+
+                        <g opacity="0.32" stroke-dasharray="3 5">
+                            <rect x="220" y="74" width="84.58" height="44"/>
+                            <rect x="220" y="168" width="99.8" height="44"/>
+                            <rect x="480" y="74" width="82.9" height="44"/>
+                            <rect x="480" y="168" width="96.3" height="44"/>
                         </g>
-                        <rect x="200" y="110" width="400" height="160" rx="16"/>
-                        <g opacity="0.14">
-                            <path d="M280 140V240"/>
+
+                        <rect x="220" y="80" width="84.58" height="32" rx="4"/>
+                        <rect x="220" y="170" width="99.8" height="40" rx="4"/>
+                        <rect x="220" y="260" width="122.25" height="48" rx="4"/>
+                        <rect x="480" y="80" width="82.9" height="32" rx="4"/>
+                        <rect x="480" y="170" width="96.3" height="40" rx="4"/>
+                        <rect x="480" y="260" width="115.2" height="48" rx="4"/>
+
+                        <g opacity="0.32">
+                            <path d="M160 80V112 M158 82L162 78 M158 114L162 110"/>
+                            <path d="M160 170V210 M158 172L162 168 M158 212L162 208"/>
+                            <path d="M160 260V308 M158 262L162 258 M158 310L162 306"/>
+                            <path d="M610 168V212 M608 170L612 166 M608 214L612 210"/>
+                            <path d="M221 120H237 M221 112V120 M237 108V120 M219 122L223 118 M235 122L239 118"/>
+                            <path d="M221 218H241 M221 210V218 M241 204V218 M219 220L223 216 M239 220L243 216"/>
+                            <path d="M221 316H245 M221 308V316 M245 300V316 M219 318L223 314 M243 318L247 314"/>
+                            <path d="M341.1 306.8L356 318"/>
+                        </g>
+
+                        <g fill="currentColor" stroke="none" font-family="Lato, sans-serif" font-weight="700">
+                            <text x="262.29" y="96" text-anchor="middle" dominant-baseline="central" font-size="14">Primary</text>
+                            <text x="269.9" y="190" text-anchor="middle" dominant-baseline="central" font-size="16">Primary</text>
+                            <text x="281.13" y="284" text-anchor="middle" dominant-baseline="central" font-size="20">Primary</text>
+                        </g>
+                        <g fill="currentColor" stroke="none" font-family="Bison, Oswald, sans-serif" font-weight="500">
+                            <text x="521.45" y="96" text-anchor="middle" dominant-baseline="central" font-size="18" textLength="48.9" lengthAdjust="spacingAndGlyphs">PRIMARY</text>
+                            <text x="528.15" y="190" text-anchor="middle" dominant-baseline="central" font-size="20" textLength="54.3" lengthAdjust="spacingAndGlyphs">PRIMARY</text>
+                            <text x="537.6" y="284" text-anchor="middle" dominant-baseline="central" font-size="24" textLength="65.2" lengthAdjust="spacingAndGlyphs">PRIMARY</text>
+                        </g>
+
+                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.5">
+                            <text x="148" y="100" text-anchor="end">32px</text>
+                            <text x="148" y="194" text-anchor="end">40px</text>
+                            <text x="148" y="288" text-anchor="end">48px</text>
+                            <text x="622" y="194">44px target</text>
+                            <text x="229" y="134" text-anchor="middle">16px</text>
+                            <text x="231" y="232" text-anchor="middle">20px</text>
+                            <text x="233" y="330" text-anchor="middle">24px</text>
+                            <text x="362" y="322">4px radius</text>
                         </g>
                         <g fill="currentColor" stroke="none" font-size="12" opacity="0.72">
-                            <text x="600" y="88" text-anchor="end">touch target</text>
-                            <text x="400" y="196" text-anchor="middle">Primary</text>
-                        </g>
-                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.5">
-                            <text x="148" y="196" text-anchor="end">40px</text>
-                            <text x="652" y="196">44px</text>
-                            <text x="240" y="142" text-anchor="middle">20px</text>
-                            <text x="578" y="142" text-anchor="end" font-size="11">4px radius</text>
+                            <text x="220" y="50">Lato</text>
+                            <text x="480" y="50">Bison</text>
+                            <text x="60" y="100">Small</text>
+                            <text x="60" y="194">Default</text>
+                            <text x="60" y="288">Large</text>
                         </g>
                     </svg>
-                    <figcaption class="fine muted">The visible 40px button sits inside a 44px touch target, with 20px of side padding around its label.</figcaption>
+                    <figcaption class="fine muted">Lato and Bison buttons at their real sizes, with 14/16/20px and 18/20/24px labels, 16/20/24px side padding, 4px corners, and a 44px touch target on small and default.</figcaption>
                 </figure>
                 <p class="row-label">Small · Lato</p>
                 <div class="button-row">
