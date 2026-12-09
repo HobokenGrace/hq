@@ -361,8 +361,19 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     background: var(--hg-color-surface);
     color: var(--hg-color-text);
 }
+/* Selects draw their own 16px chevron, inset 12px from the right edge like the value is from the left.
+   The right padding (12 + 16 + 8px) keeps long options clear of it. The stroke is --hg-color-text. */
+.field select {
+    appearance: none;
+    padding-right: calc(var(--hg-space-3) + 16px + var(--hg-space-2));
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23202526' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--hg-space-3) center;
+    background-size: 16px;
+}
 .field [aria-invalid="true"] { border: 2px solid var(--hg-color-error); }
-.field-error { margin-top: var(--hg-space-1); color: var(--hg-color-error); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
+/* Errors sit close under their field, 13px, so they read as part of it. */
+.field-error { margin-top: 2px; color: var(--hg-color-error); font-size: 0.8125rem; line-height: 1.35; }
 .check-label {
     display: flex;
     align-items: center;

@@ -31,14 +31,14 @@
             <div class="panel">
                 <h3>Form fields</h3>
                 <figure class="diagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 768 132" role="img" aria-labelledby="field-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
-                        <title id="field-anatomy-title">Field anatomy: a 4px label gap above a 36px input</title>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 768 234" role="img" aria-labelledby="field-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
+                        <title id="field-anatomy-title">Field anatomy: a 4px label gap above a 36px input with the value inset 12px, and a select with a 16px chevron inset 12px from the right</title>
 
                         <rect x="100" y="90" width="560" height="36" rx="4"/>
 
                         <g fill="currentColor" stroke="none">
-                            <text x="100" y="77.5" font-size="16" font-weight="700">Full name</text>
-                            <text x="113" y="108" font-size="16" font-weight="400" dominant-baseline="central">Jordan Lee</text>
+                            <text x="100" y="77.5" font-size="16" font-weight="700">Label</text>
+                            <text x="113" y="108" font-size="16" font-weight="400" dominant-baseline="central">Value</text>
                         </g>
 
                         <g opacity="0.32">
@@ -54,26 +54,42 @@
                             <text x="107" y="148" text-anchor="middle">12px</text>
                             <text x="686" y="146">4px radius</text>
                         </g>
+
+                        <!-- Select: same field, with a 16px chevron inset 12px from the right -->
+                        <rect x="100" y="206" width="560" height="36" rx="4"/>
+                        <rect x="632" y="216" width="16" height="16" opacity="0.4" stroke-dasharray="1 2"/>
+                        <path d="M636 222l4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g fill="currentColor" stroke="none">
+                            <text x="100" y="193.5" font-size="16" font-weight="700">Label</text>
+                            <text x="113" y="224" font-size="16" font-weight="400" dominant-baseline="central">Option</text>
+                        </g>
+                        <g opacity="0.32">
+                            <path d="M632 250H660 M632 246V254 M648 246V254 M660 246V254"/>
+                        </g>
+                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.5">
+                            <text x="640" y="266" text-anchor="middle">16px</text>
+                            <text x="666" y="254">12px</text>
+                        </g>
                     </svg>
-                    <figcaption class="fine muted">The 16px label sits 4px above a 36px field, and the 16px value is inset 12px.</figcaption>
+                    <figcaption class="fine muted">The 16px label sits 4px above a 36px field, and the 16px value is inset 12px. A select's 16px chevron is inset 12px from the right.</figcaption>
                 </figure>
                 <div class="fields">
                     <div class="field">
-                        <label for="guest-name">Full name</label>
-                        <input id="guest-name" name="name" type="text" autocomplete="name" value="Jordan Lee">
+                        <label for="guest-name">Label</label>
+                        <input id="guest-name" name="name" type="text" autocomplete="name" value="Value">
                     </div>
                     <div class="field">
-                        <label for="guest-group">Attending</label>
+                        <label for="guest-group">Label</label>
                         <select id="guest-group" name="attending">
-                            <option>Just me</option>
-                            <option>Me and a guest</option>
+                            <option>Option</option>
+                            <option>Option</option>
                         </select>
                     </div>
-                    <label class="check-label"><input type="checkbox" checked> Send me an event reminder</label>
+                    <label class="check-label"><input type="checkbox" checked> Checkbox label</label>
                     <div class="field">
-                        <label for="guest-email">Email address</label>
-                        <input id="guest-email" name="email" type="email" autocomplete="email" value="jordan@" aria-invalid="true" aria-describedby="guest-email-error">
-                        <p class="field-error" id="guest-email-error">Enter a full email address, like jordan@example.com.</p>
+                        <label for="guest-email">Label</label>
+                        <input id="guest-email" name="email" type="email" autocomplete="email" value="Value" aria-invalid="true" aria-describedby="guest-email-error">
+                        <p class="field-error" id="guest-email-error">Error message</p>
                     </div>
                 </div>
             </div>
