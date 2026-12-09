@@ -28,8 +28,8 @@
                 <h2 id="buttons-title">Buttons and links</h2>
                 <p>Use a button for an action and a link for navigation. Every touch target is at least 44px, even when the button looks smaller. Tab through to see focus.</p>
             </header>
-            <div class="panel">
-                <h3>Buttons and links</h3>
+            <div class="panel" id="buttons-panel">
+                <h3>Buttons</h3>
                 <p class="fine muted">Small is 32px tall, default 40px, large 48px. Every button keeps a 44px touch target. Use Bison on the website, Lato in tools and email. The focus ring is 2px #d06f1a with a 2px offset.</p>
                 <figure class="diagram">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 40 620 280" role="img" aria-labelledby="button-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
@@ -94,15 +94,41 @@
                     <button class="button button--display button--secondary button--lg" type="button">Secondary</button>
                     <button class="button button--display button--ghost button--lg" type="button">Ghost</button>
                 </div>
+                <p class="row-label">With icons · Lato</p>
+                <div class="button-row">
+                    <button class="button button--primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg> Add to calendar</button>
+                    <button class="button button--secondary" type="button">Plan a visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    <button class="button button--ghost" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Share</button>
+                </div>
+                <p class="row-label">With icons · Bison</p>
+                <div class="button-row">
+                    <button class="button button--display button--primary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg> Add to calendar</button>
+                    <button class="button button--display button--secondary" type="button">Plan a visit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                </div>
+                <p class="row-label">Icon only · small, default, large</p>
+                <div class="button-row">
+                    <button class="button button--primary button--icon button--sm" type="button" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                    <button class="button button--primary button--icon" type="button" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                    <button class="button button--primary button--icon button--lg" type="button" aria-label="Add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                    <button class="button button--secondary button--icon button--sm" type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+                    <button class="button button--secondary button--icon" type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+                    <button class="button button--secondary button--icon button--lg" type="button" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+                </div>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">Icons are 16, 20, and 24px, 8px from the label. Put an arrow after the label, and other icons before it. Icon-only buttons are square and need an <code>aria-label</code>.</p>
                 <p class="row-label">Disabled and focus</p>
                 <div class="button-row">
                     <button class="button button--primary" type="button" disabled>Disabled</button>
                     <button class="button button--secondary" type="button" disabled>Disabled</button>
                     <button class="button button--secondary focus-example" type="button">Focus ring</button>
                 </div>
-                <div class="link-list fine">
-                    <p>Inline links are underlined. <a class="inline-link" href="./cards.html#event-card">View the event card</a>.</p>
-                    <p><a class="link-strong" href="./cards.html#event-card">Browse all events</a> on white only.</p>
+            </div>
+
+            <div class="panel" id="links" style="margin-top: var(--hg-space-4)">
+                <h3>Links</h3>
+                <p class="fine muted">Use a link to go somewhere, a button to do something.</p>
+                <div class="link-list">
+                    <p>Inline links are underlined in the text color. <a class="inline-link" href="./cards.html#event-card">View the event card</a>.</p>
+                    <p><a class="link-strong" href="./cards.html#event-card">Browse all events</a> is a standalone action link, bold orange, on white only.</p>
                 </div>
             </div>
         </section>

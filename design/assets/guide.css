@@ -305,10 +305,20 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     padding: var(--hg-space-1) var(--hg-space-6);
     font-size: var(--hg-type-lead);
 }
-/* Bison (display) buttons, as on the website. Condensed, so one step larger than Lato. */
-.button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.125rem; }
-.button--display.button--sm { font-size: 1rem; }
-.button--display.button--lg { font-size: 1.375rem; }
+/* Bison (display) buttons, as on the website. Bison is condensed and all caps, so it runs 4px larger than Lato
+   (18 / 20 / 24px against 14 / 16 / 20px) to read at about the same size in the same button. */
+.button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.25rem; }
+.button--display.button--sm { font-size: 1.125rem; }
+.button--display.button--lg { font-size: 1.5rem; }
+/* Icons sit 8px from the label: 16px in small, 20px in default, 24px in large buttons.
+   Icon-only buttons are square and need an aria-label. */
+.button { gap: var(--hg-space-2); --icon: 20px; }
+.button--sm { --icon: 16px; }
+.button--lg { --icon: 24px; }
+.button > svg { flex: none; width: var(--icon); height: var(--icon); }
+.button--icon { width: 40px; padding: 0; }
+.button--icon.button--sm { width: 32px; }
+.button--icon.button--lg { width: 48px; }
 .button:disabled {
     border-color: var(--hg-color-border);
     background: var(--hg-color-surface-muted);
