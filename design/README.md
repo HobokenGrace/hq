@@ -130,7 +130,7 @@ The anatomy diagrams on the buttons, forms, and cards pages are inline SVG drawn
 
 ## Responsive previews
 
-The Typography, Sections, and Pages guides show live previews in a pretend browser window. Pick a breakpoint (xs 375, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 3xl 1920) or drag the handle; arrow keys move it 10px, or 100px with Shift. The window is drawn at its real width and scaled to fit the column. Past 1920px the page frame stops, and hatching shows the window around it. Inside a preview, `cqw` stands in for the site's `vw`, and `@container vp (min-width: ...)` stands in for its media queries. The markup and script are in `assets/guide.css` and `assets/guide.js`.
+The Typography, Sections, and Pages guides show live previews in a pretend browser window. Pick a breakpoint (xs 375, sm 640, md 768, lg 1024, xl 1280, 2xl 1536, 3xl 1920) or drag the handle; arrow keys move it 10px, or 100px with Shift. The window is drawn at its real width, then zoomed to fit the column, at most 75%. Past 1920px the page frame stops, and hatching shows the window around it. Inside a preview, `cqw` stands in for the site's `vw`, and `@container vp (min-width: ...)` stands in for its media queries. The markup and script are in `assets/guide.css` and `assets/guide.js`.
 
 ## Token sources
 
