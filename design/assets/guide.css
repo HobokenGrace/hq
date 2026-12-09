@@ -354,7 +354,7 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .field label { display: block; margin-bottom: var(--hg-space-1); font-weight: var(--hg-weight-bold); }
 .field input, .field select {
     width: 100%;
-    min-height: var(--hg-target-min);
+    height: var(--hg-field-height);
     padding: var(--hg-space-1) var(--hg-space-3);
     border: 1px solid var(--hg-color-border-control);
     border-radius: var(--hg-radius-sm);
@@ -417,8 +417,9 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 }
 
 .table-scroll { max-width: 100%; overflow-x: auto; }
-.data-table { width: 100%; border-collapse: collapse; text-align: left; }
-.data-table caption { caption-side: top; padding-bottom: var(--hg-space-2); text-align: left; }
+/* All table text is 90% of the root size: 0.9rem, 14.4px at the default 16px. */
+.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.data-table caption { caption-side: top; font-size: inherit; padding-bottom: var(--hg-space-2); text-align: left; }
 .data-table th, .data-table td {
     padding: var(--hg-space-1) var(--hg-space-3);
     line-height: var(--hg-line-small);
