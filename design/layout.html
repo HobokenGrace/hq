@@ -1,23 +1,31 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Spacing, corners, shadows. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v0: Corners, depth, and spacing. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Spacing, corners, shadows · Hoboken Grace design system</title>
+    <title>Corners, depth, and spacing · Hoboken Grace design system</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
+        /* View switch: Proposed (default) or Current site. Elements marked only-* show in one view. */
+        .view-switch { display: inline-flex; margin-top: var(--hg-space-4); padding: 2px; border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-sm); background: var(--hg-color-surface-muted); }
+        .view-switch button { min-height: 36px; padding: 0 var(--hg-space-3); border: 0; border-radius: 3px; background: none; color: var(--hg-color-text-muted); font: inherit; font-size: var(--hg-type-small); font-weight: var(--hg-weight-bold); cursor: pointer; }
+        .view-switch button[aria-pressed="true"] { background: var(--hg-color-surface); color: var(--hg-color-text); box-shadow: inset 0 0 0 1px var(--hg-color-border-control); }
+        [data-view="proposed"] .only-current,
+        [data-view="current"] .only-proposed { display: none !important; }
+        .view-note { margin-top: var(--hg-space-2); }
+
         /* Use examples: each card shows the rule on real elements. */
         .ex-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
             gap: var(--hg-space-3);
             padding: 0;
-            margin: 0;
+            margin: var(--hg-space-4) 0 0;
             list-style: none;
         }
         .ex-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface); }
@@ -34,37 +42,40 @@
             background: var(--hg-color-surface-muted);
         }
         .ex-meta { display: grid; align-content: start; gap: var(--hg-space-1); padding: var(--hg-space-3) var(--hg-space-4) var(--hg-space-4); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
-        .ex-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--hg-space-2); font-size: var(--hg-type-body); }
-        .ex-status { padding: 0 var(--hg-space-2); border: 1px solid currentColor; border-radius: var(--hg-radius-pill); font-size: 0.75rem; font-weight: var(--hg-weight-bold); }
-        .ex-status--current { color: var(--hg-color-success); }
-        .ex-status--proposed { color: var(--hg-color-warning); }
+        .ex-title { font-size: var(--hg-type-body); }
 
-        /* Radius examples. */
+        /* Example parts. Radius follows the view: Proposed uses the tokens, Current uses the site's values. */
         .ex-section, .ex-photo--flat { width: calc(100% + 2 * var(--hg-space-4)); margin-inline: calc(var(--hg-space-4) * -1); }
         .ex-section { display: flex; align-items: center; min-height: 2.75rem; padding-inline: var(--hg-space-4); background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); font-weight: var(--hg-weight-bold); }
         .ex-photo { height: 3.5rem; background: linear-gradient(135deg, #7a8a8f, #3a4447 60%, #c27a3a); }
         .ex-chip { padding: 2px var(--hg-space-2); border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-sm); background: var(--hg-color-surface); font-size: var(--hg-type-small); }
-        .ex-code { padding: 1px var(--hg-space-1); border-radius: var(--hg-radius-sm); background: var(--hg-color-surface); }
-        .ex-skeleton { display: block; width: 100%; height: 0.75rem; border-radius: var(--hg-radius-sm); background: #dcdcdc; }
-        .ex-skeleton--short { width: 60%; margin-right: auto; }
-        .ex-input { width: 100%; min-height: 44px; padding: 0 var(--hg-space-3); border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-md); background: var(--hg-color-surface); font: inherit; color: var(--hg-color-text-muted); }
-        .ex-card-demo { width: 100%; overflow: hidden; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface); }
+        .ex-input { width: 100%; min-height: 44px; padding: 0 var(--hg-space-3); border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-sm); background: var(--hg-color-surface); font: inherit; color: var(--hg-color-text-muted); }
+        .ex-card-demo { flex: 1 1 10rem; overflow: hidden; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface); }
         .ex-card-body { display: grid; gap: 2px; padding: var(--hg-space-2) var(--hg-space-3); }
-        .ex-dialog { display: grid; justify-items: start; gap: var(--hg-space-2); width: 100%; padding: var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-xl); background: var(--hg-color-surface); box-shadow: var(--hg-shadow-md); }
+        .ex-dialog { display: grid; justify-items: start; gap: var(--hg-space-2); flex: 1 1 10rem; padding: var(--hg-space-3); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface); }
         .ex-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--hg-radius-pill); background: var(--hg-color-primary); color: var(--hg-color-on-primary); cursor: pointer; }
         .ex-avatar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--hg-radius-pill); background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); font-size: var(--hg-type-small); font-weight: var(--hg-weight-bold); }
-        .ex-pill { padding: 2px var(--hg-space-3); border-radius: var(--hg-radius-pill); background: var(--hg-color-success-surface, #e6f4ea); color: var(--hg-color-success); font-size: var(--hg-type-small); font-weight: var(--hg-weight-bold); }
-
-        /* Shadow examples. */
+        .ex-pill { padding: 2px var(--hg-space-3); border-radius: var(--hg-radius-pill); background: var(--hg-color-success-surface); color: var(--hg-color-success); font-size: var(--hg-type-small); font-weight: var(--hg-weight-bold); }
         .ex-flat { display: grid; gap: 2px; width: 100%; padding: var(--hg-space-3); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface); }
-        .ex-hero { min-height: 9.5rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: var(--hg-space-2); align-self: stretch; width: calc(100% + 2 * var(--hg-space-4)); margin: calc(var(--hg-space-4) * -1); padding: var(--hg-space-4); background: linear-gradient(160deg, #9aa7ab, #4a5558 55%, #b8763a); }
-        .ex-hero-title { color: #fff; font-family: var(--hg-font-display); font-size: 1.75rem; line-height: 1; text-transform: uppercase; filter: drop-shadow(var(--hg-drop-shadow-md)); }
-        .ex-lift { filter: drop-shadow(var(--hg-drop-shadow-md)); }
-        .ex-band { display: flex; align-items: center; justify-content: center; align-self: stretch; min-height: 9.5rem; width: calc(100% + 2 * var(--hg-space-4)); margin: calc(var(--hg-space-4) * -1); background: var(--hg-scheme-e-background); }
+        .ex-fill { display: flex; flex-direction: column; justify-content: center; gap: var(--hg-space-2); align-self: stretch; min-height: 9.5rem; width: calc(100% + 2 * var(--hg-space-4)); margin: calc(var(--hg-space-4) * -1); padding: var(--hg-space-4); }
+        .ex-hero { align-items: flex-start; justify-content: flex-end; background: linear-gradient(to top, rgba(32, 37, 38, 0.75), rgba(32, 37, 38, 0) 70%), linear-gradient(160deg, #9aa7ab, #4a5558 55%, #b8763a); }
+        .ex-hero-title { color: #fff; font-family: var(--hg-font-display); font-size: 1.75rem; line-height: 1; text-transform: uppercase; }
+        .ex-band { align-items: center; background: var(--hg-scheme-e-background); }
         .ex-menu-wrap { width: 100%; }
-        .ex-menu { margin-top: var(--hg-space-1); padding: var(--hg-space-1) 0; margin: 0; list-style: none; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-md); background: var(--hg-color-surface); box-shadow: var(--hg-shadow-md); font-size: var(--hg-type-small); }
+        .ex-menu { margin-top: var(--hg-space-1); padding: var(--hg-space-1) 0; list-style: none; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-sm); background: var(--hg-color-surface); box-shadow: var(--hg-shadow-md); font-size: var(--hg-type-small); }
         .ex-menu li { padding: var(--hg-space-1) var(--hg-space-3); }
         .ex-menu li:first-child { background: var(--hg-color-surface-muted); }
+
+        /* Current site values, shown only in the Current view. */
+        [data-view="current"] .ex-ctl,
+        [data-view="current"] .ex-menu { border-radius: 6px; }
+        [data-view="current"] .ex-card-demo { border-radius: 0; }
+        [data-view="current"] .ex-dialog { border-radius: 12px; }
+        [data-view="current"] .ex-lift { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35)); }
+        [data-view="current"] .ex-hero { background: linear-gradient(160deg, #9aa7ab, #4a5558 55%, #b8763a); }
+        [data-view="current"] .ex-menu { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        [data-view="current"] .ex-flat--contact { border-radius: 0; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+        [data-view="current"] .focus-example { outline: none; box-shadow: none; }
     </style>
 </head>
 <body>
@@ -78,13 +89,117 @@
     <div class="docs">
         <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
         <main id="main" class="content">
-        <section class="guide-section" id="layout" aria-labelledby="layout-title">
+        <section class="guide-section" id="layout" aria-labelledby="layout-title" data-view="proposed">
             <header class="section-heading">
                 <p class="section-number">Foundations</p>
-                <h2 id="layout-title">Spacing, corners, and depth</h2>
-                <p>Use 4px increments for most spacing. Start with a border on cards and add a shadow only to show depth.</p>
+                <h2 id="layout-title">Corners, depth, and spacing</h2>
+                <p>Few corners, no shadows. Use <code>sm</code> for UI elements and <code>lg</code> for cards and panels. Keep everything flat; only menus float.</p>
+                <div class="view-switch" role="group" aria-label="Show">
+                    <button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button>
+                    <button type="button" data-view-set="current" aria-pressed="false">Current site</button>
+                </div>
+                <p class="fine muted view-note only-proposed">Showing the rules we want. Switch to see what the website does today.</p>
+                <p class="fine muted view-note only-current">Showing the website today, for comparison. These are not the rules.</p>
             </header>
-            <h3>Spacing</h3>
+
+            <h3 id="radius">Corner radius</h3>
+            <dl class="tiles">
+                <div class="tile"><dt><code>none</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-none)" aria-hidden="true"></span>0</dd></div>
+                <div class="tile"><dt><code>sm</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-sm)" aria-hidden="true"></span>4px</dd></div>
+                <div class="tile only-current"><dt><code>md</code></dt><dd><span class="shape" style="--sample-radius: 6px" aria-hidden="true"></span>6px · buttons</dd></div>
+                <div class="tile"><dt><code>lg</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-lg)" aria-hidden="true"></span>8px</dd></div>
+                <div class="tile only-current"><dt><code>xl</code></dt><dd><span class="shape" style="--sample-radius: 12px" aria-hidden="true"></span>12px · email</dd></div>
+                <div class="tile"><dt><code>pill</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-pill)" aria-hidden="true"></span>Round</dd></div>
+            </dl>
+            <ul class="ex-grid" role="list" aria-labelledby="radius">
+                <li class="ex-card">
+                    <div class="ex-stage"><div class="ex-section"><span>Section</span></div><div class="ex-photo ex-photo--flat" aria-hidden="true"></div></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed"><code>none</code> · 0</strong><strong class="only-current"><code>none</code> · 0</strong></p>
+                        <p class="only-proposed">Sections, full-width images, featured bands. Anything that runs edge to edge.</p>
+                        <p class="only-current">Same: <code>rounded-none</code> on section wrappers and featured items.</p>
+                    </div>
+                </li>
+                <li class="ex-card">
+                    <div class="ex-stage"><button class="button button--primary button--sm ex-ctl" type="button">Plan a visit</button><span class="badge">New</span><span class="ex-chip">Sundays</span><input class="ex-input ex-ctl" type="text" value="Search events" aria-label="Example field"></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed"><code>sm</code> · 4px</strong><strong class="only-current">6px controls, 4px tags</strong></p>
+                        <p class="only-proposed">The default for UI elements: buttons, fields, selects, menus, badges, chips, tooltips.</p>
+                        <p class="only-current">Buttons and search are 6px (<code>rounded-md</code> in <code>style.json</code>). The play overlay and loading skeletons are 4px.</p>
+                    </div>
+                </li>
+                <li class="ex-card">
+                    <div class="ex-stage"><div class="ex-card-demo"><div class="ex-photo" aria-hidden="true"></div><div class="ex-card-body"><strong>Dinner groups</strong><span class="fine muted">Thursdays · 7pm</span></div></div><div class="ex-dialog"><strong>You're registered</strong><button class="button button--primary button--sm ex-ctl" type="button">Done</button></div></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed"><code>lg</code> · 8px</strong><strong class="only-current">Square cards, 8px forms, 12px email card</strong></p>
+                        <p class="only-proposed">Cards, panels, dialogs, notices, embedded forms, and other larger elements. An image in a card takes the card's corners.</p>
+                        <p class="only-current">Cards are square with a border. The form embed is 8px. The email card is 12px.</p>
+                    </div>
+                </li>
+                <li class="ex-card">
+                    <div class="ex-stage"><button class="ex-icon" type="button" aria-label="Example icon button">&#9654;</button><span class="ex-avatar" aria-hidden="true">JD</span></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed"><code>pill</code></strong><strong class="only-current"><code>pill</code></strong></p>
+                        <p class="only-proposed">Rarely: round icon buttons and avatars. Not for regular buttons.</p>
+                        <p class="only-current">Social icons, carousel arrows, and event action pills.</p>
+                    </div>
+                </li>
+            </ul>
+            <p class="fine muted note only-proposed" style="margin-top: var(--hg-space-3)">Do not use 6px, 12px, or other sizes. The CMS radius field is free text today; limit it to <code>none</code>, <code>sm</code>, <code>lg</code>, and <code>pill</code>.</p>
+
+            <h3 class="subhead" id="shadow">Shadows</h3>
+            <dl class="tiles tiles--wide">
+                <div class="tile"><dt><code>shadow-none</code></dt><dd><span class="shape" aria-hidden="true"></span>Flat</dd></div>
+                <div class="tile"><dt><code>shadow-md</code></dt><dd><span class="shape" style="box-shadow: var(--hg-shadow-md)" aria-hidden="true"></span>Menus only</dd></div>
+                <div class="tile only-current"><dt><code>drop-shadow-md</code></dt><dd><span class="shape" style="filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35))" aria-hidden="true"></span>Buttons, heroes</dd></div>
+                <div class="tile only-current"><dt><code>shadow-2xl</code></dt><dd><span class="shape" style="box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25)" aria-hidden="true"></span>Contact section</dd></div>
+            </dl>
+            <ul class="ex-grid" role="list" aria-labelledby="shadow">
+                <li class="ex-card">
+                    <div class="ex-stage"><div class="ex-flat ex-flat--contact"><strong>Serve day</strong><span class="fine muted">Saturday · 9am</span></div></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed">Flat · 1px border</strong><strong class="only-current">Mostly flat</strong></p>
+                        <p class="only-proposed">The default for everything: sections, cards, panels, fields, and buttons.</p>
+                        <p class="only-current">Most cards are flat. The home contact section uses <code>shadow-2xl</code>.</p>
+                    </div>
+                </li>
+                <li class="ex-card">
+                    <div class="ex-stage"><div class="ex-fill ex-hero"><span class="ex-hero-title ex-lift">Christmas Eve</span><button class="button button--primary button--sm ex-ctl ex-lift" type="button">Plan a visit</button></div></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed">Flat over photos</strong><strong class="only-current"><code>drop-shadow-md</code> over photos</strong></p>
+                        <p class="only-proposed">Text and buttons over a photo stay flat. Darken the bottom of the photo so white text reads.</p>
+                        <p class="only-current">Hero titles, featured items, and form blocks use <code>drop-shadow-md</code>.</p>
+                    </div>
+                </li>
+                <li class="ex-card">
+                    <div class="ex-stage"><div class="ex-fill ex-band"><button class="button button--secondary button--sm ex-ctl ex-lift" type="button">Sign up</button></div></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed">Flat buttons</strong><strong class="only-current"><code>drop-shadow-md</code> on every button</strong></p>
+                        <p class="only-proposed">Buttons never get a shadow, on any color.</p>
+                        <p class="only-current">Every button gets <code>drop-shadow-md</code>.</p>
+                    </div>
+                </li>
+                <li class="ex-card">
+                    <div class="ex-stage"><div class="ex-menu-wrap"><input class="ex-input ex-ctl" type="text" value="din" aria-label="Example search"><ul class="ex-menu"><li>Dinner groups</li><li>Dinner party kit</li></ul></div></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed"><code>shadow-md</code></strong><strong class="only-current"><code>drop-shadow-xl</code> on search</strong></p>
+                        <p class="only-proposed">The only shadow. Menus, dropdowns, search results, and popovers that float over the page.</p>
+                        <p class="only-current">Search results use <code>drop-shadow-xl</code>.</p>
+                    </div>
+                </li>
+                <li class="ex-card">
+                    <div class="ex-stage"><button class="button button--secondary button--sm focus-example" type="button">Focused</button></div>
+                    <div class="ex-meta">
+                        <p class="ex-title"><strong class="only-proposed">Focus ring, not a shadow</strong><strong class="only-current">No focus outline</strong></p>
+                        <p class="only-proposed">Keyboard focus is a 2px #d06f1a ring with a 2px offset.</p>
+                        <p class="only-current">The header removes focus outlines.</p>
+                    </div>
+                </li>
+            </ul>
+            <p class="fine muted note only-proposed" style="margin-top: var(--hg-space-3)">Hover does not add a shadow. Buttons fade slightly on hover; keep that.</p>
+
+            <h3 class="subhead">Spacing</h3>
+            <p class="fine muted">Use 4px steps.</p>
             <dl class="tiles">
                 <div class="tile" style="--sample-space: var(--hg-space-1)"><dt><code>space-1</code></dt><dd><span class="space-bar" aria-hidden="true"></span>4px</dd></div>
                 <div class="tile" style="--sample-space: var(--hg-space-2)"><dt><code>space-2</code></dt><dd><span class="space-bar" aria-hidden="true"></span>8px</dd></div>
@@ -97,137 +212,6 @@
                 <div class="tile" style="--sample-space: var(--hg-space-10)"><dt><code>space-10</code></dt><dd><span class="space-bar" aria-hidden="true"></span>40px</dd></div>
                 <div class="tile" style="--sample-space: var(--hg-space-12)"><dt><code>space-12</code></dt><dd><span class="space-bar" aria-hidden="true"></span>48px</dd></div>
             </dl>
-            <div class="two-up">
-                <div>
-                    <h3 class="subhead">Corner radius</h3>
-                    <dl class="tiles">
-                        <div class="tile"><dt><code>sm</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-sm)" aria-hidden="true"></span>4px</dd></div>
-                        <div class="tile"><dt><code>md</code></dt><dd><span class="shape" aria-hidden="true"></span>6px</dd></div>
-                        <div class="tile"><dt><code>lg</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-lg)" aria-hidden="true"></span>8px</dd></div>
-                        <div class="tile"><dt><code>xl</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-xl)" aria-hidden="true"></span>12px</dd></div>
-                        <div class="tile"><dt><code>pill</code></dt><dd><span class="shape" style="--sample-radius: var(--hg-radius-pill)" aria-hidden="true"></span>9999px</dd></div>
-                    </dl>
-                </div>
-                <div>
-                    <h3 class="subhead">Shadows</h3>
-                    <dl class="tiles tiles--wide">
-                        <div class="tile"><dt><code>shadow-none</code></dt><dd><span class="shape" style="box-shadow: var(--hg-shadow-none)" aria-hidden="true"></span>Flat</dd></div>
-                        <div class="tile"><dt><code>shadow-md</code></dt><dd><span class="shape" style="box-shadow: var(--hg-shadow-md)" aria-hidden="true"></span>Box</dd></div>
-                        <div class="tile"><dt><code>drop-shadow-md</code></dt><dd><span class="shape shape--shadow" aria-hidden="true"></span>Filter</dd></div>
-                        <div class="tile"><dt><code>drop-shadow-lg</code></dt><dd><span class="shape" style="filter: drop-shadow(var(--hg-drop-shadow-lg))" aria-hidden="true"></span>Filter</dd></div>
-                    </dl>
-                </div>
-            </div>
-
-            <div class="subhead">
-                <h3 id="radius-use">When to use which radius</h3>
-                <p>The bigger the thing, the bigger the corner, up to dialogs. Anything that runs edge to edge stays square. <strong>Current</strong> is true on the website today. <strong>Proposed</strong> is the rule we want.</p>
-            </div>
-            <ul class="ex-grid" role="list">
-                <li class="ex-card">
-                    <div class="ex-stage"><div class="ex-section"><span>Section</span></div><div class="ex-photo ex-photo--flat" aria-hidden="true"></div></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong>Square · 0</strong><span class="ex-status ex-status--current">Current</span></p>
-                        <p>Sections, full-width images, featured bands. Anything edge to edge.</p>
-                        <p class="fine muted">Site today: <code>rounded-none</code> on section wrappers and featured items.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><span class="badge">New</span> <span class="ex-chip">Sundays</span> <code class="ex-code">pb-20</code><span class="ex-skeleton" aria-hidden="true"></span><span class="ex-skeleton ex-skeleton--short" aria-hidden="true"></span></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong><code>sm</code> · 4px</strong><span class="ex-status ex-status--proposed">Proposed</span></p>
-                        <p>Badges, chips, tooltips, inline code, loading skeletons.</p>
-                        <p class="fine muted">Site today: <code>rounded</code> on the video play overlay and the giving skeleton.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><button class="button button--primary button--sm" type="button">Plan a visit</button><input class="ex-input" type="text" value="Search events" aria-label="Example field"></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong><code>md</code> · 6px</strong><span class="ex-status ex-status--current">Current</span></p>
-                        <p>Buttons, fields, selects, search.</p>
-                        <p class="fine muted">Site today: every button (<code>style.json</code>) and search.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><div class="ex-card-demo"><div class="ex-photo" aria-hidden="true"></div><div class="ex-card-body"><strong>Dinner groups</strong><span class="fine muted">Thursdays · 7pm</span></div></div></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong><code>lg</code> · 8px</strong><span class="ex-status ex-status--proposed">Proposed</span></p>
-                        <p>Cards, panels, embedded forms, notices. Images take the card's corners.</p>
-                        <p class="fine muted">Site today: mixed. Cards are square with a border; the form embed is 8px.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><div class="ex-dialog"><strong>You're registered</strong><span class="fine muted">We sent the details to your email.</span><button class="button button--primary button--sm" type="button">Done</button></div></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong><code>xl</code> · 12px</strong><span class="ex-status ex-status--proposed">Proposed</span></p>
-                        <p>The email card and dialogs. The biggest containers that float.</p>
-                        <p class="fine muted">Site today: the email template only.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><button class="ex-icon" type="button" aria-label="Example icon button">&#9654;</button><span class="ex-avatar" aria-hidden="true">JD</span><span class="ex-pill">Open</span></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong><code>pill</code></strong><span class="ex-status ex-status--current">Current</span></p>
-                        <p>Icon buttons, avatars, status pills.</p>
-                        <p class="fine muted">Site today: social icons, carousel arrows, event action pills.</p>
-                    </div>
-                </li>
-            </ul>
-            <ul class="fine" style="margin-top: var(--hg-space-3)">
-                <li>Do not use 2px, 16px, or 24px. The CMS accepts them today, but nothing on the site needs them.</li>
-                <li>The CMS radius and shadow fields are free text. Limit them to the names on this page (Proposed).</li>
-            </ul>
-
-            <div class="subhead">
-                <h3 id="shadow-use">When to use a shadow</h3>
-                <p>Start flat with a border. A shadow means "this sits above something": text over a photo, or a menu over the page.</p>
-            </div>
-            <ul class="ex-grid" role="list">
-                <li class="ex-card">
-                    <div class="ex-stage"><div class="ex-flat"><strong>Serve day</strong><span class="fine muted">Saturday · 9am</span></div></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong>None · 1px border</strong><span class="ex-status ex-status--proposed">Proposed</span></p>
-                        <p>Sections, cards in a grid, panels, fields. The default.</p>
-                        <p class="fine muted">Site today: mostly flat. The home contact section uses <code>shadow-2xl</code>.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><div class="ex-hero"><span class="ex-hero-title">Christmas Eve</span><button class="button button--primary button--sm ex-lift" type="button">Plan a visit</button></div></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong><code>drop-shadow-md</code></strong><span class="ex-status ex-status--current">Current</span></p>
-                        <p>Text and buttons over a photo or video, so they stay readable.</p>
-                        <p class="fine muted">Site today: hero titles, featured items, form blocks.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><div class="ex-band"><button class="button button--secondary button--sm" type="button">Sign up</button></div></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong>None on solid color</strong><span class="ex-status ex-status--proposed">Proposed</span></p>
-                        <p>Buttons on a solid section color.</p>
-                        <p class="fine muted">Site today: every button gets <code>drop-shadow-md</code>.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><div class="ex-menu-wrap"><input class="ex-input" type="text" value="din" aria-label="Example search"><ul class="ex-menu"><li>Dinner groups</li><li>Dinner party kit</li></ul></div></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong><code>shadow-md</code></strong><span class="ex-status ex-status--proposed">Proposed</span></p>
-                        <p>Menus, dropdowns, search results, popovers. Things that float over the page.</p>
-                        <p class="fine muted">Site today: search uses <code>drop-shadow-xl</code>.</p>
-                    </div>
-                </li>
-                <li class="ex-card">
-                    <div class="ex-stage"><button class="button button--secondary button--sm focus-example" type="button">Focused</button></div>
-                    <div class="ex-meta">
-                        <p class="ex-title"><strong>Focus ring, not a shadow</strong><span class="ex-status ex-status--proposed">Proposed</span></p>
-                        <p>Keyboard focus. 2px #d06f1a ring with a 2px offset.</p>
-                        <p class="fine muted">Site today: the header removes focus outlines.</p>
-                    </div>
-                </li>
-            </ul>
-            <ul class="fine" style="margin-top: var(--hg-space-3)">
-                <li>Retire <code>drop-shadow-lg</code>, <code>shadow-2xl</code>, and <code>drop-shadow-xl</code> (Proposed). The first is unused; the other two are one-offs.</li>
-                <li>Hover does not add a shadow. Buttons fade slightly on hover today; keep that.</li>
-            </ul>
 
             <div class="subhead">
                 <h3>Breakpoints and image ratios</h3>
