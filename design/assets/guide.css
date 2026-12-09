@@ -252,6 +252,9 @@ button.logo-stage[data-tip]::after {
 button.logo-stage:hover::after,
 button.logo-stage:focus-visible::after { opacity: 1; }
 
+.font-cols { display: grid; gap: var(--hg-space-6); }
+@media (min-width: 720px) { .font-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.font-col-head { color: var(--hg-color-text-muted); font-size: var(--hg-type-small); font-weight: var(--hg-weight-bold); }
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
 .row-label {
     margin-top: var(--hg-space-3);
@@ -265,8 +268,9 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     align-items: center;
     justify-content: center;
     position: relative;
-    min-height: 40px;
-    padding: var(--hg-space-1) var(--hg-space-5);
+    gap: var(--hg-space-2);
+    min-height: var(--h);
+    padding: var(--py) var(--px);
     border: 1px solid transparent;
     border-radius: var(--hg-radius-sm);
     background: var(--hg-color-primary);
@@ -289,7 +293,7 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .button--secondary:hover:not(:disabled) { background: var(--hg-color-secondary-hover); }
 .button--ghost { background: transparent; color: var(--hg-color-text); border-color: transparent; }
 .button--ghost:hover:not(:disabled) { background: var(--hg-color-surface-muted); }
-.button--sm { min-height: 32px; padding: 2px var(--hg-space-4); font-size: var(--hg-type-small); }
+.button--sm { font-size: var(--hg-type-small); }
 /* Small buttons look compact but keep a 44px touch target with an invisible hit area. */
 .button::after {
     content: "";
@@ -300,25 +304,29 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     height: max(100%, var(--hg-target-min));
     transform: translate(-50%, -50%);
 }
-.button--lg {
-    min-height: 48px;
-    padding: var(--hg-space-1) var(--hg-space-6);
-    font-size: var(--hg-type-lead);
-}
+.button--lg { font-size: var(--hg-type-lead); }
+
+/* Sizes. Height, vertical and side padding, and icon size per size. */
+.button { --h: 38px; --py: 4px; --px: 20px; --icon: 20px; }
+.button--sm { --h: 30px; --py: 2px; --px: 16px; --icon: 16px; }
+.button--lg { --h: 46px; --py: 4px; --px: 24px; --icon: 24px; }
+
 /* Bison (display) buttons, as on the website. Bison is condensed and all caps, so it runs 4px larger than Lato
-   (18 / 20 / 24px against 14 / 16 / 20px) to read at about the same size in the same button. */
-.button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.25rem; }
+   (18 / 20 / 24px against 14 / 16 / 20px) to read at about the same size in the same button.
+   Its caps sit low in the line box, so the label is lifted 0.05em (1px at 20px) by adding 0.1em to the
+   bottom padding; icons are moved back down by the same amount so they stay centered. */
+.button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.25rem; padding-bottom: calc(var(--py) + 0.1em); }
 .button--display.button--sm { font-size: 1.125rem; }
 .button--display.button--lg { font-size: 1.5rem; }
-/* Icons sit 8px from the label: 16px in small, 20px in default, 24px in large buttons.
+.button--display > svg { position: relative; top: 0.05em; }
+
+/* Icons sit 8px from the label. The side with the icon gets 4px less padding so both sides look even.
    Icon-only buttons are square and need an aria-label. */
-.button { gap: var(--hg-space-2); --icon: 20px; }
-.button--sm { --icon: 16px; }
-.button--lg { --icon: 24px; }
 .button > svg { flex: none; width: var(--icon); height: var(--icon); }
-.button--icon { width: 40px; padding: 0; }
-.button--icon.button--sm { width: 32px; }
-.button--icon.button--lg { width: 48px; }
+.button--icon-start { padding-left: calc(var(--px) - 4px); }
+.button--icon-end { padding-right: calc(var(--px) - 4px); }
+.button--icon { width: var(--h); padding: 0; }
+.button--icon > svg { top: 0; }
 .button:disabled {
     border-color: var(--hg-color-border);
     background: var(--hg-color-surface-muted);
