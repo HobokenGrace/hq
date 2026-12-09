@@ -355,13 +355,13 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .field input, .field select {
     width: 100%;
     height: var(--hg-field-height);
-    padding: var(--hg-space-1) var(--hg-space-3) var(--hg-space-1) var(--hg-space-2);
+    padding: var(--hg-space-1) var(--hg-space-3) var(--hg-space-1) 10px;
     border: 1px solid var(--hg-color-border-control);
     border-radius: var(--hg-radius-sm);
     background: var(--hg-color-surface);
     color: var(--hg-color-text);
 }
-/* Values start 8px in. Selects draw their own 16px chevron, inset 12px from the right edge.
+/* Values start 10px in. Selects draw their own 16px chevron, inset 12px from the right edge.
    The right padding (12 + 16 + 8px) keeps long options clear of it. The stroke is --hg-color-text. */
 .field select {
     appearance: none;
