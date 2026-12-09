@@ -47,9 +47,12 @@
     --hg-color-primary: #b45c12;
     --hg-color-on-primary: #ffffff;
     --hg-color-primary-hover: #202526;
+    --hg-color-primary-pressed: #000000;
     --hg-color-secondary: #ffffff;
     --hg-color-on-secondary: #202526;
     --hg-color-secondary-hover: #f3f3f3;
+    --hg-color-secondary-pressed: #e0e0e0;
+    --hg-color-ghost-pressed: #e0e0e0;
     --hg-color-secondary-border: #e0e0e0;
     --hg-color-accent: #d06f1a;
     --hg-color-on-accent: #ffffff;
