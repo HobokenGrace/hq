@@ -355,7 +355,7 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .field input, .field select {
     width: 100%;
     height: var(--hg-field-height);
-    padding: var(--hg-space-1) var(--hg-space-3) var(--hg-space-1) 10px;
+    padding: var(--hg-space-1) var(--hg-space-3) var(--hg-space-1) var(--hg-space-2_5);
     border: 1px solid var(--hg-color-border-control);
     border-radius: var(--hg-radius-sm);
     background: var(--hg-color-surface);
@@ -373,7 +373,7 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 }
 .field [aria-invalid="true"] { border: 2px solid var(--hg-color-error); }
 /* Errors sit close under their field at 0.8em (12.8px under 16px text), so they read as part of it. */
-.field-error { margin-top: 2px; color: var(--hg-color-error); font-size: 0.8em; line-height: 1.35; }
+.field-error { margin-top: var(--hg-space-0_5); color: var(--hg-color-error); font-size: 0.8em; line-height: 1.35; }
 .check-label {
     display: flex;
     align-items: center;
