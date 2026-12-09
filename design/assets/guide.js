@@ -4,7 +4,7 @@
     var NAV = [
         ['Start', [['index.html', 'Overview']]],
         ['Brand', [['colors.html', 'Colors'], ['logo.html', 'Logos']]],
-        ['Foundations', [['typography.html', 'Typography'], ['layout.html', 'Spacing, corners, shadows']]],
+        ['Foundations', [['typography.html', 'Typography'], ['layout.html', 'Corners, depth, spacing']]],
         ['Components', [['buttons.html', 'Buttons and links'], ['cards.html', 'Cards'], ['forms.html', 'Forms'], ['badges.html', 'Badges and notices'], ['tables.html', 'Tables']]],
         ['Website', [['sections.html', 'Sections'], ['pages.html', 'Pages']]]
     ];
@@ -73,3 +73,17 @@
             });
         });
     })();
+
+// Proposed / Current switch. Buttons with data-view-set change data-view on the nearest [data-view].
+(function () {
+    document.querySelectorAll('[data-view-set]').forEach(function (button) {
+        var scope = button.closest('[data-view]');
+        if (!scope) return;
+        button.addEventListener('click', function () {
+            scope.dataset.view = button.dataset.viewSet;
+            scope.querySelectorAll('[data-view-set]').forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === button));
+            });
+        });
+    });
+})();
