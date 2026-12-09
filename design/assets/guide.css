@@ -418,14 +418,27 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 
 .table-scroll { max-width: 100%; overflow-x: auto; }
 /* All table text is 90% of the root size: 0.9rem, 14.4px at the default 16px. */
-.data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--hg-color-border);
+    border-radius: var(--hg-radius-sm);
+    text-align: left;
+    font-size: 0.9rem;
+}
 .data-table caption { caption-side: top; font-size: inherit; padding-bottom: var(--hg-space-2); text-align: left; }
+/* Rows are divided by horizontal lines only; there are no vertical lines. */
 .data-table th, .data-table td {
     padding: var(--hg-space-1) var(--hg-space-3);
     line-height: var(--hg-line-small);
-    border: 1px solid var(--hg-color-border);
+    border-bottom: 1px solid var(--hg-color-border);
 }
-.data-table thead { background: var(--hg-color-surface-muted); }
+.data-table tr:last-child > th, .data-table tr:last-child > td { border-bottom: 0; }
+.data-table thead tr:last-child > * { border-bottom: 1px solid var(--hg-color-border); }
+.data-table thead th { background: var(--hg-color-surface-muted); }
+.data-table thead tr:first-child > :first-child { border-top-left-radius: calc(var(--hg-radius-sm) - 1px); }
+.data-table thead tr:first-child > :last-child { border-top-right-radius: calc(var(--hg-radius-sm) - 1px); }
 .data-table th { font-weight: var(--hg-weight-bold); }
 
 .email-example { margin-top: var(--hg-space-2); }
