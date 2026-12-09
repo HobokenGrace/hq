@@ -294,13 +294,13 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .button--ghost { background: transparent; color: var(--hg-color-text); border-color: transparent; }
 .button--ghost:hover:not(:disabled) { background: var(--hg-color-surface-muted); }
 .button--sm { font-size: var(--hg-type-small); }
-/* The touch target is 20% larger than the button in both directions: an invisible hit area that overhangs
-   each edge by 10%. Change --hit-overhang to resize it. */
-.button { --hit-overhang: 10%; }
+/* Invisible hit area: 20% taller than the button (10% above and below) and 4px wider on each side,
+   half the 8px gap between buttons, so neighbors never overlap. Tune with the two variables. */
+.button { --hit-overhang-y: 10%; --hit-overhang-x: 4px; }
 .button::after {
     content: "";
     position: absolute;
-    inset: calc(var(--hit-overhang) * -1);
+    inset: calc(var(--hit-overhang-y) * -1) calc(var(--hit-overhang-x) * -1);
 }
 .button--lg { font-size: var(--hg-type-lead); }
 
