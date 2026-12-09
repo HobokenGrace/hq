@@ -230,8 +230,28 @@ h1 {
 .logo-stage img { display: block; width: 240px; max-width: 100%; height: auto; }
 .logo-stage--white { background: var(--hg-color-surface); }
 .logo-stage--muted { background: var(--hg-color-surface-muted); }
-button.logo-stage { font: inherit; color: inherit; cursor: copy; }
+/* Click-to-copy logo: hover text says what a click does. */
+button.logo-stage { position: relative; font: inherit; color: inherit; cursor: pointer; }
 button.logo-stage:hover { border-style: solid; }
+button.logo-stage[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2px var(--hg-space-2);
+    border-radius: var(--hg-radius-sm);
+    background: var(--hg-color-palette-dark);
+    color: var(--hg-color-palette-on-dark);
+    font-size: 0.75rem;
+    font-weight: var(--hg-weight-bold);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+button.logo-stage:hover::after,
+button.logo-stage:focus-visible::after { opacity: 1; }
 
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
 .row-label {
