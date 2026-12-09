@@ -267,7 +267,7 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     justify-content: center;
     min-width: var(--hg-target-min);
     min-height: var(--hg-target-min);
-    padding: var(--hg-space-2) var(--hg-space-6);
+    padding: var(--hg-space-2) var(--hg-space-4);
     border: 1px solid transparent;
     border-radius: var(--hg-radius-md);
     background: var(--hg-color-primary);
@@ -290,12 +290,16 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .button--secondary:hover:not(:disabled) { background: var(--hg-color-secondary-hover); }
 .button--ghost { background: transparent; color: var(--hg-color-text); border-color: transparent; }
 .button--ghost:hover:not(:disabled) { background: var(--hg-color-surface-muted); }
-.button--sm { padding: var(--hg-space-1) var(--hg-space-4); font-size: var(--hg-type-small); }
+.button--sm { padding: var(--hg-space-1) var(--hg-space-3); font-size: var(--hg-type-small); }
 .button--lg {
-    min-height: 52px;
-    padding: var(--hg-space-3) var(--hg-space-8);
+    min-height: 48px;
+    padding: var(--hg-space-2) var(--hg-space-6);
     font-size: var(--hg-type-lead);
 }
+/* Bison (display) buttons, as on the website. Condensed, so one step larger than Lato. */
+.button--display { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; font-size: 1.125rem; }
+.button--display.button--sm { font-size: 1rem; }
+.button--display.button--lg { font-size: 1.375rem; }
 .button:disabled {
     border-color: var(--hg-color-border);
     background: var(--hg-color-surface-muted);
