@@ -48,20 +48,27 @@
                 return response.text();
             }).then(function (text) { button.dataset.copy = text; }, function () {});
         });
+        // Feedback goes to the button's own [data-copied] label (swatches) or, without one,
+        // to its data-tip hover text (logos). Screen readers hear the live status line.
         document.querySelectorAll('[data-copy], [data-copy-src]').forEach(function (button) {
-            var label = button.querySelector('[data-copied]') || button.parentElement.querySelector('[data-copied]');
+            var label = button.querySelector('[data-copied]');
+            var tip = button.dataset.tip;
             var timer;
+            function show(message) {
+                if (label) label.textContent = message;
+                else button.dataset.tip = message || tip;
+            }
             button.addEventListener('click', function () {
                 var text = button.dataset.copy;
                 var name = button.dataset.copySrc ? button.dataset.copySrc.split('/').pop() : text;
                 (text ? copy(text) : Promise.reject(new Error('not loaded'))).then(function () {
-                    label.textContent = 'Copied';
+                    show('Copied');
                     status.textContent = name + ' copied';
                 }, function () {
-                    label.textContent = 'Copy failed';
+                    show('Copy failed');
                 }).finally(function () {
                     clearTimeout(timer);
-                    timer = setTimeout(function () { label.textContent = ''; }, 1500);
+                    timer = setTimeout(function () { show(''); }, 1500);
                 });
             });
         });
