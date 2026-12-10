@@ -367,7 +367,43 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     font-weight: var(--hg-weight-bold);
     text-decoration: none;
 }
-.link-strong:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.link-strong:hover,
+.link-strong.is-hover { text-decoration: underline; text-underline-offset: 0.18em; }
+.inline-link.is-hover { text-decoration: none; }
+
+/* Link with an icon: the icon is 1em, 0.375em from the text, and only the text is underlined. */
+.link-strong--icon { gap: 0.375em; }
+.link-strong--icon:hover, .link-strong--icon.is-hover { text-decoration: none; }
+.link-strong--icon:hover span, .link-strong--icon.is-hover span { text-decoration: underline; text-underline-offset: 0.18em; }
+.link-strong--icon svg { flex: none; width: 1em; height: 1em; }
+
+/* Nav link, as in the site header (.sb-component-link): bold uppercase text with a 2px line
+   that grows from the left on hover over 0.2s. */
+.nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: var(--hg-color-text);
+    font-weight: var(--hg-weight-bold);
+    text-transform: uppercase;
+    text-decoration: none;
+}
+.nav-link span { padding-bottom: 1.5px; }
+.nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: currentColor;
+    transition: width 0.2s ease-in;
+}
+.nav-link:hover::after, .nav-link.is-hover::after { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .nav-link::after { transition: none; } }
+
+.link-states td { padding-block: var(--hg-space-3); vertical-align: middle; }
+.link-states td:last-child { color: var(--hg-color-text-muted); font-size: var(--hg-type-small); }
 
 .fields { display: grid; gap: var(--hg-space-4); }
 .field label { display: block; margin-bottom: var(--hg-space-1); font-weight: var(--hg-weight-bold); }

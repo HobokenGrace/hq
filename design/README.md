@@ -21,12 +21,13 @@ The site already defines its colors from `content/data/style.json` in `tailwind.
 | Muted surface | `bg-secondary` |
 | Text | `text-on-light` |
 | Muted text | `text-on-secondary` |
-| Primary button | `bg-primary-strong text-on-primary hover:bg-dark` |
+| Primary button | `bg-primary-strong text-on-primary`, hover `#82420D`, pressed `#5A2E09` (v0 proposal: today the site hovers to `hover:bg-dark`, which looks the same as pressed) |
 | Secondary button | `border border-main bg-light text-on-light hover:bg-secondary` |
 | Accent (large text, fills, icons, rules) | `bg-primary` or `text-primary` |
 | Accent on dark | No site utility; use `#E58A3A` on `#202526` for small text (email header, guide masthead) |
 | Inline link | `underline hover:no-underline` in the current text color |
-| Standalone action link | `font-bold text-primary-strong` on white only |
+| Standalone action link | `font-bold text-primary-strong` on white only; with an icon, the icon is 1em, 0.375em from the text, and only the text is underlined on hover |
+| Nav link (header, menus) | `.sb-component-link`: bold uppercase, a 2px `currentColor` line 2px below that grows from the left on hover over 0.2s |
 | Divider | `border-main` |
 | Field border | `border-on-secondary` |
 | Focus ring | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary` |
@@ -142,7 +143,7 @@ The Typography, Sections, and Pages guides show live previews in a pretend brows
 | `color.palette.logo-orange`, `color.palette.logo-gray` | Confirmed from [`design/logo/hg-logo.svg`](./logo/hg-logo.svg), an unmodified Figma export from the shared Brand folder. These are logo fills, not UI roles. |
 | `scheme.*` | Confirmed pairs from `.colors-a` to `.colors-h` in website [`src/css/main.css`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). B, D, E, and G are legacy large-text pairs. |
 | `color.background`, `color.surface`, `color.surface-muted`, `color.text`, `color.text-muted` | Confirmed values: white page and `.colors-a`, `light` surface, `secondary` muted surface, `onLight` text, and `onSecondary` muted text. The role names are v0. |
-| `color.primary`, `color.on-primary`, `color.primary-hover` | Confirmed in website [`EventDetailActions.tsx`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/components/events/EventDetailActions.tsx): primary buttons use `bg-primary-strong text-on-primary hover:bg-dark`. |
+| `color.primary`, `color.on-primary`, `color.primary-hover`, `color.primary-pressed` | Confirmed in website [`EventDetailActions.tsx`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/components/events/EventDetailActions.tsx): primary buttons use `bg-primary-strong text-on-primary hover:bg-dark`. Hover and pressed are a v0 proposal: `primary-strong` darkened 28% (`#82420D`, 7.7:1 with white) and 50% (`#5A2E09`, 11.5:1), because the site's near-black hover reads the same as pressed. |
 | `color.secondary`, `color.on-secondary`, `color.secondary-hover`, `color.secondary-border` | Confirmed in the same file: secondary pills use `border border-main bg-light text-on-light hover:bg-secondary`. The token names describe the button, not the site's `secondary` palette color. |
 | `color.accent`, `color.on-accent` | Confirmed: `primary` in `style.json` and `.colors-e` in `main.css`; the email CTA uses it. Brand orange is for large text and non-text use only. |
 | `color.accent-on-dark` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved) as the header accent. |

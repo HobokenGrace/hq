@@ -277,9 +277,57 @@
 
             <div class="topic" id="links">
                 <h3>Links</h3>
-                <div class="link-list">
-                    <p>Inline links are underlined in the text color. <a class="inline-link" href="./cards.html#event-card">View the event card</a>.</p>
-                    <p><a class="link-strong" href="./cards.html#event-card">Browse all events</a> is a standalone action link, bold orange, on white only.</p>
+                <p class="fine muted">Hover any link in the Default column to see it move.</p>
+                <div class="table-scroll" role="region" aria-label="Link variants" tabindex="0">
+                    <table class="data-table link-states">
+                        <caption class="visually-hidden">Link variants in the default and hover states, with when to use each.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Variant</th>
+                                <th scope="col">Default</th>
+                                <th scope="col">Hover</th>
+                                <th scope="col">Use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Inline</th>
+                                <td>Body text <a class="inline-link" href="#links">Link</a> body text.</td>
+                                <td>Body text <a class="inline-link is-hover" href="#links">Link</a> body text.</td>
+                                <td>Inside body text. Underlined in the text color; the underline goes on hover.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Action</th>
+                                <td><a class="link-strong" href="#links">Link</a></td>
+                                <td><a class="link-strong is-hover" href="#links">Link</a></td>
+                                <td>A standalone action, bold orange, on white only. Underlined on hover.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Icon after</th>
+                                <td><a class="link-strong link-strong--icon" href="#links"><span>Link</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></td>
+                                <td><a class="link-strong link-strong--icon is-hover" href="#links"><span>Link</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></td>
+                                <td>Leads to more of the same thing: “see all”. An arrow goes after the text.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Icon before</th>
+                                <td><a class="link-strong link-strong--icon" href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Link</span></a></td>
+                                <td><a class="link-strong link-strong--icon is-hover" href="#links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Link</span></a></td>
+                                <td>Names what the link is, such as a date or a file. Other icons go before the text.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">External</th>
+                                <td><a class="link-strong link-strong--icon" href="#links"><span>Link</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens another site)</span></a></td>
+                                <td><a class="link-strong link-strong--icon is-hover" href="#links"><span>Link</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="visually-hidden"> (opens another site)</span></a></td>
+                                <td>Leaves the site. The ↗ arrow says so; screen readers hear “opens another site”.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Nav</th>
+                                <td><a class="nav-link" href="#links"><span>Link</span></a></td>
+                                <td><a class="nav-link is-hover" href="#links"><span>Link</span></a></td>
+                                <td>Header and menu links. A 2px line grows from the left on hover (0.2s), as in the site header.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
