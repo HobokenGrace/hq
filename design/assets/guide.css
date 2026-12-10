@@ -501,7 +501,7 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     font-size: 0.9rem;
 }
 .data-table caption { caption-side: top; font-size: inherit; padding-bottom: var(--hg-space-2); text-align: left; }
-/* Rows are divided by horizontal lines only; there are no vertical lines. */
+/* Rows are divided by horizontal lines; add .data-table--grid for vertical lines too. */
 .data-table th, .data-table td {
     padding: var(--hg-space-1) var(--hg-space-3);
     line-height: var(--hg-line-small);
@@ -513,6 +513,8 @@ button.logo-stage:focus-visible::after { opacity: 1; }
 .data-table thead tr:first-child > :first-child { border-top-left-radius: calc(var(--hg-radius-sm) - 1px); }
 .data-table thead tr:first-child > :last-child { border-top-right-radius: calc(var(--hg-radius-sm) - 1px); }
 .data-table th { font-weight: var(--hg-weight-bold); }
+/* Grid variant: adds vertical lines between columns, for dense tables read across and down. */
+.data-table--grid th + th, .data-table--grid th + td, .data-table--grid td + td, .data-table--grid td + th { border-left: 1px solid var(--hg-color-border); }
 
 .email-example { margin-top: var(--hg-space-2); }
 .email-copy {
