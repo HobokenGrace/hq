@@ -73,14 +73,14 @@
             grid-column: 2;
             position: relative;
             z-index: 1;
-            padding-inline: 16px;
+            padding-inline: 32px;
         }
         .anatomy-gap { position: relative; z-index: 1; grid-column: 2; }
         /* Vertical measure with arrowheads, at the content edge. */
         .anatomy-gap::before {
             content: "";
             position: absolute;
-            inset: 1px auto 1px 24px;
+            inset: 1px auto 1px 40px;
             width: 1px;
             background: var(--mark);
         }
@@ -88,7 +88,7 @@
             content: attr(data-gap);
             position: absolute;
             top: 50%;
-            left: 30px;
+            left: 46px;
             transform: translateY(-50%);
             color: var(--mark);
             font-size: 0.6875rem;
@@ -97,7 +97,7 @@
         }
         .anatomy-gap i {
             position: absolute;
-            left: 21px;
+            left: 37px;
             width: 7px;
             height: 4px;
             background: var(--mark);
@@ -176,7 +176,7 @@
         .demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
         /* Live sections inside the responsive preview (guide.css .vp). Real site values:
            cqw is the window width (vw on the site) and @container vp stands in for media queries. */
-        .sx { position: relative; overflow: hidden; padding: 48px 16px; }
+        .sx { position: relative; overflow: hidden; padding: 48px 32px; }
         .sx-in { position: relative; z-index: 1; max-width: 1280px; }
         .sx--narrow .sx-in { max-width: 768px; }
         .sx--center .sx-in { margin-inline: auto; text-align: center; }
@@ -239,6 +239,7 @@
         }
 
         .spec-table td:first-child { white-space: nowrap; font-weight: var(--hg-weight-bold); }
+        .spec-table code { white-space: nowrap; }
         .spec-table--wide { min-width: 32rem; }
         .note { margin-top: var(--hg-space-3); }
         @media (min-width: 640px) {
@@ -301,7 +302,7 @@
                     <p style="grid-row: 10" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px bottom</span></p>
                     <div class="anatomy-gap" style="grid-row: 10; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
                 </div>
-                <figcaption class="fine muted">A text section in <code>colors-a</code>, at the site's real spacing. Sides are 16px; the container is 768px, 1280px, or full width, placed left, center, or right. Optional blocks: a background image, the faded background text (top left), and a countdown above the title. Leave out any block and the space above it goes with it.</figcaption>
+                <figcaption class="fine muted">A text section in <code>colors-a</code>, at the site's real spacing. Sides are 32px; the container is 768px, 1280px, or full width, placed left, center, or right. Optional blocks: a background image, the faded background text (top left), and a countdown above the title. Leave out any block and the space above it goes with it.</figcaption>
             </figure>
 
             <h3 class="subhead">The shell</h3>
@@ -312,7 +313,7 @@
                         <tr><th scope="col">Part</th><th scope="col">Setting</th><th scope="col">Default</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Padding</td><td>48px top and bottom · 16px sides</td><td><code>py-12 px-4</code></td></tr>
+                        <tr><td>Padding</td><td>48px top and bottom · 32px sides</td><td><code>py-12 px-8</code></td></tr>
                         <tr><td>Max width</td><td>Narrow 768px · wide 1280px · full 100%</td><td><code>wide</code></td></tr>
                         <tr><td>Height</td><td>As tall as the content, or at least the screen height below 1024px</td><td><code>auto</code></td></tr>
                         <tr><td>Color pair</td><td>Background and text color, <code>colors-a</code> to <code>colors-h</code></td><td><code>colors-a</code></td></tr>
