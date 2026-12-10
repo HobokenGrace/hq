@@ -213,8 +213,12 @@ h1 {
     border-radius: var(--hg-radius-lg);
     background: var(--hg-color-surface);
 }
-.panel > h3 { margin-bottom: var(--hg-space-3); }
-.panel > .fine { margin-bottom: var(--hg-space-3); }
+/* A topic on a component page: a subheading and its demos, with no box around it.
+   Demos keep their own frames (diagram, table, preview); .panel is only a backdrop, as on Logos. */
+.topic + .topic { margin-top: var(--hg-space-8); }
+.two-up > .topic + .topic { margin-top: 0; }
+.topic > h3 { margin-bottom: var(--hg-space-3); }
+.topic > .fine { margin-bottom: var(--hg-space-3); }
 .logo-stage {
     display: flex;
     align-items: center;
@@ -262,7 +266,7 @@ button.logo-stage:focus-visible::after { opacity: 1; }
     font-size: var(--hg-type-small);
     font-weight: var(--hg-weight-bold);
 }
-.panel > .row-label:first-of-type { margin-top: 0; }
+.topic > .row-label:first-of-type { margin-top: 0; }
 .button {
     display: inline-flex;
     align-items: center;
