@@ -174,14 +174,6 @@
             line-height: 1.55;
         }
         .demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-        .demo-btn {
-            font-family: var(--hg-font-display);
-            font-size: clamp(1.125rem, 2.2cqw, 1.5rem);
-            font-weight: 500;
-            min-height: 44px;
-            padding: 4px 24px;
-            border-radius: var(--hg-radius-sm);
-        }
         /* Live sections inside the responsive preview (guide.css .vp). Real site values:
            cqw is the window width (vw on the site) and @container vp stands in for media queries. */
         .sx { position: relative; overflow: hidden; padding: 48px 16px; }
@@ -219,7 +211,6 @@
         .sx-sub { margin-top: 24px; font-size: 1.25rem; line-height: 1.375; }
         .sx-text { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
         .sx-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
-        .sx-actions .demo-btn { font-size: 1.25rem; }
         .sx-cols { display: grid; gap: 32px; }
         .sx-media {
             display: grid;
@@ -305,8 +296,8 @@
                     <div class="anatomy-cell" style="grid-row: 7"><p class="demo-body">Body text</p></div>
                     <p style="grid-row: 8" class="anatomy-note anatomy-note--gap"><span>32px</span></p>
                     <div class="anatomy-gap" style="grid-row: 8; height: 32px" data-gap="32" aria-hidden="true"><i></i><i></i></div>
-                    <p style="grid-row: 9" class="anatomy-note"><span>Actions · buttons 44px tall</span></p>
-                    <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div></div>
+                    <p style="grid-row: 9" class="anatomy-note"><span>Actions · lg buttons, 42px tall</span></p>
+                    <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a><a class="button button--secondary button--display button--lg" href="#sections">Secondary</a></div></div>
                     <p style="grid-row: 10" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px bottom</span></p>
                     <div class="anatomy-gap" style="grid-row: 10; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
                 </div>
@@ -346,7 +337,7 @@
                         <tr><td>Title</td><td data-label="What">The section headline</td><td data-label="Element"><code>h2</code></td><td data-label="Size">36px, 60px from 640px</td><td data-label="Above">40px</td></tr>
                         <tr><td>Subtitle</td><td data-label="What">A second line under the title</td><td data-label="Element"><code>h3</code></td><td data-label="Size">20px, 30px from 640px</td><td data-label="Above">24px</td></tr>
                         <tr><td>Text</td><td data-label="What">Paragraphs and lists</td><td data-label="Element">markdown</td><td data-label="Size">16px, 18px from 640px</td><td data-label="Above">24px</td></tr>
-                        <tr><td>Actions</td><td data-label="What">One or more buttons or links</td><td data-label="Element"><code>div</code></td><td data-label="Size">Buttons 44px tall, stacked on phones</td><td data-label="Above">32px</td></tr>
+                        <tr><td>Actions</td><td data-label="What">One or more buttons or links</td><td data-label="Element"><code>div</code></td><td data-label="Size">lg buttons (42px), stacked on phones</td><td data-label="Above">32px</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -376,7 +367,7 @@
                             <p class="sx-title">Title</p>
                             <p class="sx-sub">Subtitle</p>
                             <p class="sx-text">Body text</p>
-                            <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div>
+                            <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a><a class="button button--secondary button--display button--lg" href="#sections">Secondary</a></div>
                         </div>
                     </section>
                     <section class="sx pair-c sx--narrow sx--center" aria-label="Example: text section, centered, colors-c">
@@ -384,7 +375,7 @@
                         <div class="sx-in">
                             <p class="sx-title">Title</p>
                             <p class="sx-text">Body text</p>
-                            <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a></div>
+                            <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a></div>
                         </div>
                     </section>
                     <section class="sx pair-a" aria-label="Example: two columns, text left, colors-a">
@@ -395,7 +386,7 @@
                                 <p class="sx-title">Title</p>
                                 <p class="sx-sub">Subtitle</p>
                                 <p class="sx-text">Body text</p>
-                                <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a></div>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a></div>
                             </div>
                             <div class="sx-media">Image or video · 16:9</div>
                         </div>
@@ -408,7 +399,7 @@
                                 <p class="sx-title">Title</p>
                                 <p class="sx-sub">Subtitle</p>
                                 <p class="sx-text">Body text</p>
-                                <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a><a class="button button--secondary button--display button--lg" href="#sections">Secondary</a></div>
                             </div>
                             <div class="sx-media">Image or video · 16:9</div>
                         </div>
