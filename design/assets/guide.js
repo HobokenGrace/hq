@@ -94,9 +94,11 @@
 // data-vp-width sets the starting width in px. The screen is drawn at its real width and
 // scaled to fit, never above MAX_SCALE; the handle on its right edge resizes it (drag, or arrow keys with Shift for 100px).
 (function () {
-    var BREAKPOINTS = [['xs', 375], ['sm', 640], ['md', 768], ['lg', 1024], ['xl', 1280], ['2xl', 1536], ['3xl', 1920]];
+    var BREAKPOINTS = [['xs', 375], ['sm', 640], ['md', 768], ['lg', 1024], ['xl', 1280], ['2xl', 1536], ['3xl', 1920], ['4xl', 2560], ['5xl', 3440]];
+    // The device each breakpoint stands for, shown above its buttons and in the readout.
+    var DEVICES = [['Phone', ['xs']], ['Tablet', ['sm', 'md']], ['Laptop', ['lg', 'xl']], ['Desktop', ['2xl', '3xl']], ['Ultrawide', ['4xl', '5xl']]];
     var MIN = 320;
-    var MAX = 2560;
+    var MAX = 3840;
     var FRAME = 1920;
     var HANDLE = 16;
     var MAX_SCALE = 0.75; // even narrow windows are zoomed out, so the preview reads as a preview
@@ -105,6 +107,10 @@
         var name = 'xs';
         BREAKPOINTS.forEach(function (bp) { if (bp[1] >= 640 && width >= bp[1]) name = bp[0]; });
         return name;
+    }
+    function deviceName(breakpoint) {
+        var match = DEVICES.filter(function (device) { return device[1].indexOf(breakpoint) !== -1; })[0];
+        return match ? match[0].toLowerCase() : '';
     }
 
     document.querySelectorAll('[data-vp]').forEach(function (vp) {
@@ -120,13 +126,27 @@
         bar.className = 'vp-bar';
         bar.setAttribute('role', 'group');
         bar.setAttribute('aria-label', 'Preview width');
+        var groups = {};
+        DEVICES.forEach(function (device) {
+            var group = document.createElement('div');
+            group.className = 'vp-device';
+            var label = document.createElement('span');
+            label.className = 'vp-device-label';
+            label.textContent = device[0];
+            var row = document.createElement('div');
+            row.className = 'vp-device-buttons';
+            group.appendChild(label);
+            group.appendChild(row);
+            bar.appendChild(group);
+            device[1].forEach(function (name) { groups[name] = row; });
+        });
         var buttons = BREAKPOINTS.map(function (bp) {
             var button = document.createElement('button');
             button.type = 'button';
             button.innerHTML = bp[0] + '<small>' + bp[1] + '</small>';
-            button.setAttribute('aria-label', bp[0] + ', ' + bp[1] + ' pixels' + (bp[1] === FRAME ? ', where the page frame stops' : ''));
+            button.setAttribute('aria-label', bp[0] + ', ' + deviceName(bp[0]) + ', ' + bp[1] + ' pixels' + (bp[1] === FRAME ? ', where the page frame stops' : ''));
             button.addEventListener('click', function () { setWidth(bp[1]); });
-            bar.appendChild(button);
+            groups[bp[0]].appendChild(button);
             return button;
         });
         var tools = vp.querySelector('.vp-tools');
@@ -160,7 +180,8 @@
             if (stage.style.height !== height + 'px') stage.style.height = height + 'px';
             handle.style.left = (2 * bezel + offset + width * scale) + 'px';
             handle.setAttribute('aria-valuenow', width);
-            var text = width + 'px · ' + breakpointName(width);
+            var name = breakpointName(width);
+            var text = width + 'px · ' + name + ' · ' + deviceName(name);
             if (width > FRAME) text += ' · frame stops at ' + FRAME + 'px';
             text += ' · shown at ' + Math.round(scale * 100) + '%';
             readout.textContent = text;
