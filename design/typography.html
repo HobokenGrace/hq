@@ -34,6 +34,8 @@
         .tp-h5 { font-size: 1.125rem; line-height: 1.375; font-weight: 700; }
         .tp-h6 { font-size: 1rem; line-height: 1.375; font-weight: 700; }
         .tp-body { font-size: 1rem; line-height: 1.5; }
+        /* Placeholder paragraphs (lorem ipsum) so long-form reading can be judged at each width. */
+        .tp-prose .tp-body + .tp-body { margin-top: 1em; }
         .tp-h4, .tp-h5, .tp-h6 { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; }
         @container vp (min-width: 640px) {
             .tp-h1 { font-size: 4.5rem; }
@@ -164,7 +166,7 @@
                         <div class="tp-row"><span class="tp-meta">h4 · 20px, 24px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h4">Heading 4</p></div>
                         <div class="tp-row"><span class="tp-meta">h5 · 18px, 20px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h5">Heading 5</p></div>
                         <div class="tp-row"><span class="tp-meta">h6 · 16px, 18px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h6">Heading 6</p></div>
-                        <div class="tp-row"><span class="tp-meta">Body · 16px, 18px from 640px · now <span data-live-size>…</span></span><p class="tp-body">Body text</p></div>
+                        <div class="tp-row"><span class="tp-meta">Body · 16px, 18px from 640px · now <span data-live-size>…</span></span><div class="tp-prose"><p class="tp-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p class="tp-body">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p><p class="tp-body">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div>
                     </div>
                 </div></div></div>
             </div>

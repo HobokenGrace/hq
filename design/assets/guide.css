@@ -551,7 +551,11 @@ footer a { color: var(--hg-color-text); }
    and @container vp (min-width: ...) stands in for the site's media queries.
    .vp-frame is the page frame; it stops at 1920px, and the hatching shows the window past it. */
 .vp { --vp-bezel: 8px; margin-top: var(--hg-space-4); }
-.vp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-1); margin-bottom: var(--hg-space-2); }
+.vp-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hg-space-2) var(--hg-space-3); margin-bottom: var(--hg-space-2); }
+/* Breakpoint buttons grouped by device, with the device name above each group. */
+.vp-device { display: grid; gap: 2px; }
+.vp-device-label { color: var(--hg-color-text-muted); font-size: 0.75rem; }
+.vp-device-buttons { display: flex; gap: var(--hg-space-1); }
 .vp-bar button {
     min-height: 30px;
     padding: 0 var(--hg-space-2_5);
@@ -565,8 +569,8 @@ footer a { color: var(--hg-color-text); }
 }
 .vp-bar button[aria-pressed="true"] { border-color: var(--hg-color-text); background: var(--hg-color-text); color: var(--hg-color-surface); }
 .vp-bar button small { margin-left: 4px; font-size: 0.75rem; opacity: 0.7; }
-.vp-bar .vp-tools { display: flex; gap: var(--hg-space-1); margin-left: var(--hg-space-3); }
-.vp-readout { margin-left: auto; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); font-variant-numeric: tabular-nums; }
+.vp-bar .vp-tools { display: flex; gap: var(--hg-space-1); }
+.vp-readout { margin-left: auto; line-height: 30px; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); font-variant-numeric: tabular-nums; }
 /* The stage leaves room for the bezel on every side and the 16px handle on the right. */
 .vp-stage { position: relative; overflow: hidden; padding: var(--vp-bezel) calc(var(--vp-bezel) + 16px) var(--vp-bezel) var(--vp-bezel); }
 .vp-screen {
