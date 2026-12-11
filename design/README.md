@@ -127,6 +127,12 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 * On the site, show event times in Eastern time, such as `Dec 12 · 4:00 - 5:30pm`. Use a short month, a middle dot with spaces, a spaced hyphen, and a 12-hour clock that always shows minutes. Use lowercase `am` and `pm`. Show the meridiem once when both ends share it (`4:00 - 5:30pm`); show both when they differ (`10:30am - 1:00pm`). Add the year only when the event is outside the current Eastern year, such as `Dec 12, 2027 · 4:00 - 5:30pm`. Use `Dec 12 · All day` for one all-day event, `Feb 6 - 8 · All day` for a same-month all-day range, and `Jan 30 - Feb 2 · All day` for a range across months. Use `Jun 5 · 8:00pm - Jun 6 · 10:00am` when a timed event crosses a day.
 * In event emails, follow the workers PR #47 format (open; visually approved): `Saturday, December 12 at 4pm to 5:30pm`. Use the full weekday, month, and day, `at` before the start time, and `to` before the end. Omit minutes when they are zero. For an all-day event, write `Saturday, December 12, all day`. For an event that ends on the next day, write `Saturday, December 12 at 4pm to Sunday, December 13 at 10am`. Omit the time zone and year.
 
+## Guide pages
+
+Each page below states what the site does today, with sources at website `origin/prod` `8145e80`, and marks anything else as a v0 proposal.
+
+* **[Motion](./motion.html):** three durations, `fast` 150ms for colour and hover, `base` 200ms for underlines and small moves, and `slow` 300ms for menus and accordions, with `standard`, `in`, and `out` easing. Under reduced motion, remove movement but keep the state change. No parallax, no looping decoration, and no autoplay without a pause control.
+
 ## Diagrams
 
 The anatomy diagrams on the buttons, forms, and cards pages are inline SVG drawn by hand in the visual grammar of [Plotter](https://github.com/pasqualevitiello/plotter) (MIT): flat, one ink (`currentColor`, except the focus ring in its real color), 1-unit strokes, opacity for hierarchy, and a few true dimensions. They use Lato instead of Plotter's label font. They are drawn at 1:1, one SVG unit per CSS pixel, so check every label against the CSS when a value changes.
@@ -159,6 +165,7 @@ The Typography, Sections, and Pages guides show live previews in a pretend brows
 | `radius.*`, `shadow.*` | `none` matches `rounded-none` on the site's sections. `sm` (4px for all controls) and `lg` (8px, from `EventDetailActions`) are the v0 scale chosen in review; the site's 6px buttons (`style.json` "md") are not in the scale, and the email card and host panel move from 12px and 10px to 8px. `pill` is from event action pills. `shadow.md` is the Tailwind 3 default used by the web config. The site's drop shadows are not tokens: components stay flat. |
 | `breakpoint.*`, `aspect.*` | `breakpoint.*` and `aspect.video` are Tailwind 3 defaults used by the web config. The site adds 9:16, 2:3, and 4:3 in [`tailwind.config.js`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |
 | `email.*` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved): 560px white card, `#E5E5E5` border, `#202526` header, `#E58A3A` accent, `#F3F3F3` host panel, `#D06F1A` CTA with a 6px radius and 22px bold display text, `#BC5A12` links, `#6E6E6E` footer, and the Lato/Oswald stacks. The card and panel radius is a v0 decision: 8px, where the template uses 12px and 10px. |
+| `motion.duration.*`, `motion.ease.*` | Values confirmed at website `8145e80`: the 150ms Tailwind default and modal, 200ms buttons and nav underline, 300ms event description expand and carousel controls, and the Tailwind easing curves. The names and the 150ms control-hover default are v0. The site's 500ms and 1s media motion is not tokenized. |
 
 The website references are from `origin/prod` at `ce7e84327`. See the site's [`format-date.ts`](https://github.com/HobokenGrace/web/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/events/format-date.ts) and the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (open; visually approved) for the two event date formats.
 
@@ -177,3 +184,6 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Email Share event target:** The `Share event` link is under 44px tall, matching the template from workers PR #47 (open; visually approved). Review the target size in v1.
 * **Legacy link color:** `palette-link` `#B31097` is in `style.json`, but no component reads it. Keep it for compatibility or retire it?
 * **Notice colors:** The info, success, warning, and error pairs are v0 choices. Confirm them with brand and accessibility review.
+* **Media motion:** Should the site's 500ms image motion and 1s background fade become tokens? v0 leaves them out.
+* **Control hover duration:** The site uses 200ms for buttons; v0 proposes 150ms (`fast`). Which should the site adopt?
+* **Reduced motion on the site:** `EventDescription` still animates its height, smooth scroll always applies, and the story carousel autoplays with no pause button. Who owns the fix?
