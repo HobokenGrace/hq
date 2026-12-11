@@ -131,6 +131,7 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 
 Each page below states what the site does today, with sources at website `origin/prod` `8145e80`, and marks anything else as a v0 proposal.
 
+* **[Writing and voice](./writing.html):** the names, capitalisation, button and link wording, date formats, and tone the site uses today, then v0 rules for the gaps: sentence case, verb-first buttons, one format per date type, numbers, punctuation, form messages, and plain language. Web event times stay as `format-date.ts` writes them, such as `Dec 12 · 4:00 - 5:30pm`.
 * **[Accessibility](./accessibility.html):** v0 targets WCAG 2.2 level AA for pages, emails, and internal tools. The page collects this guide's rules into one checklist (contrast, text, focus, targets, forms, images, motion, structure), each linked to where it is shown, plus five checks to run before shipping and the gaps confirmed on the home page today.
 * **[Photography and imagery](./imagery.html):** where photos go, a proposed style (real people and places, natural light, no stock), and text on photos: white hero text needs a bottom scrim, not only `drop-shadow-md`. It covers crops and focal points, alt text with good and bad examples, proposed consent rules for adults and children, and the formats and sizes the site serves from Cloudinary and the Sanity CDN. Example photos are hotlinked from the public site; no image files are in the repo.
 * **[Icons](./icons.html):** the site draws 56 inline SVGs in `src/components/svgs/`: 22 from a 24×24 filled set, 32 from Font Awesome Free 6, and 2 one-offs. V0 adopts Font Awesome Free 6 Solid for UI icons and Brands for social marks. Inline icons are `1em` with a `0.375em` gap; standalone icons are 16, 20, or 24px in `currentColor`. Name icon-only buttons, give them a 44px target, and hide decorative icons with `aria-hidden="true"`.
@@ -199,3 +200,7 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Photo consent:** Where are consent records kept, and who checks them before a photo is published?
 * **Alt text in the CMS:** Should the CMS require alt text and reject the `altText of the image` placeholder?
 * **Hero scrim:** Should the site add a shared bottom scrim behind hero text and drop `drop-shadow-md`?
+* **HG in copy:** Is "HG" allowed in body copy, or only inside logos such as "HG Students" and "Christmas at HG"?
+* **Ministry names:** Should the nav say "Grace Kids" and "Students" instead of "Kids"? Is "HG Students" final?
+* **Message vocabulary:** Is the weekly talk a message, a series, or a conversation? The nav says "Watch", the footer "Messages", and the home page uses all three.
+* **Sentence case on the site:** Adopting sentence case changes labels such as "New Here" to "New here". Confirm the scope and timing.
