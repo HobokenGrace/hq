@@ -131,6 +131,7 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 
 Each page below states what the site does today, with sources at website `origin/prod` `8145e80`, and marks anything else as a v0 proposal.
 
+* **[Accessibility](./accessibility.html):** v0 targets WCAG 2.2 level AA for pages, emails, and internal tools. The page collects this guide's rules into one checklist (contrast, text, focus, targets, forms, images, motion, structure), each linked to where it is shown, plus five checks to run before shipping and the gaps confirmed on the home page today.
 * **[Icons](./icons.html):** the site draws 56 inline SVGs in `src/components/svgs/`: 22 from a 24×24 filled set, 32 from Font Awesome Free 6, and 2 one-offs. V0 adopts Font Awesome Free 6 Solid for UI icons and Brands for social marks. Inline icons are `1em` with a `0.375em` gap; standalone icons are 16, 20, or 24px in `currentColor`. Name icon-only buttons, give them a 44px target, and hide decorative icons with `aria-hidden="true"`.
 * **[Motion](./motion.html):** three durations, `fast` 150ms for colour and hover, `base` 200ms for underlines and small moves, and `slow` 300ms for menus and accordions, with `standard`, `in`, and `out` easing. Under reduced motion, remove movement but keep the state change. No parallax, no looping decoration, and no autoplay without a pause control.
 
@@ -191,3 +192,6 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **24×24 icon licence:** The site's 24×24 icon set has no source or licence note. Confirm it, or retire it as v0 proposes.
 * **Icon size exceptions:** Events uses 12px and 28px icons and the video player 32px. Keep them as exceptions or fold them into 16/20/24?
 * **Social marks:** Switch the site's social icons to Font Awesome Brands, or keep the current marks?
+* **Accessibility target:** Confirm WCAG 2.2 AA as the target, whether emails and internal tools share it, and who signs off an audit.
+* **44px house rule:** Keep 44px where AA asks for 24px? The header search and menu buttons are 40×40 today.
+* **Visible labels:** Should every signup field have a visible label instead of placeholder text only?
