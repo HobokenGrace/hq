@@ -1,0 +1,230 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Loading, empty, error. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Loading, empty, error · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        /* State demos, built with guide tokens. */
+        .demo-box { max-width: 44rem; margin-top: var(--hg-space-3); padding: var(--hg-space-5); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface); }
+        .mini-head { margin: var(--hg-space-5) 0 var(--hg-space-2); font-size: var(--hg-type-lead); font-weight: var(--hg-weight-bold); line-height: var(--hg-line-heading); }
+        .rules { display: grid; gap: var(--hg-space-2); margin: var(--hg-space-3) 0 0; padding: 0; list-style: none; }
+        .rule { padding: var(--hg-space-3) var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
+        .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
+        .rule p { margin-top: 2px; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
+        .chip--v0 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
+
+        .skel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--hg-space-4); }
+        .load-card { display: grid; align-content: start; gap: var(--hg-space-2); min-height: 15rem; padding: var(--hg-space-3); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
+        .sk { border-radius: var(--hg-radius-sm); background: var(--hg-color-border); animation: hg-pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+        .sk-media { aspect-ratio: 16 / 9; }
+        .sk-line { height: 0.75rem; }
+        .sk-line--short { width: 40%; }
+        .sk-line--mid { width: 70%; }
+        .load-media { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--hg-radius-sm); background: var(--hg-color-surface-muted); color: var(--hg-color-text-muted); font-size: var(--hg-type-small); }
+        @keyframes hg-pulse { 50% { opacity: 0.5; } }
+
+        .empty-demo { display: grid; justify-items: start; gap: var(--hg-space-3); padding: var(--hg-space-6); border: 1px dashed var(--hg-color-border-control); border-radius: var(--hg-radius-lg); }
+        .empty-title { font-size: var(--hg-type-lead); font-weight: var(--hg-weight-bold); line-height: var(--hg-line-heading); }
+
+        .error-page { display: grid; justify-items: center; gap: var(--hg-space-2); padding: var(--hg-space-6) var(--hg-space-4); text-align: center; }
+        .error-code { font-size: var(--hg-type-display); font-weight: var(--hg-weight-regular); line-height: 1; }
+
+        .data-table { min-width: 40rem; }
+        .embeds-table { min-width: 52rem; }
+
+        @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="states" aria-labelledby="states-title">
+            <header class="section-heading">
+                <p class="section-number">Components</p>
+                <h2 id="states-title">Loading, empty, error</h2>
+                <p>A screen that waits, has nothing to show, or fails still has to say what is happening. Keep the rest of the page usable, and name the next step.</p>
+                <p class="fine muted">Confirmed on the website at <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec">8145e80</a>. Field errors are on <a href="./forms.html#forms">Forms</a>, the error notice is on <a href="./badges.html#badges">Badges and notices</a>, motion follows <a href="./motion.html#reduced-motion">Motion</a>, and the words follow <a href="./writing.html#forms">Writing</a>.</p>
+            </header>
+
+            <div class="topic" id="loading">
+                <h3>Loading</h3>
+                <p>Today the site has no spinner. It holds the space with a skeleton or a blurred image, and it uses one short line for a slow request. Keep those three patterns.</p>
+
+                <h4 class="mini-head">Today on the site</h4>
+                <div class="table-scroll" role="region" aria-label="Loading states on the current site" tabindex="0">
+                    <table class="data-table">
+                        <caption class="visually-hidden">Loading patterns on the current site, with sources.</caption>
+                        <thead><tr><th scope="col">Pattern</th><th scope="col">Today</th><th scope="col">Source</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Giving form skeleton</th><td>The Pushpay frame holds 728px on phones and 682px from 640px. The skeleton is <code>neutral-200</code> bars with <code>animate-pulse</code> (2s, opacity to .5), hidden text “Loading the giving form…”, and a permanent line “Form not loading? Give on Pushpay.”</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L259-L291"><code>PushpayEmbed</code> L259–291</a></td></tr>
+                            <tr><th scope="row">Image placeholder</th><td>A blurhash gradient sits under each image and fades out over 500ms after a 200ms delay. A failed image stays hidden, so the placeholder remains instead of a broken icon.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/ImageBlock/index.tsx#L180-L213"><code>ImageBlock</code> L180–213</a></td></tr>
+                            <tr><th scope="row">Hero background</th><td>An eager hero keeps its placeholder under the image in one background. A resize to an image still loading brings the placeholder back; a broken image keeps it.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/utils/background-image.tsx#L90-L119"><code>background-image</code> L90–119</a></td></tr>
+                            <tr><th scope="row">Slow request text</th><td>“Checking registration availability…” while the status fetch runs. Search says “Loading...” with three periods; <a href="./writing.html#numbers">Writing</a> asks for the single character.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetails.tsx#L304-L320"><code>EventDetails</code> L304–320</a>; <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L180-L190"><code>Search</code> L180–190</a></td></tr>
+                            <tr><th scope="row">Form submit</th><td>The button swaps its label for “Sending…” in the same grid cell, so its width does not change. It disables, the form sets <code>aria-busy</code>, and the input stays.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx#L159-L159"><code>FormBlock</code> L17, L159, L242–272</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="mini-head">v0 rules</h4>
+                <ul class="rules">
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Reserve the space the content will take</strong></div><p>Give the box its final height and width before the data arrives. The giving form does this with 728px and 682px. A skeleton that starts shorter than the result makes the page jump when it fills.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Shape the skeleton like the content</strong></div><p>Lines for text, a 16:9 block for artwork, field-sized rectangles for a form. Do not use a generic spinner. Under about 300ms, keep what is already on screen or show nothing; a flash of skeleton is worse than the wait.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Announce the wait once</strong></div><p>Put <code>aria-busy="true"</code> on the region that is filling, and one <code>role="status"</code> (<code>aria-live="polite"</code>) line for the wait. Do not announce each bar. Clear <code>aria-busy</code> when the content arrives.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Stand still under reduced motion</strong></div><p>The pulse is the only looping motion in a loading state. Under <code>prefers-reduced-motion: reduce</code>, stop it and keep the bars. The layout must not change.</p></li>
+                </ul>
+
+                <div class="demo-box">
+                    <div class="skel-grid">
+                        <figure>
+                            <div class="load-card" role="status" aria-busy="true">
+                                <span class="visually-hidden">Loading events…</span>
+                                <div class="sk sk-media" aria-hidden="true"></div>
+                                <div class="sk sk-line sk-line--short" aria-hidden="true"></div>
+                                <div class="sk sk-line" aria-hidden="true"></div>
+                            </div>
+                            <figcaption class="fine muted" style="margin-top: var(--hg-space-2)">Loading: a 16:9 block and two text lines.</figcaption>
+                        </figure>
+                        <figure>
+                            <div class="load-card">
+                                <div class="load-media">16:9</div>
+                                <p class="fine muted">Date</p>
+                                <p><strong>Title</strong></p>
+                            </div>
+                            <figcaption class="fine muted" style="margin-top: var(--hg-space-2)">Loaded: the same box, so nothing moves.</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <p class="fine muted">The pulse copies the site’s <code>animate-pulse</code>. Set Reduce motion in your operating system and reload: the bars stay, the motion stops.</p>
+            </div>
+
+            <div class="topic" id="empty">
+                <h3>Empty</h3>
+                <p>The site’s empty states are one plain sentence in a live region. They name the situation and stop. The feed page is the exception: it keeps a heading and a way back.</p>
+
+                <h4 class="mini-head">Today on the site</h4>
+                <div class="table-scroll" role="region" aria-label="Empty states on the current site" tabindex="0">
+                    <table class="data-table">
+                        <caption class="visually-hidden">Empty state wording on the current site, with sources.</caption>
+                        <thead><tr><th scope="col">Screen</th><th scope="col">Wording</th><th scope="col">Source</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Events list, grid, featured, calendar</th><td>“No upcoming events found.” in a <code>role="status"</code> paragraph.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventList.tsx#L131-L133"><code>EventList</code> L131–133</a>; <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx#L123-L123"><code>EventAlternateView</code> L123, L321</a></td></tr>
+                            <tr><th scope="row">Week view</th><td>“No events this week.” below the seven-day strip.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx#L196-L200"><code>EventAlternateView</code> L196–200</a></td></tr>
+                            <tr><th scope="row">Search</th><td>“No results found” when the query has no match; “Search for blogs, stories and pages” before typing.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L180-L190"><code>Search</code> L180–190</a></td></tr>
+                            <tr><th scope="row">Feed page past its end</th><td>“Feed page unavailable”, then “This page is outside the current feed. It will return automatically if more items are added.”, then “Return to the first page”.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/utils/FeedUnavailableState.tsx#L13-L24"><code>FeedUnavailableState</code> L13–24</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="mini-head">v0 anatomy</h4>
+                <ol>
+                    <li><strong>Title.</strong> Name the situation in one short line. “No upcoming events found.” works because it says what is missing.</li>
+                    <li><strong>Line.</strong> Say why it is empty and when it fills. Keep it true: do not promise events that are not scheduled.</li>
+                    <li><strong>Action.</strong> One link to somewhere useful: clear the filter, browse all events, return to the first page.</li>
+                </ol>
+                <div class="demo-box">
+                    <div class="empty-demo">
+                        <p class="empty-title">No upcoming events found.</p>
+                        <p class="muted">Line: why the list is empty, and when it fills.</p>
+                        <a class="button button--secondary" href="#empty">Action</a>
+                    </div>
+                </div>
+                <p class="fine muted">The title is the site’s wording. The line and action are placeholders for what each screen supplies. The site’s one-line state is already a live region; v0 adds the title and the action without removing it.</p>
+
+                <ul class="rules">
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>An empty result is not an error</strong></div><p>A successful request that returns nothing gets the empty state, not red text. A failed request gets an error. Do not mix the two.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Keep it where the content would be</strong></div><p>Use the section’s own padding and width, so the page does not collapse. When the state changes after a filter or search, announce it with <code>role="status"</code>; on first load, one visible sentence is enough.</p></li>
+                </ul>
+            </div>
+
+            <div class="topic" id="error">
+                <h3>Error</h3>
+                <p>One failure, one message, in the place it happened. Keep the rest of the page working and say what the person can do next.</p>
+
+                <h4 class="mini-head">Field errors</h4>
+                <p>Errors under a field use the 2px error border and the linked message on <a href="./forms.html#forms">Forms</a>. The words are on <a href="./writing.html#forms">Writing</a>. Do not restyle them here. Today the site’s forms return one plain message in <code>role="alert"</code>, keeps the input, and does not mark the field with <code>aria-invalid</code>: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx#L60-L84"><code>FormBlock</code> L60–84</a>.</p>
+
+                <h4 class="mini-head">Today on the site</h4>
+                <div class="table-scroll" role="region" aria-label="Error states on the current site" tabindex="0">
+                    <table class="data-table">
+                        <caption class="visually-hidden">Error states on the current site, with sources.</caption>
+                        <thead><tr><th scope="col">Failure</th><th scope="col">Today</th><th scope="col">Source</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Form request fails</th><td>“Something went wrong, please try again.”, or “We couldn’t complete the security check. Please refresh and try again.” for the widget. One <code>role="alert"</code> message; the input is kept.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx#L20-L20"><code>FormBlock</code> L20, L76–77, L129–134</a></td></tr>
+                            <tr><th scope="row">Registration status fails</th><td>“Registration is currently unavailable.” in a <code>role="status"</code> paragraph, and no form. Registration fails closed.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetails.tsx#L315-L319"><code>EventDetails</code> L315–319</a></td></tr>
+                            <tr><th scope="row">Page not found</th><td>An <code>h1</code> “404” over “Sorry, we couldn’t find that page.”, centered inside the normal header and footer. No link in the message itself.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/pages/404.tsx#L30-L34"><code>404.tsx</code> L30–34</a></td></tr>
+                            <tr><th scope="row">Server error</th><td>No 500 or <code>_error</code> page exists in <code>src/pages</code>, so Next.js serves its default error page.</td><td><code>src/pages</code> at <code>8145e80</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="mini-head">v0 rules</h4>
+                <ul class="rules">
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Say what happened, then what to do</strong></div><p>Name the failure in one line and give one next step: try again, use the link below, go to the home page. Never show a code, exception text, or “Oops”. The 404 number is the one place a number is the message.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Reuse the notice, one per failure</strong></div><p>For a section or embed failure, use the error notice from <a href="./badges.html#badges">Badges and notices</a>. Do not stack notices or repeat the site header’s banner. Keep the failed block’s space if it returns.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Match the live region to the moment</strong></div><p>Use <code>role="alert"</code> when the error appears after an action, as the form does. Use <code>role="status"</code> when the message may already be on screen, as the event and feed states do. One region per message, never both.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Keep focus and input</strong></div><p>Do not reset the form or move focus unless the control that held focus is gone. If it is gone, move focus to the message and give it <code>tabindex="-1"</code>, as the event status line does.</p></li>
+                </ul>
+
+                <figure class="demo-box">
+                    <p class="notice" style="--status-surface: var(--hg-color-error-surface); --status-text: var(--hg-color-error)"><strong>Error:</strong> We couldn’t load this section. Try again, or continue below.</p>
+                    <figcaption class="fine muted" style="margin-top: var(--hg-space-3)">A section failure: the notice from Badges and notices, at the top of the block it replaces. The wording is an example.</figcaption>
+                </figure>
+
+                <figure class="demo-box">
+                    <div class="error-page">
+                        <p class="error-code">404</p>
+                        <p>Sorry, we couldn’t find that page.</p>
+                        <a class="button button--primary" href="#error">Go to the home page</a>
+                    </div>
+                    <figcaption class="fine muted">The 404 text is the site’s. The action is the v0 addition: the live page has none, and its headings jump from <code>h1</code> to <code>h3</code>.</figcaption>
+                </figure>
+            </div>
+
+            <div class="topic" id="embeds">
+                <h3>Offline and slow embeds</h3>
+                <p>A third-party frame can be slow, blocked, or offline. The page must still show the task and a way to finish it. Today only the giving form offers a fallback link.</p>
+
+                <h4 class="mini-head">Today on the site</h4>
+                <div class="table-scroll" role="region" aria-label="Embed loading and failure states" tabindex="0">
+                    <table class="data-table embeds-table">
+                        <caption class="visually-hidden">What each third-party embed shows while loading and if it fails.</caption>
+                        <thead><tr><th scope="col">Embed</th><th scope="col">While loading</th><th scope="col">If it fails</th><th scope="col">Source</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Pushpay giving</th><td>A skeleton at the form’s full height, with hidden text “Loading the giving form…”.</td><td>The skeleton stays, with “Form not loading? Give on Pushpay.” A loader error or a load later than 3s sends a failure beacon; it does not change the page.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L259-L291"><code>PushpayEmbed</code> L259–291</a>; <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/pushpay-vendor.ts#L119-L129"><code>pushpay-vendor</code> L119–129</a></td></tr>
+                            <tr><th scope="row">Tally registration</th><td>“Checking registration availability…” until the status fetch answers. When open, the 800px frame loads lazily and Tally changes its height later.</td><td>Status error or unknown: “Registration is currently unavailable.” and no frame. If an open frame itself fails, the area keeps the browser’s empty frame: there is no message of ours and no fallback link.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetails.tsx#L304-L320"><code>EventDetails</code> L304–320</a>; <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L50-L71"><code>EventTallyEmbed</code> L50–71</a></td></tr>
+                            <tr><th scope="row">YouTube</th><td>A facade: the 16:9 poster from <code>img.youtube.com</code> and a red play mark. Clicking swaps in the player with <code>autoplay=1</code>.</td><td>The black 16:9 box and play mark remain; a missing poster shows its alt text. After the click, a failed player is a black box.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/YouTubeVideo/index.tsx#L29-L82"><code>YouTubeVideo</code> L29–82</a></td></tr>
+                            <tr><th scope="row">Hero and section images</th><td>A blurhash placeholder under the image; it fades out when the image decodes.</td><td>A broken image keeps its placeholder, so the hero is never an empty box.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/utils/background-image.tsx#L90-L119"><code>background-image</code> L90–119</a>; <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/ImageBlock/index.tsx#L180-L213"><code>ImageBlock</code> L180–213</a></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h4 class="mini-head">v0 rules</h4>
+                <ul class="rules">
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Put the fallback outside the frame</strong></div><p>A link inside a frame that did not load cannot be clicked. Keep a visible link beside or below it, named for the task: “Give on Pushpay”, “Register on Tally”, “Watch on YouTube”.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Hold the frame’s height</strong></div><p>Reserve the rendered height, not the collapsed one. Giving already holds 728px and 682px; Tally starts at 800px and changes height later. Growing from a short frame moves everything below it.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Fail closed and load on demand</strong></div><p>If the status is unknown, say “Registration is currently unavailable.” rather than showing a form that cannot save. Load the player only when asked, keep the iframe title, and never make a third party the only path to the task.</p></li>
+                </ul>
+                <p class="fine muted">Registration details are on <a href="./events.html#event-registration">Events</a>.</p>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>
