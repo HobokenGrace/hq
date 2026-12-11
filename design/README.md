@@ -132,6 +132,7 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 Each page below states what the site does today, with sources at website `origin/prod` `8145e80`, and marks anything else as a v0 proposal.
 
 * **[Writing and voice](./writing.html):** the names, capitalisation, button and link wording, date formats, and tone the site uses today, then v0 rules for the gaps: sentence case, verb-first buttons, one format per date type, numbers, punctuation, form messages, and plain language. Web event times stay as `format-date.ts` writes them, such as `Dec 12 · 4:00 - 5:30pm`.
+* **[Events](./events.html):** the event list row (one link: 16:9 artwork or a calendar placeholder, date line, title, place) and the date page (title, facts, a five-line description with Read more, an action column, map, and other dates). Actions are 44px with 44×44 icon-only buttons; registration is a Tally frame that fails closed. Dates come from `format-date.ts` in Eastern time.
 * **[Accessibility](./accessibility.html):** v0 targets WCAG 2.2 level AA for pages, emails, and internal tools. The page collects this guide's rules into one checklist (contrast, text, focus, targets, forms, images, motion, structure), each linked to where it is shown, plus five checks to run before shipping and the gaps confirmed on the home page today.
 * **[Photography and imagery](./imagery.html):** where photos go, a proposed style (real people and places, natural light, no stock), and text on photos: white hero text needs a bottom scrim, not only `drop-shadow-md`. It covers crops and focal points, alt text with good and bad examples, proposed consent rules for adults and children, and the formats and sizes the site serves from Cloudinary and the Sanity CDN. Example photos are hotlinked from the public site; no image files are in the repo.
 * **[Icons](./icons.html):** the site draws 56 inline SVGs in `src/components/svgs/`: 22 from a 24×24 filled set, 32 from Font Awesome Free 6, and 2 one-offs. V0 adopts Font Awesome Free 6 Solid for UI icons and Brands for social marks. Inline icons are `1em` with a `0.375em` gap; standalone icons are 16, 20, or 24px in `currentColor`. Name icon-only buttons, give them a 44px target, and hide decorative icons with `aria-hidden="true"`.
@@ -190,7 +191,7 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Notice colors:** The info, success, warning, and error pairs are v0 choices. Confirm them with brand and accessibility review.
 * **Media motion:** Should the site's 500ms image motion and 1s background fade become tokens? v0 leaves them out.
 * **Control hover duration:** The site uses 200ms for buttons; v0 proposes 150ms (`fast`). Which should the site adopt?
-* **Reduced motion on the site:** `EventDescription` still animates its height, smooth scroll always applies, and the story carousel autoplays with no pause button. Who owns the fix?
+* **Reduced motion on the site:** Only `EventDescription` honours reduced motion. Page-wide smooth scroll always applies, and the story carousel autoplays with no pause button. Who owns the fix?
 * **24×24 icon licence:** The site's 24×24 icon set has no source or licence note. Confirm it, or retire it as v0 proposes.
 * **Icon size exceptions:** Events uses 12px and 28px icons and the video player 32px. Keep them as exceptions or fold them into 16/20/24?
 * **Social marks:** Switch the site's social icons to Font Awesome Brands, or keep the current marks?
@@ -204,3 +205,5 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Ministry names:** Should the nav say "Grace Kids" and "Students" instead of "Kids"? Is "HG Students" final?
 * **Message vocabulary:** Is the weekly talk a message, a series, or a conversation? The nav says "Watch", the footer "Messages", and the home page uses all three.
 * **Sentence case on the site:** Adopting sentence case changes labels such as "New Here" to "New here". Confirm the scope and timing.
+* **Event actions:** Keep the 44px event buttons, or move them to the standard 42px or 48px sizes? When registration is open, Register and Add to calendar are both filled; which one is primary?
+* **Event row status:** Should list rows say when an event repeats or needs registration? Today only "Cancelled" shows on the row.
