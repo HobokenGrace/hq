@@ -10,6 +10,174 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        /* New form parts. The existing field demos, sizes, and anatomy stay in guide.css and are unchanged. */
+        .field textarea {
+            width: 100%;
+            min-height: 7rem;
+            padding: 10px var(--field-pe) 10px var(--field-ps);
+            font-size: inherit;
+            line-height: 1.5;
+            border: 1px solid var(--hg-color-border-control);
+            border-radius: var(--hg-radius-sm);
+            background: var(--hg-color-surface);
+            color: var(--hg-color-text);
+            resize: vertical;
+        }
+        .field textarea[aria-invalid="true"] { border: 2px solid var(--hg-color-error); }
+        .field-help {
+            margin: 0 0 var(--hg-space-1);
+            color: var(--hg-color-text-muted);
+            font-size: var(--hg-type-small);
+            line-height: var(--hg-line-small);
+        }
+        .field-count {
+            margin-top: 2px;
+            color: var(--hg-color-text-muted);
+            font-size: 0.8em;
+            line-height: 1.35;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Real checkbox and radio inputs. The 44px row comes from .check-label; only the box is redrawn. */
+        .choice input {
+            appearance: none;
+            -webkit-appearance: none;
+            width: var(--hg-space-5);
+            height: var(--hg-space-5);
+            border: 1px solid var(--hg-color-border-control);
+            border-radius: var(--hg-radius-sm);
+            background-color: var(--hg-color-surface);
+        }
+        .choice input:focus-visible { outline: 2px solid var(--hg-color-focus); outline-offset: 2px; }
+        .choice input[type="radio"] { border-radius: 50%; }
+        .choice input:checked {
+            border-color: var(--hg-color-primary);
+            background-color: var(--hg-color-primary);
+        }
+        .choice input[type="checkbox"]:checked {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 14px 14px;
+        }
+        .choice input[type="radio"]:checked {
+            background-image: radial-gradient(circle at center, #ffffff 0 3.5px, transparent 4px);
+        }
+        .choice input[aria-invalid="true"] { border: 2px solid var(--hg-color-error); }
+        .choice input:disabled {
+            border-color: var(--hg-color-border);
+            background-color: var(--hg-color-surface-muted);
+        }
+        .choice input:checked:disabled {
+            border-color: var(--hg-color-text-muted);
+            background-color: var(--hg-color-text-muted);
+        }
+        .choice:has(input:disabled) { color: var(--hg-color-text-muted); cursor: not-allowed; }
+        .choice-set { display: grid; justify-items: start; gap: 0; }
+        .choice-set .field-error { margin-top: var(--hg-space-1); }
+        .choice-group {
+            display: grid;
+            gap: 0;
+            justify-items: start;
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+        .choice-group legend { padding: 0; margin-bottom: var(--hg-space-1); font-weight: var(--hg-weight-bold); }
+        .choice-group .field-help { margin-top: 0; margin-bottom: var(--hg-space-1); }
+
+        /* Validation demo. Error summary, fields, and success share one narrow form card. */
+        .form-demo {
+            display: grid;
+            gap: var(--hg-space-4);
+            max-width: 30rem;
+            margin-top: var(--hg-space-4);
+            padding: var(--hg-space-5);
+            border: 1px solid var(--hg-color-border);
+            border-radius: var(--hg-radius-lg);
+            background: var(--hg-color-surface);
+        }
+        .form-demo [id] { scroll-margin-top: 5rem; }
+        .form-summary {
+            padding: var(--hg-space-3) var(--hg-space-4);
+            border: 1px solid var(--hg-color-error);
+            border-inline-start: 4px solid var(--hg-color-error);
+            border-radius: var(--hg-radius-sm);
+            background: var(--hg-color-error-surface);
+        }
+        .form-summary p { font-weight: var(--hg-weight-bold); }
+        .form-summary ul { margin: var(--hg-space-1) 0 0; padding-inline-start: var(--hg-space-5); }
+        .form-summary li + li { margin-top: 2px; }
+        .form-summary a { color: var(--hg-color-text); }
+        .form-success {
+            padding: var(--hg-space-3) var(--hg-space-4);
+            border: 1px solid var(--hg-color-success);
+            border-radius: var(--hg-radius-sm);
+            background: var(--hg-color-success-surface);
+            color: var(--hg-color-success);
+        }
+        .form-demo .button { justify-self: start; }
+
+        /* Embedded form replicas. The dashed edge marks a drawing, not a live frame. */
+        .embed-figure { margin: var(--hg-space-3) 0 0; }
+        .embed-figure figcaption { margin-top: var(--hg-space-2); }
+        .gap-note { margin-top: var(--hg-space-4); }
+        .embed-replica {
+            max-width: 36rem;
+            overflow: hidden;
+            border: 1px dashed var(--hg-color-border-control);
+            border-radius: var(--hg-radius-lg);
+            background: var(--hg-color-surface);
+        }
+        .embed-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2px var(--hg-space-3);
+            padding: 4px var(--hg-space-3);
+            border-bottom: 1px dashed var(--hg-color-border-control);
+            background: var(--hg-color-surface-muted);
+            color: var(--hg-color-text-muted);
+            font-size: 0.75rem;
+            line-height: 1.5;
+        }
+        .embed-body { padding: var(--hg-space-4); }
+        .embed-title { font-size: 1.125rem; font-weight: var(--hg-weight-bold); line-height: 1.375; }
+        .embed-price { margin-top: 2px; font-weight: var(--hg-weight-bold); }
+        .embed-fields { display: grid; gap: var(--hg-space-3); margin-top: var(--hg-space-3); }
+        .embed-field {
+            display: flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 0 10px;
+            border: 1px solid var(--hg-color-border-control);
+            border-radius: var(--hg-radius-sm);
+            color: var(--hg-color-text-muted);
+            font-size: var(--hg-type-small);
+        }
+        .embed-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 36px;
+            margin-top: var(--hg-space-3);
+            padding: 0 20px;
+            border-radius: var(--hg-radius-sm);
+            background: var(--hg-color-primary);
+            color: var(--hg-color-on-primary);
+            font-size: var(--hg-type-small);
+            font-weight: var(--hg-weight-bold);
+        }
+        .embed-skeleton { display: grid; gap: var(--hg-space-3); }
+        .embed-skel { height: 16px; border-radius: 2px; background: var(--hg-color-surface-muted); }
+        .embed-skel--field { height: 48px; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-sm); background: var(--hg-color-surface); }
+        .embed-skel--pill { height: 48px; border-radius: var(--hg-radius-pill); background: var(--hg-color-surface-muted); }
+        .embed-fallback { margin-top: var(--hg-space-4); color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); text-align: center; }
+        .embed-fallback span { text-decoration: underline; text-underline-offset: 0.18em; }
+    </style>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -137,10 +305,341 @@
                     <button class="button button--primary button--xl" type="button">Label</button>
                 </div>
             </div>
+
+            <div class="topic" id="choices">
+                <h3>Checkbox and radio</h3>
+                <p><strong>Today the site has a checkbox and no radio.</strong> The form block ships a checkbox, email, select, text, and textarea control, but no radio control. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/CheckboxFormControl/index.tsx#L9-L46"><code>CheckboxFormControl</code> L9–46</a> renders a real input, hides it with <code>opacity-0</code>, and draws a 1.5em box (24px at 16px text) as a <code>::before</code> on the label (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L253-L269">main.css L253–269</a>). The label is the only visible target, the box draws a <code>✓</code> character when checked, and nothing replaces the hidden input’s focus outline.</p>
+                <p><strong>v0 proposal: a 20px box, the label in a 44px row, and the 2px focus ring.</strong> The control keeps the field tokens: the box uses <code>--hg-color-border-control</code>, the checked fill is <code>--hg-color-primary</code>, and the error border is <code>--hg-color-error</code>.</p>
+                <ul>
+                    <li><strong>Row.</strong> Use <code>.check-label</code>: <code>min-height: var(--hg-target-min)</code> (44px), an 8px gap, and the label text inside the hit area. A 20px box is too small to hit on its own.</li>
+                    <li><strong>Box.</strong> 20px square with a 4px radius; a radio is a 20px circle. Checked is a primary fill with a white tick or dot, so the shape carries the state as well as the colour.</li>
+                    <li><strong>Group.</strong> Use <code>fieldset</code> with a <code>legend</code>; the legend looks like a field label. Checkboxes when more than one answer is allowed, radios when only one is.</li>
+                    <li><strong>Error.</strong> A 2px error border on the box, the message under the group, and <code>aria-invalid</code> plus <code>aria-describedby</code> on the input. Do not put the error on the legend alone.</li>
+                </ul>
+                <p class="row-label">States</p>
+                <div class="choice-set">
+                    <label class="check-label choice"><input type="checkbox" name="demo-choice-checked" checked> Label</label>
+                    <label class="check-label choice"><input type="checkbox" name="demo-choice-unchecked"> Label</label>
+                    <label class="check-label choice"><input type="checkbox" name="demo-choice-disabled" checked disabled> Label</label>
+                    <label class="check-label choice"><input type="checkbox" name="demo-choice-error" aria-invalid="true" aria-describedby="choice-error"> Label</label>
+                    <p class="field-error" id="choice-error">Error message</p>
+                </div>
+                <p class="row-label">Radio group</p>
+                <fieldset class="choice-group">
+                    <legend>Label</legend>
+                    <p class="field-help" id="choice-help">Helper text</p>
+                    <label class="check-label choice"><input type="radio" name="demo-radio" value="option-1" checked aria-describedby="choice-help"> Option</label>
+                    <label class="check-label choice"><input type="radio" name="demo-radio" value="option-2" aria-describedby="choice-help"> Option</label>
+                </fieldset>
+                <p class="fine muted gap-note"><strong>Gaps today.</strong> Keyboard focus stays on the invisible input, so no ring is visible (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L253-L257">main.css L253–257</a>). The box is 24px, the label row has no 44px minimum (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L258-L260">L258–260</a>), and there is no radio field at all. The check glyph is the part to keep: it does not rely on colour alone.</p>
+            </div>
+
+            <div class="topic" id="textarea">
+                <h3>Textarea</h3>
+                <p><strong>Today CMS forms can use a five-row textarea.</strong> <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextareaFormControl/index.tsx#L19-L47"><code>TextareaFormControl</code> L19–47</a> renders a label and a <code>&lt;textarea rows="5"&gt;</code> with <code>.sb-textarea</code>. The shared rule gives it full width, 12px side padding, 12px top and bottom padding, a 1px <code>currentColor</code> border, a transparent background, and no radius (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L233-L245">main.css L233–245</a>). It has no fixed height, keeps the browser’s resize handle, and has no character limit or count.</p>
+                <p><strong>v0 proposal: at least 112px tall, vertical resize only, and the same border, padding, radius, and text size as the field of its size.</strong> A count appears only when a <code>maxlength</code> exists.</p>
+                <ul>
+                    <li><strong>Height.</strong> <code>min-height: 7rem</code> (112px) at md, about four lines. Let it grow with the answer; never set a fixed height that clips a long one.</li>
+                    <li><strong>Resize.</strong> <code>resize: vertical</code>. Horizontal resize breaks the column on a phone.</li>
+                    <li><strong>Count.</strong> Show “N of 200 characters” under the field only when there is a limit. Put it in <code>aria-describedby</code>; do not announce every keystroke.</li>
+                    <li><strong>Size and error.</strong> Use the field’s size class so text and padding step together, and the same 2px error border and message as an input.</li>
+                </ul>
+                <div class="fields" style="max-width: 30rem; margin-top: var(--hg-space-4)">
+                    <div class="field">
+                        <label for="textarea-message">Label</label>
+                        <p class="field-help" id="textarea-message-help">Helper text</p>
+                        <textarea id="textarea-message" name="message" rows="4" maxlength="200" data-count="textarea-message-count" aria-describedby="textarea-message-help textarea-message-count">Value</textarea>
+                        <p class="field-count" id="textarea-message-count">5 of 200 characters</p>
+                    </div>
+                    <div class="field">
+                        <label for="textarea-error">Label</label>
+                        <textarea id="textarea-error" name="notes" rows="4" aria-invalid="true" aria-describedby="textarea-error-message">Value</textarea>
+                        <p class="field-error" id="textarea-error-message">Error message</p>
+                    </div>
+                </div>
+                <p class="fine muted gap-note">The second field has no limit, so it has no count. <strong>Gap today:</strong> the shared field rule removes the outline with no replacement (<code>focus:outline-none</code>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L233-L237">main.css L233–237</a>), the textarea resizes in both directions by default, and the component has no maximum length.</p>
+            </div>
+
+            <div class="topic" id="validation">
+                <h3>Validation</h3>
+                <p><strong>Today validation is the browser’s.</strong> Controls set <code>required</code> (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L30-L32"><code>TextFormControl</code> L30–32</a>), so the browser shows its own message. No visible Required or Optional text appears; the native attribute is the only marker. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx"><code>FormBlock</code></a> only reports the request result: one form-level error from the worker (L69–78), cleared on any input, even in another field (L45–49), and one <code>role="status"</code> plus one <code>role="alert"</code> line (L131–136). There is no summary, no per-field message, and no <code>aria-invalid</code> or <code>aria-describedby</code> in the field controls.</p>
+                <p><strong>v0 proposal: validate on submit, then live on fields that already show an error.</strong></p>
+                <ol>
+                    <li><strong>On submit, check every field.</strong> Show each error under its field. Never leave the browser balloon as the only message.</li>
+                    <li><strong>After a failed submit, re-check a field on input or change while its error is showing.</strong> Do not show errors to someone who is still typing before the first submit.</li>
+                    <li><strong>For a long form, add a summary at the top.</strong> Use it at four or more fields, or when an error may be below the fold. Link each line to its field, move focus to the summary, and keep it in step as errors clear.</li>
+                    <li><strong>Mark the field, not only the message.</strong> Set <code>aria-invalid="true"</code> and point <code>aria-describedby</code> at the helper and the error. Keep the error in words and say how to fix it.</li>
+                    <li><strong>Mark required and optional as <a href="./writing.html#forms">Writing</a> says.</strong> If most fields are required, write “(optional)” on the few optional ones. Do not use an asterisk alone.</li>
+                    <li><strong>On success, say what happened and what comes next</strong> in a <code>role="status"</code> region. Keep the answers if the request fails.</li>
+                </ol>
+                <p class="fine muted">The demo has four fields, so it uses the summary. It validates in the browser only; nothing is sent. The words follow <a href="./writing.html#forms">Writing</a> and the full checklist is on <a href="./accessibility.html#forms">Accessibility</a>.</p>
+                <form class="form-demo" id="validation-demo" novalidate>
+                    <div class="form-summary" id="vf-summary" aria-labelledby="vf-summary-title" tabindex="-1" hidden>
+                        <p id="vf-summary-title">Check the fields.</p>
+                        <ul id="vf-summary-list"></ul>
+                    </div>
+                    <div class="field">
+                        <label for="vf-name">Name</label>
+                        <input id="vf-name" name="name" type="text" autocomplete="name" required aria-describedby="vf-name-error">
+                        <p class="field-error" id="vf-name-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="vf-email">Email address</label>
+                        <p class="field-help" id="vf-email-help">We’ll only use this to send event updates.</p>
+                        <input id="vf-email" name="email" type="email" autocomplete="email" required aria-describedby="vf-email-help vf-email-error">
+                        <p class="field-error" id="vf-email-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="vf-phone">Phone number (optional)</label>
+                        <input id="vf-phone" name="phone" type="tel" autocomplete="tel">
+                    </div>
+                    <div class="field">
+                        <label for="vf-message">Message</label>
+                        <textarea id="vf-message" name="message" rows="4" required aria-describedby="vf-message-error"></textarea>
+                        <p class="field-error" id="vf-message-error" hidden></p>
+                    </div>
+                    <button class="button button--primary" type="submit">Send message</button>
+                    <div class="form-success" id="vf-success" role="status" tabindex="-1" hidden>
+                        <p><strong>Thanks. We’ll be in touch.</strong></p>
+                    </div>
+                </form>
+                <p class="fine muted gap-note"><strong>Gap on the home page: the newsletter fields use placeholder text as the visible label.</strong> First and last name have <code>aria-label</code> only; email has an <code>sr-only</code> label. All three show only a placeholder. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L22-L29"><code>TextFormControl</code> L22–29</a> falls back to <code>aria-label</code> when no label element is rendered, and <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L44-L64">L44–64</a> still renders the placeholder. The gap is also listed on <a href="./accessibility.html#gaps">Accessibility</a>.</p>
+            </div>
+
+            <div class="topic" id="embedded-forms">
+                <h3>Embedded forms</h3>
+                <p><strong>Three vendors provide forms the site does not draw itself.</strong> The page can set the frame, its place, and its starting height; it cannot restyle fields inside a cross-origin iframe or inside Pushpay’s open shadow root. The table records what each vendor controls today; the replicas below show the frame, not the vendor’s exact form.</p>
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <caption class="fine muted">Confirmed in the prod source at 8145e80. “Page” means the site’s own CSS and components.</caption>
+                        <thead><tr><th scope="col">Part</th><th scope="col">Tally</th><th scope="col">JotForm</th><th scope="col">Pushpay</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Used for</th><td>Event registration when the event uses site registration</td><td>Counseling Center Application and Financial Assistance Application, two allowlisted forms</td><td>Giving, one widget per page</td></tr>
+                            <tr><th scope="row">Frame</th><td>iframe, 800px start, then the vendor resizes it; pulled out 8px on each side and 4px up</td><td>iframe, 900px start, inside a white <code>max-w-5xl</code> card with an 8px radius</td><td>No iframe: an open shadow root in a host with a 728px or 682px minimum height</td></tr>
+                            <tr><th scope="row">Who styles the form</th><td>Tally</td><td>JotForm</td><td>Pushpay</td></tr>
+                            <tr><th scope="row">What the page controls</th><td>Width, offset, starting height, and the embed URL options: hide title, transparent background, left align, dynamic height</td><td>Section and wrapper width, radius, padding, iframe width and height, <code>allow</code>, and <code>sandbox</code></td><td>Section layout, host minimum height, loader preload, skeleton, and fallback link</td></tr>
+                            <tr><th scope="row">Iframe title</th><td>“Register for {Title}”</td><td>The section title or the approved form name</td><td>Not an iframe, so there is no title attribute</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="row-label">Tally: event registration</p>
+                <p>Today a site-registered event renders the Tally frame only after the status fetch says <code>open</code> (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetails.tsx#L283-L321"><code>EventDetails</code> L283–321</a>). The heading is “Event Registration” and the price sits under it. The frame is 800px tall until Tally’s resizer measures it. The embed URL hides Tally’s title and background and asks for left alignment and dynamic height (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/tally-form.ts#L1-L6"><code>tally-form.ts</code> L1–6</a>). Its title and label are both “Register for {Title}” (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L49-L69"><code>EventTallyEmbed</code> L49–69</a>).</p>
+                <figure class="embed-figure">
+                    <div class="embed-replica" aria-hidden="true">
+                        <div class="embed-bar"><span>Tally iframe</span><span>800px start · vendor resizes</span></div>
+                        <div class="embed-body">
+                            <p class="embed-title">Event registration</p>
+                            <p class="embed-price">$10</p>
+                            <div class="embed-fields">
+                                <div class="embed-field">Label</div>
+                                <div class="embed-field">Option</div>
+                            </div>
+                            <span class="embed-button">Button</span>
+                        </div>
+                    </div>
+                    <figcaption class="fine muted">Replica of the open Tally panel. Tally draws the fields and the button; the page sets the frame, the 8px pull-out, and the starting height. Today the heading is “Event Registration”; v0 writes “Event registration”.</figcaption>
+                </figure>
+                <p class="row-label">Fail-closed states</p>
+                <div class="table-scroll">
+                    <table class="data-table">
+                        <caption class="fine muted">Confirmed in EventDetails L283–321. The panel is on <a href="./events.html">Events</a>.</caption>
+                        <thead><tr><th scope="col">State</th><th scope="col">Panel</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Checking</th><td>“Checking registration availability…” in a status region; no frame</td></tr>
+                            <tr><th scope="row">Open, site form</th><td>Heading, price, Tally frame</td></tr>
+                            <tr><th scope="row">Open, external</th><td>Heading, price, full-width “Register” link; no Tally frame</td></tr>
+                            <tr><th scope="row">Error or unknown</th><td>“Registration is currently unavailable.”; no frame</td></tr>
+                            <tr><th scope="row">Full, closed, ended, or cancelled</th><td>A status word; no form</td></tr>
+                            <tr><th scope="row">Preview</th><td>“Registration preview (form disabled).”</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="fine muted gap-note">If the frame itself fails after it is allowed, the area keeps an empty frame: there is no message and no fallback link (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L55-L68">EventTallyEmbed L55–68</a>). The 800px start can also move the page when the vendor resizes it. The title and label are present, which is the part to keep.</p>
+
+                <p class="row-label">JotForm: applications</p>
+                <p>Two forms are allowlisted: the Counseling Center Application and the Financial Assistance Application. An unknown form ID or page purpose renders nothing (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/JotFormEmbedSection/index.tsx#L10-L19"><code>JotFormEmbedSection</code> L10–19</a>, L79–81). The section pads 48px and 16px, and the frame sits in a white, <code>max-w-5xl</code> card with an 8px radius and clipped overflow. The iframe starts at 900px, runs full width with no border, and is sandboxed with forms, scripts, same origin, popups, and top navigation by user activation allowed (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/JotFormEmbedSection/index.tsx#L83-L107">L83–107</a>). Its title is the section title or the approved form name. The fields, font, colours, button, and radius live in JotForm.</p>
+                <figure class="embed-figure">
+                    <div class="embed-replica" aria-hidden="true">
+                        <div class="embed-bar"><span>JotForm iframe</span><span>900px start · white 8px card</span></div>
+                        <div class="embed-body">
+                            <div class="embed-fields">
+                                <div class="embed-field">Label</div>
+                                <div class="embed-field">Option</div>
+                                <div class="embed-field">Label</div>
+                            </div>
+                            <span class="embed-button">Button</span>
+                        </div>
+                    </div>
+                    <figcaption class="fine muted">Replica of the JotForm card. The two approved forms are full applications, so the frame is long; the page sets only the white wrapper, the width, and the starting height.</figcaption>
+                </figure>
+                <p class="fine muted gap-note"><strong>Gap today:</strong> an allowed JotForm that is blocked or fails to load leaves a blank area with no fallback link, and the 900px start can shift when JotForm resizes. The allowlist itself fails closed when a form is not approved.</p>
+
+                <p class="row-label">Pushpay: giving</p>
+                <p>Giving is one Pushpay widget, not an iframe. The site sets the vendor config, preloads the loader, and hosts the widget in <code>#pushpay-embedded-giving-fallback</code> inside a wrapper. The host keeps a 728px minimum below 640px and 682px above; a skeleton with a status label fills it and links to the hosted form if the widget never renders (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L239-L291"><code>PushpayEmbed</code> L239–291</a>). The section controls layout and copy; Pushpay controls every field, label, and button inside its open shadow root (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/index.tsx#L158-L165"><code>EmbedGivingSection</code> L158–165</a>).</p>
+                <figure class="embed-figure">
+                    <div class="embed-replica" aria-hidden="true">
+                        <div class="embed-bar"><span>Pushpay shadow root</span><span>728px min · 682px from 640px</span></div>
+                        <div class="embed-body">
+                            <div class="embed-skeleton">
+                                <div class="embed-skel" style="width: 8rem"></div>
+                                <div class="embed-skel" style="width: 7rem; height: 14px"></div>
+                                <div class="embed-skel embed-skel--field"></div>
+                                <div class="embed-skel embed-skel--field"></div>
+                                <div class="embed-skel" style="width: 6rem"></div>
+                                <div class="embed-skel embed-skel--field"></div>
+                                <div class="embed-skel" style="width: 6rem"></div>
+                                <div class="embed-skel embed-skel--field"></div>
+                                <div class="embed-skel embed-skel--pill"></div>
+                                <p class="embed-fallback">Form not loading? <span>Give on Pushpay</span>.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <figcaption class="fine muted">Replica of the loading skeleton, not the real giving form. Pushpay replaces it with its own form; the page keeps the footprint and the fallback link.</figcaption>
+                </figure>
+                <p class="fine muted gap-note"><strong>Gap today:</strong> the skeleton pulses with no reduced-motion guard (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L272"><code>PushpayEmbed</code> L272</a>). Its status label and fallback link are working. Pushpay is not an iframe, so there is no frame title to set; keep the widget under a visible heading.</p>
+
+                <p class="row-label">v0: match the guide where the vendor allows it</p>
+                <ul>
+                    <li><strong>Theme at the vendor.</strong> Set Lato for the form body, <code>--hg-color-primary</code> (#b45c12) with white text for the submit button, and <code>--hg-radius-sm</code> (4px) for fields and buttons inside Tally, JotForm, or the Pushpay giving link. Page CSS cannot cross a cross-origin frame or a shadow root; do not fake it with overlays.</li>
+                    <li><strong>Title every iframe.</strong> Name the purpose, such as “Register for {Title}” or “Counseling Center Application”. A title is required even when the vendor’s form shows its own heading. Pushpay is not an iframe, so name the section instead.</li>
+                    <li><strong>Reserve the space and keep the failure state.</strong> Keep the frame’s starting height and minimum height. Tally stays fail-closed; add a visible fallback link when an allowed frame fails, as the giving form has. This is an open question in the <a href="./README.md">README</a>.</li>
+                    <li><strong>One action.</strong> Do not add a second submit button outside the frame. Use sentence case for labels and buttons the vendor lets you edit, as <a href="./writing.html#forms">Writing</a> asks.</li>
+                </ul>
+                <p class="fine muted gap-note"><strong>Working today:</strong> the Tally and JotForm iframes both have titles; the Tally panel fails closed with a status region; the giving skeleton is a status region with a fallback link. <strong>Still open:</strong> vendor forms bring their own labels, focus styles, and error handling, which the guide cannot verify from this repo.</p>
+            </div>
         </section>
         </main>
     </div>
     <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
     <script src="./assets/guide.js"></script>
+    <script>
+        // Character count: only a textarea with a maxlength gets a count.
+        (function () {
+            document.querySelectorAll('textarea[data-count]').forEach(function (input) {
+                var output = document.getElementById(input.getAttribute('data-count'));
+                if (!output || input.maxLength < 0) return;
+                function update() {
+                    output.textContent = input.value.length + ' of ' + input.maxLength + ' characters';
+                }
+                input.addEventListener('input', update);
+                update();
+            });
+        })();
+
+        // Validation demo: on submit, then on input or change for fields already in error.
+        (function () {
+            var form = document.getElementById('validation-demo');
+            if (!form) return;
+            var summary = document.getElementById('vf-summary');
+            var summaryTitle = document.getElementById('vf-summary-title');
+            var summaryList = document.getElementById('vf-summary-list');
+            var success = document.getElementById('vf-success');
+            var fields = [
+                {
+                    input: document.getElementById('vf-name'),
+                    error: document.getElementById('vf-name-error'),
+                    label: 'Name',
+                    message: function (value) {
+                        return value.trim() ? '' : 'Enter your name.';
+                    }
+                },
+                {
+                    input: document.getElementById('vf-email'),
+                    error: document.getElementById('vf-email-error'),
+                    label: 'Email address',
+                    message: function (value) {
+                        if (!value.trim()) return 'Enter an email address.';
+                        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+                            ? ''
+                            : 'Enter an email address with an @ sign, like name@example.com.';
+                    }
+                },
+                {
+                    input: document.getElementById('vf-message'),
+                    error: document.getElementById('vf-message-error'),
+                    label: 'Message',
+                    message: function (value) {
+                        return value.trim() ? '' : 'Enter a message.';
+                    }
+                }
+            ].filter(function (field) {
+                return field.input && field.error;
+            });
+
+            function render(field) {
+                var message = field.message(field.input.value);
+                if (message) {
+                    field.input.setAttribute('aria-invalid', 'true');
+                    field.error.textContent = message;
+                    field.error.hidden = false;
+                } else {
+                    field.input.removeAttribute('aria-invalid');
+                    field.error.textContent = '';
+                    field.error.hidden = true;
+                }
+                return message;
+            }
+
+            function currentErrors() {
+                return fields
+                    .filter(function (field) {
+                        return field.input.getAttribute('aria-invalid') === 'true';
+                    })
+                    .map(function (field) {
+                        return { field: field, message: field.error.textContent };
+                    });
+            }
+
+            function buildSummary(errors) {
+                summaryList.textContent = '';
+                if (!errors.length) {
+                    summary.hidden = true;
+                    return;
+                }
+                errors.forEach(function (item) {
+                    var li = document.createElement('li');
+                    var link = document.createElement('a');
+                    link.href = '#' + item.field.input.id;
+                    link.textContent = item.field.label + ': ' + item.message;
+                    li.appendChild(link);
+                    summaryList.appendChild(li);
+                });
+                summaryTitle.textContent = 'Check ' + errors.length + (errors.length === 1 ? ' field.' : ' fields.');
+                summary.hidden = false;
+            }
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                success.hidden = true;
+                var errors = fields
+                    .map(function (field) {
+                        var message = render(field);
+                        return message ? { field: field, message: message } : null;
+                    })
+                    .filter(function (item) {
+                        return item;
+                    });
+                buildSummary(errors);
+                if (errors.length) {
+                    summary.focus();
+                    return;
+                }
+                form.reset();
+                success.hidden = false;
+                success.focus();
+            });
+
+            fields.forEach(function (field) {
+                function revalidate() {
+                    if (field.input.getAttribute('aria-invalid') !== 'true') return;
+                    render(field);
+                    buildSummary(currentErrors());
+                }
+                field.input.addEventListener('input', revalidate);
+                field.input.addEventListener('change', revalidate);
+            });
+        })();
+    </script>
 </body>
 </html>
