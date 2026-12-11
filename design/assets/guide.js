@@ -74,33 +74,181 @@
         });
     })();
 
-// Logo versions. A .logo-variants group of chips (aria-pressed) sits in each multi-version
-// logo card; pressing one points the card's copy button, preview, and details at that file.
-// Each version's SVG is fetched up front so the copy still runs inside the click.
+// Logo cards. Each logo preview (button.logo-stage[data-src]) and each card's download and copy
+// buttons run the page-wide action from the [data-logo-click] menu: copy or download as SVG, PNG,
+// or JPG. Chips in a .logo-variants group switch a card between versions. Every SVG is fetched up
+// front so copies run inside the click, which the clipboard needs.
 (function () {
+    var menu = document.querySelector('[data-logo-click]');
+    if (!menu) return;
+    var KEY = 'hg-logo-click-v1';
+    var LONG_SIDE = 2048;
+    var TYPES = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg' };
+    var status = document.getElementById('copy-status');
     var texts = {};
-    document.querySelectorAll('.logo-variant').forEach(function (chip) {
-        var src = chip.dataset.src;
+
+    function load(src) {
         if (src in texts) return;
         texts[src] = null;
         fetch(src).then(function (response) {
             if (!response.ok) throw new Error(response.status);
             return response.text();
-        }).then(function (text) {
-            texts[src] = text;
-            // A card switched before this file arrived gets it now.
-            document.querySelectorAll('.logo-stage').forEach(function (stage) {
-                if (stage.dataset.copySrc === src && !stage.dataset.copy) stage.dataset.copy = text;
-            });
-        }, function () {});
+        }).then(function (text) { texts[src] = text; }, function () {});
+    }
+    document.querySelectorAll('button.logo-stage[data-src]').forEach(function (stage) { load(stage.dataset.src); });
+    document.querySelectorAll('.logo-variant').forEach(function (chip) { load(chip.dataset.src); });
+
+    function setting() {
+        var parts = menu.value.split('-');
+        return { verb: parts[0], format: parts[1] };
+    }
+    function label(verb, format) {
+        return (verb === 'copy' ? 'Copy ' : 'Download ') + format.toUpperCase();
+    }
+    // Point every preview tip and card button at the current setting.
+    function apply() {
+        var now = setting();
+        document.querySelectorAll('button.logo-stage[data-src]').forEach(function (stage) {
+            stage.dataset.tip = label(now.verb, now.format);
+            stage.setAttribute('aria-label', label(now.verb, now.format) + ': ' + stage.dataset.src.split('/').pop());
+        });
+        var FILE = { svg: 'SVG file', png: 'PNG image', jpg: 'JPG image' };
+        document.querySelectorAll('[data-logo-action]').forEach(function (button) {
+            var text = button.dataset.logoAction === 'copy'
+                ? (now.format === 'svg' ? 'Copy SVG code to clipboard' : 'Copy ' + FILE[now.format] + ' to clipboard')
+                : 'Download ' + FILE[now.format];
+            button.setAttribute('aria-label', text);
+            button.dataset.tip = text;
+        });
+    }
+    try { if (localStorage.getItem(KEY)) menu.value = localStorage.getItem(KEY); } catch (e) {}
+    if (!menu.value) menu.selectedIndex = 0;
+    menu.addEventListener('change', function () {
+        try { localStorage.setItem(KEY, menu.value); } catch (e) {}
+        apply();
     });
+    apply();
+
+    function say(message) { if (status) status.textContent = message; }
+    // The preview's tip shows the result for 1.5s, then goes back to naming the action.
+    function flash(stage, message) {
+        clearTimeout(stage.tipTimer);
+        stage.dataset.tip = message;
+        stage.classList.add('is-tip');
+        stage.tipTimer = setTimeout(function () {
+            stage.classList.remove('is-tip');
+            var now = setting();
+            stage.dataset.tip = label(now.verb, now.format);
+        }, 1500);
+    }
+    function save(blob, filename) {
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+    function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).catch(function () { return copyByCommand(text); });
+        }
+        return copyByCommand(text);
+    }
+    // execCommand works on plain http and where the Clipboard API is denied, inside a click.
+    function copyByCommand(text) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = document.execCommand('copy');
+        area.remove();
+        return ok ? Promise.resolve() : Promise.reject(new Error('copy failed'));
+    }
+    // Draws the SVG 2048px on its long side. A flat image (JPG, or a copied JPG) gets the
+    // preview's tile colour behind it, since JPG has no transparency.
+    function raster(stage, type, flat) {
+        var svg = texts[stage.dataset.src];
+        if (!svg) return Promise.reject(new Error('not loaded'));
+        var img = stage.querySelector('img');
+        // The attributes hold the logo's own size; img.width would be the square preview box.
+        var ratio = Number(img.getAttribute('width')) / Number(img.getAttribute('height')) || 1;
+        var width = ratio >= 1 ? LONG_SIDE : Math.round(LONG_SIDE * ratio);
+        var height = ratio >= 1 ? Math.round(LONG_SIDE / ratio) : LONG_SIDE;
+        var url = URL.createObjectURL(new Blob([svg], { type: TYPES.svg }));
+        return new Promise(function (resolve, reject) {
+            var source = new Image();
+            source.onload = function () {
+                var canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                var context = canvas.getContext('2d');
+                if (flat) {
+                    context.fillStyle = getComputedStyle(stage).backgroundColor;
+                    context.fillRect(0, 0, width, height);
+                }
+                context.drawImage(source, 0, 0, width, height);
+                URL.revokeObjectURL(url);
+                canvas.toBlob(function (blob) { blob ? resolve(blob) : reject(new Error('encode failed')); }, type, 0.92);
+            };
+            source.onerror = function () { URL.revokeObjectURL(url); reject(new Error('draw failed')); };
+            source.src = url;
+        });
+    }
+    function run(stage, verb, format) {
+        var base = stage.dataset.src.split('/').pop().replace(/\.svg$/, '');
+        var name = base + '.' + format;
+        var done;
+        if (verb === 'download') {
+            var file = format === 'svg'
+                ? (texts[stage.dataset.src] ? Promise.resolve(new Blob([texts[stage.dataset.src]], { type: TYPES.svg })) : Promise.reject(new Error('not loaded')))
+                : raster(stage, TYPES[format], format === 'jpg');
+            done = file.then(function (blob) { save(blob, name); });
+        } else if (format === 'svg') {
+            done = texts[stage.dataset.src] ? copyText(texts[stage.dataset.src]) : Promise.reject(new Error('not loaded'));
+        } else if (!window.ClipboardItem || !navigator.clipboard || !window.isSecureContext) {
+            done = Promise.reject(new Error('needs https'));
+        } else {
+            // Browsers only paste images as PNG; a copied JPG is the same picture, flattened.
+            done = navigator.clipboard.write([new ClipboardItem({ 'image/png': raster(stage, TYPES.png, format === 'jpg') })]);
+        }
+        done.then(function () {
+            flash(stage, verb === 'copy' ? 'Copied' : 'Downloaded');
+            say(name + (verb === 'copy' ? ' copied' : ' downloaded'));
+        }, function (error) {
+            console.warn('logo ' + verb + ' ' + format + ':', error);
+            var https = error.message === 'needs https';
+            var blocked = error.name === 'NotAllowedError';
+            flash(stage, https ? 'Image copy needs https' : blocked ? 'Copy blocked' : 'Failed');
+            say(https ? 'Copying images needs https. Download the file instead.'
+                : blocked ? 'This browser blocked the copy. Download the file instead.'
+                : 'Could not ' + (verb === 'copy' ? 'copy ' : 'download ') + name + '.');
+        });
+    }
+    document.querySelectorAll('button.logo-stage[data-src]').forEach(function (stage) {
+        stage.addEventListener('click', function () {
+            var now = setting();
+            run(stage, now.verb, now.format);
+        });
+    });
+    document.querySelectorAll('[data-logo-action]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            run(button.closest('li').querySelector('.logo-stage'), button.dataset.logoAction, setting().format);
+        });
+    });
+
     document.querySelectorAll('.logo-variants').forEach(function (group) {
         var card = group.closest('li');
         var stage = card.querySelector('.logo-stage');
         var preview = stage.querySelector('img');
         var name = card.querySelector('[data-variant-name]');
         var file = card.querySelector('[data-variant-file]');
-        var date = card.querySelector('[data-variant-date]');
+        var drive = card.querySelector('.logo-drive');
         group.addEventListener('click', function (event) {
             var chip = event.target.closest('.logo-variant');
             if (!chip || chip.getAttribute('aria-pressed') === 'true') return;
@@ -109,17 +257,15 @@
             });
             stage.classList.remove('logo-stage--white', 'logo-stage--muted', 'logo-stage--dark');
             chip.classList.forEach(function (c) { if (c.indexOf('logo-stage--') === 0) stage.classList.add(c); });
-            stage.dataset.copySrc = chip.dataset.src;
-            if (texts[chip.dataset.src]) stage.dataset.copy = texts[chip.dataset.src];
-            else delete stage.dataset.copy;
-            stage.setAttribute('aria-label', chip.dataset.label);
+            stage.dataset.src = chip.dataset.src;
             preview.src = chip.dataset.src;
-            preview.width = chip.dataset.width;
-            preview.height = chip.dataset.height;
+            preview.setAttribute('width', chip.dataset.width);
+            preview.setAttribute('height', chip.dataset.height);
             name.textContent = chip.getAttribute('aria-label');
             file.textContent = chip.dataset.file;
-            date.dateTime = chip.dataset.date;
-            date.textContent = chip.dataset.dateLabel;
+            drive.href = chip.dataset.drive || '';
+            drive.hidden = !chip.dataset.drive;
+            apply();
         });
     });
 })();

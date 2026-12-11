@@ -17,3 +17,12 @@ The Font Awesome icons drawn on these pages are from Font Awesome Free 6 by Font
 Hoboken Grace website's inline SVGs.
 
 https://fontawesome.com/license/free
+
+### design/logo.html
+
+The download, copy, and arrow-up-right icons are from Lucide 1.90.0
+(https://lucide.dev), licensed under the ISC License. Copyright (c) Lucide
+Contributors 2022; portions copyright (c) Cole Bemis 2013-2022 as part of Feather
+(MIT).
+
+https://lucide.dev/license
