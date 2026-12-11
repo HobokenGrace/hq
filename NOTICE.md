@@ -20,7 +20,7 @@ https://fontawesome.com/license/free
 
 ### design/logo.html
 
-The download, copy, and arrow-up-right icons are from Lucide 1.90.0
+The download, copy, paint-bucket, and arrow-up-right icons are from Lucide 1.90.0
 (https://lucide.dev), licensed under the ISC License. Copyright (c) Lucide
 Contributors 2022; portions copyright (c) Cole Bemis 2013-2022 as part of Feather
 (MIT).

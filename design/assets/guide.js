@@ -120,6 +120,13 @@
             button.setAttribute('aria-label', text);
             button.dataset.tip = text;
         });
+        document.querySelectorAll('[data-logo-bg]').forEach(function (button) {
+            var stage = button.closest('li').querySelector('.logo-stage');
+            var text = 'Copy background colour' + (stage.dataset.bg ? ' ' + stage.dataset.bg : '');
+            button.setAttribute('aria-label', text);
+            button.dataset.tip = text;
+            button.hidden = !stage.dataset.bg;
+        });
     }
     try { if (localStorage.getItem(KEY)) menu.value = localStorage.getItem(KEY); } catch (e) {}
     if (!menu.value) menu.selectedIndex = 0;
@@ -236,6 +243,22 @@
             run(stage, now.verb, now.format);
         });
     });
+    // Logos that came on a solid background are stored without it; the tile shows that colour
+    // (data-bg), and this button copies it.
+    document.querySelectorAll('[data-logo-bg]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var stage = button.closest('li').querySelector('.logo-stage');
+            var hex = stage.dataset.bg;
+            if (!hex) return;
+            copyText(hex).then(function () {
+                flash(stage, 'Copied ' + hex);
+                say('Background colour ' + hex + ' copied');
+            }, function () {
+                flash(stage, 'Copy blocked');
+                say('Could not copy ' + hex + '.');
+            });
+        });
+    });
     document.querySelectorAll('[data-logo-action]').forEach(function (button) {
         button.addEventListener('click', function () {
             run(button.closest('li').querySelector('.logo-stage'), button.dataset.logoAction, setting().format);
@@ -257,12 +280,15 @@
             });
             stage.classList.remove('logo-stage--white', 'logo-stage--muted', 'logo-stage--dark');
             chip.classList.forEach(function (c) { if (c.indexOf('logo-stage--') === 0) stage.classList.add(c); });
+            stage.style.background = chip.dataset.bg || '';
+            if (chip.dataset.bg) stage.dataset.bg = chip.dataset.bg;
+            else delete stage.dataset.bg;
             stage.dataset.src = chip.dataset.src;
             preview.src = chip.dataset.src;
             preview.setAttribute('width', chip.dataset.width);
             preview.setAttribute('height', chip.dataset.height);
             name.textContent = chip.getAttribute('aria-label');
-            file.textContent = chip.dataset.file;
+            file.textContent = chip.dataset.file.replace(/\.svg$/, '');
             drive.href = chip.dataset.drive || '';
             drive.hidden = !chip.dataset.drive;
             apply();

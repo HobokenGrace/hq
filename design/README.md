@@ -97,7 +97,7 @@ Use Lato for body text and most headings. Use Bison for short display text. The 
 
 ### Logo
 
-The main logo is [`logo/hg-logo.svg`](./logo/hg-logo.svg), from the shared Brand folder. Department, ministry, and brand logos (for merch, booklets, and other printed pieces) are in [`logo/<group>/`](./logo/), as `logo/<group>/<logo>-<variant>.svg`; for example, [`logo/equip/lead-white.svg`](./logo/equip/lead-white.svg).
+The main logo is [`logo/hg-logo.svg`](./logo/hg-logo.svg), from the shared Brand folder. Department, ministry, and brand logos (for merch, booklets, and other printed pieces) are in [`logo/<group>/`](./logo/), as `logo/<group>/<logo>-<variant>.svg`, where the variant is the version name shown on the logo page; the default version has no variant, for example [`logo/equip/lead.svg`](./logo/equip/lead.svg) and [`logo/equip/lead-white.svg`](./logo/equip/lead-white.svg).
 
 The files come from the church Google Drive. Most were converted from .ai or .pdf with text as outlines; a few were already SVG. White versions are for dark backgrounds. Entries marked Draft are not final.
 
