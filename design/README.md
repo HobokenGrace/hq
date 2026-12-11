@@ -97,7 +97,7 @@ Use Lato for body text and most headings. Use Bison for short display text. The 
 
 ### Logo
 
-The main logo is [`logo/hg-logo.svg`](./logo/hg-logo.svg), from the shared Brand folder. Department, ministry, and series logos are in [`logo/<group>/`](./logo/), as `logo/<group>/<logo>-<variant>.svg`; for example, [`logo/equip/lead-white.svg`](./logo/equip/lead-white.svg).
+The main logo is [`logo/hg-logo.svg`](./logo/hg-logo.svg), from the shared Brand folder. Department, ministry, and brand logos (for merch, booklets, and other printed pieces) are in [`logo/<group>/`](./logo/), as `logo/<group>/<logo>-<variant>.svg`; for example, [`logo/equip/lead-white.svg`](./logo/equip/lead-white.svg).
 
 The files come from the church Google Drive. Most were converted from .ai or .pdf with text as outlines; a few were already SVG. White versions are for dark backgrounds. Entries marked Draft are not final.
 
@@ -207,8 +207,8 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Photo consent:** Where are consent records kept, and who checks them before a photo is published?
 * **Alt text in the CMS:** Should the CMS require alt text and reject the `altText of the image` placeholder?
 * **Hero scrim:** Should the site add a shared bottom scrim behind hero text and drop `drop-shadow-md`?
-* **HG in copy:** Is "HG" allowed in body copy, or only inside logos such as "HG Students" and "Christmas at HG"?
-* **Ministry names:** Should the nav say "Grace Kids" and "Students" instead of "Kids"? Is "HG Students" final?
+* **HG in copy:** Is "HG" allowed in body copy, or only inside logos?
+* **Ministry names:** Should the nav say "Grace Kids" and "Students" instead of "Kids"?
 * **Message vocabulary:** Is the weekly talk a message, a series, or a conversation? The nav says "Watch", the footer "Messages", and the home page uses all three.
 * **Sentence case on the site:** Adopting sentence case changes labels such as "New Here" to "New here". Confirm the scope and timing.
 * **Event actions:** Keep the 44px event buttons, or move them to the standard 42px or 48px sizes? When registration is open, Register and Add to calendar are both filled; which one is primary?
