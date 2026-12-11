@@ -1,0 +1,249 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: People and staff. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>People and staff · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        /* Replicas of the site's people patterns, drawn with tokens. Values checked at 8145e80. */
+        .demo { padding: var(--hg-space-4); border: 1px dashed var(--hg-color-border-control); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface); }
+        .demo--medium { max-width: 34rem; }
+        .ph { display: grid; place-items: center; background: linear-gradient(145deg, #7d8f95, #39454a 55%, #704019); color: #fff; font-family: var(--hg-font-display); font-size: 2rem; letter-spacing: 0.05em; }
+        /* Person cards. */
+        .staff-demo { padding: 32px; background: var(--hg-color-surface); }
+        .staff-row { display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; }
+        .staff-photo { aspect-ratio: 1 / 1; }
+        .staff-name { margin: var(--hg-space-4) 0 0; font-family: var(--hg-font-display); font-size: 3rem; font-weight: var(--hg-weight-regular); line-height: 1.1; text-transform: uppercase; }
+        .staff-role { margin: var(--hg-space-1) 0 0; font-size: var(--hg-type-lead); line-height: 1.4; }
+        @container vp (min-width: 1024px) { .staff-demo { padding: 48px 32px; } .staff-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        /* Contact and quote, both on dark on the live pages. */
+        .contact, .quote { padding: 40px 32px 64px; background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); }
+        .contact-title { margin: 0; font-size: 2.25rem; font-weight: var(--hg-weight-regular); line-height: 1.15; }
+        .contact-sub { margin: var(--hg-space-2) 0 0; font-size: 1.5rem; font-weight: var(--hg-weight-regular); }
+        .contact-text { max-width: 40rem; margin: var(--hg-space-4) 0 0; }
+        .contact-form { display: grid; gap: var(--hg-space-3); max-width: 40rem; margin-top: var(--hg-space-6); }
+        .contact-input { width: 100%; height: 50px; padding: 0 var(--hg-space-3); border: 1px solid currentColor; background: transparent; color: inherit; }
+        .contact-input::placeholder { color: currentColor; opacity: 0.75; }
+        .contact-form .button, .job-panel .button { justify-self: start; }
+        .quote-in { max-width: 80rem; margin-left: 8px; padding-left: 24px; border-left: 4px solid rgba(255, 255, 255, 0.5); }
+        .quote-in blockquote { margin: 0; }
+        .quote-in footer { padding: 0; border-top: 0; }
+        .quote-text { margin: 0 0 var(--hg-space-6); font-size: 1.5rem; line-height: 1.5; }
+        .quote-name { display: block; font-family: var(--hg-font-display); font-size: 1.5rem; line-height: 1.2; letter-spacing: 0.05em; text-transform: uppercase; }
+        .quote-role { display: block; margin-top: 6px; font-size: 1.125rem; }
+        @container vp (min-width: 640px) { .contact-title { font-size: 3.75rem; } .contact-sub { font-size: 1.875rem; } .quote-text { font-size: 1.875rem; line-height: normal; } }
+        /* Story card and story page. */
+        .story { padding: 32px; background: var(--hg-color-surface); }
+        .story-grid { display: grid; gap: 48px 24px; }
+        .story-media { aspect-ratio: 16 / 9; margin-bottom: 24px; }
+        .story-date { margin: var(--hg-space-2) 0 0; }
+        @container vp (min-width: 768px) { .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; } .story-media { margin-bottom: 16px; } }
+        /* Job listing. */
+        .jobs { margin: 0; padding: 0; list-style: none; }
+        .job-trigger { display: flex; align-items: center; gap: var(--hg-space-4); padding: 20px 0; font-size: 1.5rem; font-weight: 600; }
+        .job-title { flex: 1; min-width: 0; }
+        .job-type { font-size: 0.875rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.75; }
+        .job-chev { font-size: 1.5rem; line-height: 1; }
+        .job-panel { display: grid; gap: var(--hg-space-4); padding-bottom: 20px; }
+        .job-rule { height: 1px; background: currentColor; opacity: 0.25; }
+        .job-panel p { margin: 0; }
+        /* Shared spec list and notes. */
+        .topic { margin-top: var(--hg-space-8); }
+        .spec-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hg-space-3) var(--hg-space-4); margin: var(--hg-space-4) 0 0; padding-top: var(--hg-space-3); border-top: 1px solid var(--hg-color-border); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
+        .spec-list dt { color: var(--hg-color-text-muted); font-size: 0.75rem; font-weight: var(--hg-weight-bold); text-transform: uppercase; }
+        .spec-list dd { margin: 0; }
+        .note { margin-top: var(--hg-space-3); }
+        .tag { display: inline-block; padding: 0 var(--hg-space-2); border: 1px solid currentColor; border-radius: var(--hg-radius-sm); color: var(--hg-color-info); font-size: 0.75rem; font-weight: var(--hg-weight-bold); line-height: 1.5; text-transform: uppercase; vertical-align: middle; }
+        @media (min-width: 640px) { .spec-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="people" aria-labelledby="people-title">
+            <header class="section-heading">
+                <p class="section-number">Website</p>
+                <h2 id="people-title">People and staff</h2>
+                <p>People appear as staff, counselors, speakers, storytellers, quotes, and job rows. Each surface has its own pattern and there is no person page. V0 uses one portrait ratio, prints the name as text, and sends contact to a role, not a person.</p>
+            </header>
+
+            <h3 class="subhead" id="where">Who appears where</h3>
+            <p>Staff and leaders: <code>/about</code>, 25 people in four groups, 4 cards at 1024px+ and 1 below, with 1:1 photos. Counselors: counselinghoboken.com, 5 people, 2 cards at 1280px and 1 below, with a bio. Speakers: a series text field only. Storytellers: <code>/stories</code>, 44 stories, 6 per page, card → page. Quote: <code>/about</code>, 1, a Bible reference. Job openings: <code>/careers</code>, 7 (6 staff, 1 intern). Counts from December 2026; card shapes are on <a href="./cards.html#cards">Cards</a>.</p>
+
+            <div class="topic" id="person-card">
+                <h3>Person card</h3>
+                <p>Two cards carry a person. The staff card is a featured item (<code>FeaturedItemsSection</code>) on About. The counselor card is <code>FeaturedPeopleSection</code> on the counseling site. Both use a 1:1 photo; only the counselor card has a bio. A speaker is not a card: it is text under the series (see <a href="#gaps">gaps</a>).</p>
+                <div class="vp" data-vp data-vp-width="1280">
+                    <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                        <div class="staff-demo">
+                            <ul class="staff-row" role="list">
+                                <li><div class="staff-photo ph" aria-hidden="true">AB</div><p class="staff-name">Name</p><p class="staff-role">Role</p></li>
+                                <li><div class="staff-photo ph" aria-hidden="true">CD</div><p class="staff-name">Name</p><p class="staff-role">Role</p></li>
+                                <li><div class="staff-photo ph" aria-hidden="true">EF</div><p class="staff-name">Name</p><p class="staff-role">Role</p></li>
+                                <li><div class="staff-photo ph" aria-hidden="true">GH</div><p class="staff-name">Name</p><p class="staff-role">Role</p></li>
+                            </ul>
+                        </div>
+                    </div></div></div>
+                </div>
+                <p class="fine muted note">Staff carousel (<code>columns={4}</code>) at 1280px: 4 cards; <code>columns={1}</code> below 1024px. Drag to 375px for 1. The site pages it with arrows; it is not a wrapped grid. The source renders a desktop and a mobile carousel, so 25 people produce 50 cards in the HTML. Photos here are placeholders.</p>
+                <dl class="spec-list">
+                    <div><dt>Photo</dt><dd>1:1, <code>aspect-square object-cover</code> (<code>c_lfill</code>), center crop, no radius. Staff fills the column; counselor <code>max-w-64</code>.</dd></div>
+                    <div><dt>Name</dt><dd>Staff 48px (<code>text-5xl</code>, <code>font-display</code>); counselor 30px (<code>text-3xl font-semibold</code>). Text, not part of the photo.</dd></div>
+                    <div><dt>Role</dt><dd>Staff <code>text-xl</code>; counselor <code>text-lg opacity-80</code>.</dd></div>
+                    <div><dt>Bio</dt><dd>Counselor only: <code>text-base/relaxed opacity-90</code>.</dd></div>
+                    <div><dt>Columns</dt><dd>Staff carousel <code>columns={4}</code> at 1024px+, <code>columns={1}</code> below. Counselor <code>xl:grid-cols-2</code>, 1 below.</dd></div>
+                    <div><dt>Link</dt><dd>None. The card does not link; contact is a v0 role email.</dd></div>
+                </dl>
+                <p class="fine muted note">The counselor card is <code>flex-col</code> below 640px and <code>sm:flex-row</code> with <code>gap-8</code> from 640px. It is the card on <a href="./cards.html#person-card">Cards → Person card</a>.</p>
+                <p><strong>v0 rules:</strong> one 1:1 ratio (<a href="./imagery.html#crops">Imagery → Crops</a>); name as text, never in the photo; role in sentence case; no personal contact. Use <code>alt=""</code> beside the name, as <a href="./imagery.html#alt">Imagery → Alt text</a> says. The rest are in <a href="#rules">v0 rules</a>.</p>
+                <p class="note"><strong>Today:</strong> no card links anywhere. <strong>v0 proposal:</strong> keep the card as a summary and add a team role address only where a team owns the inbox. Do not add a profile page until there is content to keep current.</p>
+            </div>
+
+            <div class="topic" id="contact">
+                <h3>Contact section</h3>
+                <p>Today <code>ContactSection</code> is a newsletter block. The home page and Next Steps use it for signup; neither shows an address. Contact details are in the footer. The section is a title, subtitle, body, an optional form, and an optional media column. It splits into two columns only when media is present.</p>
+                <div class="vp" data-vp data-vp-width="1280">
+                    <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                        <div class="contact">
+                            <p class="contact-title">Title</p><p class="contact-sub">Subtitle</p><p class="contact-text">Text. The live newsletter uses this slot for one sentence about the monthly email.</p>
+                            <div class="contact-form"><input class="contact-input" type="email" placeholder="Email" aria-label="Email (demo)"><span class="button button--primary button--sm">Sign Up</span></div>
+                        </div>
+                    </div></div></div>
+                </div>
+                <p class="fine muted note">Home newsletter at 1280px: <code>colors-c</code>, <code>max-lg:min-h-screen</code>, <code>px-8</code>, no radius, form <code>max-w-screen-sm</code> with three fields (email spans both columns). Next Steps uses <code>colors-a</code>. Field rules are on <a href="./forms.html#forms">Forms</a>.</p>
+                <p><strong>Contact info:</strong> the footer’s Contact Us list has one office email and one office phone, linked with <code>mailto:</code> and <code>tel:</code> on every page. The person record has no contact fields (<code>ResolvedPerson</code>). Example links: <a href="mailto:events@example.com">events@example.com</a> · <a href="tel:+12015550100">(201) 555-0100</a>. Those values are reserved for examples; this repo holds no real contact details. Formats are on <a href="./writing.html#numbers">Writing → Numbers</a>.</p>
+                <p class="note"><span class="tag">v0 proposal</span> If a page needs a contact block, use this shell with a team role address and the office phone, not a person’s inbox. Make the address the link text, use digits only after <code>tel:</code>, and do not open <code>mailto:</code> or <code>tel:</code> in a new tab. Today the footer links do open one (see gaps).</p>
+            </div>
+
+            <div class="topic" id="quote">
+                <h3>Quote and testimonial</h3>
+                <p>Only one quote was found on the pages checked: a Bible reference on About, with no photo. The attribution uses a name and an optional title, in that order.</p>
+                <div class="vp" data-vp data-vp-width="1280">
+                    <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                        <div class="quote">
+                            <div class="quote-in">
+                                <blockquote>
+                                    <p class="quote-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.</p>
+                                    <footer><span class="quote-name">Name</span><span class="quote-role">Role</span></footer>
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div></div></div>
+                </div>
+                <p class="fine muted note"><code>border-l-4 border-white/50</code>, <code>pl-6</code>, <code>ml-2</code>. Quote <code>text-2xl</code>, then <code>sm:text-3xl/normal</code>, <code>mb-6</code>; name <code>font-display tracking-wider text-2xl</code>; role <code>text-lg mt-1.5</code>. <code>blockquote</code> with a <code>footer</code> is correct; the quote starts at opacity 0, so it is hidden if the observer never runs (see gaps).</p>
+                <ul>
+                    <li>Write the quote, then the name, then the role. The component adds no dash and no quote marks; punctuate the quote in the text. Keep it to one to three sentences; a quote with no name is not a testimonial.</li>
+                    <li><span class="tag">v0 proposal</span> A person’s quote needs a name and a sentence-case role. A photo is optional and needs consent; see <a href="./imagery.html#consent">Imagery → Consent</a>. For a reference, put it in the name slot and leave the role empty.</li>
+                </ul>
+            </div>
+
+            <div class="topic" id="story-card">
+                <h3>Story card</h3>
+                <p>Stories use <code>PostFeedSection</code>; <code>StoriesSection</code>, <code>FeaturedStoriesSection</code>, and <code>RecentStoriesSection</code> wrap it, and the feed page uses <code>StoryFeedLayout</code>. On <code>/stories</code> the feed is variant A: 3 columns from 768px, 1 below. The whole card links to the story. Today the card shows only the image and date; the component can also show a title, excerpt, and byline when the CMS flags are on.</p>
+                <div class="vp" data-vp data-vp-width="1280">
+                    <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                        <div class="story"><div class="story-grid">
+                            <article><div class="story-media ph" aria-hidden="true">16:9</div><p class="story-date">Date</p></article>
+                            <article><div class="story-media ph" aria-hidden="true">16:9</div><p class="story-date">Date</p></article>
+                            <article><div class="story-media ph" aria-hidden="true">16:9</div><p class="story-date">Date</p></article>
+                        </div></div>
+                    </div></div></div>
+                </div>
+                <p class="fine muted note">Live card: image and date only, no radius or border. Image <code>pt-9/16</code>, <code>mb-6 lg:mb-4</code>; grid <code>gap-x-6 gap-y-12 md:grid-cols-3 lg:gap-x-8</code>. When enabled: title <code>text-2xl</code>, date <code>mt-2</code>, excerpt and byline <code>mt-6</code>. Hover <code>hover:scale-105</code> over 500ms.</p>
+                <p><strong>Today:</strong> 44 stories, 6 per page, 8 pages. The feed intro is an <code>h2</code> with an <code>h3</code>, and the page has no <code>h1</code> (see gaps). The title, excerpt, and byline are off, and the image alt is the placeholder <code>altText of the image</code>, so a card link is named by its date and that placeholder. When enabled, the byline is <code>By Name in Category</code>, and both parts link when the record exists.</p>
+            </div>
+
+            <div class="topic" id="story-page">
+                <h3>Story page</h3>
+                <p><code>StoryLayout</code> renders one centered column: <code>h1</code> title (<code>max-w-screen-md</code>, centered), optional 16:9 video (<code>aspect-video mb-6</code>), body (<code>max-w-screen-md</code>), optional bottom sections, then recent stories (<code>variant-e</code>, <code>colors-c</code>, <code>autoplayDuration={5}</code>) and a secondary All stories button. There is no date, author, hero photo, or back link.</p>
+                <p class="fine muted note">The <code>h1</code> is 72px on desktop and 36px on mobile. The recent stories carousel is one column, autoplays every 5 seconds, and links to All stories.</p>
+                <ul>
+                    <li>Use the same title on the card and the page. One checked story has a <code>| Story</code> suffix in the <code>h1</code>; keep suffixes out of the title field.</li>
+                    <li><span class="tag">v0 proposal</span> Carry the date onto the page and add the byline to the card and page. Today the page drops the date, and the feed shows no byline, so a reader cannot tell who wrote it or when.</li>
+                    <li>A story checked had only a video and no body. That is valid; keep the title and video and add no filler. For a photo, describe the scene or use <code>alt=""</code> when adjacent text names the story (<a href="./imagery.html#alt">Imagery → Alt text</a>).</li>
+                </ul>
+            </div>
+
+            <div class="topic" id="job">
+                <h3>Job listing</h3>
+                <p>A disclosure list, not a table. Each row keeps the job title and employment type visible; the description and Apply now appear when it opens. The site shows 7 rows: 6 staff and 1 intern.</p>
+                <div class="demo demo--medium">
+                    <ul class="jobs">
+                        <li>
+                            <p class="job-trigger"><span class="job-title">Title</span><span class="job-type">Full time</span><span class="job-chev" aria-hidden="true">&#8250;</span></p>
+                            <div class="job-rule"></div>
+                        </li>
+                        <li>
+                            <p class="job-trigger"><span class="job-title">Title</span><span class="job-type">Part time</span><span class="job-chev" aria-hidden="true">&#8964;</span></p>
+                            <div class="job-panel"><p>Description text. The panel holds the markdown description and one primary action.</p><span class="button button--primary button--sm">Apply now</span></div>
+                            <div class="job-rule"></div>
+                        </li>
+                    </ul>
+                </div>
+                <p class="fine muted note">Replica. <code>py-5 text-2xl font-semibold</code>; type <code>text-sm uppercase tracking-wide opacity-75</code>; chevron <code>h-6 w-6 rotate-90</code>; panel <code>grid-rows-[0fr]</code> → <code>1fr</code>; rule at 25%.</p>
+                <p><strong>Today:</strong> all rows start closed and open independently. The panel is a region labelled by its button and is <code>inert</code> while closed, which is the right pattern. Apply opens the application form in a new tab; the accessible name carries the job title and that fact, but the visible label does not.</p>
+                <p class="note"><span class="tag">v0 proposal</span> Keep the disclosure. Add a visible “(opens in a new tab)” note or an external-link icon to Apply now. Use sentence case for the employment type; keep the job title as written.</p>
+            </div>
+
+            <h3 class="subhead" id="rules">v0 rules</h3>
+            <div class="table-scroll" role="region" aria-label="v0 people rules" tabindex="0">
+                <table class="data-table">
+                    <caption class="fine muted">One set of rules for every people surface.</caption>
+                    <thead><tr><th scope="col">Rule</th><th scope="col">Today</th><th scope="col">v0</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Portrait</th><td>Staff and counselors use 1:1; galleries use other ratios.</td><td>Use 1:1 for every person. Set a focal point, check 375px and 1280px, and do not mix ratios.</td></tr>
+                        <tr><th scope="row">Name</th><td>Text in an <code>h3</code>. The staff title is a Markdown wrapper, so the live card renders <code>&lt;h3&gt;&lt;p&gt;</code>.</td><td>Plain text in an <code>h3</code>. Never set the name in the photo or repeat it in the alt.</td></tr>
+                        <tr><th scope="row">Role</th><td>Title case.</td><td>Sentence case. Keep credentials only when they help the reader.</td></tr>
+                        <tr><th scope="row">Contact</th><td>No person contact fields; office email and phone in the footer.</td><td>Team role email and office phone. No personal inbox, no new tab for <code>mailto:</code>/<code>tel:</code>.</td></tr>
+                        <tr><th scope="row">Consent</th><td>No consent field in the CMS.</td><td>Record consent before publishing; remove a photo on request. See <a href="./imagery.html#consent">Imagery → Consent</a>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="subhead" id="gaps">Accessibility gaps</h3>
+            <div class="table-scroll" role="region" aria-label="Accessibility gaps on people surfaces" tabindex="0">
+                <table class="data-table">
+                    <caption class="fine muted">Confirmed in the source at <code>8145e80</code> and the live pages. General carousel and form gaps are on <a href="./accessibility.html#gaps">Accessibility</a>.</caption>
+                    <thead><tr><th scope="col">Gap</th><th scope="col">Where</th><th scope="col">Fix</th></tr></thead>
+                    <tbody>
+                        <tr><td>Staff name heading contains a paragraph.</td><td><code>FeaturedItem:146-158</code>; the live About card renders <code>&lt;h3&gt;&lt;p&gt;</code>.</td><td>Render the name as inline text. Do not wrap block Markdown in a heading.</td></tr>
+                        <tr><td>Carousel arrows and bullets have no accessible name.</td><td><code>Carousel:52-58</code> puts <code>aria-label</code> on the SVG; <code>:60-67</code> renders empty bullet buttons.</td><td>Name each button, mark the current bullet, add a pause control.</td></tr>
+                        <tr><td>Quote content starts at opacity 0.</td><td><code>QuoteSection:75,100,117,131</code>; <code>main.css:528-536</code>; <code>DefaultBaseLayout:99-105</code>.</td><td>Keep text visible without JavaScript, or hide it only after the observer is attached.</td></tr>
+                        <tr><td>The story feed has no <code>h1</code>.</td><td><code>StoryFeedLayout:29-40</code> renders it only when there are no top sections. <code>/stories</code> has a text intro.</td><td>Render the page title as <code>h1</code> in every case.</td></tr>
+                        <tr><td>Story cards have no story name.</td><td><code>PostFeedSection:216-241</code>; the live <code>/stories</code> card shows only the image and date, and the image alt is the placeholder.</td><td>Render the title in the card and give the image useful alt text, or <code>alt=""</code> when the title names the story.</td></tr>
+                        <tr><td>Speakers are headings, and each contains paragraphs.</td><td><code>MessageSeriesSection:52-58,173-181</code>: the names go into an <code>h3</code>.</td><td>Use a paragraph or list. A person’s name is not a section heading.</td></tr>
+                        <tr><td>Email and phone links open a new tab.</td><td><code>Link:10-20</code> adds <code>target="_blank"</code> to every external link; <code>Footer:259-264</code> renders the contact links.</td><td>Skip the new tab for <code>mailto:</code> and <code>tel:</code>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="subhead" id="open">Open questions</h3>
+            <ul>
+                <li>Do staff and counselors need a profile page? Today the cards do not link anywhere.</li>
+                <li>Which team role addresses exist, and who answers them? V0 assumes one per team, not one per person.</li>
+                <li>Should the story page carry the date and byline that the story card shows?</li>
+                <li>Should a speaker link to a staff or counselor record? The series field is plain text today.</li>
+            </ul>
+
+            <p class="fine muted note">Code checked at <code>8145e802</code> on <code>origin/prod</code>: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/FeaturedItemsSection/index.tsx">FeaturedItemsSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/FeaturedItemsSection/FeaturedItem/index.tsx">FeaturedItem</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/FeaturedPeopleSection/index.tsx">FeaturedPeopleSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/ContactSection/index.tsx">ContactSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/QuoteSection/index.tsx">QuoteSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/PostFeedSection/index.tsx">PostFeedSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryLayout/index.tsx">StoryLayout</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryFeedLayout/index.tsx">StoryFeedLayout</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/JobListingsSection/index.tsx">JobListingsSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/MessageSeriesSection/index.tsx">MessageSeriesSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx">Carousel</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx">Footer</a>. Public pages checked: <a href="https://hobokengrace.com/about">/about</a>, <a href="https://hobokengrace.com/stories">/stories</a>, one story page, one message page, <a href="https://hobokengrace.com/careers">/careers</a>, <a href="https://hobokengrace.com/nextsteps">/nextsteps</a>, and the counseling site.</p>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>
