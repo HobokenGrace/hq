@@ -74,6 +74,56 @@
         });
     })();
 
+// Logo versions. A .logo-variants group of chips (aria-pressed) sits in each multi-version
+// logo card; pressing one points the card's copy button, preview, and details at that file.
+// Each version's SVG is fetched up front so the copy still runs inside the click.
+(function () {
+    var texts = {};
+    document.querySelectorAll('.logo-variant').forEach(function (chip) {
+        var src = chip.dataset.src;
+        if (src in texts) return;
+        texts[src] = null;
+        fetch(src).then(function (response) {
+            if (!response.ok) throw new Error(response.status);
+            return response.text();
+        }).then(function (text) {
+            texts[src] = text;
+            // A card switched before this file arrived gets it now.
+            document.querySelectorAll('.logo-stage').forEach(function (stage) {
+                if (stage.dataset.copySrc === src && !stage.dataset.copy) stage.dataset.copy = text;
+            });
+        }, function () {});
+    });
+    document.querySelectorAll('.logo-variants').forEach(function (group) {
+        var card = group.closest('li');
+        var stage = card.querySelector('.logo-stage');
+        var preview = stage.querySelector('img');
+        var name = card.querySelector('[data-variant-name]');
+        var file = card.querySelector('[data-variant-file]');
+        var date = card.querySelector('[data-variant-date]');
+        group.addEventListener('click', function (event) {
+            var chip = event.target.closest('.logo-variant');
+            if (!chip || chip.getAttribute('aria-pressed') === 'true') return;
+            group.querySelectorAll('.logo-variant').forEach(function (other) {
+                other.setAttribute('aria-pressed', String(other === chip));
+            });
+            stage.classList.remove('logo-stage--white', 'logo-stage--muted', 'logo-stage--dark');
+            chip.classList.forEach(function (c) { if (c.indexOf('logo-stage--') === 0) stage.classList.add(c); });
+            stage.dataset.copySrc = chip.dataset.src;
+            if (texts[chip.dataset.src]) stage.dataset.copy = texts[chip.dataset.src];
+            else delete stage.dataset.copy;
+            stage.setAttribute('aria-label', chip.dataset.label);
+            preview.src = chip.dataset.src;
+            preview.width = chip.dataset.width;
+            preview.height = chip.dataset.height;
+            name.textContent = chip.getAttribute('aria-label');
+            file.textContent = chip.dataset.file;
+            date.dateTime = chip.dataset.date;
+            date.textContent = chip.dataset.dateLabel;
+        });
+    });
+})();
+
 // Proposed / Current switch. Buttons with data-view-set change data-view on the nearest [data-view].
 (function () {
     document.querySelectorAll('[data-view-set]').forEach(function (button) {

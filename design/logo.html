@@ -45,6 +45,30 @@
             height: 100%;
             object-fit: contain;
         }
+        /* Versions of one logo share a card. Each chip previews a version on its own stage colour;
+           pressing it swaps the big preview, the copied file, and the details below. */
+        .logo-variants {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--hg-space-1);
+            padding: 0;
+        }
+        .logo-variant {
+            position: relative;
+            display: block;
+            width: 40px;
+            height: 40px;
+            padding: 4px;
+            border: 1px solid var(--hg-color-border);
+            border-radius: var(--hg-radius-sm);
+            cursor: pointer;
+        }
+        /* 2px of invisible hit area on each side makes a 44px target without widening the row. */
+        .logo-variant::before { content: ""; position: absolute; inset: -3px; }
+        .logo-variant img { display: block; width: 100%; height: 100%; object-fit: contain; }
+        .logo-variant:hover { border-color: var(--hg-color-border-control); }
+        .logo-variant[aria-pressed="true"] { border-color: var(--hg-color-primary); box-shadow: 0 0 0 1px var(--hg-color-primary); }
+        .logo-variant:focus-visible { outline: 2px solid var(--hg-color-focus); outline-offset: 2px; }
         .logo-meta { display: grid; gap: var(--hg-space-1); }
         .logo-meta strong { font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
         .logo-meta span { overflow-wrap: anywhere; }
@@ -67,7 +91,7 @@
             <header class="section-heading">
                 <p class="section-number">Brand</p>
                 <h2 id="logo-title">Logos</h2>
-                <p>Use the committed wordmark on white or another light surface, or the white version on dark backgrounds. Keep at least half the wordmark height clear on all sides. Do not redraw or recolor it. Click any logo to copy its SVG.</p>
+                <p>Use the committed wordmark on white or another light surface, or the white version on dark backgrounds. Keep at least half the wordmark height clear on all sides. Do not redraw or recolor it. Each card holds one logo; the small chips under it switch between its versions. Click the big preview to copy the selected SVG.</p>
             </header>
             <div class="subhead" style="margin-top: 0"><h3>Main logo</h3></div>
             <div class="two-up">
@@ -94,132 +118,51 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-logo-full-color.svg" aria-label="Copy Hoboken Grace Logo full color SVG">
                         <img src="./logo/hoboken-grace/hoboken-grace-logo-full-color.svg" alt="" width="7016" height="1220">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Logo</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>hoboken-grace-logo-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-08">Aug 2026</time></span>
+                    <div class="logo-variants" role="group" aria-label="Hoboken Grace Logo: 6 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/hoboken-grace/hoboken-grace-logo-full-color.svg" data-label="Copy Hoboken Grace Logo full color SVG" data-file="hoboken-grace-logo-full-color.svg" data-date="2026-08" data-date-label="Aug 2026" data-width="7016" data-height="1220"><img src="./logo/hoboken-grace/hoboken-grace-logo-full-color.svg" alt="" width="7016" height="1220" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="solid color (single color)" title="solid color (single color)" data-src="./logo/hoboken-grace/hoboken-grace-logo-solid-color-single-color.svg" data-label="Copy Hoboken Grace Logo solid color (single color) SVG" data-file="hoboken-grace-logo-solid-color-single-color.svg" data-date="2026-08" data-date-label="Aug 2026" data-width="7016" data-height="1220"><img src="./logo/hoboken-grace/hoboken-grace-logo-solid-color-single-color.svg" alt="" width="7016" height="1220" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="black" title="black" data-src="./logo/hoboken-grace/hoboken-grace-logo-black.svg" data-label="Copy Hoboken Grace Logo black SVG" data-file="hoboken-grace-logo-black.svg" data-date="2026-08" data-date-label="Aug 2026" data-width="6954" data-height="1154"><img src="./logo/hoboken-grace/hoboken-grace-logo-black.svg" alt="" width="6954" height="1154" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/hoboken-grace/hoboken-grace-logo-white.svg" data-label="Copy Hoboken Grace Logo white SVG" data-file="hoboken-grace-logo-white.svg" data-date="2024-09" data-date-label="Sep 2024" data-width="6954" data-height="1154"><img src="./logo/hoboken-grace/hoboken-grace-logo-white.svg" alt="" width="6954" height="1154" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="grey" title="grey" data-src="./logo/hoboken-grace/hoboken-grace-logo-grey.svg" data-label="Copy Hoboken Grace Logo grey SVG" data-file="hoboken-grace-logo-grey.svg" data-date="2024-09" data-date-label="Sep 2024" data-width="6954" data-height="1154"><img src="./logo/hoboken-grace/hoboken-grace-logo-grey.svg" alt="" width="6954" height="1154" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="blue" title="blue" data-src="./logo/hoboken-grace/hoboken-grace-logo-blue.svg" data-label="Copy Hoboken Grace Logo blue SVG" data-file="hoboken-grace-logo-blue.svg" data-date="2024-12" data-date-label="Dec 2024" data-width="429" data-height="74"><img src="./logo/hoboken-grace/hoboken-grace-logo-blue.svg" alt="" width="429" height="74" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-logo-solid-color-single-color.svg" aria-label="Copy Hoboken Grace Logo solid color (single color) SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-logo-solid-color-single-color.svg" alt="" width="7016" height="1220">
-                    </button>
                     <div class="logo-meta">
                         <strong>Hoboken Grace Logo</strong>
-                        <span class="fine muted">solid color (single color)</span>
-                        <span class="fine muted"><code>hoboken-grace-logo-solid-color-single-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-08">Aug 2026</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-logo-black.svg" aria-label="Copy Hoboken Grace Logo black SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-logo-black.svg" alt="" width="6954" height="1154">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Logo</strong>
-                        <span class="fine muted">black</span>
-                        <span class="fine muted"><code>hoboken-grace-logo-black.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-08">Aug 2026</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-logo-white.svg" aria-label="Copy Hoboken Grace Logo white SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-logo-white.svg" alt="" width="6954" height="1154">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Logo</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>hoboken-grace-logo-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-09">Sep 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-logo-grey.svg" aria-label="Copy Hoboken Grace Logo grey SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-logo-grey.svg" alt="" width="6954" height="1154">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Logo</strong>
-                        <span class="fine muted">grey</span>
-                        <span class="fine muted"><code>hoboken-grace-logo-grey.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-09">Sep 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-logo-blue.svg" aria-label="Copy Hoboken Grace Logo blue SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-logo-blue.svg" alt="" width="429" height="74">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Logo</strong>
-                        <span class="fine muted">blue</span>
-                        <span class="fine muted"><code>hoboken-grace-logo-blue.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-12">Dec 2024</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>hoboken-grace-logo-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2026-08">Aug 2026</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-icon-full-color.svg" aria-label="Copy Hoboken Grace Icon full color SVG">
                         <img src="./logo/hoboken-grace/hoboken-grace-icon-full-color.svg" alt="" width="1004" height="1154">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Icon</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>hoboken-grace-icon-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-09">Sep 2024</time></span>
+                    <div class="logo-variants" role="group" aria-label="Hoboken Grace Icon: 4 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/hoboken-grace/hoboken-grace-icon-full-color.svg" data-label="Copy Hoboken Grace Icon full color SVG" data-file="hoboken-grace-icon-full-color.svg" data-date="2024-09" data-date-label="Sep 2024" data-width="1004" data-height="1154"><img src="./logo/hoboken-grace/hoboken-grace-icon-full-color.svg" alt="" width="1004" height="1154" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="black" title="black" data-src="./logo/hoboken-grace/hoboken-grace-icon-black.svg" data-label="Copy Hoboken Grace Icon black SVG" data-file="hoboken-grace-icon-black.svg" data-date="2024-01" data-date-label="Jan 2024" data-width="1004" data-height="1154"><img src="./logo/hoboken-grace/hoboken-grace-icon-black.svg" alt="" width="1004" height="1154" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/hoboken-grace/hoboken-grace-icon-white.svg" data-label="Copy Hoboken Grace Icon white SVG" data-file="hoboken-grace-icon-white.svg" data-date="2024-01" data-date-label="Jan 2024" data-width="1004" data-height="1154"><img src="./logo/hoboken-grace/hoboken-grace-icon-white.svg" alt="" width="1004" height="1154" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="grey" title="grey" data-src="./logo/hoboken-grace/hoboken-grace-icon-grey.svg" data-label="Copy Hoboken Grace Icon grey SVG" data-file="hoboken-grace-icon-grey.svg" data-date="2024-09" data-date-label="Sep 2024" data-width="1004" data-height="1154"><img src="./logo/hoboken-grace/hoboken-grace-icon-grey.svg" alt="" width="1004" height="1154" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-icon-black.svg" aria-label="Copy Hoboken Grace Icon black SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-icon-black.svg" alt="" width="1004" height="1154">
-                    </button>
                     <div class="logo-meta">
                         <strong>Hoboken Grace Icon</strong>
-                        <span class="fine muted">black</span>
-                        <span class="fine muted"><code>hoboken-grace-icon-black.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-01">Jan 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-icon-white.svg" aria-label="Copy Hoboken Grace Icon white SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-icon-white.svg" alt="" width="1004" height="1154">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Icon</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>hoboken-grace-icon-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-01">Jan 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-icon-grey.svg" aria-label="Copy Hoboken Grace Icon grey SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-icon-grey.svg" alt="" width="1004" height="1154">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Icon</strong>
-                        <span class="fine muted">grey</span>
-                        <span class="fine muted"><code>hoboken-grace-icon-grey.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-09">Sep 2024</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>hoboken-grace-icon-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2024-09">Sep 2024</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-full-color.svg" aria-label="Copy Hoboken Grace Vertical Lockup full color SVG">
                         <img src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-full-color.svg" alt="" width="150" height="885">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Hoboken Grace Vertical Lockup</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>hoboken-grace-vertical-lockup-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-01">Jan 2024</time></span>
+                    <div class="logo-variants" role="group" aria-label="Hoboken Grace Vertical Lockup: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-full-color.svg" data-label="Copy Hoboken Grace Vertical Lockup full color SVG" data-file="hoboken-grace-vertical-lockup-full-color.svg" data-date="2024-01" data-date-label="Jan 2024" data-width="150" data-height="885"><img src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-full-color.svg" alt="" width="150" height="885" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-white.svg" data-label="Copy Hoboken Grace Vertical Lockup white SVG" data-file="hoboken-grace-vertical-lockup-white.svg" data-date="2024-01" data-date-label="Jan 2024" data-width="150" data-height="885"><img src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-white.svg" alt="" width="150" height="885" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-white.svg" aria-label="Copy Hoboken Grace Vertical Lockup white SVG">
-                        <img src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-white.svg" alt="" width="150" height="885">
-                    </button>
                     <div class="logo-meta">
                         <strong>Hoboken Grace Vertical Lockup</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>hoboken-grace-vertical-lockup-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-01">Jan 2024</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>hoboken-grace-vertical-lockup-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2024-01">Jan 2024</time></span>
                     </div>
                 </li>
                 <li>
@@ -279,99 +222,48 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/engage/1day-full-color.svg" aria-label="Copy 1Day full color SVG">
                         <img src="./logo/engage/1day-full-color.svg" alt="" width="997" height="993">
                     </button>
-                    <div class="logo-meta">
-                        <strong>1Day</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>1day-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2023-07">Jul 2023</time></span>
+                    <div class="logo-variants" role="group" aria-label="1Day: 3 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/engage/1day-full-color.svg" data-label="Copy 1Day full color SVG" data-file="1day-full-color.svg" data-date="2023-07" data-date-label="Jul 2023" data-width="997" data-height="993"><img src="./logo/engage/1day-full-color.svg" alt="" width="997" height="993" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/engage/1day-white.svg" data-label="Copy 1Day white SVG" data-file="1day-white.svg" data-date="2025-07" data-date-label="Jul 2025" data-width="984" data-height="980"><img src="./logo/engage/1day-white.svg" alt="" width="984" height="980" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white icon" title="white icon" data-src="./logo/engage/1day-white-icon.svg" data-label="Copy 1Day white icon SVG" data-file="1day-white-icon.svg" data-date="2024-06" data-date-label="Jun 2024" data-width="320" data-height="529"><img src="./logo/engage/1day-white-icon.svg" alt="" width="320" height="529" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/engage/1day-white.svg" aria-label="Copy 1Day white SVG">
-                        <img src="./logo/engage/1day-white.svg" alt="" width="984" height="980">
-                    </button>
                     <div class="logo-meta">
                         <strong>1Day</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>1day-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-07">Jul 2025</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/engage/1day-white-icon.svg" aria-label="Copy 1Day white icon SVG">
-                        <img src="./logo/engage/1day-white-icon.svg" alt="" width="320" height="529">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>1Day</strong>
-                        <span class="fine muted">white icon</span>
-                        <span class="fine muted"><code>1day-white-icon.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-06">Jun 2024</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>1day-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2023-07">Jul 2023</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/engage/christmas-exchange-full-color-mid-gold.svg" aria-label="Copy Christmas Exchange full color (mid gold) SVG">
                         <img src="./logo/engage/christmas-exchange-full-color-mid-gold.svg" alt="" width="750" height="752">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Christmas Exchange</strong>
-                        <span class="fine muted">full color (mid gold)</span>
-                        <span class="fine muted"><code>christmas-exchange-full-color-mid-gold.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-08">Aug 2024</time></span>
+                    <div class="logo-variants" role="group" aria-label="Christmas Exchange: 4 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color (mid gold)" title="full color (mid gold)" data-src="./logo/engage/christmas-exchange-full-color-mid-gold.svg" data-label="Copy Christmas Exchange full color (mid gold) SVG" data-file="christmas-exchange-full-color-mid-gold.svg" data-date="2024-08" data-date-label="Aug 2024" data-width="750" data-height="752"><img src="./logo/engage/christmas-exchange-full-color-mid-gold.svg" alt="" width="750" height="752" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="one color black" title="one color black" data-src="./logo/engage/christmas-exchange-one-color-black.svg" data-label="Copy Christmas Exchange one color black SVG" data-file="christmas-exchange-one-color-black.svg" data-date="2024-07" data-date-label="Jul 2024" data-width="108" data-height="108"><img src="./logo/engage/christmas-exchange-one-color-black.svg" alt="" width="108" height="108" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/engage/christmas-exchange-white.svg" data-label="Copy Christmas Exchange white SVG" data-file="christmas-exchange-white.svg" data-date="2024-08" data-date-label="Aug 2024" data-width="72" data-height="72"><img src="./logo/engage/christmas-exchange-white.svg" alt="" width="72" height="72" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="one color gold" title="one color gold" data-src="./logo/engage/christmas-exchange-one-color-gold.svg" data-label="Copy Christmas Exchange one color gold SVG" data-file="christmas-exchange-one-color-gold.svg" data-date="2024-08" data-date-label="Aug 2024" data-width="72" data-height="72"><img src="./logo/engage/christmas-exchange-one-color-gold.svg" alt="" width="72" height="72" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/engage/christmas-exchange-one-color-black.svg" aria-label="Copy Christmas Exchange one color black SVG">
-                        <img src="./logo/engage/christmas-exchange-one-color-black.svg" alt="" width="108" height="108">
-                    </button>
                     <div class="logo-meta">
                         <strong>Christmas Exchange</strong>
-                        <span class="fine muted">one color black</span>
-                        <span class="fine muted"><code>christmas-exchange-one-color-black.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-07">Jul 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/engage/christmas-exchange-white.svg" aria-label="Copy Christmas Exchange white SVG">
-                        <img src="./logo/engage/christmas-exchange-white.svg" alt="" width="72" height="72">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Christmas Exchange</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>christmas-exchange-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-08">Aug 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/engage/christmas-exchange-one-color-gold.svg" aria-label="Copy Christmas Exchange one color gold SVG">
-                        <img src="./logo/engage/christmas-exchange-one-color-gold.svg" alt="" width="72" height="72">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Christmas Exchange</strong>
-                        <span class="fine muted">one color gold</span>
-                        <span class="fine muted"><code>christmas-exchange-one-color-gold.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-08">Aug 2024</time></span>
+                        <span class="fine muted" data-variant-name>full color (mid gold)</span>
+                        <span class="fine muted"><code data-variant-file>christmas-exchange-full-color-mid-gold.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2024-08">Aug 2024</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/engage/worship-night-white.svg" aria-label="Copy Worship Night white SVG">
                         <img src="./logo/engage/worship-night-white.svg" alt="" width="1272" height="689">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Worship Night</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>worship-night-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2023-09">Sep 2023</time></span>
+                    <div class="logo-variants" role="group" aria-label="Worship Night: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="true" aria-label="white" title="white" data-src="./logo/engage/worship-night-white.svg" data-label="Copy Worship Night white SVG" data-file="worship-night-white.svg" data-date="2023-09" data-date-label="Sep 2023" data-width="1272" data-height="689"><img src="./logo/engage/worship-night-white.svg" alt="" width="1272" height="689" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="green" title="green" data-src="./logo/engage/worship-night-green.svg" data-label="Copy Worship Night green SVG" data-file="worship-night-green.svg" data-date="2023-09" data-date-label="Sep 2023" data-width="1272" data-height="689"><img src="./logo/engage/worship-night-green.svg" alt="" width="1272" height="689" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/engage/worship-night-green.svg" aria-label="Copy Worship Night green SVG">
-                        <img src="./logo/engage/worship-night-green.svg" alt="" width="1272" height="689">
-                    </button>
                     <div class="logo-meta">
                         <strong>Worship Night</strong>
-                        <span class="fine muted">green</span>
-                        <span class="fine muted"><code>worship-night-green.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2023-09">Sep 2023</time></span>
+                        <span class="fine muted" data-variant-name>white</span>
+                        <span class="fine muted"><code data-variant-file>worship-night-white.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2023-09">Sep 2023</time></span>
                     </div>
                 </li>
             </ul>
@@ -384,44 +276,30 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/community/dinner-groups-full-color.svg" aria-label="Copy Dinner Groups full color SVG">
                         <img src="./logo/community/dinner-groups-full-color.svg" alt="" width="1000" height="695">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Dinner Groups</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>dinner-groups-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-08">Aug 2026</time></span>
+                    <div class="logo-variants" role="group" aria-label="Dinner Groups: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/community/dinner-groups-full-color.svg" data-label="Copy Dinner Groups full color SVG" data-file="dinner-groups-full-color.svg" data-date="2026-08" data-date-label="Aug 2026" data-width="1000" data-height="695"><img src="./logo/community/dinner-groups-full-color.svg" alt="" width="1000" height="695" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="one color (black)" title="one color (black)" data-src="./logo/community/dinner-groups-one-color-black.svg" data-label="Copy Dinner Groups one color (black) SVG" data-file="dinner-groups-one-color-black.svg" data-date="2026-08" data-date-label="Aug 2026" data-width="1000" data-height="695"><img src="./logo/community/dinner-groups-one-color-black.svg" alt="" width="1000" height="695" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/community/dinner-groups-one-color-black.svg" aria-label="Copy Dinner Groups one color (black) SVG">
-                        <img src="./logo/community/dinner-groups-one-color-black.svg" alt="" width="1000" height="695">
-                    </button>
                     <div class="logo-meta">
                         <strong>Dinner Groups</strong>
-                        <span class="fine muted">one color (black)</span>
-                        <span class="fine muted"><code>dinner-groups-one-color-black.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-08">Aug 2026</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>dinner-groups-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2026-08">Aug 2026</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/community/better-together-full-color.svg" aria-label="Copy Better Together full color SVG">
                         <img src="./logo/community/better-together-full-color.svg" alt="" width="1772" height="707">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Better Together</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>better-together-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-09">Sep 2024</time></span>
+                    <div class="logo-variants" role="group" aria-label="Better Together: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/community/better-together-full-color.svg" data-label="Copy Better Together full color SVG" data-file="better-together-full-color.svg" data-date="2024-09" data-date-label="Sep 2024" data-width="1772" data-height="707"><img src="./logo/community/better-together-full-color.svg" alt="" width="1772" height="707" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/community/better-together-white.svg" data-label="Copy Better Together white SVG" data-file="better-together-white.svg" data-date="2023-11" data-date-label="Nov 2023" data-width="1894" data-height="755"><img src="./logo/community/better-together-white.svg" alt="" width="1894" height="755" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/community/better-together-white.svg" aria-label="Copy Better Together white SVG">
-                        <img src="./logo/community/better-together-white.svg" alt="" width="1894" height="755">
-                    </button>
                     <div class="logo-meta">
                         <strong>Better Together</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>better-together-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2023-11">Nov 2023</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>better-together-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2024-09">Sep 2024</time></span>
                     </div>
                 </li>
                 <li>
@@ -456,22 +334,15 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/care/grief-group-for-light-backgrounds.svg" aria-label="Copy Grief Group for light backgrounds SVG">
                         <img src="./logo/care/grief-group-for-light-backgrounds.svg" alt="" width="1475" height="230">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Grief Group</strong>
-                        <span class="fine muted">for light backgrounds</span>
-                        <span class="fine muted"><code>grief-group-for-light-backgrounds.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-03">Mar 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Grief Group: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="for light backgrounds" title="for light backgrounds" data-src="./logo/care/grief-group-for-light-backgrounds.svg" data-label="Copy Grief Group for light backgrounds SVG" data-file="grief-group-for-light-backgrounds.svg" data-date="2025-03" data-date-label="Mar 2025" data-width="1475" data-height="230"><img src="./logo/care/grief-group-for-light-backgrounds.svg" alt="" width="1475" height="230" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="for dark backgrounds" title="for dark backgrounds" data-src="./logo/care/grief-group-for-dark-backgrounds.svg" data-label="Copy Grief Group for dark backgrounds SVG" data-file="grief-group-for-dark-backgrounds.svg" data-date="2025-03" data-date-label="Mar 2025" data-width="1475" data-height="230"><img src="./logo/care/grief-group-for-dark-backgrounds.svg" alt="" width="1475" height="230" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/care/grief-group-for-dark-backgrounds.svg" aria-label="Copy Grief Group for dark backgrounds SVG">
-                        <img src="./logo/care/grief-group-for-dark-backgrounds.svg" alt="" width="1475" height="230">
-                    </button>
                     <div class="logo-meta">
                         <strong>Grief Group</strong>
-                        <span class="fine muted">for dark backgrounds</span>
-                        <span class="fine muted"><code>grief-group-for-dark-backgrounds.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-03">Mar 2025</time></span>
+                        <span class="fine muted" data-variant-name>for light backgrounds</span>
+                        <span class="fine muted"><code data-variant-file>grief-group-for-light-backgrounds.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-03">Mar 2025</time></span>
                     </div>
                 </li>
                 <li>
@@ -489,55 +360,31 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/care/24-hours-of-prayer-full-color.svg" aria-label="Copy 24 Hours of Prayer full color SVG">
                         <img src="./logo/care/24-hours-of-prayer-full-color.svg" alt="" width="1781" height="863">
                     </button>
-                    <div class="logo-meta">
-                        <strong>24 Hours of Prayer</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>24-hours-of-prayer-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-03">Mar 2026</time></span>
+                    <div class="logo-variants" role="group" aria-label="24 Hours of Prayer: 3 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/care/24-hours-of-prayer-full-color.svg" data-label="Copy 24 Hours of Prayer full color SVG" data-file="24-hours-of-prayer-full-color.svg" data-date="2026-03" data-date-label="Mar 2026" data-width="1781" data-height="863"><img src="./logo/care/24-hours-of-prayer-full-color.svg" alt="" width="1781" height="863" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="black" title="black" data-src="./logo/care/24-hours-of-prayer-black.svg" data-label="Copy 24 Hours of Prayer black SVG" data-file="24-hours-of-prayer-black.svg" data-date="2026-03" data-date-label="Mar 2026" data-width="1781" data-height="863"><img src="./logo/care/24-hours-of-prayer-black.svg" alt="" width="1781" height="863" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white (on dark)" title="white (on dark)" data-src="./logo/care/24-hours-of-prayer-white-on-dark.svg" data-label="Copy 24 Hours of Prayer white (on dark) SVG" data-file="24-hours-of-prayer-white-on-dark.svg" data-date="2026-03" data-date-label="Mar 2026" data-width="1781" data-height="860"><img src="./logo/care/24-hours-of-prayer-white-on-dark.svg" alt="" width="1781" height="860" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/care/24-hours-of-prayer-black.svg" aria-label="Copy 24 Hours of Prayer black SVG">
-                        <img src="./logo/care/24-hours-of-prayer-black.svg" alt="" width="1781" height="863">
-                    </button>
                     <div class="logo-meta">
                         <strong>24 Hours of Prayer</strong>
-                        <span class="fine muted">black</span>
-                        <span class="fine muted"><code>24-hours-of-prayer-black.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-03">Mar 2026</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/care/24-hours-of-prayer-white-on-dark.svg" aria-label="Copy 24 Hours of Prayer white (on dark) SVG">
-                        <img src="./logo/care/24-hours-of-prayer-white-on-dark.svg" alt="" width="1781" height="860">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>24 Hours of Prayer</strong>
-                        <span class="fine muted">white (on dark)</span>
-                        <span class="fine muted"><code>24-hours-of-prayer-white-on-dark.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-03">Mar 2026</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>24-hours-of-prayer-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2026-03">Mar 2026</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/care/counseling-center-stacked-full-color.svg" aria-label="Copy Counseling Center stacked, full color SVG">
                         <img src="./logo/care/counseling-center-stacked-full-color.svg" alt="" width="1920" height="981">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Counseling Center</strong>
-                        <span class="fine muted">stacked, full color</span>
-                        <span class="fine muted"><code>counseling-center-stacked-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-09">Sep 2026</time></span>
+                    <div class="logo-variants" role="group" aria-label="Counseling Center: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="stacked, full color" title="stacked, full color" data-src="./logo/care/counseling-center-stacked-full-color.svg" data-label="Copy Counseling Center stacked, full color SVG" data-file="counseling-center-stacked-full-color.svg" data-date="2026-09" data-date-label="Sep 2026" data-width="1920" data-height="981"><img src="./logo/care/counseling-center-stacked-full-color.svg" alt="" width="1920" height="981" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="horizontal, full color" title="horizontal, full color" data-src="./logo/care/counseling-center-horizontal-full-color.svg" data-label="Copy Counseling Center horizontal, full color SVG" data-file="counseling-center-horizontal-full-color.svg" data-date="2026-09" data-date-label="Sep 2026" data-width="2085" data-height="369"><img src="./logo/care/counseling-center-horizontal-full-color.svg" alt="" width="2085" height="369" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/care/counseling-center-horizontal-full-color.svg" aria-label="Copy Counseling Center horizontal, full color SVG">
-                        <img src="./logo/care/counseling-center-horizontal-full-color.svg" alt="" width="2085" height="369">
-                    </button>
                     <div class="logo-meta">
                         <strong>Counseling Center</strong>
-                        <span class="fine muted">horizontal, full color</span>
-                        <span class="fine muted"><code>counseling-center-horizontal-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-09">Sep 2026</time></span>
+                        <span class="fine muted" data-variant-name>stacked, full color</span>
+                        <span class="fine muted"><code data-variant-file>counseling-center-stacked-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2026-09">Sep 2026</time></span>
                     </div>
                 </li>
             </ul>
@@ -550,110 +397,49 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/equip-full-color.svg" aria-label="Copy Equip full color SVG">
                         <img src="./logo/equip/equip-full-color.svg" alt="" width="1783" height="490">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Equip</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>equip-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-03">Mar 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Equip: 4 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/equip/equip-full-color.svg" data-label="Copy Equip full color SVG" data-file="equip-full-color.svg" data-date="2025-03" data-date-label="Mar 2025" data-width="1783" data-height="490"><img src="./logo/equip/equip-full-color.svg" alt="" width="1783" height="490" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color on cream (border)" title="full color on cream (border)" data-src="./logo/equip/equip-full-color-on-cream-border.svg" data-label="Copy Equip full color on cream (border) SVG" data-file="equip-full-color-on-cream-border.svg" data-date="2025-03" data-date-label="Mar 2025" data-width="1875" data-height="580"><img src="./logo/equip/equip-full-color-on-cream-border.svg" alt="" width="1875" height="580" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color on cream (bigger border)" title="full color on cream (bigger border)" data-src="./logo/equip/equip-full-color-on-cream-bigger-border.svg" data-label="Copy Equip full color on cream (bigger border) SVG" data-file="equip-full-color-on-cream-bigger-border.svg" data-date="2025-03" data-date-label="Mar 2025" data-width="1920" data-height="631"><img src="./logo/equip/equip-full-color-on-cream-bigger-border.svg" alt="" width="1920" height="631" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color on cream (squared)" title="full color on cream (squared)" data-src="./logo/equip/equip-full-color-on-cream-squared.svg" data-label="Copy Equip full color on cream (squared) SVG" data-file="equip-full-color-on-cream-squared.svg" data-date="2025-03" data-date-label="Mar 2025" data-width="1877" data-height="572"><img src="./logo/equip/equip-full-color-on-cream-squared.svg" alt="" width="1877" height="572" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/equip-full-color-on-cream-border.svg" aria-label="Copy Equip full color on cream (border) SVG">
-                        <img src="./logo/equip/equip-full-color-on-cream-border.svg" alt="" width="1875" height="580">
-                    </button>
                     <div class="logo-meta">
                         <strong>Equip</strong>
-                        <span class="fine muted">full color on cream (border)</span>
-                        <span class="fine muted"><code>equip-full-color-on-cream-border.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-03">Mar 2025</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/equip-full-color-on-cream-bigger-border.svg" aria-label="Copy Equip full color on cream (bigger border) SVG">
-                        <img src="./logo/equip/equip-full-color-on-cream-bigger-border.svg" alt="" width="1920" height="631">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Equip</strong>
-                        <span class="fine muted">full color on cream (bigger border)</span>
-                        <span class="fine muted"><code>equip-full-color-on-cream-bigger-border.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-03">Mar 2025</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/equip-full-color-on-cream-squared.svg" aria-label="Copy Equip full color on cream (squared) SVG">
-                        <img src="./logo/equip/equip-full-color-on-cream-squared.svg" alt="" width="1877" height="572">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Equip</strong>
-                        <span class="fine muted">full color on cream (squared)</span>
-                        <span class="fine muted"><code>equip-full-color-on-cream-squared.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-03">Mar 2025</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>equip-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-03">Mar 2025</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/amplify-dark-text-on-light.svg" aria-label="Copy Amplify dark text (on light) SVG">
                         <img src="./logo/equip/amplify-dark-text-on-light.svg" alt="" width="835" height="874">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Amplify</strong>
-                        <span class="fine muted">dark text (on light)</span>
-                        <span class="fine muted"><code>amplify-dark-text-on-light.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-02">Feb 2024</time></span>
+                    <div class="logo-variants" role="group" aria-label="Amplify: 4 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="dark text (on light)" title="dark text (on light)" data-src="./logo/equip/amplify-dark-text-on-light.svg" data-label="Copy Amplify dark text (on light) SVG" data-file="amplify-dark-text-on-light.svg" data-date="2024-02" data-date-label="Feb 2024" data-width="835" data-height="874"><img src="./logo/equip/amplify-dark-text-on-light.svg" alt="" width="835" height="874" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white text (on dark)" title="white text (on dark)" data-src="./logo/equip/amplify-white-text-on-dark.svg" data-label="Copy Amplify white text (on dark) SVG" data-file="amplify-white-text-on-dark.svg" data-date="2024-02" data-date-label="Feb 2024" data-width="835" data-height="874"><img src="./logo/equip/amplify-white-text-on-dark.svg" alt="" width="835" height="874" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="one color silhouette" title="one color silhouette" data-src="./logo/equip/amplify-one-color-silhouette.svg" data-label="Copy Amplify one color silhouette SVG" data-file="amplify-one-color-silhouette.svg" data-date="2024-02" data-date-label="Feb 2024" data-width="894" data-height="940"><img src="./logo/equip/amplify-one-color-silhouette.svg" alt="" width="894" height="940" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="white on charcoal background" title="white on charcoal background" data-src="./logo/equip/amplify-white-on-charcoal-background.svg" data-label="Copy Amplify white on charcoal background SVG" data-file="amplify-white-on-charcoal-background.svg" data-date="2023-12" data-date-label="Dec 2023" data-width="1920" data-height="1080"><img src="./logo/equip/amplify-white-on-charcoal-background.svg" alt="" width="1920" height="1080" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/equip/amplify-white-text-on-dark.svg" aria-label="Copy Amplify white text (on dark) SVG">
-                        <img src="./logo/equip/amplify-white-text-on-dark.svg" alt="" width="835" height="874">
-                    </button>
                     <div class="logo-meta">
                         <strong>Amplify</strong>
-                        <span class="fine muted">white text (on dark)</span>
-                        <span class="fine muted"><code>amplify-white-text-on-dark.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-02">Feb 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/amplify-one-color-silhouette.svg" aria-label="Copy Amplify one color silhouette SVG">
-                        <img src="./logo/equip/amplify-one-color-silhouette.svg" alt="" width="894" height="940">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Amplify</strong>
-                        <span class="fine muted">one color silhouette</span>
-                        <span class="fine muted"><code>amplify-one-color-silhouette.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-02">Feb 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/amplify-white-on-charcoal-background.svg" aria-label="Copy Amplify white on charcoal background SVG">
-                        <img src="./logo/equip/amplify-white-on-charcoal-background.svg" alt="" width="1920" height="1080">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Amplify</strong>
-                        <span class="fine muted">white on charcoal background</span>
-                        <span class="fine muted"><code>amplify-white-on-charcoal-background.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2023-12">Dec 2023</time></span>
+                        <span class="fine muted" data-variant-name>dark text (on light)</span>
+                        <span class="fine muted"><code data-variant-file>amplify-dark-text-on-light.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2024-02">Feb 2024</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/amplify-men-dark-text-on-light.svg" aria-label="Copy Amplify Men dark text (on light) SVG">
                         <img src="./logo/equip/amplify-men-dark-text-on-light.svg" alt="" width="1007" height="1053">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Amplify Men</strong>
-                        <span class="fine muted">dark text (on light)</span>
-                        <span class="fine muted"><code>amplify-men-dark-text-on-light.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-06">Jun 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Amplify Men: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="dark text (on light)" title="dark text (on light)" data-src="./logo/equip/amplify-men-dark-text-on-light.svg" data-label="Copy Amplify Men dark text (on light) SVG" data-file="amplify-men-dark-text-on-light.svg" data-date="2025-06" data-date-label="Jun 2025" data-width="1007" data-height="1053"><img src="./logo/equip/amplify-men-dark-text-on-light.svg" alt="" width="1007" height="1053" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white text (on dark)" title="white text (on dark)" data-src="./logo/equip/amplify-men-white-text-on-dark.svg" data-label="Copy Amplify Men white text (on dark) SVG" data-file="amplify-men-white-text-on-dark.svg" data-date="2025-06" data-date-label="Jun 2025" data-width="1007" data-height="1053"><img src="./logo/equip/amplify-men-white-text-on-dark.svg" alt="" width="1007" height="1053" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/equip/amplify-men-white-text-on-dark.svg" aria-label="Copy Amplify Men white text (on dark) SVG">
-                        <img src="./logo/equip/amplify-men-white-text-on-dark.svg" alt="" width="1007" height="1053">
-                    </button>
                     <div class="logo-meta">
                         <strong>Amplify Men</strong>
-                        <span class="fine muted">white text (on dark)</span>
-                        <span class="fine muted"><code>amplify-men-white-text-on-dark.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-06">Jun 2025</time></span>
+                        <span class="fine muted" data-variant-name>dark text (on light)</span>
+                        <span class="fine muted"><code data-variant-file>amplify-men-dark-text-on-light.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-06">Jun 2025</time></span>
                     </div>
                 </li>
                 <li>
@@ -682,33 +468,16 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/lead-full-color.svg" aria-label="Copy Lead full color SVG">
                         <img src="./logo/equip/lead-full-color.svg" alt="" width="1589" height="497">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Lead</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>lead-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-02">Feb 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Lead: 3 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/equip/lead-full-color.svg" data-label="Copy Lead full color SVG" data-file="lead-full-color.svg" data-date="2025-02" data-date-label="Feb 2025" data-width="1589" data-height="497"><img src="./logo/equip/lead-full-color.svg" alt="" width="1589" height="497" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/equip/lead-white.svg" data-label="Copy Lead white SVG" data-file="lead-white.svg" data-date="2023-11" data-date-label="Nov 2023" data-width="1549" data-height="462"><img src="./logo/equip/lead-white.svg" alt="" width="1549" height="462" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="one color grey" title="one color grey" data-src="./logo/equip/lead-one-color-grey.svg" data-label="Copy Lead one color grey SVG" data-file="lead-one-color-grey.svg" data-date="2021-10" data-date-label="Oct 2021" data-width="1589" data-height="497"><img src="./logo/equip/lead-one-color-grey.svg" alt="" width="1589" height="497" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/equip/lead-white.svg" aria-label="Copy Lead white SVG">
-                        <img src="./logo/equip/lead-white.svg" alt="" width="1549" height="462">
-                    </button>
                     <div class="logo-meta">
                         <strong>Lead</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>lead-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2023-11">Nov 2023</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/lead-one-color-grey.svg" aria-label="Copy Lead one color grey SVG">
-                        <img src="./logo/equip/lead-one-color-grey.svg" alt="" width="1589" height="497">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Lead</strong>
-                        <span class="fine muted">one color grey</span>
-                        <span class="fine muted"><code>lead-one-color-grey.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2021-10">Oct 2021</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>lead-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-02">Feb 2025</time></span>
                     </div>
                 </li>
                 <li>
@@ -759,55 +528,31 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/team-link-three-lockups-dark-red-orange-white.svg" aria-label="Copy Team Link three lockups (dark red, orange, white) SVG">
                         <img src="./logo/equip/team-link-three-lockups-dark-red-orange-white.svg" alt="" width="792" height="408">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Team Link</strong>
-                        <span class="fine muted">three lockups (dark red, orange, white)</span>
-                        <span class="fine muted"><code>team-link-three-lockups-dark-red-orange-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-01">Jan 2024</time></span>
+                    <div class="logo-variants" role="group" aria-label="Team Link: 3 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="three lockups (dark red, orange, white)" title="three lockups (dark red, orange, white)" data-src="./logo/equip/team-link-three-lockups-dark-red-orange-white.svg" data-label="Copy Team Link three lockups (dark red, orange, white) SVG" data-file="team-link-three-lockups-dark-red-orange-white.svg" data-date="2024-01" data-date-label="Jan 2024" data-width="792" data-height="408"><img src="./logo/equip/team-link-three-lockups-dark-red-orange-white.svg" alt="" width="792" height="408" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white + red dot" title="white + red dot" data-src="./logo/equip/team-link-white-red-dot.svg" data-label="Copy Team Link white + red dot SVG" data-file="team-link-white-red-dot.svg" data-date="2024-01" data-date-label="Jan 2024" data-width="677" data-height="104"><img src="./logo/equip/team-link-white-red-dot.svg" alt="" width="677" height="104" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="dark red + grey dot" title="dark red + grey dot" data-src="./logo/equip/team-link-dark-red-grey-dot.svg" data-label="Copy Team Link dark red + grey dot SVG" data-file="team-link-dark-red-grey-dot.svg" data-date="2024-01" data-date-label="Jan 2024" data-width="677" data-height="104"><img src="./logo/equip/team-link-dark-red-grey-dot.svg" alt="" width="677" height="104" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/equip/team-link-white-red-dot.svg" aria-label="Copy Team Link white + red dot SVG">
-                        <img src="./logo/equip/team-link-white-red-dot.svg" alt="" width="677" height="104">
-                    </button>
                     <div class="logo-meta">
                         <strong>Team Link</strong>
-                        <span class="fine muted">white + red dot</span>
-                        <span class="fine muted"><code>team-link-white-red-dot.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-01">Jan 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/team-link-dark-red-grey-dot.svg" aria-label="Copy Team Link dark red + grey dot SVG">
-                        <img src="./logo/equip/team-link-dark-red-grey-dot.svg" alt="" width="677" height="104">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Team Link</strong>
-                        <span class="fine muted">dark red + grey dot</span>
-                        <span class="fine muted"><code>team-link-dark-red-grey-dot.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-01">Jan 2024</time></span>
+                        <span class="fine muted" data-variant-name>three lockups (dark red, orange, white)</span>
+                        <span class="fine muted"><code data-variant-file>team-link-three-lockups-dark-red-orange-white.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2024-01">Jan 2024</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/leadership-weekend-full-color-navy-green.svg" aria-label="Copy Leadership Weekend full color (navy + green) SVG">
                         <img src="./logo/equip/leadership-weekend-full-color-navy-green.svg" alt="" width="651" height="173">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Leadership Weekend</strong>
-                        <span class="fine muted">full color (navy + green)</span>
-                        <span class="fine muted"><code>leadership-weekend-full-color-navy-green.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-09">Sep 2024</time></span>
+                    <div class="logo-variants" role="group" aria-label="Leadership Weekend: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color (navy + green)" title="full color (navy + green)" data-src="./logo/equip/leadership-weekend-full-color-navy-green.svg" data-label="Copy Leadership Weekend full color (navy + green) SVG" data-file="leadership-weekend-full-color-navy-green.svg" data-date="2024-09" data-date-label="Sep 2024" data-width="651" data-height="173"><img src="./logo/equip/leadership-weekend-full-color-navy-green.svg" alt="" width="651" height="173" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/equip/leadership-weekend-white.svg" data-label="Copy Leadership Weekend white SVG" data-file="leadership-weekend-white.svg" data-date="2023-05" data-date-label="May 2023" data-width="1694" data-height="446"><img src="./logo/equip/leadership-weekend-white.svg" alt="" width="1694" height="446" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/equip/leadership-weekend-white.svg" aria-label="Copy Leadership Weekend white SVG">
-                        <img src="./logo/equip/leadership-weekend-white.svg" alt="" width="1694" height="446">
-                    </button>
                     <div class="logo-meta">
                         <strong>Leadership Weekend</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>leadership-weekend-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2023-05">May 2023</time></span>
+                        <span class="fine muted" data-variant-name>full color (navy + green)</span>
+                        <span class="fine muted"><code data-variant-file>leadership-weekend-full-color-navy-green.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2024-09">Sep 2024</time></span>
                     </div>
                 </li>
                 <li>
@@ -836,110 +581,62 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/nine-full-color.svg" aria-label="Copy Nine full color SVG">
                         <img src="./logo/equip/nine-full-color.svg" alt="" width="1279" height="532">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Nine</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>nine-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-08">Aug 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Nine: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/equip/nine-full-color.svg" data-label="Copy Nine full color SVG" data-file="nine-full-color.svg" data-date="2025-08" data-date-label="Aug 2025" data-width="1279" data-height="532"><img src="./logo/equip/nine-full-color.svg" alt="" width="1279" height="532" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="app icon / square on teal" title="app icon / square on teal" data-src="./logo/equip/nine-app-icon-square-on-teal.svg" data-label="Copy Nine app icon / square on teal SVG" data-file="nine-app-icon-square-on-teal.svg" data-date="2025-08" data-date-label="Aug 2025" data-width="1024" data-height="1024"><img src="./logo/equip/nine-app-icon-square-on-teal.svg" alt="" width="1024" height="1024" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/nine-app-icon-square-on-teal.svg" aria-label="Copy Nine app icon / square on teal SVG">
-                        <img src="./logo/equip/nine-app-icon-square-on-teal.svg" alt="" width="1024" height="1024">
-                    </button>
                     <div class="logo-meta">
                         <strong>Nine</strong>
-                        <span class="fine muted">app icon / square on teal</span>
-                        <span class="fine muted"><code>nine-app-icon-square-on-teal.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-08">Aug 2025</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>nine-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-08">Aug 2025</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/merge-full-color-on-cream-wide.svg" aria-label="Copy Merge full color on cream, wide SVG">
                         <img src="./logo/equip/merge-full-color-on-cream-wide.svg" alt="" width="1920" height="692">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Merge</strong>
-                        <span class="fine muted">full color on cream, wide</span>
-                        <span class="fine muted"><code>merge-full-color-on-cream-wide.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-09">Sep 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Merge: 3 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color on cream, wide" title="full color on cream, wide" data-src="./logo/equip/merge-full-color-on-cream-wide.svg" data-label="Copy Merge full color on cream, wide SVG" data-file="merge-full-color-on-cream-wide.svg" data-date="2025-09" data-date-label="Sep 2025" data-width="1920" data-height="692"><img src="./logo/equip/merge-full-color-on-cream-wide.svg" alt="" width="1920" height="692" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color on cream, square" title="full color on cream, square" data-src="./logo/equip/merge-full-color-on-cream-square.svg" data-label="Copy Merge full color on cream, square SVG" data-file="merge-full-color-on-cream-square.svg" data-date="2025-09" data-date-label="Sep 2025" data-width="1024" data-height="1024"><img src="./logo/equip/merge-full-color-on-cream-square.svg" alt="" width="1024" height="1024" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color, stacked chevron lockup (previous)" title="full color, stacked chevron lockup (previous)" data-src="./logo/equip/merge-full-color-stacked-chevron-lockup-previous.svg" data-label="Copy Merge full color, stacked chevron lockup (previous) SVG" data-file="merge-full-color-stacked-chevron-lockup-previous.svg" data-date="2023-11" data-date-label="Nov 2023" data-width="220" data-height="122"><img src="./logo/equip/merge-full-color-stacked-chevron-lockup-previous.svg" alt="" width="220" height="122" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/merge-full-color-on-cream-square.svg" aria-label="Copy Merge full color on cream, square SVG">
-                        <img src="./logo/equip/merge-full-color-on-cream-square.svg" alt="" width="1024" height="1024">
-                    </button>
                     <div class="logo-meta">
                         <strong>Merge</strong>
-                        <span class="fine muted">full color on cream, square</span>
-                        <span class="fine muted"><code>merge-full-color-on-cream-square.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-09">Sep 2025</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/merge-full-color-stacked-chevron-lockup-previous.svg" aria-label="Copy Merge full color, stacked chevron lockup (previous) SVG">
-                        <img src="./logo/equip/merge-full-color-stacked-chevron-lockup-previous.svg" alt="" width="220" height="122">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Merge</strong>
-                        <span class="fine muted">full color, stacked chevron lockup (previous)</span>
-                        <span class="fine muted"><code>merge-full-color-stacked-chevron-lockup-previous.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2023-11">Nov 2023</time></span>
+                        <span class="fine muted" data-variant-name>full color on cream, wide</span>
+                        <span class="fine muted"><code data-variant-file>merge-full-color-on-cream-wide.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-09">Sep 2025</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/be-rich-full-color.svg" aria-label="Copy Be Rich full color SVG">
                         <img src="./logo/equip/be-rich-full-color.svg" alt="" width="1593" height="288">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Be Rich</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>be-rich-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-01">Jan 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Be Rich: 3 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/equip/be-rich-full-color.svg" data-label="Copy Be Rich full color SVG" data-file="be-rich-full-color.svg" data-date="2025-01" data-date-label="Jan 2025" data-width="1593" data-height="288"><img src="./logo/equip/be-rich-full-color.svg" alt="" width="1593" height="288" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color on navy (landscape)" title="full color on navy (landscape)" data-src="./logo/equip/be-rich-full-color-on-navy-landscape.svg" data-label="Copy Be Rich full color on navy (landscape) SVG" data-file="be-rich-full-color-on-navy-landscape.svg" data-date="2024-11" data-date-label="Nov 2024" data-width="1920" data-height="1080"><img src="./logo/equip/be-rich-full-color-on-navy-landscape.svg" alt="" width="1920" height="1080" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color on navy (stacked)" title="full color on navy (stacked)" data-src="./logo/equip/be-rich-full-color-on-navy-stacked.svg" data-label="Copy Be Rich full color on navy (stacked) SVG" data-file="be-rich-full-color-on-navy-stacked.svg" data-date="2024-11" data-date-label="Nov 2024" data-width="1920" data-height="1080"><img src="./logo/equip/be-rich-full-color-on-navy-stacked.svg" alt="" width="1920" height="1080" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/be-rich-full-color-on-navy-landscape.svg" aria-label="Copy Be Rich full color on navy (landscape) SVG">
-                        <img src="./logo/equip/be-rich-full-color-on-navy-landscape.svg" alt="" width="1920" height="1080">
-                    </button>
                     <div class="logo-meta">
                         <strong>Be Rich</strong>
-                        <span class="fine muted">full color on navy (landscape)</span>
-                        <span class="fine muted"><code>be-rich-full-color-on-navy-landscape.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-11">Nov 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/be-rich-full-color-on-navy-stacked.svg" aria-label="Copy Be Rich full color on navy (stacked) SVG">
-                        <img src="./logo/equip/be-rich-full-color-on-navy-stacked.svg" alt="" width="1920" height="1080">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Be Rich</strong>
-                        <span class="fine muted">full color on navy (stacked)</span>
-                        <span class="fine muted"><code>be-rich-full-color-on-navy-stacked.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-11">Nov 2024</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>be-rich-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-01">Jan 2025</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/be-rich-gobo-one-color-transparent.svg" aria-label="Copy Be Rich Gobo one color (transparent) SVG">
                         <img src="./logo/equip/be-rich-gobo-one-color-transparent.svg" alt="" width="170" height="34">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Be Rich Gobo</strong>
-                        <span class="fine muted">one color (transparent)</span>
-                        <span class="fine muted"><code>be-rich-gobo-one-color-transparent.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-01">Jan 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Be Rich Gobo: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="one color (transparent)" title="one color (transparent)" data-src="./logo/equip/be-rich-gobo-one-color-transparent.svg" data-label="Copy Be Rich Gobo one color (transparent) SVG" data-file="be-rich-gobo-one-color-transparent.svg" data-date="2025-01" data-date-label="Jan 2025" data-width="170" data-height="34"><img src="./logo/equip/be-rich-gobo-one-color-transparent.svg" alt="" width="170" height="34" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="white on black" title="white on black" data-src="./logo/equip/be-rich-gobo-white-on-black.svg" data-label="Copy Be Rich Gobo white on black SVG" data-file="be-rich-gobo-white-on-black.svg" data-date="2025-01" data-date-label="Jan 2025" data-width="170" data-height="170"><img src="./logo/equip/be-rich-gobo-white-on-black.svg" alt="" width="170" height="170" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/equip/be-rich-gobo-white-on-black.svg" aria-label="Copy Be Rich Gobo white on black SVG">
-                        <img src="./logo/equip/be-rich-gobo-white-on-black.svg" alt="" width="170" height="170">
-                    </button>
                     <div class="logo-meta">
                         <strong>Be Rich Gobo</strong>
-                        <span class="fine muted">white on black</span>
-                        <span class="fine muted"><code>be-rich-gobo-white-on-black.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-01">Jan 2025</time></span>
+                        <span class="fine muted" data-variant-name>one color (transparent)</span>
+                        <span class="fine muted"><code data-variant-file>be-rich-gobo-one-color-transparent.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-01">Jan 2025</time></span>
                     </div>
                 </li>
             </ul>
@@ -960,190 +657,57 @@
                     </div>
                 </li>
                 <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/super-kids-full-color.svg" aria-label="Copy Super Kids full color SVG">
-                        <img src="./logo/grace-kids/super-kids-full-color.svg" alt="" width="742" height="566">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Super Kids</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>super-kids-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-10">Oct 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/happy-helpers-full-color.svg" aria-label="Copy Happy Helpers full color SVG">
-                        <img src="./logo/grace-kids/happy-helpers-full-color.svg" alt="" width="431" height="431">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Happy Helpers</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>happy-helpers-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-10">Oct 2024</time></span>
-                    </div>
-                </li>
-                <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-full-color.svg" aria-label="Copy Grace Kids full color SVG">
                         <img src="./logo/grace-kids/grace-kids-full-color.svg" alt="" width="1509" height="673">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Grace Kids</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>grace-kids-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-08">Aug 2024</time></span>
+                    <div class="logo-variants" role="group" aria-label="Grace Kids: 9 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/grace-kids/grace-kids-full-color.svg" data-label="Copy Grace Kids full color SVG" data-file="grace-kids-full-color.svg" data-date="2024-08" data-date-label="Aug 2024" data-width="1509" data-height="673"><img src="./logo/grace-kids/grace-kids-full-color.svg" alt="" width="1509" height="673" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="white" title="white" data-src="./logo/grace-kids/grace-kids-white.svg" data-label="Copy Grace Kids white SVG" data-file="grace-kids-white.svg" data-date="2024-08" data-date-label="Aug 2024" data-width="1511" data-height="674"><img src="./logo/grace-kids/grace-kids-white.svg" alt="" width="1511" height="674" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="off white" title="off white" data-src="./logo/grace-kids/grace-kids-off-white.svg" data-label="Copy Grace Kids off white SVG" data-file="grace-kids-off-white.svg" data-date="2024-07" data-date-label="Jul 2024" data-width="1511" data-height="674"><img src="./logo/grace-kids/grace-kids-off-white.svg" alt="" width="1511" height="674" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="green" title="green" data-src="./logo/grace-kids/grace-kids-green.svg" data-label="Copy Grace Kids green SVG" data-file="grace-kids-green.svg" data-date="2024-07" data-date-label="Jul 2024" data-width="1511" data-height="674"><img src="./logo/grace-kids/grace-kids-green.svg" alt="" width="1511" height="674" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="blue" title="blue" data-src="./logo/grace-kids/grace-kids-blue.svg" data-label="Copy Grace Kids blue SVG" data-file="grace-kids-blue.svg" data-date="2024-07" data-date-label="Jul 2024" data-width="1511" data-height="674"><img src="./logo/grace-kids/grace-kids-blue.svg" alt="" width="1511" height="674" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="orange" title="orange" data-src="./logo/grace-kids/grace-kids-orange.svg" data-label="Copy Grace Kids orange SVG" data-file="grace-kids-orange.svg" data-date="2024-07" data-date-label="Jul 2024" data-width="1511" data-height="674"><img src="./logo/grace-kids/grace-kids-orange.svg" alt="" width="1511" height="674" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="red" title="red" data-src="./logo/grace-kids/grace-kids-red.svg" data-label="Copy Grace Kids red SVG" data-file="grace-kids-red.svg" data-date="2024-07" data-date-label="Jul 2024" data-width="1511" data-height="674"><img src="./logo/grace-kids/grace-kids-red.svg" alt="" width="1511" height="674" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="yellow" title="yellow" data-src="./logo/grace-kids/grace-kids-yellow.svg" data-label="Copy Grace Kids yellow SVG" data-file="grace-kids-yellow.svg" data-date="2024-07" data-date-label="Jul 2024" data-width="1511" data-height="674"><img src="./logo/grace-kids/grace-kids-yellow.svg" alt="" width="1511" height="674" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="pink" title="pink" data-src="./logo/grace-kids/grace-kids-pink.svg" data-label="Copy Grace Kids pink SVG" data-file="grace-kids-pink.svg" data-date="2024-07" data-date-label="Jul 2024" data-width="1511" data-height="674"><img src="./logo/grace-kids/grace-kids-pink.svg" alt="" width="1511" height="674" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-white.svg" aria-label="Copy Grace Kids white SVG">
-                        <img src="./logo/grace-kids/grace-kids-white.svg" alt="" width="1511" height="674">
-                    </button>
                     <div class="logo-meta">
                         <strong>Grace Kids</strong>
-                        <span class="fine muted">white</span>
-                        <span class="fine muted"><code>grace-kids-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-08">Aug 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-off-white.svg" aria-label="Copy Grace Kids off white SVG">
-                        <img src="./logo/grace-kids/grace-kids-off-white.svg" alt="" width="1511" height="674">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Grace Kids</strong>
-                        <span class="fine muted">off white</span>
-                        <span class="fine muted"><code>grace-kids-off-white.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-07">Jul 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-green.svg" aria-label="Copy Grace Kids green SVG">
-                        <img src="./logo/grace-kids/grace-kids-green.svg" alt="" width="1511" height="674">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Grace Kids</strong>
-                        <span class="fine muted">green</span>
-                        <span class="fine muted"><code>grace-kids-green.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-07">Jul 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-blue.svg" aria-label="Copy Grace Kids blue SVG">
-                        <img src="./logo/grace-kids/grace-kids-blue.svg" alt="" width="1511" height="674">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Grace Kids</strong>
-                        <span class="fine muted">blue</span>
-                        <span class="fine muted"><code>grace-kids-blue.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-07">Jul 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-orange.svg" aria-label="Copy Grace Kids orange SVG">
-                        <img src="./logo/grace-kids/grace-kids-orange.svg" alt="" width="1511" height="674">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Grace Kids</strong>
-                        <span class="fine muted">orange</span>
-                        <span class="fine muted"><code>grace-kids-orange.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-07">Jul 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-red.svg" aria-label="Copy Grace Kids red SVG">
-                        <img src="./logo/grace-kids/grace-kids-red.svg" alt="" width="1511" height="674">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Grace Kids</strong>
-                        <span class="fine muted">red</span>
-                        <span class="fine muted"><code>grace-kids-red.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-07">Jul 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-yellow.svg" aria-label="Copy Grace Kids yellow SVG">
-                        <img src="./logo/grace-kids/grace-kids-yellow.svg" alt="" width="1511" height="674">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Grace Kids</strong>
-                        <span class="fine muted">yellow</span>
-                        <span class="fine muted"><code>grace-kids-yellow.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-07">Jul 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/grace-kids-pink.svg" aria-label="Copy Grace Kids pink SVG">
-                        <img src="./logo/grace-kids/grace-kids-pink.svg" alt="" width="1511" height="674">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Grace Kids</strong>
-                        <span class="fine muted">pink</span>
-                        <span class="fine muted"><code>grace-kids-pink.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-07">Jul 2024</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>grace-kids-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2024-08">Aug 2024</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/1day-kids-horizontal-full-color.svg" aria-label="Copy 1Day Kids horizontal full color SVG">
                         <img src="./logo/grace-kids/1day-kids-horizontal-full-color.svg" alt="" width="1490" height="492">
                     </button>
-                    <div class="logo-meta">
-                        <strong>1Day Kids</strong>
-                        <span class="fine muted">horizontal full color</span>
-                        <span class="fine muted"><code>1day-kids-horizontal-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-06">Jun 2026</time></span>
+                    <div class="logo-variants" role="group" aria-label="1Day Kids: 2 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="horizontal full color" title="horizontal full color" data-src="./logo/grace-kids/1day-kids-horizontal-full-color.svg" data-label="Copy 1Day Kids horizontal full color SVG" data-file="1day-kids-horizontal-full-color.svg" data-date="2026-06" data-date-label="Jun 2026" data-width="1490" data-height="492"><img src="./logo/grace-kids/1day-kids-horizontal-full-color.svg" alt="" width="1490" height="492" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="stacked full color" title="stacked full color" data-src="./logo/grace-kids/1day-kids-stacked-full-color.svg" data-label="Copy 1Day Kids stacked full color SVG" data-file="1day-kids-stacked-full-color.svg" data-date="2026-06" data-date-label="Jun 2026" data-width="954" data-height="724"><img src="./logo/grace-kids/1day-kids-stacked-full-color.svg" alt="" width="954" height="724" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/1day-kids-stacked-full-color.svg" aria-label="Copy 1Day Kids stacked full color SVG">
-                        <img src="./logo/grace-kids/1day-kids-stacked-full-color.svg" alt="" width="954" height="724">
-                    </button>
                     <div class="logo-meta">
                         <strong>1Day Kids</strong>
-                        <span class="fine muted">stacked full color</span>
-                        <span class="fine muted"><code>1day-kids-stacked-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2026-06">Jun 2026</time></span>
+                        <span class="fine muted" data-variant-name>horizontal full color</span>
+                        <span class="fine muted"><code data-variant-file>1day-kids-horizontal-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2026-06">Jun 2026</time></span>
                     </div>
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/jv-squad-full-color-thin-green-outline.svg" aria-label="Copy JV Squad full color, thin green outline SVG">
                         <img src="./logo/grace-kids/jv-squad-full-color-thin-green-outline.svg" alt="" width="1126" height="923">
                     </button>
-                    <div class="logo-meta">
-                        <strong>JV Squad</strong>
-                        <span class="fine muted">full color, thin green outline</span>
-                        <span class="fine muted"><code>jv-squad-full-color-thin-green-outline.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-09">Sep 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="JV Squad: 4 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color, thin green outline" title="full color, thin green outline" data-src="./logo/grace-kids/jv-squad-full-color-thin-green-outline.svg" data-label="Copy JV Squad full color, thin green outline SVG" data-file="jv-squad-full-color-thin-green-outline.svg" data-date="2025-09" data-date-label="Sep 2025" data-width="1126" data-height="923"><img src="./logo/grace-kids/jv-squad-full-color-thin-green-outline.svg" alt="" width="1126" height="923" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color, black outline" title="full color, black outline" data-src="./logo/grace-kids/jv-squad-full-color-black-outline.svg" data-label="Copy JV Squad full color, black outline SVG" data-file="jv-squad-full-color-black-outline.svg" data-date="2025-09" data-date-label="Sep 2025" data-width="1126" data-height="923"><img src="./logo/grace-kids/jv-squad-full-color-black-outline.svg" alt="" width="1126" height="923" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color, thick green outline" title="full color, thick green outline" data-src="./logo/grace-kids/jv-squad-full-color-thick-green-outline.svg" data-label="Copy JV Squad full color, thick green outline SVG" data-file="jv-squad-full-color-thick-green-outline.svg" data-date="2025-09" data-date-label="Sep 2025" data-width="1126" data-height="923"><img src="./logo/grace-kids/jv-squad-full-color-thick-green-outline.svg" alt="" width="1126" height="923" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="full color, thick green outline on cream" title="full color, thick green outline on cream" data-src="./logo/grace-kids/jv-squad-full-color-thick-green-outline-on-cream.svg" data-label="Copy JV Squad full color, thick green outline on cream SVG" data-file="jv-squad-full-color-thick-green-outline-on-cream.svg" data-date="2025-09" data-date-label="Sep 2025" data-width="1126" data-height="923"><img src="./logo/grace-kids/jv-squad-full-color-thick-green-outline-on-cream.svg" alt="" width="1126" height="923" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/jv-squad-full-color-black-outline.svg" aria-label="Copy JV Squad full color, black outline SVG">
-                        <img src="./logo/grace-kids/jv-squad-full-color-black-outline.svg" alt="" width="1126" height="923">
-                    </button>
                     <div class="logo-meta">
                         <strong>JV Squad</strong>
-                        <span class="fine muted">full color, black outline</span>
-                        <span class="fine muted"><code>jv-squad-full-color-black-outline.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-09">Sep 2025</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/jv-squad-full-color-thick-green-outline.svg" aria-label="Copy JV Squad full color, thick green outline SVG">
-                        <img src="./logo/grace-kids/jv-squad-full-color-thick-green-outline.svg" alt="" width="1126" height="923">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>JV Squad</strong>
-                        <span class="fine muted">full color, thick green outline</span>
-                        <span class="fine muted"><code>jv-squad-full-color-thick-green-outline.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-09">Sep 2025</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/grace-kids/jv-squad-full-color-thick-green-outline-on-cream.svg" aria-label="Copy JV Squad full color, thick green outline on cream SVG">
-                        <img src="./logo/grace-kids/jv-squad-full-color-thick-green-outline-on-cream.svg" alt="" width="1126" height="923">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>JV Squad</strong>
-                        <span class="fine muted">full color, thick green outline on cream</span>
-                        <span class="fine muted"><code>jv-squad-full-color-thick-green-outline-on-cream.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-09">Sep 2025</time></span>
+                        <span class="fine muted" data-variant-name>full color, thin green outline</span>
+                        <span class="fine muted"><code data-variant-file>jv-squad-full-color-thin-green-outline.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-09">Sep 2025</time></span>
                     </div>
                 </li>
                 <li>
@@ -1167,55 +731,18 @@
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/students/vibe-full-color.svg" aria-label="Copy Vibe full color SVG">
                         <img src="./logo/students/vibe-full-color.svg" alt="" width="1656" height="550">
                     </button>
-                    <div class="logo-meta">
-                        <strong>Vibe</strong>
-                        <span class="fine muted">full color</span>
-                        <span class="fine muted"><code>vibe-full-color.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-08">Aug 2025</time></span>
+                    <div class="logo-variants" role="group" aria-label="Vibe: 5 versions">
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="true" aria-label="full color" title="full color" data-src="./logo/students/vibe-full-color.svg" data-label="Copy Vibe full color SVG" data-file="vibe-full-color.svg" data-date="2025-08" data-date-label="Aug 2025" data-width="1656" data-height="550"><img src="./logo/students/vibe-full-color.svg" alt="" width="1656" height="550" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--dark" aria-pressed="false" aria-label="full color with HG lockup" title="full color with HG lockup" data-src="./logo/students/vibe-full-color-with-hg-lockup.svg" data-label="Copy Vibe full color with HG lockup SVG" data-file="vibe-full-color-with-hg-lockup.svg" data-date="2024-01" data-date-label="Jan 2024" data-width="1523" data-height="678"><img src="./logo/students/vibe-full-color-with-hg-lockup.svg" alt="" width="1523" height="678" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="stacked / square" title="stacked / square" data-src="./logo/students/vibe-stacked-square.svg" data-label="Copy Vibe stacked / square SVG" data-file="vibe-stacked-square.svg" data-date="2025-08" data-date-label="Aug 2025" data-width="1000" data-height="1000"><img src="./logo/students/vibe-stacked-square.svg" alt="" width="1000" height="1000" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="one color / outline" title="one color / outline" data-src="./logo/students/vibe-one-color-outline.svg" data-label="Copy Vibe one color / outline SVG" data-file="vibe-one-color-outline.svg" data-date="2025-10" data-date-label="Oct 2025" data-width="868" data-height="276"><img src="./logo/students/vibe-one-color-outline.svg" alt="" width="868" height="276" loading="lazy"></button>
+                        <button type="button" class="logo-variant logo-stage--white" aria-pressed="false" aria-label="square on green block" title="square on green block" data-src="./logo/students/vibe-square-on-green-block.svg" data-label="Copy Vibe square on green block SVG" data-file="vibe-square-on-green-block.svg" data-date="2025-08" data-date-label="Aug 2025" data-width="504" data-height="504"><img src="./logo/students/vibe-square-on-green-block.svg" alt="" width="504" height="504" loading="lazy"></button>
                     </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/students/vibe-full-color-with-hg-lockup.svg" aria-label="Copy Vibe full color with HG lockup SVG">
-                        <img src="./logo/students/vibe-full-color-with-hg-lockup.svg" alt="" width="1523" height="678">
-                    </button>
                     <div class="logo-meta">
                         <strong>Vibe</strong>
-                        <span class="fine muted">full color with HG lockup</span>
-                        <span class="fine muted"><code>vibe-full-color-with-hg-lockup.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2024-01">Jan 2024</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/students/vibe-stacked-square.svg" aria-label="Copy Vibe stacked / square SVG">
-                        <img src="./logo/students/vibe-stacked-square.svg" alt="" width="1000" height="1000">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Vibe</strong>
-                        <span class="fine muted">stacked / square</span>
-                        <span class="fine muted"><code>vibe-stacked-square.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-08">Aug 2025</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/students/vibe-one-color-outline.svg" aria-label="Copy Vibe one color / outline SVG">
-                        <img src="./logo/students/vibe-one-color-outline.svg" alt="" width="868" height="276">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Vibe</strong>
-                        <span class="fine muted">one color / outline</span>
-                        <span class="fine muted"><code>vibe-one-color-outline.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-10">Oct 2025</time></span>
-                    </div>
-                </li>
-                <li>
-                    <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/students/vibe-square-on-green-block.svg" aria-label="Copy Vibe square on green block SVG">
-                        <img src="./logo/students/vibe-square-on-green-block.svg" alt="" width="504" height="504">
-                    </button>
-                    <div class="logo-meta">
-                        <strong>Vibe</strong>
-                        <span class="fine muted">square on green block</span>
-                        <span class="fine muted"><code>vibe-square-on-green-block.svg</code></span>
-                        <span class="fine muted">Drive file <time datetime="2025-08">Aug 2025</time></span>
+                        <span class="fine muted" data-variant-name>full color</span>
+                        <span class="fine muted"><code data-variant-file>vibe-full-color.svg</code></span>
+                        <span class="fine muted">Drive file <time data-variant-date datetime="2025-08">Aug 2025</time></span>
                     </div>
                 </li>
             </ul>
