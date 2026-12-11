@@ -33,20 +33,17 @@
             border-radius: var(--hg-radius-lg);
             background: var(--hg-color-surface);
         }
+        /* Every logo sits in the same square box so wide, tall, and square marks compare at a glance. */
         .logo-grid .logo-stage {
             width: 100%;
-            min-height: 8rem;
+            aspect-ratio: 1 / 1;
             padding: var(--hg-space-4);
         }
         .logo-grid .logo-stage img {
-            width: auto;
-            max-width: 100%;
-            max-height: 96px;
-            height: auto;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
         }
-        /* Vertical lockups are about 6 times taller than wide; give them room to read. */
-        .logo-grid .logo-stage img.logo-tall { max-height: 200px; }
         .logo-meta { display: grid; gap: var(--hg-space-1); }
         .logo-meta strong { font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
         .logo-meta span { overflow-wrap: anywhere; }
@@ -204,7 +201,7 @@
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--white" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-full-color.svg" aria-label="Copy Hoboken Grace Vertical Lockup full color SVG">
-                        <img class="logo-tall" src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-full-color.svg" alt="" width="150" height="885">
+                        <img src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-full-color.svg" alt="" width="150" height="885">
                     </button>
                     <div class="logo-meta">
                         <strong>Hoboken Grace Vertical Lockup</strong>
@@ -215,7 +212,7 @@
                 </li>
                 <li>
                     <button type="button" class="logo-stage logo-stage--dark" data-tip="Copy SVG" data-copy-src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-white.svg" aria-label="Copy Hoboken Grace Vertical Lockup white SVG">
-                        <img class="logo-tall" src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-white.svg" alt="" width="150" height="885">
+                        <img src="./logo/hoboken-grace/hoboken-grace-vertical-lockup-white.svg" alt="" width="150" height="885">
                     </button>
                     <div class="logo-meta">
                         <strong>Hoboken Grace Vertical Lockup</strong>
