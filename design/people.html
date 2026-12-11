@@ -221,12 +221,12 @@
                     <thead><tr><th scope="col">Gap</th><th scope="col">Where</th><th scope="col">Fix</th></tr></thead>
                     <tbody>
                         <tr><td>Staff name heading contains a paragraph.</td><td><code>FeaturedItem:146-158</code>; the live About card renders <code>&lt;h3&gt;&lt;p&gt;</code>.</td><td>Render the name as inline text. Do not wrap block Markdown in a heading.</td></tr>
-                        <tr><td>Carousel arrows and bullets have no accessible name.</td><td><code>Carousel:52-58</code> puts <code>aria-label</code> on the SVG; <code>:60-67</code> renders empty bullet buttons.</td><td>Name each button, mark the current bullet, add a pause control.</td></tr>
+                        <tr><td>Carousel arrows and bullets have no accessible name.</td><td><code>Carousel:52-58</code> passes <code>aria-label</code> to the SVG component, which drops it; <code>:60-67</code> renders empty bullet buttons.</td><td>Name each button, mark the current bullet, add a pause control.</td></tr>
                         <tr><td>Quote content starts at opacity 0.</td><td><code>QuoteSection:75,100,117,131</code>; <code>main.css:528-536</code>; <code>DefaultBaseLayout:99-105</code>.</td><td>Keep text visible without JavaScript, or hide it only after the observer is attached.</td></tr>
                         <tr><td>The story feed has no <code>h1</code>.</td><td><code>StoryFeedLayout:29-40</code> renders it only when there are no top sections. <code>/stories</code> has a text intro.</td><td>Render the page title as <code>h1</code> in every case.</td></tr>
                         <tr><td>Story cards have no story name.</td><td><code>PostFeedSection:216-241</code>; the live <code>/stories</code> card shows only the image and date, and the image alt is the placeholder.</td><td>Render the title in the card and give the image useful alt text, or <code>alt=""</code> when the title names the story.</td></tr>
                         <tr><td>Speakers are headings, and each contains paragraphs.</td><td><code>MessageSeriesSection:52-58,173-181</code>: the names go into an <code>h3</code>.</td><td>Use a paragraph or list. A person’s name is not a section heading.</td></tr>
-                        <tr><td>Email and phone links open a new tab.</td><td><code>Link:10-20</code> adds <code>target="_blank"</code> to every external link; <code>Footer:259-264</code> renders the contact links.</td><td>Skip the new tab for <code>mailto:</code> and <code>tel:</code>.</td></tr>
+                        <tr><td>Email and phone links open a new tab.</td><td><code>Link:17-21</code> adds <code>target="_blank"</code> to every external link; <code>Footer:259-264</code> renders the contact links.</td><td>Skip the new tab for <code>mailto:</code> and <code>tel:</code>.</td></tr>
                     </tbody>
                 </table>
             </div>
