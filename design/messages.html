@@ -1,0 +1,269 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Messages and series. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Messages and series · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        /* Replica of the site's series block, drawn with tokens. Real values from the web clone at 8145e80. */
+        .ms { position: relative; overflow: hidden; padding: 48px 32px; background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); }
+        .ms-bg { position: absolute; top: -0.1em; left: 4px; margin: 0; font-family: var(--hg-font-display); font-size: 24cqw; line-height: 0.8; text-transform: uppercase; opacity: 0.07; pointer-events: none; }
+        .ms-in { position: relative; z-index: 1; max-width: 1280px; margin-inline: auto; }
+        .ms-head { display: grid; gap: 0; align-items: end; }
+        .ms-art { display: grid; place-items: center; aspect-ratio: 16 / 9; background: linear-gradient(135deg, #7d8f95, #39454a 55%, #c27a3a); color: #fff; font-family: var(--hg-font-display); font-size: clamp(1.75rem, 5cqw, 4rem); letter-spacing: 0.03em; text-transform: uppercase; }
+        .ms-title { margin: 0; font-family: var(--hg-font-display); font-size: 2.25rem; font-weight: 400; line-height: 1.1; text-transform: uppercase; }
+        .ms-speaker { margin: 4px 0 0; font-size: 1.25rem; line-height: 1.4; }
+        .ms-date { margin: 8px 0 0; font-family: var(--hg-font-display); font-size: 1.25rem; letter-spacing: 0.05em; line-height: 1.4; text-transform: uppercase; }
+        .ms-strip { display: flex; gap: 16px; margin-top: 24px; overflow: hidden; }
+        .ms-card { position: relative; flex: 0 0 78%; }
+        .ms-thumb { aspect-ratio: 16 / 9; background: linear-gradient(150deg, #8c8f8a, #2f3639 60%, #704019); }
+        .ms-num { position: absolute; top: 0; right: 0; padding: 0.5em; background: rgba(0, 0, 0, 0.4); color: #fff; font-family: var(--hg-font-display); font-size: 1.4rem; line-height: 1; }
+        @container vp (min-width: 601px) { .ms-card { flex-basis: calc((100% - 32px) / 3); } }
+        @container vp (min-width: 640px) { .ms-title { font-size: 3.75rem; } .ms-speaker { font-size: 1.875rem; } .ms-date { font-size: 1.5rem; } }
+        @container vp (min-width: 769px) { .ms-card { flex-basis: calc((100% - 48px) / 4); } }
+        @container vp (min-width: 1024px) { .ms-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; } }
+        @container vp (min-width: 1281px) { .ms-card { flex-basis: calc((100% - 64px) / 5); } }
+
+        /* Message page replica. The page itself is white with Lato headings, not Bison. */
+        .pg { padding: 32px 16px 48px; background: var(--hg-color-surface); color: var(--hg-color-text); }
+        .pg-head { max-width: 768px; margin: 0 auto 48px; text-align: center; }
+        .pg-title { margin: 0; font-size: 2.25rem; font-weight: var(--hg-weight-regular); line-height: 1.15; }
+        .pg-sub { margin: 16px 0 0; font-size: 1.25rem; font-weight: var(--hg-weight-regular); line-height: 1.375; }
+        .pg-date { color: var(--hg-color-text-muted); font-size: var(--hg-type-body); }
+        .pg-media, .pg-body { max-width: 1216px; margin-inline: auto; }
+        .pg-media { margin-bottom: 24px; }
+        .pg-body { max-width: 768px; font-size: var(--hg-type-body); line-height: var(--hg-line-body); }
+        @container vp (min-width: 640px) { .pg { padding: 48px 32px 64px; } .pg-title { font-size: 3.75rem; } .pg-sub { font-size: 1.875rem; } .pg-body { font-size: 1.125rem; } }
+
+        /* Players. A flat gradient stands in for the video thumbnail. */
+        .vid { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, #46565b, #101416 60%, #6b4426); }
+        .vid-tag { position: absolute; top: 8px; left: 8px; padding: 2px 6px; border-radius: var(--hg-radius-sm); background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 0.75rem; }
+        .yt-mark { display: grid; place-items: center; width: 72px; height: 50px; border-radius: 16px; background: #f00; }
+        .yt-mark::after { content: ""; width: 0; height: 0; margin-left: 4px; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 16px solid #fff; }
+        .vid-centre { position: absolute; inset: 0; display: grid; place-items: center; }
+        .cld-play { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 56px; height: 56px; background: rgba(0, 0, 0, 0.35); }
+        .cld-play::after { content: ""; width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 14px solid #fff; }
+        .pair-demo { display: grid; gap: var(--hg-space-4); }
+        @media (min-width: 640px) { .pair-demo { grid-template-columns: 1fr 1fr; } }
+        .pair-demo figcaption { margin-top: var(--hg-space-2); }
+
+        /* Message card row: the site's image-only link, then the v0 labelled row. */
+        .card-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .site-card { position: relative; }
+        .site-card .ms-thumb { background: linear-gradient(150deg, #9aa7ab, #4a5558 55%, #b8763a); }
+        .row-list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+        .mrow { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 8px; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
+        .mrow-img { aspect-ratio: 16 / 9; border-radius: var(--hg-radius-sm); background: linear-gradient(150deg, #9aa7ab, #4a5558 55%, #b8763a); }
+        .mrow p { margin: 0; }
+        .mrow-title { font-weight: var(--hg-weight-bold); }
+        .mrow-meta { color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
+        .mrow-time { font-size: var(--hg-type-small); font-weight: var(--hg-weight-bold); white-space: nowrap; }
+        @media (max-width: 520px) { .mrow { grid-template-columns: 64px minmax(0, 1fr); } .mrow-time { grid-column: 2; white-space: normal; } }
+
+        /* Artwork rule diagram. */
+        .art-rule { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; max-width: 34rem; overflow: hidden; border-radius: var(--hg-radius-lg); background: linear-gradient(135deg, #7d8f95, #39454a 55%, #c27a3a); color: #fff; font-family: var(--hg-font-display); font-size: clamp(2rem, 8vw, 3.5rem); text-transform: uppercase; }
+        .art-rule::before { content: ""; position: absolute; inset: 8%; border: 1px dashed rgba(255, 255, 255, 0.75); }
+        .art-rule span { position: relative; z-index: 1; }
+        .art-rule-labels { display: flex; justify-content: space-between; max-width: 34rem; margin-top: var(--hg-space-2); }
+        .spec-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hg-space-3) var(--hg-space-4); margin-top: var(--hg-space-4); padding-top: var(--hg-space-3); border-top: 1px solid var(--hg-color-border); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
+        .spec-list dt { margin-bottom: 2px; color: var(--hg-color-text-muted); font-size: 0.75rem; font-weight: var(--hg-weight-bold); text-transform: uppercase; }
+        .spec-list dd { margin: 0; }
+        .note { margin-top: var(--hg-space-3); }
+        .chip--proposal { border-color: var(--hg-color-info); color: var(--hg-color-info); }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="messages" aria-labelledby="messages-title">
+            <header class="section-heading">
+                <p class="section-number">Website</p>
+                <h2 id="messages-title">Messages and series</h2>
+                <p>A message is one sermon. A series groups messages around one title and one piece of artwork. The site has a feed of series and a page per message, but no page per series.</p>
+            </header>
+
+            <h3 id="routes" class="subhead">Routes</h3>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <caption class="fine muted">Message routes. The feed page is the only index.</caption>
+                    <thead><tr><th scope="col">Route</th><th scope="col">What it shows</th><th scope="col">Default</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/messages</code></td><td>Series, newest first. Each block has artwork, title, speakers, date range, and a strip of messages.</td><td>10 series</td></tr>
+                        <tr><td><code>/messages/page/2</code></td><td>The same feed, next page. Page 1 has no suffix.</td><td>10 series</td></tr>
+                        <tr><td><code>/messages/&lt;slug&gt;</code></td><td>One message: title, subtitle, date, video, body, its series, then <em>All Series</em>.</td><td>1 message</td></tr>
+                        <tr><td>Series</td><td>No route. The series block on the feed and on each message is the only series view.</td><td>—</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="fine muted note">Confirmed in <code>src/pages/messages/</code> and the feed layout: the page size is <code>10</code> (<code>MESSAGES_DEFAULT_PAGE_SIZE</code>), and a page can override it. Series sort by series date, newest first. The message strip re-sorts its messages oldest first.</p>
+
+            <h3 id="series-block" class="subhead">Series block</h3>
+            <p>The block does two jobs: it names the series, then lists its messages. Artwork and text sit side by side from 1024px and stack below that. The text column bottom-aligns to the artwork.</p>
+            <div class="vp" data-vp data-vp-width="1440">
+                <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                    <div class="ms">
+                        <p class="ms-bg" aria-hidden="true">Series</p>
+                        <div class="ms-in">
+                            <div class="ms-head">
+                                <div class="ms-art">Series</div>
+                                <div>
+                                    <p class="ms-title">Title</p>
+                                    <p class="ms-speaker">Speaker</p>
+                                    <p class="ms-date">Date range</p>
+                                </div>
+                            </div>
+                            <div class="ms-strip" aria-hidden="true">
+                                <div class="ms-card"><div class="ms-thumb"></div><span class="ms-num">1</span></div>
+                                <div class="ms-card"><div class="ms-thumb"></div><span class="ms-num">2</span></div>
+                                <div class="ms-card"><div class="ms-thumb"></div><span class="ms-num">3</span></div>
+                                <div class="ms-card"><div class="ms-thumb"></div><span class="ms-num">4</span></div>
+                                <div class="ms-card"><div class="ms-thumb"></div><span class="ms-num">5</span></div>
+                                <div class="ms-card"><div class="ms-thumb"></div><span class="ms-num">6</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div></div></div>
+            </div>
+            <p class="fine muted note">Replica in <code>colors-c</code>, the pair used on <code>/messages</code>. The artwork slot is drawn 16:9 for the demo; today it keeps the uploaded ratio. The six-card strip shows five at 1440px; drag the preview to 375px to see the stack and the single-card peek. The faint word behind is the section's background text.</p>
+            <dl class="spec-list">
+                <div><dt>Artwork</dt><dd>Own ratio today, max 50% of the row from 1024px. No radius, no border.</dd></div>
+                <div><dt>Gap</dt><dd>32px between artwork and text at 1024px+.</dd></div>
+                <div><dt>Series title</dt><dd><code>h2</code>, Bison, 36 / 60px, 4px below.</dd></div>
+                <div><dt>Speakers</dt><dd><code>h3</code>, Lato, 20 / 30px, 4px above and below.</dd></div>
+                <div><dt>Date range</dt><dd><code>h4</code>, Bison, 20 / 24px, 0.05em tracking, 8px above and below.</dd></div>
+                <div><dt>Message strip</dt><dd>16:9 images, 16px gaps, 5 above 1280px, 4 at 769–1280px, 3 at 601–768px, 1 at 600px and below.</dd></div>
+            </dl>
+            <p class="fine muted note"><span class="chip chip--proposal">v0 proposal</span> Add a message count to the text column, such as “6 messages”, and a heading for the strip, such as “More from this series”. Today the count is only implied by the numbers on the cards, and the strip has no label. On phones the title starts directly under the artwork; give it 16px of space.</p>
+            <p class="fine muted note">Variant: if a series has a trailer message (<code>isTrailer</code>), its poster replaces the series artwork in the left slot. A click opens the trailer's YouTube video in the modal when it has one; otherwise the link opens the message. The series artwork is hidden in that case.</p>
+
+            <h3 id="message-card" class="subhead">Message card</h3>
+            <p>Each message in the strip is a link around a 16:9 image. On <code>/messages</code> the card prints no message title, speaker, date, series, or duration. A title appears only if the block is given a <code>showTitle</code> prop; the series schema has no such field, and the rendered feed shows none. The look is documented with the other cards: <a href="./cards.html#message-series-card">Cards → Message series card</a>.</p>
+            <div class="demo demo--medium">
+                <div class="card-row">
+                    <div class="site-card"><div class="ms-thumb"></div><span class="ms-num">1</span></div>
+                    <div class="site-card"><div class="ms-thumb"></div><span class="ms-num">2</span></div>
+                    <div class="site-card"><div class="ms-thumb"></div><span class="ms-num">3</span></div>
+                </div>
+            </div>
+            <p class="fine muted note">The image is <code>pt-9/16</code> (56.25%), cropped with <code>object-cover</code>, and scales to 1.05 on hover over 500ms. The number is a CSS counter in the corner, not text or a label. If a message has no artwork, its YouTube poster fills the frame. A message has no speaker field of its own; the name lives on the series. There is no role field on either.</p>
+
+            <p style="margin-top: var(--hg-space-6)"><span class="chip chip--proposal">v0 proposal</span> A labelled row for a message list, where the feed needs names rather than images:</p>
+            <div class="demo demo--medium">
+                <ul class="row-list">
+                    <li class="mrow"><div class="mrow-img" aria-hidden="true"></div><div><p class="mrow-title">Title</p><p class="mrow-meta">Speaker · Date</p></div><p class="mrow-time">Series · Duration</p></li>
+                </ul>
+            </div>
+            <p class="fine muted note">There is no duration field on a message and no audio field. Show duration only if the CMS gains a real field; do not count it from the video ID. Use the same row when a search result or a related list needs message metadata.</p>
+
+            <h3 id="message-page" class="subhead">Message page</h3>
+            <p>One column, centered, in this order: title, subtitle, date, video, body, series block, <em>All Series</em>. The body is markdown, so notes and links are body content, not a separate block. The optional header image sits above the page on a dark band and is a background image, not a hero heading.</p>
+            <div class="vp" data-vp data-vp-width="1280">
+                <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                    <div class="pg">
+                        <div class="pg-head">
+                            <p class="pg-title">Title</p>
+                            <p class="pg-sub">Subtitle</p>
+                            <p class="pg-date">Date</p>
+                        </div>
+                        <div class="pg-media">
+                            <div class="vid"><span class="vid-tag">16:9 · YouTube facade</span><div class="vid-centre"><span class="yt-mark"></span></div></div>
+                        </div>
+                        <div class="pg-body">
+                            <p>Body text. Notes and links live here, in the message body.</p>
+                        </div>
+                    </div>
+                </div></div></div>
+            </div>
+            <p class="fine muted note">Then the series block from above, then a dark text section with a secondary <em>All Series</em> button. There are no previous and next message links. The current message also appears in its own series strip, but is not marked. The schema's <code>hideDate</code> is not read: the date always shows. The schema's <code>description</code> is not rendered; the body is.</p>
+
+            <h3 id="video" class="subhead">Video</h3>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <caption class="fine muted">Two players, two jobs.</caption>
+                    <thead><tr><th scope="col">Part</th><th scope="col">YouTube</th><th scope="col">Cloudinary</th></tr></thead>
+                    <tbody>
+                        <tr><td>Used for</td><td>Messages, series trailers, a video section with a YouTube URL.</td><td>A video section with a non-YouTube URL or public ID, and <code>cloudinaryVideoModal</code> actions.</td></tr>
+                        <tr><td>Markup</td><td>16:9 poster and play mark; click swaps in an iframe. Iframe source gets <code>?autoplay=1</code>.</td><td>16:9 thumbnail link with a play square; click opens a modal with the player.</td></tr>
+                        <tr><td>Ratio</td><td><code>aspect-video</code> (16:9).</td><td>16:9 on phones; 37% of the width from 1024px. Player is 1920×1080, fluid.</td></tr>
+                        <tr><td>Title</td><td>Iframe <code>title</code> comes from the CMS video title, which is optional.</td><td>No title is passed to the player.</td></tr>
+                        <tr><td>Loading</td><td>Only the poster and icon load until the click. The iframe is created on demand.</td><td>Player code is imported only when the modal opens.</td></tr>
+                        <tr><td>Captions</td><td>Whatever the YouTube video provides. The embed adds no track.</td><td>No captions or track are configured.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="demo">
+                <div class="pair-demo">
+                    <figure style="margin:0">
+                        <div class="vid"><span class="vid-tag">YouTube · message</span><div class="vid-centre"><span class="yt-mark"></span></div></div>
+                        <figcaption class="fine muted">Poster and play mark. Click runs the video in place.</figcaption>
+                    </figure>
+                    <figure style="margin:0">
+                        <div class="vid"><span class="vid-tag">Cloudinary · video section</span><span class="cld-play"></span></div>
+                        <figcaption class="fine muted">Thumbnail and play square. Click opens the player in the modal.</figcaption>
+                    </figure>
+                </div>
+            </div>
+            <p class="fine muted note">The YouTube play mark is a click handler on the poster image and a <code>div</code>, not a button. The Cloudinary link is a real link, but its name is the generic <code>aria-label="open video"</code>. Neither player shows a duration or a caption label. See the gaps below.</p>
+
+            <h3 id="audio" class="subhead">Audio</h3>
+            <p>There is no audio player in the site code, and a message has no audio field. <code>MessagesSection</code> is only a placeholder for a Subsplash embed (an <code>id</code> and a path); it is not part of the message template and does not render a player of its own. <span class="chip chip--proposal">v0 proposal</span> If audio is added, use the native <code>&lt;audio controls&gt;</code> element with a visible label, a transcript link, no autoplay, and the same 44px target rule as other controls.</p>
+
+            <h3 id="feed" class="subhead">Feed and pagination</h3>
+            <p>The feed is a stack of the series blocks, one after another, on the shared <code>colors-c</code> background. It shows 10 series per page by default; the CMS can change that number. Page 1 is <code>/messages</code>, page 2 and up are <code>/messages/page/N</code>. The shared pagination controls are documented in <a href="./navigation.html">Navigation</a>.</p>
+            <p class="fine muted note">Confirmed in the feed query and layout: series sort by <code>date desc</code>, and messages inside a series sort by <code>date desc</code> before the strip re-sorts them oldest first. Out-of-range pages return 404; draft mode keeps a recoverable shell.</p>
+
+            <h3 id="artwork" class="subhead">Series artwork</h3>
+            <p>Today the image is shown at its own ratio, in a half-width column from 1024px. Nothing crops it and nothing checks its size, so two series can have different shapes on the same feed. The v0 proposal is one canvas and one safe area.</p>
+            <div class="demo demo--medium">
+                <div class="art-rule"><span>Title</span></div>
+                <p class="art-rule-labels fine muted"><span>1920 × 1080 · 16:9</span><span>Dashed: 80% safe area</span></p>
+            </div>
+            <ul>
+                <li><strong>Canvas:</strong> 16:9, 1920×1080. The series logo files already come in this size for full title lockups; other marks are horizontal, stacked, or a single mark (see <a href="./logo.html#logo">Logos → Series group</a>).</li>
+                <li><strong>Safe area:</strong> center the title lockup inside the middle 80%. Do not run text to the edge; the card is about 590px wide on a 1280px feed and about 310px on a phone.</li>
+                <li><strong>One message:</strong> title only. No date, speaker, or small print inside the image; the page prints those as text next to it, and small print will not read at about 310px.</li>
+                <li><strong>Contrast:</strong> keep the title on a flat field or a quiet part of the image. Do not rely on a thin outline, and do not put white text on a pale photo. The image is decorative in the markup (<code>alt=""</code>) because the series title is adjacent; the title still has to be readable for sighted users.</li>
+                <li><strong>Reuse:</strong> use the same image for the feed card, the message page series block, and any share card. One series, one artwork.</li>
+            </ul>
+
+            <h3 id="accessibility" class="subhead">Accessibility gaps</h3>
+            <div class="table-scroll">
+                <table class="data-table">
+                    <caption class="fine muted">Confirmed on the live pages and in the source at <code>8145e80</code>.</caption>
+                    <thead><tr><th scope="col">Gap</th><th scope="col">Where</th><th scope="col">Fix</th></tr></thead>
+                    <tbody>
+                        <tr><td>No <code>h1</code> on the feed when it has a hero, and none on a message page.</td><td><code>MessageSeriesFeedLayout:34-45</code> renders <code>h1</code> only when there are no top sections; <code>MessagePage:40</code> uses the shared title <code>h2</code>.</td><td>One <code>h1</code> per page: the page title on the feed, the message title on a message.</td></tr>
+                        <tr><td>Message links can have no accessible name.</td><td><code>MessageSeriesSection:244-260</code> wraps only the image; live cards render <code>alt="" role="presentation"</code>.</td><td>Name the link with the message title, visible or visually hidden. Keep the artwork alt empty only when the link already has a name.</td></tr>
+                        <tr><td>Carousel arrows and bullets are unnamed.</td><td><code>Carousel:53-58, 62-67</code>; <code>svgs/chevron-left.tsx:3</code> drops the <code>aria-label</code> passed to it. Slide numbers are pseudo-content (<code>css/carousel.css:184-200</code>).</td><td>Label both arrows and each bullet; mark the current slide; expose “3 of 6” as text.</td></tr>
+                        <tr><td>The YouTube facade is mouse-only.</td><td><code>YouTubeVideo:41-60</code>: a click on the image and on a <code>div</code>. The iframe title is optional (<code>:64</code>, <code>MessagePage:53</code>).</td><td>Use a real button named “Play: Title”; require an iframe title and keep the poster alt empty.</td></tr>
+                        <tr><td>Autoplay is hard-coded.</td><td><code>YouTubeVideo:24</code> adds <code>?autoplay=1</code>; the trailer (<code>MessageSeriesSection:119</code>) and Cloudinary modal (<code>VideoSection:126</code>) autoplay too.</td><td>Start playback from the user's click only, state that it will play, and never autoplay with sound.</td></tr>
+                        <tr><td>The video modal has no dialog semantics or focus handling.</td><td><code>Modal:44-80</code>; Escape works (<code>:30-36</code>), but focus does not move in, stay in, or return. The close button is named on an <code>aria-hidden</code> icon (<code>:66-73</code>).</td><td><code>role="dialog"</code>, <code>aria-modal="true"</code>, a name, focus on open and return on close, and a visible close label.</td></tr>
+                        <tr><td>Speakers and dates are headings.</td><td><code>MessageSeriesSection:174, 183</code>: <code>h3</code> speakers, <code>h4</code> date range. Page 1 has 20 of these headings.</td><td>Use paragraphs or a definition list; reserve headings for sections.</td></tr>
+                        <tr><td>Motion ignores the preference.</td><td>Image hover zooms to 1.05 over 500ms (<code>MessageSeriesSection:249</code>); the carousel transitions in 100ms (<code>css/carousel.css:62-64</code>) and moves in 600ms (<code>public/js/main.js:77</code>). No <code>prefers-reduced-motion</code> rule.</td><td>Remove the zoom and the slide movement when reduced motion is on; keep the state change. See <a href="./motion.html">Motion</a>.</td></tr>
+                        <tr><td>Pagination hides the current page from assistive tech.</td><td><code>FeedLayoutPagination:66-67</code> renders the current page as a <code>span</code> at 25% opacity; arrows are glyph links (<code>:53, 89</code>).</td><td><code>aria-current="page"</code>, a text name for each control, and a disabled state that is announced. See <a href="./navigation.html">Navigation</a>.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="fine muted note">Code checked at <code>8145e802</code> on <code>origin/prod</code>: <a href="https://github.com/HobokenGrace/web/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/MessageSeriesSection/index.tsx">MessageSeriesSection</a>, <a href="https://github.com/HobokenGrace/web/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/MessageLayout/components/MessagePage.tsx">MessagePage</a>, <a href="https://github.com/HobokenGrace/web/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/MessageSeriesFeedLayout/index.tsx">MessageSeriesFeedLayout</a>, <a href="https://github.com/HobokenGrace/web/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/YouTubeVideo/index.tsx">YouTubeVideo</a>, <a href="https://github.com/HobokenGrace/web/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/VideoSection/index.tsx">VideoSection</a>, <a href="https://github.com/HobokenGrace/web/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/utils/FeedLayoutPagination.tsx">FeedLayoutPagination</a>. Public pages checked: <a href="https://hobokengrace.com/messages">/messages</a> and one message page.</p>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>
