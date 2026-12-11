@@ -97,9 +97,11 @@ Use Lato for body text and most headings. Use Bison for short display text. The 
 
 ### Logo
 
-The main logo is [`logo/hg-logo.svg`](./logo/hg-logo.svg), from the shared Brand folder. Department logos are in [`logo/departments/`](./logo/departments/).
+The main logo is [`logo/hg-logo.svg`](./logo/hg-logo.svg), from the shared Brand folder. Department, ministry, and series logos are in [`logo/<group>/`](./logo/), as `logo/<group>/<logo>-<variant>.svg`; for example, [`logo/equip/lead-white.svg`](./logo/equip/lead-white.svg).
 
-Use [`design/logo/hg-logo.svg`](./logo/hg-logo.svg) on white or another light surface, such as `surface-muted`. Keep at least half the wordmark height clear on all sides. Do not place it on `#202526`; the gray fill is about 2.9:1 there. The SVG is an unmodified Figma export; do not edit it. A reversed version for dark backgrounds is still needed.
+The files come from the church Google Drive. Most were converted from .ai or .pdf with text as outlines; a few were already SVG. White versions are for dark backgrounds. Entries marked Draft are not final.
+
+Use [`design/logo/hg-logo.svg`](./logo/hg-logo.svg) on white or another light surface, such as `surface-muted`. Keep at least half the wordmark height clear on all sides. Do not place the full-color or gray logo on `#202526`; the gray fill is about 2.9:1 there. The SVG is an unmodified Figma export; do not edit it. Use [`logo/hoboken-grace/hoboken-grace-logo-white.svg`](./logo/hoboken-grace/hoboken-grace-logo-white.svg) on dark backgrounds.
 
 ### Email
 
@@ -118,7 +120,7 @@ Use the email stacks from the template: `'Lato','Helvetica Neue',Helvetica,Arial
 * The secondary button is white with a `#E0E0E0` border, dark text, and a `#F3F3F3` hover. It is not the site's gray `secondary` palette color.
 * Inline links use the text color with an underline; hover removes the underline. `link-strong` is for bold standalone links on white only. Do not use it on `surface-muted`; it reaches 4.22:1 there.
 * Use `border` for dividers and `border-control` for fields and checkboxes. Keep the focus outline visible: 2px `#D06F1A` with a 2px offset. It passes 3:1 on white, `#F3F3F3`, and `#202526`.
-* Use the committed logo on light backgrounds only. A dark-background version is still needed. Keep clear space of at least half the wordmark height.
+* Use a white version on dark backgrounds; if a logo has none, use it on white or a light surface. Keep clear space of at least half the wordmark height.
 * Give every button an invisible hit area 20% taller than the button (10% above and below) and 4px wider on each side, half the 8px gap, so neighbors never overlap. Fields come in the button sizes: sm, md, lg, and xl are 30, 36, 42, and 48px tall with 14, 16, 18, and 20px text. md (36px) is the default; pair a field with the button of the same size. Keep standalone links and checkbox rows at least 44px tall, and include the label in the clickable area for a checkbox.
 * Use words as well as color for errors and statuses. Pair error text with its field and tell people how to fix the problem.
 * Write in plain English. Use short labels that name the action, such as “Save changes.” Use sentence case for controls and headings.
@@ -166,7 +168,6 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 
 ## Open questions
 
-* **Logo:** Committed at `design/logo/hg-logo.svg` as an unmodified Figma export from the shared Brand folder (SHA-256 `d473d39f2b14bac17a90662a356f02a82e4566b47ac622b28d9e65524f4290a2`). A dark-background (reversed) version is still needed.
 * **Palette:** Which colors and pairings belong in the official brand palette? Review the v0 role choices, the logo colors, the legacy schemes, and the notice colors.
 * **Bison licence:** Who can confirm where we can use and host it? The public guide names Bison but does not include the font file.
 * **Oswald stand-in:** Is Oswald approved as the Bison stand-in in email and the guide? The template from workers PR #47 (open; visually approved) already uses it.

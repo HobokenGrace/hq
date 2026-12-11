@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="340.8912" height="83.167" viewBox="0 0 340.8912 83.167">
+<defs>
+<clipPath id="clip_1">
+<path transform="matrix(1,0,0,-1,-57.893,113.0562)" d="M57.893 29.889199H398.7842V113.0562H57.893Z" clip-rule="evenodd"/>
+</clipPath>
+<clipPath id="clip_2">
+<path transform="matrix(1,0,0,-1,-57.893,113.0562)" d="M0 144.667H450V0H0Z"/>
+</clipPath>
+<g id="mask_3_contents">
+<rect x="0" y="0" width="100%" height="100%" fill="white"/>
+<g>
+<clipPath id="clip_4">
+<path transform="matrix(1,0,0,-1,-57.893,113.0562)" d="M59.8931 43.0617H396.784V97.3298H59.8931Z"/>
+</clipPath>
+<g clip-path="url(#clip_4)">
+<path transform="matrix(1,0,0,-1,-57.893,113.0562)" d="M59.893 97.33H396.784V43.062H59.893Z"/>
+<g>
+<clipPath id="clip_5">
+<path transform="matrix(1,0,0,-1,-57.893,113.0562)" d="M59.8931 43.0615H396.784V97.3296H59.8931Z"/>
+</clipPath>
+<g clip-path="url(#clip_5)">
+<path transform="matrix(1,0,0,-1,56.2681,43.179697)" d="M0 0C0-14.986-12.148-27.134-27.134-27.134-42.12-27.134-54.268-14.986-54.268 0-54.268 14.986-42.12 27.134-27.134 27.134-12.148 27.134 0 14.986 0 0" fill="#fdfefe"/>
+<path transform="matrix(1,0,0,-1,150.4757,43.179697)" d="M0 0C0-14.986-12.148-27.134-27.134-27.134-42.12-27.134-54.268-14.986-54.268 0-54.268 14.986-42.12 27.134-27.134 27.134-12.148 27.134 0 14.986 0 0" fill="#fdfefe"/>
+<path transform="matrix(1,0,0,-1,244.6832,43.179697)" d="M0 0C0-14.986-12.148-27.134-27.134-27.134-42.119-27.134-54.268-14.986-54.268 0-54.268 14.986-42.119 27.134-27.134 27.134-12.148 27.134 0 14.986 0 0" fill="#fdfefe"/>
+<path transform="matrix(1,0,0,-1,338.8912,43.179697)" d="M0 0C0-14.986-12.148-27.134-27.134-27.134-42.12-27.134-54.269-14.986-54.269 0-54.269 14.986-42.12 27.134-27.134 27.134-12.148 27.134 0 14.986 0 0" fill="#fdfefe"/>
+<path transform="matrix(1,0,0,-1,19.772,2)" stroke-width="4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#231f20" d="M0 0V-41.18H16.6V-79.167"/>
+<path transform="matrix(1,0,0,-1,123.34189,2)" stroke-width="4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#231f20" d="M0 0V-41.18L-27.134-68.314"/>
+<path transform="matrix(1,0,0,-1,123.34189,43.179697)" stroke-width="4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#231f20" d="M0 0 27.134-27.134"/>
+<path transform="matrix(1,0,0,-1,217.54941,2)" stroke-width="4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#231f20" d="M0 0V-48.719"/>
+<path transform="matrix(1,0,0,-1,213.3609,49.4932)" d="M0 0 4.188-7.253 8.377 0Z" fill="#231f20"/>
+<path transform="matrix(1,0,0,-1,311.7574,81.167499)" stroke-width="4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#231f20" d="M0 0V45.766"/>
+<path transform="matrix(1,0,0,-1,315.9459,36.627)" d="M0 0-4.188 7.253-8.377 0Z" fill="#231f20"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<mask id="mask_3" mask-type="luminance">
+<use xlink:href="#mask_3_contents"/>
+</mask>
+<clipPath id="clip_6">
+<path transform="matrix(1,0,0,-1,-57.893,113.0562)" d="M59.8931 43.0617H396.784V97.3298H59.8931Z"/>
+</clipPath>
+</defs>
+<g>
+<g clip-path="url(#clip_1)">
+<g inkscape:groupmode="layer" inkscape:label="Layer 1">
+<g clip-path="url(#clip_2)">
+<g mask="url(#mask_3)">
+<g>
+<g clip-path="url(#clip_6)">
+<path transform="matrix(1,0,0,-1,56.2682,42.860399)" d="M0 0C0-14.986-12.148-27.134-27.134-27.134-42.12-27.134-54.268-14.986-54.268 0-54.268 14.986-42.12 27.134-27.134 27.134-12.148 27.134 0 14.986 0 0" fill="#d06f19"/>
+<path transform="matrix(1,0,0,-1,150.4758,42.860399)" d="M0 0C0-14.986-12.148-27.134-27.134-27.134-42.12-27.134-54.268-14.986-54.268 0-54.268 14.986-42.12 27.134-27.134 27.134-12.148 27.134 0 14.986 0 0" fill="#d06f19"/>
+<path transform="matrix(1,0,0,-1,244.6835,42.860399)" d="M0 0C0-14.986-12.148-27.134-27.134-27.134-42.12-27.134-54.268-14.986-54.268 0-54.268 14.986-42.12 27.134-27.134 27.134-12.148 27.134 0 14.986 0 0" fill="#d06f19"/>
+<path transform="matrix(1,0,0,-1,338.89109,42.860399)" d="M0 0C0-14.986-12.148-27.134-27.134-27.134-42.12-27.134-54.268-14.986-54.268 0-54.268 14.986-42.12 27.134-27.134 27.134-12.148 27.134 0 14.986 0 0" fill="#d06f19"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
