@@ -1,0 +1,16 @@
+// Serves this folder as-is on brand.hobokengrace.org (Cloudflare Worker "brand", HG account).
+// Static assets only: no Worker script and no build step. Files listed in .assetsignore are not served.
+// Workers Builds deploys from this folder on pushes to main that touch design/.
+{
+    "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+    "name": "brand",
+    "compatibility_date": "2026-12-11",
+    "workers_dev": true,
+    "preview_urls": false,
+    "assets": {
+        "directory": ".",
+        // /logo and /logo.html both serve logo.html.
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "none"
+    }
+}

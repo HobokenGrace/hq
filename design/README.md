@@ -2,7 +2,7 @@
 
 Start here when you build a page, an internal tool, or an email. V0 shares design tokens, which are named values for colors, fonts, and layout. It uses the website and the email template from workers PR #47 (open; visually approved) as references. The brand palette still needs approval.
 
-Open [the style guide](./index.html) in a browser from a local checkout. No build step is required. Each topic has its own page; the sidebar comes from the `NAV` list in [`assets/guide.js`](./assets/guide.js). To add a page, copy an existing one and add it to `NAV`. The guide loads Lato and Oswald from Google Fonts and uses system fonts if they are unavailable.
+Open [the style guide](./index.html) in a browser from a local checkout. No build step is required. The Cloudflare Worker `brand` serves this folder as static files ([`wrangler.jsonc`](./wrangler.jsonc)); [`.assetsignore`](./.assetsignore) lists files it does not serve. Each topic has its own page; the sidebar comes from the `NAV` list in [`assets/guide.js`](./assets/guide.js). To add a page, copy an existing one and add it to `NAV`. The guide loads Lato and Oswald from Google Fonts and uses system fonts if they are unavailable.
 
 * [tokens.css](./tokens.css) for browsers.
 * [tokens.json](./tokens.json) for build tools and templates. It uses a DTCG-style shape (not fully spec-compliant yet): nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, and CSS variable name. Values are literal, so templates and email can read them directly. Every token in the CSS has a JSON token with the same value.
