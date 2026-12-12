@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Typography. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Typography · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        .heading-table .sample-cell { width: 19rem; }
+        .heading-table .sample {
+            display: block;
+            font-size: var(--s);
+            font-weight: var(--w);
+            line-height: var(--l);
+        }
+        .heading-table .sample--lato { font-family: var(--hg-font-body); }
+        .heading-table .sample--bison {
+            font-family: var(--hg-font-display);
+            text-transform: uppercase;
+        }
+        /* Live preview: the site's heading and body sizes inside the responsive preview (guide.css .vp).
+           @container vp stands in for the site's 640px media query. */
+        .tp { display: grid; gap: 20px; padding: 40px 16px; }
+        .tp-row { display: grid; gap: 4px; }
+        .tp-meta { color: var(--hg-color-text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+        .tp-h1, .tp-h2 { font-size: 2.25rem; line-height: 1.15; font-weight: 400; }
+        .tp-h3 { font-size: 1.25rem; line-height: 1.375; font-weight: 400; }
+        .tp-h4 { font-size: 1.25rem; line-height: 1.375; font-weight: 700; }
+        .tp-h5 { font-size: 1.125rem; line-height: 1.375; font-weight: 700; }
+        .tp-h6 { font-size: 1rem; line-height: 1.375; font-weight: 700; }
+        .tp-body { font-size: 1rem; line-height: 1.5; }
+        /* Placeholder paragraphs (lorem ipsum) so long-form reading can be judged at each width. */
+        .tp-prose .tp-body + .tp-body { margin-top: 1em; }
+        .tp-h4, .tp-h5, .tp-h6 { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; }
+        @container vp (min-width: 640px) {
+            .tp-h1 { font-size: 4.5rem; }
+            .tp-h2 { font-size: 3.75rem; }
+            .tp-h3 { font-size: 1.875rem; }
+            .tp-h4 { font-size: 1.5rem; }
+            .tp-h5 { font-size: 1.25rem; }
+            .tp-h6 { font-size: 1.125rem; }
+            .tp-body { font-size: 1.125rem; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="type" aria-labelledby="type-title">
+            <header class="section-heading">
+                <p class="section-number">Foundations</p>
+                <h2 id="type-title">Typography</h2>
+                <p>Use Lato for body text and most headings. Use Bison for short display text. This guide shows Oswald when Bison is unavailable. The weights are Lato 400, 700, and 900, and Oswald 500 and 700.</p>
+            </header>
+            <div class="subhead" style="margin-top: 0">
+                <h3>Headings and body text</h3>
+                <p>These are the heading and body sizes on the website today. Each sample shows the 640px and up size.</p>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Website heading and body sizes" tabindex="0">
+                <table class="data-table heading-table">
+                    <caption class="fine muted">Heading and body sizes on the website today</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Tag</th>
+                            <th scope="col">Mobile</th>
+                            <th scope="col">640px and up</th>
+                            <th scope="col">Weight</th>
+                            <th scope="col">Line height</th>
+                            <th scope="col">Lato sample</th>
+                            <th scope="col">Bison sample</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="--s: 4.5rem; --w: 400; --l: 1.15">
+                            <th scope="row">h1</th>
+                            <td>2.25rem (36px)</td>
+                            <td>4.5rem (72px)</td>
+                            <td>400</td>
+                            <td>1.15</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                        </tr>
+                        <tr style="--s: 3.75rem; --w: 400; --l: 1.15">
+                            <th scope="row">h2</th>
+                            <td>2.25rem (36px)</td>
+                            <td>3.75rem (60px)</td>
+                            <td>400</td>
+                            <td>1.15</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                        </tr>
+                        <tr style="--s: 1.875rem; --w: 400; --l: 1.375">
+                            <th scope="row">h3</th>
+                            <td>1.25rem (20px)</td>
+                            <td>1.875rem (30px)</td>
+                            <td>400</td>
+                            <td>1.375</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                        </tr>
+                        <tr style="--s: 1.5rem; --w: 700; --l: 1.375">
+                            <th scope="row">h4</th>
+                            <td>1.25rem (20px)</td>
+                            <td>1.5rem (24px)</td>
+                            <td>700</td>
+                            <td>1.375</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                        </tr>
+                        <tr style="--s: 1.25rem; --w: 700; --l: 1.375">
+                            <th scope="row">h5</th>
+                            <td>1.125rem (18px)</td>
+                            <td>1.25rem (20px)</td>
+                            <td>700</td>
+                            <td>1.375</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                        </tr>
+                        <tr style="--s: 1.125rem; --w: 700; --l: 1.375">
+                            <th scope="row">h6</th>
+                            <td>1rem (16px)</td>
+                            <td>1.125rem (18px)</td>
+                            <td>700</td>
+                            <td>1.375</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
+                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                        </tr>
+                        <tr style="--s: 1.125rem; --w: 400; --l: 1.5">
+                            <th scope="row">Body</th>
+                            <td>1rem (16px)</td>
+                            <td>1.125rem (18px)</td>
+                            <td>400</td>
+                            <td>1.5</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Body text</span></td>
+                            <td class="muted">Never. Body text is always Lato.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="fine muted" style="margin-top: var(--hg-space-3)">Letter spacing is always normal; do not add tracking. Body text is always Lato. Either font works for any heading. Today the site uses Lato for h1 to h3 and Bison for h4 to h6, buttons, and hero titles. Bison shows as Oswald here until the Bison licence is settled.</p>
+
+
+            <div class="subhead">
+                <h3>Live preview</h3>
+                <p>The same sizes at any width. Pick a breakpoint or drag the handle: every size steps up at 640px. Lato for h1 to h3 and body, Bison for h4 to h6, as on the site today.</p>
+            </div>
+            <div class="vp" data-vp data-vp-width="375">
+                <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                    <div class="tp">
+                        <div class="tp-row"><span class="tp-meta">h1 · 36px, 72px from 640px · now <span data-live-size>…</span></span><p class="tp-h1">Heading 1</p></div>
+                        <div class="tp-row"><span class="tp-meta">h2 · 36px, 60px from 640px · now <span data-live-size>…</span></span><p class="tp-h2">Heading 2</p></div>
+                        <div class="tp-row"><span class="tp-meta">h3 · 20px, 30px from 640px · now <span data-live-size>…</span></span><p class="tp-h3">Heading 3</p></div>
+                        <div class="tp-row"><span class="tp-meta">h4 · 20px, 24px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h4">Heading 4</p></div>
+                        <div class="tp-row"><span class="tp-meta">h5 · 18px, 20px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h5">Heading 5</p></div>
+                        <div class="tp-row"><span class="tp-meta">h6 · 16px, 18px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h6">Heading 6</p></div>
+                        <div class="tp-row"><span class="tp-meta">Body · 16px, 18px from 640px · now <span data-live-size>…</span></span><div class="tp-prose"><p class="tp-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p class="tp-body">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p><p class="tp-body">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div>
+                    </div>
+                </div></div></div>
+            </div>
+
+            <div class="subhead">
+                <h3>Type scale</h3>
+            </div>
+            <dl class="type-specimens">
+                <div style="--size: var(--hg-type-display); --leading: var(--hg-line-display)">
+                    <dt class="spec muted">Display · 72px</dt>
+                    <dd class="display">Display</dd>
+                </div>
+                <div style="--size: var(--hg-type-title); --leading: var(--hg-line-display)">
+                    <dt class="spec muted">Title · 36px</dt>
+                    <dd>Title</dd>
+                </div>
+                <div style="--size: var(--hg-type-heading); --leading: var(--hg-line-heading)">
+                    <dt class="spec muted">Heading · 24px</dt>
+                    <dd><strong>Heading</strong></dd>
+                </div>
+                <div style="--size: var(--hg-type-lead); --leading: var(--hg-line-heading)">
+                    <dt class="spec muted">Lead · 20px</dt>
+                    <dd>Lead text</dd>
+                </div>
+                <div style="--size: var(--hg-type-body); --leading: var(--hg-line-body)">
+                    <dt class="spec muted">Body · 16px</dt>
+                    <dd>Body text</dd>
+                </div>
+                <div style="--size: var(--hg-type-small); --leading: var(--hg-line-small)">
+                    <dt class="spec muted">Small · 14px</dt>
+                    <dd>Small text</dd>
+                </div>
+            </dl>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+    <script>
+        // Shows each preview line's current font size.
+        document.querySelectorAll('.tp-row').forEach(function (row) {
+            var text = row.querySelector('p');
+            var label = row.querySelector('[data-live-size]');
+            function update() { label.textContent = parseFloat(getComputedStyle(text).fontSize) + 'px'; }
+            new ResizeObserver(update).observe(text);
+            update();
+        });
+    </script>
+</body>
+</html>

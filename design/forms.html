@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Forms. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Forms · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="forms" aria-labelledby="forms-title">
+            <header class="section-heading">
+                <p class="section-number">Components</p>
+                <h2 id="forms-title">Forms</h2>
+                <p>Label every field. Show errors under the field in words.</p>
+            </header>
+            <div class="topic">
+                <h3>Form fields</h3>
+                <figure class="diagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 768 234" role="img" aria-labelledby="field-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
+                        <title id="field-anatomy-title">Field anatomy: a 4px label gap above a 36px input with the value inset 10px, and a select with a 16px chevron inset 12px from the right</title>
+
+                        <rect x="100" y="90" width="560" height="36" rx="4"/>
+
+                        <g fill="currentColor" stroke="none">
+                            <text x="100" y="77.5" font-size="16" font-weight="700">Label</text>
+                            <text x="111" y="108" font-size="16" font-weight="400" dominant-baseline="central">Value</text>
+                        </g>
+
+                        <g opacity="0.32">
+                            <path d="M60 86V126 M59 87L61 85 M59 91L61 89 M58 128L62 124"/>
+                            <path d="M60 86H100 M60 90H100 M60 126H100"/>
+                            <path d="M101 134H111 M101 126V134 M111 118V134 M99 136L103 132 M109 136L113 132"/>
+                            <path d="M658.8 124.8L680 142"/>
+                        </g>
+
+                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.5">
+                            <text x="48" y="92" text-anchor="end">4px</text>
+                            <text x="48" y="112" text-anchor="end">36px</text>
+                            <text x="106" y="148" text-anchor="middle">10px</text>
+                            <text x="686" y="146">4px radius</text>
+                        </g>
+
+                        <!-- Select: same field, with a 16px chevron inset 12px from the right -->
+                        <rect x="100" y="206" width="560" height="36" rx="4"/>
+                        <rect x="632" y="216" width="16" height="16" opacity="0.4" stroke-dasharray="1 2"/>
+                        <path d="M636 222l4 4 4-4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g fill="currentColor" stroke="none">
+                            <text x="100" y="193.5" font-size="16" font-weight="700">Label</text>
+                            <text x="111" y="224" font-size="16" font-weight="400" dominant-baseline="central">Option</text>
+                        </g>
+                        <g opacity="0.32">
+                            <path d="M632 250H660 M632 246V254 M648 246V254 M660 246V254"/>
+                        </g>
+                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.5">
+                            <text x="640" y="266" text-anchor="middle">16px</text>
+                            <text x="666" y="254">12px</text>
+                        </g>
+                    </svg>
+                    <figcaption class="fine muted">The 16px label sits 4px above a 36px field, and the 16px value is inset 10px. A select's 16px chevron is inset 12px from the right.</figcaption>
+                </figure>
+                <div class="fields">
+                    <div class="field">
+                        <label for="guest-name">Label</label>
+                        <input id="guest-name" name="name" type="text" autocomplete="name" value="Value">
+                    </div>
+                    <div class="field">
+                        <label for="guest-group">Label</label>
+                        <select id="guest-group" name="attending">
+                            <option>Option</option>
+                            <option>Option</option>
+                        </select>
+                    </div>
+                    <label class="check-label"><input type="checkbox" checked> Checkbox label</label>
+                    <div class="field">
+                        <label for="guest-email">Label</label>
+                        <input id="guest-email" name="email" type="email" autocomplete="email" value="Value" aria-invalid="true" aria-describedby="guest-email-error">
+                        <p class="field-error" id="guest-email-error">Error message</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>

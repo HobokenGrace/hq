@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Tables. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tables · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="tables" aria-labelledby="tables-title">
+            <header class="section-heading">
+                <p class="section-number">Components</p>
+                <h2 id="tables-title">Tables</h2>
+                <p>Use a table for rows of data, not for layout.</p>
+            </header>
+            <div class="topic">
+                <h3>Table</h3>
+                <div class="table-scroll" role="region" aria-label="Registration summary" tabindex="0">
+                    <table class="data-table">
+                        <caption class="fine muted">Caption</caption>
+                        <thead><tr><th scope="col">Header</th><th scope="col">Header</th><th scope="col">Header</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Row header</th><td>Cell</td><td>Cell</td></tr>
+                            <tr><th scope="row">Row header</th><td>Cell</td><td>Cell</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>

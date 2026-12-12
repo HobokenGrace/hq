@@ -1,0 +1,424 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Sections. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sections · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+    <style>
+        /* Section pairs. Same names as the site: colors-a to colors-h. */
+        .pair-a { background: var(--hg-scheme-a-background); color: var(--hg-scheme-a-text); }
+        .pair-b { background: var(--hg-scheme-b-background); color: var(--hg-scheme-b-text); }
+        .pair-c { background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); }
+        .pair-d { background: var(--hg-scheme-d-background); color: var(--hg-scheme-d-text); }
+        .pair-e { background: var(--hg-scheme-e-background); color: var(--hg-scheme-e-text); }
+        .pair-f { background: var(--hg-scheme-f-background); color: var(--hg-scheme-f-text); }
+        .pair-g { background: var(--hg-scheme-g-background); color: var(--hg-scheme-g-text); }
+        .pair-h { background: var(--hg-scheme-h-background); color: var(--hg-scheme-h-text); }
+
+        /* Anatomy: a real section on the right, notes on the left. Gap rows use the site's real px values. */
+        .anatomy {
+            --mark: #d6336c;
+            display: grid;
+            grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr);
+            container-type: inline-size;
+            container-name: demo;
+        }
+        .anatomy-section {
+            grid-column: 2;
+            grid-row: 1 / span 10;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--hg-radius-lg);
+            outline: 1px solid rgba(0, 0, 0, 0.14);
+        }
+        .anatomy-note {
+            grid-column: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 0;
+            color: var(--mark);
+            font-size: 0.75rem;
+            font-weight: var(--hg-weight-bold);
+            line-height: 1.25;
+            text-align: right;
+        }
+        .anatomy-note span { flex: 0 1 auto; }
+        .anatomy-note::after {
+            content: "";
+            flex: 1 0 12px;
+            height: 1px;
+            margin-right: 4px;
+            background: var(--mark);
+        }
+        /* Arrowhead pointing at the section edge. */
+        .anatomy-note::before {
+            content: "";
+            order: 2;
+            flex: none;
+            width: 5px;
+            height: 7px;
+            margin-left: -10px;
+            margin-right: 4px;
+            background: var(--mark);
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+        .anatomy-cell {
+            grid-column: 2;
+            position: relative;
+            z-index: 1;
+            padding-inline: 16px;
+        }
+        .anatomy-gap { position: relative; z-index: 1; grid-column: 2; }
+        /* Vertical measure with arrowheads, at the content edge. */
+        .anatomy-gap::before {
+            content: "";
+            position: absolute;
+            inset: 1px auto 1px 24px;
+            width: 1px;
+            background: var(--mark);
+        }
+        .anatomy-gap::after {
+            content: attr(data-gap);
+            position: absolute;
+            top: 50%;
+            left: 30px;
+            transform: translateY(-50%);
+            color: var(--mark);
+            font-size: 0.6875rem;
+            font-weight: var(--hg-weight-bold);
+            line-height: 1;
+        }
+        .anatomy-gap i {
+            position: absolute;
+            left: 21px;
+            width: 7px;
+            height: 4px;
+            background: var(--mark);
+        }
+        .anatomy-gap i:first-child { top: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+        .anatomy-gap i:last-child { bottom: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+        .anatomy-section .demo-title,
+        .anatomy-section .demo-sub,
+        .anatomy-section .demo-body,
+        .anatomy-section .demo-actions { margin: 0; }
+        .anatomy-section .anatomy-bgtext { z-index: 0; }
+        @media (max-width: 639px) {
+            .anatomy { grid-template-columns: 6.5rem minmax(0, 1fr); }
+            .anatomy-note { font-size: 0.6875rem; }
+        }
+        .anatomy-bgtext {
+            position: absolute;
+            top: -0.1em;
+            left: 4px;
+            font-family: var(--hg-font-display);
+            font-size: clamp(4rem, 12vw, 9rem);
+            line-height: 0.8;
+            text-transform: uppercase;
+            opacity: 0.07;
+            pointer-events: none;
+        }
+        .anatomy-figure { margin-top: var(--hg-space-6); }
+        .anatomy-figure figcaption { margin-top: var(--hg-space-3); }
+
+        /* Color pair tiles. */
+        .pairs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: var(--hg-space-3);
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        .pair { overflow: hidden; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
+        .pair-face {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 4 / 3;
+            font-size: 2rem;
+            font-weight: var(--hg-weight-regular);
+            line-height: 1;
+        }
+        .pair-meta {
+            padding: 8px 10px;
+            border-top: 1px solid var(--hg-color-border);
+            background: var(--hg-color-surface);
+            color: var(--hg-color-text);
+            font-size: 0.75rem;
+            line-height: 1.4;
+        }
+        .pair-meta b { display: block; font-size: 0.8125rem; }
+
+        /* Anatomy text styles. */
+        .demo-title {
+            margin-top: 4px;
+            font-size: clamp(1.5rem, 4.4cqw, 3rem);
+            font-weight: var(--hg-weight-regular);
+            line-height: 1.12;
+        }
+        .demo-sub {
+            margin-top: 12px;
+            font-size: clamp(1rem, 2.2cqw, 1.5rem);
+            line-height: 1.35;
+        }
+        .demo-body {
+            margin-top: 16px;
+            max-width: 60ch;
+            font-size: clamp(0.9375rem, 1.7cqw, 1.125rem);
+            line-height: 1.55;
+        }
+        .demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+        .demo-btn {
+            font-family: var(--hg-font-display);
+            font-size: clamp(1.125rem, 2.2cqw, 1.5rem);
+            font-weight: 500;
+            min-height: 44px;
+            padding: 4px 24px;
+            border-radius: var(--hg-radius-sm);
+        }
+        /* Live sections inside the responsive preview (guide.css .vp). Real site values:
+           cqw is the window width (vw on the site) and @container vp stands in for media queries. */
+        .sx { position: relative; overflow: hidden; padding: 48px 16px; }
+        .sx-in { position: relative; z-index: 1; max-width: 1280px; }
+        .sx--narrow .sx-in { max-width: 768px; }
+        .sx--center .sx-in { margin-inline: auto; text-align: center; }
+        .sx--center .sx-actions { justify-content: center; }
+        .sx-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            padding: 2px 6px;
+            border-radius: var(--hg-radius-sm);
+            background: rgba(127, 127, 127, 0.18);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 12px;
+        }
+        .sx-bg {
+            position: absolute;
+            top: -0.1em;
+            left: 4px;
+            font-family: var(--hg-font-display);
+            font-size: 24cqw;
+            line-height: 0.8;
+            text-transform: uppercase;
+            white-space: nowrap;
+            opacity: 0.07;
+            pointer-events: none;
+        }
+        .sx-badge { font-family: var(--hg-font-display); font-size: 1.25rem; font-weight: 500; text-transform: uppercase; color: var(--hg-color-accent); }
+        .pair-c .sx-badge, .pair-e .sx-badge { color: inherit; }
+        .sx-title { margin-top: 40px; font-size: 2.25rem; font-weight: var(--hg-weight-regular); line-height: 1.15; }
+        .sx-badge + .sx-title { margin-top: 8px; }
+        .sx-sub { margin-top: 24px; font-size: 1.25rem; line-height: 1.375; }
+        .sx-text { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
+        .sx-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
+        .sx-actions .demo-btn { font-size: 1.25rem; }
+        .sx-cols { display: grid; gap: 32px; }
+        .sx-media {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 16 / 9;
+            border: 1px dashed var(--hg-color-border-control);
+            border-radius: var(--hg-radius-sm);
+            background: #d7d7d7;
+            color: #4b4b4b;
+            font-size: 0.875rem;
+            font-weight: var(--hg-weight-bold);
+            text-transform: uppercase;
+        }
+        .pair-c .sx-media { background: #3a3a3a; border-color: #6e6e6e; color: #cfcfcf; }
+        @container vp (min-width: 640px) {
+            .sx-title { font-size: 3.75rem; }
+            .sx-sub { font-size: 1.875rem; }
+            .sx-text { font-size: 1.125rem; }
+            .sx-badge { font-size: 1.875rem; }
+            .sx-actions { flex-direction: row; flex-wrap: wrap; }
+        }
+        @container vp (min-width: 800px) { .sx-bg { font-size: 17cqw; } }
+        @container vp (min-width: 1024px) {
+            .sx-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+            .sx-cols--flip .sx-media { order: -1; }
+        }
+
+        .spec-table td:first-child { white-space: nowrap; font-weight: var(--hg-weight-bold); }
+        .spec-table--wide { min-width: 32rem; }
+        .note { margin-top: var(--hg-space-3); }
+        @media (min-width: 640px) {
+            .pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (max-width: 639px) {
+            .spec-table th, .spec-table td { padding: var(--hg-space-2); }
+            .spec-table--wide, .spec-table--wide tbody, .spec-table--wide tr, .spec-table--wide td { display: block; width: 100%; }
+            .spec-table--wide { min-width: 0; border: 0; border-radius: 0; }
+            .spec-table--wide thead { display: none; }
+            .spec-table--wide caption { display: block; width: 100%; }
+            .spec-table--wide tr { padding-block: var(--hg-space-2); border-bottom: 1px solid var(--hg-color-border); }
+            .spec-table--wide td { border: 0; padding: 1px 0; }
+            .spec-table--wide td::before { content: attr(data-label) ": "; color: var(--hg-color-text-muted); font-weight: var(--hg-weight-bold); }
+            .spec-table--wide td:first-child::before { content: none; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="sections" aria-labelledby="sections-title">
+            <header class="section-heading">
+                <p class="section-number">Website</p>
+                <h2 id="sections-title">Sections</h2>
+                <p>Every section is the same frame. Change the color pair, width, and position. Keep the blocks in order.</p>
+            </header>
+
+            <h3 class="subhead">Anatomy of a section</h3>
+            <p class="fine muted">Built from the website's text section (<code>TextSection</code>). Every other section uses the same frame.</p>
+            <figure class="anatomy-figure">
+                <div class="anatomy">
+                    <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Background text</span></div>
+                    <p style="grid-row: 1" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px top</span></p>
+                    <div class="anatomy-gap" style="grid-row: 1; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 2" class="anatomy-note anatomy-note--gap"><span>Title margin · 40px</span></p>
+                    <div class="anatomy-gap" style="grid-row: 2; height: 40px" data-gap="40" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 3" class="anatomy-note"><span>Title · h2 · 36px, 60px from 640px</span></p>
+                    <div class="anatomy-cell" style="grid-row: 3"><p class="demo-title">Title</p></div>
+                    <p style="grid-row: 4" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
+                    <div class="anatomy-gap" style="grid-row: 4; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 5" class="anatomy-note"><span>Subtitle · h3 · 20px, 30px from 640px</span></p>
+                    <div class="anatomy-cell" style="grid-row: 5"><p class="demo-sub">Subtitle</p></div>
+                    <p style="grid-row: 6" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
+                    <div class="anatomy-gap" style="grid-row: 6; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 7" class="anatomy-note"><span>Text · 16px, 18px from 640px</span></p>
+                    <div class="anatomy-cell" style="grid-row: 7"><p class="demo-body">Body text</p></div>
+                    <p style="grid-row: 8" class="anatomy-note anatomy-note--gap"><span>32px</span></p>
+                    <div class="anatomy-gap" style="grid-row: 8; height: 32px" data-gap="32" aria-hidden="true"><i></i><i></i></div>
+                    <p style="grid-row: 9" class="anatomy-note"><span>Actions · buttons 44px tall</span></p>
+                    <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div></div>
+                    <p style="grid-row: 10" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px bottom</span></p>
+                    <div class="anatomy-gap" style="grid-row: 10; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
+                </div>
+                <figcaption class="fine muted">A text section in <code>colors-a</code>, at the site's real spacing. Sides are 16px; the container is 768px, 1280px, or full width, placed left, center, or right. Optional blocks: a background image, the faded background text (top left), and a countdown above the title. Leave out any block and the space above it goes with it.</figcaption>
+            </figure>
+
+            <h3 class="subhead">The shell</h3>
+            <div class="table-scroll">
+                <table class="data-table spec-table">
+                    <caption class="fine muted">Settings every section shares.</caption>
+                    <thead>
+                        <tr><th scope="col">Part</th><th scope="col">Setting</th><th scope="col">Default</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Padding</td><td>48px top and bottom · 16px sides</td><td><code>py-12 px-4</code></td></tr>
+                        <tr><td>Max width</td><td>Narrow 768px · wide 1280px · full 100%</td><td><code>wide</code></td></tr>
+                        <tr><td>Height</td><td>As tall as the content, or at least the screen height below 1024px</td><td><code>auto</code></td></tr>
+                        <tr><td>Color pair</td><td>Background and text color, <code>colors-a</code> to <code>colors-h</code></td><td><code>colors-a</code></td></tr>
+                        <tr><td>Anchor</td><td>Optional <code>id</code> on the outer box, used by links</td><td>None</td></tr>
+                        <tr><td>Container position</td><td>Left, center, or right inside the section</td><td><code>center</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="fine muted note">The page frame stops at 1920px. Sections stay full width inside it.</p>
+
+            <h3 class="subhead">Building blocks</h3>
+            <div class="table-scroll">
+                <table class="data-table spec-table spec-table--wide">
+                    <caption class="fine muted">The slots, in order. Sizes are the site defaults.</caption>
+                    <thead>
+                        <tr><th scope="col">Block</th><th scope="col">What it is</th><th scope="col">Element</th><th scope="col">Size</th><th scope="col">Space above</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Background image</td><td data-label="What">A photo behind the whole section</td><td data-label="Element">image</td><td data-label="Size">Covers the section</td><td data-label="Above">Behind</td></tr>
+                        <tr><td>Background text</td><td data-label="What">One huge faded word</td><td data-label="Element"><code>p</code></td><td data-label="Size">Display font, 17% of screen width (24% below 800px), 7% opacity</td><td data-label="Above">Behind, top left</td></tr>
+                        <tr><td>Countdown</td><td data-label="What">A timer to a date</td><td data-label="Element"><code>countdown-timer</code></td><td data-label="Size">Centered, 125% from 640px</td><td data-label="Above">0</td></tr>
+                        <tr><td>Title</td><td data-label="What">The section headline</td><td data-label="Element"><code>h2</code></td><td data-label="Size">36px, 60px from 640px</td><td data-label="Above">40px</td></tr>
+                        <tr><td>Subtitle</td><td data-label="What">A second line under the title</td><td data-label="Element"><code>h3</code></td><td data-label="Size">20px, 30px from 640px</td><td data-label="Above">24px</td></tr>
+                        <tr><td>Text</td><td data-label="What">Paragraphs and lists</td><td data-label="Element">markdown</td><td data-label="Size">16px, 18px from 640px</td><td data-label="Above">24px</td></tr>
+                        <tr><td>Actions</td><td data-label="What">One or more buttons or links</td><td data-label="Element"><code>div</code></td><td data-label="Size">Buttons 44px tall, stacked on phones</td><td data-label="Above">32px</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="fine muted note">Spacing above comes from the site's heading margins and the <code>mt-6</code> and <code>mt-8</code> classes. Other sections add a badge above the title (hero) or a media column (two columns).</p>
+
+            <h3 class="subhead">Color pairs</h3>
+            <p class="fine">Put body text on a, c, f, or h. Pairs b, d, e, and g are legacy pairs for large text only.</p>
+            <ul class="pairs">
+                <li class="pair"><div class="pair-face pair-a">Aa</div><div class="pair-meta"><b>a · light</b>White, dark text</div></li>
+                <li class="pair"><div class="pair-face pair-b">Aa</div><div class="pair-meta"><b>b · light</b>White, orange text</div></li>
+                <li class="pair"><div class="pair-face pair-c">Aa</div><div class="pair-meta"><b>c · dark</b>Dark, white text</div></li>
+                <li class="pair"><div class="pair-face pair-d">Aa</div><div class="pair-meta"><b>d · dark</b>Dark, orange text</div></li>
+                <li class="pair"><div class="pair-face pair-e">Aa</div><div class="pair-meta"><b>e · orange</b>Orange, white text</div></li>
+                <li class="pair"><div class="pair-face pair-f">Aa</div><div class="pair-meta"><b>f · grey</b>Light grey, grey text</div></li>
+                <li class="pair"><div class="pair-face pair-g">Aa</div><div class="pair-meta"><b>g · grey</b>Light grey, orange text</div></li>
+                <li class="pair"><div class="pair-face pair-h">Aa</div><div class="pair-meta"><b>h · grey</b>Mid grey, dark text</div></li>
+            </ul>
+
+            <h3 class="subhead">Examples</h3>
+            <p class="fine muted">Real sections at the site's sizes. Pick a breakpoint or drag the handle: titles grow at 640px, buttons stop stacking at 640px, and two columns sit side by side from 1024px. Text comes first; flip it to put media first.</p>
+            <div class="vp" data-vp data-vp-width="1280">
+                <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
+                    <section class="sx pair-a" aria-label="Example: text section, left, colors-a">
+                        <span class="sx-tag">text · left · wide · colors-a</span>
+                        <p class="sx-bg" aria-hidden="true">Background text</p>
+                        <div class="sx-in">
+                            <p class="sx-title">Title</p>
+                            <p class="sx-sub">Subtitle</p>
+                            <p class="sx-text">Body text</p>
+                            <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div>
+                        </div>
+                    </section>
+                    <section class="sx pair-c sx--narrow sx--center" aria-label="Example: text section, centered, colors-c">
+                        <span class="sx-tag">text · center · narrow · colors-c</span>
+                        <div class="sx-in">
+                            <p class="sx-title">Title</p>
+                            <p class="sx-text">Body text</p>
+                            <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a></div>
+                        </div>
+                    </section>
+                    <section class="sx pair-a" aria-label="Example: two columns, text left, colors-a">
+                        <span class="sx-tag">two columns · text left · colors-a</span>
+                        <div class="sx-in sx-cols">
+                            <div>
+                                <p class="sx-badge">Badge</p>
+                                <p class="sx-title">Title</p>
+                                <p class="sx-sub">Subtitle</p>
+                                <p class="sx-text">Body text</p>
+                                <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a></div>
+                            </div>
+                            <div class="sx-media">Image or video · 16:9</div>
+                        </div>
+                    </section>
+                    <section class="sx pair-c" aria-label="Example: two columns, media left, colors-c">
+                        <span class="sx-tag">two columns · media left · colors-c</span>
+                        <div class="sx-in sx-cols sx-cols--flip">
+                            <div>
+                                <p class="sx-badge">Badge</p>
+                                <p class="sx-title">Title</p>
+                                <p class="sx-sub">Subtitle</p>
+                                <p class="sx-text">Body text</p>
+                                <div class="sx-actions"><a class="button button--primary demo-btn" href="#sections">Primary</a><a class="button button--secondary demo-btn" href="#sections">Secondary</a></div>
+                            </div>
+                            <div class="sx-media">Image or video · 16:9</div>
+                        </div>
+                    </section>
+                </div></div></div>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>

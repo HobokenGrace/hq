@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Overview. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Overview · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="overview" aria-labelledby="overview-title">
+            <header class="section-heading">
+                <p class="section-number">Overview</p>
+                <h2 id="overview-title">Hoboken Grace design system</h2>
+                <p>Shared colors, type, components, and website rules for the website, emails, and internal tools.</p>
+            </header>
+            <ul class="email-copy" style="color: var(--hg-color-text); font-size: var(--hg-type-body); line-height: var(--hg-line-body)">
+                <li>Start with <a href="./colors.html">Colors</a> and <a href="./logo.html">Logo</a>.</li>
+                <li>Use <a href="./typography.html">Typography</a> and <a href="./layout.html">Spacing</a> for every screen.</li>
+                <li>Build website pages from <a href="./sections.html">Sections</a>.</li>
+                <li>Load <code>tokens.css</code> to use the colors and sizes in code. See <a href="./README.md">README</a> for sources.</li>
+            </ul>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>

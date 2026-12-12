@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Badges and notices. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Badges and notices · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="badges" aria-labelledby="badges-title">
+            <header class="section-heading">
+                <p class="section-number">Components</p>
+                <h2 id="badges-title">Badges and notices</h2>
+                <p>Use words as well as color.</p>
+            </header>
+            <div class="two-up">
+            <div class="topic">
+                <h3>Badge</h3>
+                <p class="fine muted">Use a badge for a short status, one or two words.</p>
+                <div class="button-row">
+                    <span class="badge">Open</span>
+                    <span class="badge" style="background: var(--hg-color-warning-surface); color: var(--hg-color-warning)">Few spots left</span>
+                    <span class="badge" style="background: var(--hg-color-error-surface); color: var(--hg-color-error)">Full</span>
+                </div>
+            </div>
+            <div class="topic">
+                <h3>Notices</h3>
+                <div class="notices">
+                    <p class="notice" style="--status-surface: var(--hg-color-info-surface); --status-text: var(--hg-color-info)"><strong>Info:</strong> Doors open at 3:45pm.</p>
+                    <p class="notice" style="--status-surface: var(--hg-color-success-surface); --status-text: var(--hg-color-success)"><strong>Success:</strong> Your spot is saved.</p>
+                    <p class="notice" style="--status-surface: var(--hg-color-warning-surface); --status-text: var(--hg-color-warning)"><strong>Warning:</strong> Two spots are left.</p>
+                    <p class="notice" style="--status-surface: var(--hg-color-error-surface); --status-text: var(--hg-color-error)"><strong>Error:</strong> We could not save your spot. Try again.</p>
+                </div>
+            </div>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>

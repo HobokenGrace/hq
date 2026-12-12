@@ -1,0 +1,291 @@
+<!doctype html>
+<!-- Hoboken Grace design system v0: Buttons and links. Shared shell: assets/guide.css and assets/guide.js. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buttons and links · Hoboken Grace design system</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./assets/guide.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="brandbar topbar">
+        <div class="brandbar-inner">
+            <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
+            <p class="brand-meta">Design system · v0</p>
+        </div>
+    </header>
+    <div class="docs">
+        <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
+        <main id="main" class="content">
+        <section class="guide-section" id="buttons" aria-labelledby="buttons-title">
+            <header class="section-heading">
+                <p class="section-number">Components</p>
+                <h2 id="buttons-title">Buttons and links</h2>
+                <p>Use a button for an action and a link for navigation. Every button has a touch target 20% taller and 8px wider than it looks. Tab through to see focus.</p>
+            </header>
+            <div class="topic" id="buttons-panel">
+                <h3>Buttons</h3>
+                                <figure class="diagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 700" role="img" aria-labelledby="button-anatomy-title" fill="none" stroke="currentColor" stroke-width="1" font-family="Lato, sans-serif" font-weight="400">
+                        <title id="button-anatomy-title">Button anatomy: Lato and Bison at small (30px), default (36px), large (42px), and extra large (48px), with label sizes, side padding, 4px corners, a touch target 20 percent taller and 4px wider on each side, the Bison label lifted 0.025em, default buttons with an icon on the left and on the right, and the 2px focus ring with a 2px offset</title>
+
+                        <g opacity="0.32" stroke-dasharray="3 5">
+                            <rect x="216" y="78" width="92.57" height="36"/>
+                            <rect x="476" y="78" width="90.89" height="36"/>
+                            <rect x="216" y="168.4" width="107.8" height="43.2"/>
+                            <rect x="476" y="168.4" width="104.32" height="43.2"/>
+                            <rect x="216" y="258.8" width="119.02" height="50.4"/>
+                            <rect x="476" y="258.8" width="113.76" height="50.4"/>
+                            <rect x="216" y="349.2" width="130.24" height="57.6"/>
+                            <rect x="476" y="349.2" width="128.62" height="57.6"/>
+                            <path d="M60 20H84"/>
+                        </g>
+
+                        <rect x="220" y="81" width="84.57" height="30" rx="4"/>
+                        <rect x="480" y="81" width="82.89" height="30" rx="4"/>
+                        <rect x="220" y="172" width="99.8" height="36" rx="4"/>
+                        <rect x="480" y="172" width="96.32" height="36" rx="4"/>
+                        <rect x="220" y="263" width="111.02" height="42" rx="4"/>
+                        <rect x="480" y="263" width="105.76" height="42" rx="4"/>
+                        <rect x="220" y="354" width="122.24" height="48" rx="4"/>
+                        <rect x="480" y="354" width="120.62" height="48" rx="4"/>
+
+                        <g opacity="0.14" stroke-dasharray="8 3 1 3">
+                            <path d="M470 190H590"/>
+                        </g>
+
+                        <g opacity="0.32">
+                            <path d="M160 81V111 M158 83L162 79 M158 113L162 109"/>
+                            <path d="M221 120H237 M221 111V120 M237 107V120 M219 122L223 118 M235 122L239 118"/>
+                            <path d="M160 172V208 M158 174L162 170 M158 210L162 206"/>
+                            <path d="M221 217.6H241 M221 208V217.6 M241 204V217.6 M219 219.6L223 215.6 M239 219.6L243 215.6"/>
+                            <path d="M160 263V305 M158 265L162 261 M158 307L162 303"/>
+                            <path d="M221 315.2H243 M221 305V315.2 M243 301V315.2 M219 317.2L223 313.2 M241 317.2L245 313.2"/>
+                            <path d="M160 354V402 M158 356L162 352 M158 404L162 400"/>
+                            <path d="M221 412.8H245 M221 402V412.8 M245 398V412.8 M219 414.8L223 410.8 M243 414.8L247 410.8"/>
+                            <path d="M341.1 400.8L356 413"/>
+                            <path d="M528 212V226"/>
+                        </g>
+
+                        <g fill="currentColor" stroke="none" font-family="Lato, sans-serif" font-weight="700">
+                            <text x="262.285" y="96" text-anchor="middle" dominant-baseline="central" font-size="14">Primary</text>
+                            <text x="269.9" y="190" text-anchor="middle" dominant-baseline="central" font-size="16">Primary</text>
+                            <text x="275.51" y="284" text-anchor="middle" dominant-baseline="central" font-size="18">Primary</text>
+                            <text x="281.12" y="378" text-anchor="middle" dominant-baseline="central" font-size="20">Primary</text>
+                        </g>
+                        <g fill="currentColor" stroke="none" font-family="Bison, Oswald, sans-serif" font-weight="500">
+                            <text x="521.445" y="95.55" text-anchor="middle" dominant-baseline="central" font-size="18" textLength="48.89" lengthAdjust="spacingAndGlyphs">PRIMARY</text>
+                            <text x="528.16" y="189.5" text-anchor="middle" dominant-baseline="central" font-size="20" textLength="54.32" lengthAdjust="spacingAndGlyphs">PRIMARY</text>
+                            <text x="532.88" y="283.45" text-anchor="middle" dominant-baseline="central" font-size="22" textLength="59.76" lengthAdjust="spacingAndGlyphs">PRIMARY</text>
+                            <text x="540.31" y="377.35" text-anchor="middle" dominant-baseline="central" font-size="26" textLength="70.62" lengthAdjust="spacingAndGlyphs">PRIMARY</text>
+                        </g>
+
+                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.5">
+                            <text x="148" y="100" text-anchor="end">30px</text>
+                            <text x="229" y="134" text-anchor="middle">16px</text>
+                            <text x="320.6" y="100">14px · 700</text>
+                            <text x="578.9" y="100">18px · 500</text>
+                            <text x="148" y="194" text-anchor="end">36px</text>
+                            <text x="231" y="231.6" text-anchor="middle">20px</text>
+                            <text x="335.8" y="194">16px · 700</text>
+                            <text x="592.3" y="194">20px · 500</text>
+                            <text x="148" y="288" text-anchor="end">42px</text>
+                            <text x="232" y="329.2" text-anchor="middle">22px</text>
+                            <text x="347" y="288">18px · 700</text>
+                            <text x="601.8" y="288">22px · 500</text>
+                            <text x="148" y="382" text-anchor="end">48px</text>
+                            <text x="233" y="426.8" text-anchor="middle">24px</text>
+                            <text x="358.2" y="382">20px · 700</text>
+                            <text x="616.6" y="382">26px · 500</text>
+                            <text x="362" y="417">4px radius</text>
+                            <text x="528" y="240" text-anchor="middle">label 0.025em above center</text>
+                            <text x="92" y="24">touch target: 20% taller, 4px wider on each side</text>
+                        </g>
+                        <g fill="currentColor" stroke="none" font-size="12" opacity="0.72">
+                            <text x="220" y="50">Lato</text>
+                            <text x="480" y="50">Bison</text>
+                            <text x="40" y="100">Small</text>
+                            <text x="40" y="194">Default</text>
+                            <text x="40" y="288">Large</text>
+                            <text x="40" y="382">Extra large</text>
+                        </g>
+                                            <!-- Default size: icon left, icon right, and focus -->
+                        <rect x="220" y="458" width="104.66" height="36" rx="4"/>
+                        <rect x="237" y="466" width="20" height="20" opacity="0.4" stroke-dasharray="1 2"/>
+                        <g transform="translate(237 466) scale(0.8333)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></g>
+                        <text x="284.33" y="476" fill="currentColor" stroke="none" font-family="Lato, sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="central">Label</text>
+                        <path opacity="0.32" d="M221 502H265 M221 498V506 M237 498V506 M257 498V506 M265 498V506"/>
+                        <text x="229" y="518" fill="currentColor" stroke="none" font-size="12" opacity="0.5" text-anchor="middle">16px</text>
+                        <text x="247" y="532" fill="currentColor" stroke="none" font-size="12" opacity="0.5" text-anchor="middle">20px</text>
+                        <text x="261" y="518" fill="currentColor" stroke="none" font-size="12" opacity="0.5" text-anchor="middle">8px</text>
+                        <rect x="480" y="458" width="103.38" height="36" rx="4"/>
+                        <rect x="497" y="466" width="20" height="20" opacity="0.4" stroke-dasharray="1 2"/>
+                        <g transform="translate(497 466) scale(0.8333)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></g>
+                        <text x="543.69" y="475.5" fill="currentColor" stroke="none" font-family="Bison, Oswald, sans-serif" font-weight="500" font-size="20" text-anchor="middle" dominant-baseline="central" textLength="37.38" lengthAdjust="spacingAndGlyphs">LABEL</text>
+                        <text x="40" y="480" fill="currentColor" stroke="none" font-size="12" opacity="0.72">Icon left</text>
+                        <text x="40" y="496" fill="currentColor" stroke="none" font-size="12" opacity="0.5">padding, icon, gap</text>
+                        <rect x="220" y="548" width="102.66" height="36" rx="4"/>
+                        <rect x="285.66" y="556" width="20" height="20" opacity="0.4" stroke-dasharray="1 2"/>
+                        <g transform="translate(285.66 556) scale(0.8333)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+                        <text x="260.33" y="566" fill="currentColor" stroke="none" font-family="Lato, sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="central">Label</text>
+                        <path opacity="0.32" d="M279.66 592H321.66 M279.66 588V596 M285.66 588V596 M305.66 588V596 M321.66 588V596"/>
+                        <text x="282.66" y="608" fill="currentColor" stroke="none" font-size="12" opacity="0.5" text-anchor="middle">6px</text>
+                        <text x="295.66" y="622" fill="currentColor" stroke="none" font-size="12" opacity="0.5" text-anchor="middle">20px</text>
+                        <text x="313.66" y="608" fill="currentColor" stroke="none" font-size="12" opacity="0.5" text-anchor="middle">16px</text>
+                        <rect x="480" y="548" width="101.38" height="36" rx="4"/>
+                        <rect x="544.38" y="556" width="20" height="20" opacity="0.4" stroke-dasharray="1 2"/>
+                        <g transform="translate(544.38 556) scale(0.8333)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+                        <text x="519.69" y="565.5" fill="currentColor" stroke="none" font-family="Bison, Oswald, sans-serif" font-weight="500" font-size="20" text-anchor="middle" dominant-baseline="central" textLength="37.38" lengthAdjust="spacingAndGlyphs">LABEL</text>
+                        <text x="40" y="570" fill="currentColor" stroke="none" font-size="12" opacity="0.72">Icon right</text>
+                        <text x="40" y="586" fill="currentColor" stroke="none" font-size="12" opacity="0.5">gap, icon, padding</text>
+                        <text x="40" y="602" fill="currentColor" stroke="none" font-size="12" opacity="0.5">gap is 8px less 10% of icon</text>
+                        <rect x="220" y="642" width="114.63" height="36" rx="4"/>
+                        <rect x="217" y="639" width="120.63" height="42" rx="7" stroke-width="2" style="stroke: var(--hg-color-focus)"/>
+                        <text x="277.31" y="660" fill="currentColor" stroke="none" font-family="Lato, sans-serif" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="central">Focus ring</text>
+                        <text x="354.6" y="664" fill="currentColor" stroke="none" font-size="12" opacity="0.5">2px ring in --hg-color-focus, 2px from the edge</text>
+                        <text x="40" y="664" fill="currentColor" stroke="none" font-size="12" opacity="0.72">Focus</text>
+                    </svg>
+                </figure>
+                <div class="font-cols">
+                    <div>
+                        <p class="font-col-head">Lato</p>
+                        <p class="row-label">Small</p>
+                    <div class="button-row">
+                        <button class="button button--primary button--sm" type="button">Primary</button>
+                        <button class="button button--secondary button--sm" type="button">Secondary</button>
+                        <button class="button button--ghost button--sm" type="button">Ghost</button>
+                    </div>
+                        <p class="row-label">Default</p>
+                    <div class="button-row">
+                        <button class="button button--primary" type="button">Primary</button>
+                        <button class="button button--secondary" type="button">Secondary</button>
+                        <button class="button button--ghost" type="button">Ghost</button>
+                    </div>
+                        <p class="row-label">Large</p>
+                    <div class="button-row">
+                        <button class="button button--primary button--lg" type="button">Primary</button>
+                        <button class="button button--secondary button--lg" type="button">Secondary</button>
+                        <button class="button button--ghost button--lg" type="button">Ghost</button>
+                    </div>
+                        <p class="row-label">Extra large</p>
+                    <div class="button-row">
+                        <button class="button button--primary button--xl" type="button">Primary</button>
+                        <button class="button button--secondary button--xl" type="button">Secondary</button>
+                        <button class="button button--ghost button--xl" type="button">Ghost</button>
+                    </div>
+                        <p class="row-label">With icons</p>
+                    <div class="button-row">
+                        <button class="button button--primary button--icon-start" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg> Label</button>
+                        <button class="button button--secondary button--icon-end" type="button">Label <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                        <button class="button button--ghost button--icon-start" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg> Label</button>
+                    </div>
+                    </div>
+                    <div>
+                        <p class="font-col-head">Bison</p>
+                        <p class="row-label">Small</p>
+                    <div class="button-row">
+                        <button class="button button--display button--primary button--sm" type="button">Primary</button>
+                        <button class="button button--display button--secondary button--sm" type="button">Secondary</button>
+                        <button class="button button--display button--ghost button--sm" type="button">Ghost</button>
+                    </div>
+                        <p class="row-label">Default</p>
+                    <div class="button-row">
+                        <button class="button button--display button--primary" type="button">Primary</button>
+                        <button class="button button--display button--secondary" type="button">Secondary</button>
+                        <button class="button button--display button--ghost" type="button">Ghost</button>
+                    </div>
+                        <p class="row-label">Large</p>
+                    <div class="button-row">
+                        <button class="button button--display button--primary button--lg" type="button">Primary</button>
+                        <button class="button button--display button--secondary button--lg" type="button">Secondary</button>
+                        <button class="button button--display button--ghost button--lg" type="button">Ghost</button>
+                    </div>
+                        <p class="row-label">Extra large</p>
+                    <div class="button-row">
+                        <button class="button button--display button--primary button--xl" type="button">Primary</button>
+                        <button class="button button--display button--secondary button--xl" type="button">Secondary</button>
+                        <button class="button button--display button--ghost button--xl" type="button">Ghost</button>
+                    </div>
+                        <p class="row-label">With icons</p>
+                    <div class="button-row">
+                        <button class="button button--display button--primary button--icon-start" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg> Label</button>
+                        <button class="button button--display button--secondary button--icon-end" type="button">Label <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </div>
+                    </div>
+                </div>
+                <p class="row-label">Icon only · small, default, large, extra large</p>
+                <div class="button-row">
+                    <button class="button button--primary button--icon button--sm" type="button" aria-label="Icon-only button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                    <button class="button button--primary button--icon" type="button" aria-label="Icon-only button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                    <button class="button button--primary button--icon button--lg" type="button" aria-label="Icon-only button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                    <button class="button button--primary button--icon button--xl" type="button" aria-label="Icon-only button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                    <button class="button button--secondary button--icon button--sm" type="button" aria-label="Icon-only button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+                    <button class="button button--secondary button--icon" type="button" aria-label="Icon-only button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+                    <button class="button button--secondary button--icon button--lg" type="button" aria-label="Icon-only button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+                    <button class="button button--secondary button--icon button--xl" type="button" aria-label="Icon-only button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+                </div>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">Icons are 16, 20, 22, and 24px, 8px from the label. Put an arrow after the label, and other icons before it. A trailing arrow sits 10% of its size closer (2px at 20px) because its thin tip reads as extra space. The icon side gets 4px less padding so both sides look even. Icon-only buttons are square and need an <code>aria-label</code>.</p>
+                <p class="row-label">States</p>
+                <div class="table-scroll" role="region" aria-label="Button states" tabindex="0">
+                    <table class="data-table button-states">
+                        <caption class="visually-hidden">Primary, secondary, and ghost buttons in the default, hover, pressed, focus, and disabled states.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Variant</th>
+                                <th scope="col">Default</th>
+                                <th scope="col">Hover</th>
+                                <th scope="col">Pressed</th>
+                                <th scope="col">Focus</th>
+                                <th scope="col">Disabled</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Primary</th>
+                                <td><button class="button button--primary" type="button">Primary</button></td>
+                                <td><button class="button button--primary is-hover" type="button">Primary</button></td>
+                                <td><button class="button button--primary is-pressed" type="button">Primary</button></td>
+                                <td><button class="button button--primary focus-example" type="button">Primary</button></td>
+                                <td><button class="button button--primary" type="button" disabled>Primary</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Secondary</th>
+                                <td><button class="button button--secondary" type="button">Secondary</button></td>
+                                <td><button class="button button--secondary is-hover" type="button">Secondary</button></td>
+                                <td><button class="button button--secondary is-pressed" type="button">Secondary</button></td>
+                                <td><button class="button button--secondary focus-example" type="button">Secondary</button></td>
+                                <td><button class="button button--secondary" type="button" disabled>Secondary</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Ghost</th>
+                                <td><button class="button button--ghost" type="button">Ghost</button></td>
+                                <td><button class="button button--ghost is-hover" type="button">Ghost</button></td>
+                                <td><button class="button button--ghost is-pressed" type="button">Ghost</button></td>
+                                <td><button class="button button--ghost focus-example" type="button">Ghost</button></td>
+                                <td><button class="button button--ghost" type="button" disabled>Ghost</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">Hover darkens the background, pressed is one step darker, focus adds a 2px orange ring 2px outside, and disabled turns gray.</p>
+            </div>
+
+            <div class="topic" id="links">
+                <h3>Links</h3>
+                <div class="link-list">
+                    <p>Inline links are underlined in the text color. <a class="inline-link" href="./cards.html#event-card">View the event card</a>.</p>
+                    <p><a class="link-strong" href="./cards.html#event-card">Browse all events</a> is a standalone action link, bold orange, on white only.</p>
+                </div>
+            </div>
+        </section>
+        </main>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
+    <script src="./assets/guide.js"></script>
+</body>
+</html>
