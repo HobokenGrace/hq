@@ -13,12 +13,11 @@
     <style>
         /* Page preview, drawn inside the responsive preview (guide.css .vp). 1cqw is 1% of the
            preview window, like 1vw on the site. Heights are shortened; widths and slants are real. */
-        .pair-a { background: var(--hg-scheme-a-background); color: var(--hg-scheme-a-text); }
-        .pair-c { background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); }
-        .pair-e { background: var(--hg-scheme-e-background); color: var(--hg-scheme-e-text); }
         /* Current: the rise is 6vw at every width. Proposed: the same up to 800px, then capped at 48px. */
         .pv { --slant: 6cqw; --slant-pad: 9cqw; }
         [data-view="proposed"] .pv { --slant: min(6cqw, 3rem); --slant-pad: min(9cqw, 4.5rem); }
+        [data-view="current"] .pv-s--top .sx-bg { top: 0; }
+        @container vp (min-width: 800px) { [data-view="current"] .pv-s--top .sx-bg { top: -1.5rem; } }
         .pv-s {
             position: relative;
             display: flex;
@@ -34,7 +33,7 @@
         .pv-s > * { width: 100%; max-width: 1280px; margin-inline: auto; }
         .pv-s small { font-size: 0.875rem; font-weight: var(--hg-weight-regular); opacity: 0.8; text-transform: uppercase; }
         .pv-s--bottom { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--slant))); padding-bottom: calc(var(--slant) + 48px); }
-        .pv-s--top { clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 100%); padding-top: var(--slant-pad); margin-bottom: -1px; }
+        .pv-s--top { --sx-pad-top: var(--slant-pad); clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 100%); padding-top: var(--slant-pad); margin-bottom: -1px; }
         .pv-s--top.pv-s--bottom { clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 calc(100% - var(--slant))); }
         .pv-s--bottom + .pv-s--top { margin-top: calc(var(--slant) * -1); }
         .pv-s--header { flex-direction: row; align-items: center; justify-content: space-between; min-height: 64px; padding-block: 0; border-bottom: 1px solid var(--hg-color-border); }
@@ -45,6 +44,17 @@
         /* Invisible ruler: its height is the current rise, read by the script below for the label. */
         .pv-ruler { position: absolute; width: 0; height: var(--slant); }
         .demo-figure { margin-top: var(--hg-space-4); }
+        /* Sample page: header and footer around real sections (guide.css .sx). */
+        .sp-header, .sp-footer { padding: 16px 32px; }
+        .sp-header .sx-in, .sp-footer .sx-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+        .sp-header { border-bottom: 1px solid var(--hg-color-border); }
+        .sp-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 0.875rem; font-weight: var(--hg-weight-bold); text-transform: uppercase; }
+        .sp-footer { padding-block: 48px; }
+        .sp-footer small { width: 100%; opacity: 0.7; }
+        .sp-hero { justify-content: flex-end; }
+        /* Trial readout: the photo's current shape, width to height. */
+        .sp-ratio { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 2px 6px; border-radius: var(--hg-radius-sm); background: rgba(0, 0, 0, 0.55); color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+        .sx--narrow-in { max-width: 768px; }
         .demo-figure figcaption { margin-top: var(--hg-space-3); }
         .chip--proposal { border-color: var(--hg-color-info); color: var(--hg-color-info); }
 
@@ -144,6 +154,66 @@
                     </div></div></div>
                 </div>
                 <figcaption class="fine muted">Sections own their color and padding. The page owns the order and the seams.</figcaption>
+            </figure>
+
+            <h3 class="subhead" id="sample-page">Sample page</h3>
+            <p class="fine muted">The same stack with real section parts: a photo hero, a text section with background text, two columns, a photo band, the orange band, and a footer. Backgrounds run to the 1920px frame. Proposed centers the content in a column up to 1280px and caps the slant at 48px; Current centers it the same way and keeps the 6% slant. Photos are stand-ins. Heights are real.</p>
+            <figure class="demo-figure">
+                <div class="vp" data-vp data-vp-guides data-vp-width="1440">
+                    <div class="vp-tools" role="group" aria-label="Slant"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed slant</button><button type="button" data-view-set="current" aria-pressed="false">Current slant</button></div>
+                    <div class="vp-stage"><div class="vp-screen"><div class="vp-frame pv">
+                        <header class="sp-header pair-a"><div class="sx-in"><strong>Logo</strong><span class="sp-nav"><span>Link</span><span>Link</span><span>Link</span><a class="button button--primary button--display button--sm" href="#sample-page">Action</a></span></div></header>
+                        <section class="sx sx--photo sp-hero" aria-label="Sample: hero with background photo">
+                            <div class="sx-photo" aria-hidden="true">Background photo</div><span class="sp-ratio" data-photo-ratio aria-hidden="true"></span>
+                            <div class="sx-in">
+                                <p class="sx-title">Title</p>
+                                <p class="sx-sub">Subtitle</p>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Primary</a></div>
+                            </div>
+                        </section>
+                        <section class="sx pair-a pv-s--bottom" aria-label="Sample: text section with background text">
+                            <div class="sx-in">
+                                <p class="sx-title"><span class="sx-bg" aria-hidden="true">Background text</span>Title</p>
+                                <p class="sx-sub">Subtitle</p>
+                                <p class="sx-text">Body text</p>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Primary</a><a class="button button--secondary button--display button--lg" href="#sample-page">Secondary</a></div>
+                            </div>
+                        </section>
+                        <section class="sx pair-c pv-s--top pv-s--bottom" aria-label="Sample: two columns, text left">
+                            <div class="sx-in sx-cols">
+                                <div>
+                                    <p class="sx-title"><span class="sx-bg" aria-hidden="true">Background text</span>Title</p>
+                                    <p class="sx-text">Body text</p>
+                                    <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Primary</a></div>
+                                </div>
+                                <div class="sx-media">Image or video · 16:9</div>
+                            </div>
+                        </section>
+                        <section class="sx sx--photo pv-s--top pv-s--bottom" aria-label="Sample: section with background photo, both slants">
+                            <div class="sx-photo" aria-hidden="true">Background photo</div><span class="sp-ratio" data-photo-ratio aria-hidden="true"></span>
+                            <div class="sx-in sx--narrow-in">
+                                <p class="sx-title">Title</p>
+                                <p class="sx-text">Body text</p>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Primary</a></div>
+                            </div>
+                        </section>
+                        <section class="sx pair-e sx--center pv-s--top pv-s--bottom" aria-label="Sample: orange featured band">
+                            <div class="sx-in">
+                                <p class="sx-title">Title</p>
+                                <p class="sx-text">Body text</p>
+                                <div class="sx-actions"><a class="button button--secondary button--display button--lg" href="#sample-page">Action</a></div>
+                            </div>
+                        </section>
+                        <section class="sx pair-a sx--center pv-s--top" aria-label="Sample: closing text section">
+                            <div class="sx-in">
+                                <p class="sx-title">Title</p>
+                                <p class="sx-text">Body text</p>
+                            </div>
+                        </section>
+                        <footer class="sp-footer pair-c"><div class="sx-in"><strong>Logo</strong><span class="sp-nav"><span>Link</span><span>Link</span><span>Link</span></span><small>Fine print</small></div></footer>
+                    </div></div></div>
+                </div>
+                <figcaption class="fine muted">Drag past 1280px to see the content stay centered while the color bands and photos keep filling the frame. Past 1920px the frame stops, so photos and slants never stretch further.</figcaption>
             </figure>
 
             <h3 class="subhead" id="slants">Slants</h3>
@@ -276,6 +346,16 @@
             var label = ruler.closest('.pv-s').querySelector('[data-slant-px]');
             function update() { label.textContent = ruler.offsetHeight + 'px'; }
             new ResizeObserver(update).observe(ruler);
+        });
+    </script>
+    <script>
+        // Trial readout for the sample page: shows each photo section's width-to-height shape as it resizes.
+        document.querySelectorAll('[data-photo-ratio]').forEach(function (tag) {
+            var section = tag.closest('.sx');
+            new ResizeObserver(function () {
+                var r = section.offsetWidth / section.offsetHeight;
+                tag.textContent = 'photo ' + (r >= 1 ? r.toFixed(1) + ':1' : '1:' + (1 / r).toFixed(1));
+            }).observe(section);
         });
     </script>
 </body>
