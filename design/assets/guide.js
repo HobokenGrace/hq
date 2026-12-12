@@ -335,6 +335,82 @@
         return match ? match[0].toLowerCase() : '';
     }
 
+    // Guides overlay for section previews ([data-vp-guides]): tints each section's padding with its size
+    // in px and draws the 1280px content column with the gutter beside it. Sizes are page pixels.
+    var COLUMN = 1280;
+    function guidesToggle(vp, screen) {
+        var frame = screen.querySelector('.vp-frame');
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'vp-guides-toggle';
+        button.textContent = 'Guides';
+        button.setAttribute('aria-pressed', 'false');
+        var layer = null;
+        var pending = false;
+        var resize = new ResizeObserver(schedule);
+        var views = new MutationObserver(schedule);
+
+        function schedule() {
+            if (!layer || pending) return;
+            pending = true;
+            requestAnimationFrame(function () { pending = false; draw(); });
+        }
+        function box(className, x, y, w, h, label) {
+            var el = document.createElement('div');
+            el.className = className;
+            el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px';
+            if (label) { var tag = document.createElement('span'); tag.textContent = label; el.appendChild(tag); }
+            layer.appendChild(el);
+        }
+        function draw() {
+            layer.textContent = '';
+            var f = frame.getBoundingClientRect();
+            var zoom = f.width / frame.offsetWidth || 1;
+            var width = frame.offsetWidth;
+            Array.prototype.forEach.call(frame.children, function (section) {
+                if (section === layer) return;
+                var r = section.getBoundingClientRect();
+                var cs = getComputedStyle(section);
+                var x = (r.left - f.left) / zoom, y = (r.top - f.top) / zoom;
+                var w = r.width / zoom, h = r.height / zoom;
+                var top = parseFloat(cs.paddingTop), bottom = parseFloat(cs.paddingBottom);
+                var left = parseFloat(cs.paddingLeft), right = parseFloat(cs.paddingRight);
+                var px = function (n) { return Math.round(n) + ''; };
+                if (top) box('vp-guide-pad', x, y, w, top, px(top));
+                if (bottom) box('vp-guide-pad', x, y + h - bottom, w, bottom, px(bottom));
+                if (left) box('vp-guide-pad vp-guide-pad--side', x, y + top, left, h - top - bottom, px(left));
+                if (right) box('vp-guide-pad vp-guide-pad--side', x + w - right, y + top, right, h - top - bottom, px(right));
+            });
+            if (width > COLUMN) {
+                var gutter = (width - COLUMN) / 2;
+                box('vp-guide-column', gutter, 0, COLUMN, frame.offsetHeight, COLUMN + ' column');
+                box('vp-guide-gutter', 0, 0, gutter, frame.offsetHeight, px2(gutter));
+                box('vp-guide-gutter', width - gutter, 0, gutter, frame.offsetHeight, px2(gutter));
+            }
+        }
+        function px2(n) { return Math.round(n) + ' to column'; }
+        button.addEventListener('click', function () {
+            var on = !layer;
+            button.setAttribute('aria-pressed', String(on));
+            if (on) {
+                layer = document.createElement('div');
+                layer.className = 'vp-guides';
+                layer.setAttribute('aria-hidden', 'true');
+                frame.appendChild(layer);
+                resize.observe(frame);
+                Array.prototype.forEach.call(frame.children, function (child) { if (child !== layer) resize.observe(child); });
+                views.observe(vp.closest('[data-view]') || vp, { attributes: true, attributeFilter: ['data-view'] });
+                draw();
+            } else {
+                resize.disconnect();
+                views.disconnect();
+                layer.remove();
+                layer = null;
+            }
+        });
+        return button;
+    }
+
     document.querySelectorAll('[data-vp]').forEach(function (vp) {
         var stage = vp.querySelector('.vp-stage');
         var screen = vp.querySelector('.vp-screen');
@@ -373,6 +449,7 @@
         });
         var tools = vp.querySelector('.vp-tools');
         if (tools) bar.appendChild(tools);
+        if (vp.hasAttribute('data-vp-guides')) bar.appendChild(guidesToggle(vp, screen));
         var readout = document.createElement('span');
         readout.className = 'vp-readout';
         readout.setAttribute('aria-live', 'polite');

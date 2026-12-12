@@ -633,7 +633,18 @@ footer a { color: var(--hg-color-text); }
     outline: calc(var(--vp-bezel) / var(--vp-scale, 1)) solid #3a3a3a;
     background: repeating-linear-gradient(135deg, #f3f3f3 0 6px, #e6e6e6 6px 12px);
 }
-.vp-frame { max-width: 1920px; margin-inline: auto; background: var(--hg-color-surface); }
+.vp-frame { position: relative; max-width: 1920px; margin-inline: auto; background: var(--hg-color-surface); }
+/* Guides overlay (guide.js guidesToggle): padding in pink, the 1280px column in blue dashes.
+   Labels are divided by the preview scale so they read at a steady 11px on screen. */
+.vp-guides { position: absolute; inset: 0; z-index: 50; pointer-events: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: calc(11px / var(--vp-scale, 1)); line-height: 1; }
+.vp-guides > div { position: absolute; display: grid; place-items: center; }
+.vp-guides span { padding: 0.15em 0.35em; border-radius: 3px; background: #c2185b; color: #fff; white-space: nowrap; }
+.vp-guide-pad { background: rgba(233, 30, 99, 0.22); box-shadow: inset 0 0 0 calc(1px / var(--vp-scale, 1)) rgba(233, 30, 99, 0.5); }
+.vp-guide-pad--side span { writing-mode: vertical-rl; transform: rotate(180deg); padding: 0.35em 0.15em; }
+.vp-guide-column { border-inline: calc(1px / var(--vp-scale, 1)) dashed #1565c0; place-items: start center !important; }
+.vp-guide-column span { margin-top: 0.4em; background: #1565c0; }
+.vp-guide-gutter { background: rgba(21, 101, 192, 0.07); place-items: start center !important; }
+.vp-guide-gutter span { margin-top: 0.4em; background: #1565c0; }
 .vp-handle {
     position: absolute;
     top: 0;
