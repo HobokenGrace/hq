@@ -731,9 +731,11 @@ footer a { color: var(--hg-color-text); }
     opacity: 0.07;
     pointer-events: none;
 }
-.sx-title { margin-top: 40px; font-size: 2.25rem; font-weight: var(--hg-weight-regular); line-height: 1.15; }
-.sx-sub { margin-top: 24px; font-size: 1.25rem; line-height: 1.375; }
-.sx-text { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
+/* Proposed type (typography playground defaults): each size grows in a straight line from 375px
+   to 1280px wide, then holds. Title is h2, subtitle h3, text body. Lato has no 600, so 600 draws as 700. */
+.sx-title { margin-top: 40px; font-size: clamp(26px, calc(26px + 14 * (100cqw - 375px) / 905), 40px); font-weight: 600; line-height: 1.175; }
+.sx-sub { margin-top: 24px; font-size: clamp(20px, calc(20px + 12 * (100cqw - 375px) / 905), 32px); font-weight: 600; line-height: 1.2; }
+.sx-text { margin-top: 24px; font-size: clamp(16px, calc(16px + 2 * (100cqw - 375px) / 905), 18px); line-height: 1.3; }
 .sx-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
 .sx-cols { display: grid; gap: 32px; }
 .sx-media {
@@ -750,9 +752,6 @@ footer a { color: var(--hg-color-text); }
 }
 .pair-c .sx-media { background: #3a3a3a; border-color: #6e6e6e; color: #cfcfcf; }
 @container vp (min-width: 640px) {
-    .sx-title { font-size: 3.75rem; }
-    .sx-sub { font-size: 1.875rem; }
-    .sx-text { font-size: 1.125rem; }
     .sx-actions { flex-direction: row; flex-wrap: wrap; }
 }
 /* Trial: grows with the window up to 1280px wide (14% of 1280 = 179px, about 180), then stays put. */
@@ -795,6 +794,15 @@ footer a { color: var(--hg-color-text); }
 [data-view="current"] .sx:has(.sx-bg) > .sx-in,
 [data-view="current"] .sx:has(.sx-bg) .sx-title { position: static; }
 [data-view="current"] .sx-bg { top: -0.9rem; bottom: auto; left: -0.5rem; font-size: 24cqw; }
+/* Current type (site today): h2 36px, h3 20px, body 16px, stepping up at 640px. */
+[data-view="current"] .sx-title { font-size: 2.25rem; font-weight: 400; line-height: 1.15; }
+[data-view="current"] .sx-sub { font-size: 1.25rem; font-weight: 400; line-height: 1.375; }
+[data-view="current"] .sx-text { font-size: 1rem; line-height: 1.5; }
+@container vp (min-width: 640px) {
+    [data-view="current"] .sx-title { font-size: 3.75rem; }
+    [data-view="current"] .sx-sub { font-size: 1.875rem; }
+    [data-view="current"] .sx-text { font-size: 1.125rem; }
+}
 @container vp (min-width: 800px) {
     [data-view="current"] .sx-bg { top: -2cqw; font-size: 17cqw; }
 }
