@@ -326,6 +326,15 @@
     'sm:min-h-[clamp(min(33.33vw,640px),60dvh,min(56.25vw,1080px))]', // 640px and up: 3:1 to 16:9
     'py-12'
 ];</code></pre>
+            <p class="fine muted note">The same rule in plain CSS, for pages and tools without Tailwind:</p>
+<pre class="code-block"><code>/* border-box, as Tailwind sets: the 3rem padding counts toward the minimum height. */
+.hero { box-sizing: border-box; min-height: clamp(33.33vw, 60dvh, 125vw); padding-block: 3rem; }
+@media (min-width: 480px) {
+    .hero { min-height: clamp(33.33vw, 60dvh, 1320px - 150vw); }
+}
+@media (min-width: 640px) {
+    .hero { min-height: clamp(min(33.33vw, 640px), 60dvh, min(56.25vw, 1080px)); }
+}</code></pre>
             <div class="table-scroll">
                 <table class="data-table">
                     <caption class="fine muted">Hero height in px, today and with the proposal. Measured with a badge, title, subtitle, and one button.</caption>
