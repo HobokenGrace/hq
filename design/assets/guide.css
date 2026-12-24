@@ -734,6 +734,8 @@ footer a { color: var(--hg-color-text); }
     top: calc(var(--slant, min(5cqw, 2.5rem)) / 2 - var(--sx-pad-top) - 0.092em);
     left: calc(-0.04em - var(--sx-px, 32px));
     font-family: var(--hg-font-display);
+    /* Sits inside the title, so reset its bold: the display face is heavy on its own. */
+    font-weight: var(--hg-weight-regular);
     font-size: 20cqw;
     line-height: 0.8;
     text-transform: uppercase;
