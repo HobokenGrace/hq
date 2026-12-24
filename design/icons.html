@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
         /* Icon demos. Sizes are the subject, so set them literally. */
+        /* Every icon on this page takes the text color; stroke icons keep their fill="none". */
+        main svg:not([fill]) { fill: currentColor; }
         .size-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hg-space-6); margin-top: var(--hg-space-4); }
         .size { display: grid; justify-items: center; gap: var(--hg-space-2); font-size: var(--hg-type-small); }
         .size svg { width: var(--s); height: var(--s); fill: currentColor; }
@@ -22,7 +24,7 @@
         .icon-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--hg-space-2); margin-top: var(--hg-space-4); }
         .icon-tile { display: flex; align-items: center; gap: var(--hg-space-2); min-height: var(--hg-target-min); padding: var(--hg-space-2) var(--hg-space-3); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-sm); font-size: var(--hg-type-small); }
         .icon-tile svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
-        .icon-tile--accent svg { fill: var(--hg-color-accent); }
+        .icon-tile--muted { color: var(--hg-color-text-muted); }
         .icon-tile--primary { border-color: var(--hg-color-primary); background: var(--hg-color-primary); color: var(--hg-color-on-primary); }
         .icon-tile--dark { border-color: var(--hg-color-palette-dark); background: var(--hg-color-palette-dark); color: var(--hg-color-palette-on-dark); }
         .icon-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--hg-space-3); padding: 0; margin: var(--hg-space-4) 0 0; list-style: none; }
@@ -153,14 +155,14 @@
 
             <div class="topic" id="color">
                 <h3>Color</h3>
-                <p class="fine muted">Icons use <code>fill-current</code>, so they take the text color. The carousel is the only place that adds <code>text-primary</code>.</p>
+                <p class="fine muted">Icons use <code>fill-current</code>, so they take the text color. The carousel is the only place that adds <code>text-primary</code>; v0 drops it so its arrows follow the text color too.</p>
                 <div class="icon-tiles">
                     <div class="icon-tile"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>Text</div>
-                    <div class="icon-tile icon-tile--accent"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>Accent</div>
+                    <div class="icon-tile icon-tile--muted"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>Muted text</div>
                     <div class="icon-tile icon-tile--primary"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>On primary</div>
                     <div class="icon-tile icon-tile--dark"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>On dark</div>
                 </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">Keep <code>currentColor</code>. Do not set a second color on an icon inside a button or link. Accent reaches 3.52:1 on white, enough for an icon, not for small text. See <a href="./colors.html">Colors</a>.</p>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">Keep <code>currentColor</code>. An icon always takes the color of the text next to it; to change its color, change the text color. Do not give an icon its own color, such as accent orange beside dark text. See <a href="./colors.html">Colors</a>.</p>
             </div>
 
             <div class="topic" id="do-dont">
@@ -181,7 +183,7 @@
                         <ul>
                             <li>Mix the 24×24 set and Font Awesome solids in one control.</li>
                             <li>Use <code>stroke</code> with the solid set.</li>
-                            <li>Set a separate icon color inside a button or link.</li>
+                            <li>Give an icon a different color from its text.</li>
                             <li>Use an icon alone when its meaning is not clear.</li>
                             <li>Put <code>aria-label</code> on the SVG instead of the button.</li>
                         </ul>
