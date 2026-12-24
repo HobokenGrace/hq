@@ -149,6 +149,7 @@ h1 {
     cursor: pointer;
 }
 .swatch:has(.swatch-button:hover) { border-color: var(--hg-color-border-control); }
+.swatch-button { position: relative; }
 .copied { color: var(--hg-color-success); font-weight: var(--hg-weight-bold); }
 
 .type-specimens > div {
@@ -238,7 +239,8 @@ h1 {
 /* Click-to-copy logo: hover text says what a click does. */
 button.logo-stage { position: relative; font: inherit; color: inherit; cursor: pointer; }
 button.logo-stage:hover { border-style: solid; }
-button.logo-stage[data-tip]::after {
+button.logo-stage[data-tip]::after,
+.swatch-button[data-tip]::after {
     content: attr(data-tip);
     position: absolute;
     top: 0;
@@ -256,7 +258,11 @@ button.logo-stage[data-tip]::after {
     transition: opacity 0.15s ease;
 }
 button.logo-stage:hover::after,
-button.logo-stage:focus-visible::after { opacity: 1; }
+button.logo-stage:focus-visible::after,
+.swatch-button:hover::after,
+.swatch-button:focus-visible::after { opacity: 1; }
+/* Swatch hover text sits centred on the colour block; the card clips anything past its edge. */
+.swatch-button[data-tip]::after { top: 2.5rem; }
 
 .font-cols { display: grid; gap: var(--hg-space-6); }
 @media (min-width: 720px) { .font-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

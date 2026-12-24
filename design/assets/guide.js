@@ -48,15 +48,15 @@
                 return response.text();
             }).then(function (text) { button.dataset.copy = text; }, function () {});
         });
-        // Feedback goes to the button's own [data-copied] label (swatches) or, without one,
-        // to its data-tip hover text (logos). Screen readers hear the live status line.
+        // Feedback goes to the button's data-tip hover text and, if it has one, its own
+        // [data-copied] label (swatches). Screen readers hear the live status line.
         document.querySelectorAll('[data-copy], [data-copy-src]').forEach(function (button) {
             var label = button.querySelector('[data-copied]');
             var tip = button.dataset.tip;
             var timer;
             function show(message) {
                 if (label) label.textContent = message;
-                else button.dataset.tip = message || tip;
+                if (tip) button.dataset.tip = message || tip;
             }
             button.addEventListener('click', function () {
                 var text = button.dataset.copy;
