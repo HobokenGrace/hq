@@ -44,13 +44,27 @@
         .pv-ruler { position: absolute; width: 0; height: var(--slant); }
         .demo-figure { margin-top: var(--hg-space-4); }
         /* Sample page: header and footer around real sections (guide.css .sx). */
-        .sp-header, .sp-footer { padding: 16px var(--sx-px, 32px); }
+        .sp-header, .sp-footer { position: relative; padding: 16px var(--sx-px, 32px); }
+        /* Tags sit below the slant's low right corner, so the cut never clips them. */
+        .pv-s--top > .sx-tag { top: calc(var(--slant) + 8px); }
+        /* The header is one row of logo and links, so its tag sits in the gap between them. */
+        .sp-header > .sx-tag { top: 50%; right: auto; left: 50%; transform: translate(-50%, -50%); }
+        /* Below 1024px the links leave no free space in the header, so its tag hides. */
+        @container vp (max-width: 1023px) { .sp-header > .sx-tag { display: none; } }
         .sp-header .sx-in, .sp-footer .sx-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
         .sp-header { border-bottom: 1px solid var(--hg-color-border); }
         .sp-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 0.875rem; font-weight: var(--hg-weight-bold); text-transform: uppercase; }
         .sp-footer { padding-block: 48px; }
         .sp-footer small { width: 100%; opacity: 0.7; }
         .sp-hero { justify-content: flex-end; }
+        /* Hero height (see "Size the hero by its shape"). The preview has no real screen height, so
+           --vp-h is a typical screen height for the window width, set by the script at the end. */
+        .sp-hero { --h60: calc(var(--vp-h, 800px) * 0.6); box-sizing: border-box; min-height: clamp(33.33cqw, var(--h60), 125cqw); }
+        @container vp (min-width: 480px) { .sp-hero { min-height: clamp(33.33cqw, var(--h60), 1320px - 150cqw); } }
+        @container vp (min-width: 640px) { .sp-hero { min-height: clamp(min(33.33cqw, 640px), var(--h60), min(56.25cqw, 1080px)); } }
+        /* Current: 70% of the screen, then at least 560px (or 60%) from 1024px. */
+        [data-view="current"] .sp-hero { min-height: calc(var(--vp-h, 800px) * 0.7); }
+        @container vp (min-width: 1024px) { [data-view="current"] .sp-hero { min-height: max(560px, calc(var(--vp-h, 800px) * 0.6)); } }
         /* Trial readout: the photo's current shape, width to height. */
         .sp-ratio { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 2px 6px; border-radius: var(--hg-radius-sm); background: rgba(0, 0, 0, 0.55); color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
         .sx--narrow-in { max-width: 768px; }
@@ -137,32 +151,15 @@
                 <p>Every page is a stack: a header, a hero, full-width sections, a footer. Sections alternate color and meet at a slant. That rhythm is the site's look.</p>
             </header>
 
-            <h3 class="subhead">Page anatomy</h3>
-            <p class="fine muted">One page, top to bottom, in the real color pairs and slants. Pick a breakpoint or drag the handle to resize the window. Past 1920px the page frame stops and the hatching shows the window around it. Heights are shortened.</p>
-            <figure class="demo-figure">
-                <div class="vp" data-vp data-vp-guides data-vp-width="1280">
-                    <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button><button type="button" data-view-set="current" aria-pressed="false">Current</button></div>
-                    <div class="vp-stage"><div class="vp-screen"><div class="vp-frame pv" role="img" aria-label="A page: white header, dark image hero, then white, dark, orange, and white sections joined by slanted seams, then a white footer">
-                        <div class="pv-s pv-s--header pair-a"><span>Header</span><small>colors-a · sticky</small></div>
-                        <div class="pv-s pv-s--hero"><span>Hero · image or video</span><small>flat bottom</small></div>
-                        <div class="pv-s pair-a pv-s--bottom"><span>Section</span><small>colors-a · bottom slant</small></div>
-                        <div class="pv-s pair-c pv-s--top pv-s--bottom"><span>Section</span><small>colors-c · top and bottom slant</small></div>
-                        <div class="pv-s pair-e pv-s--top pv-s--bottom"><span>Featured band</span><small>colors-e · top and bottom slant</small></div>
-                        <div class="pv-s pair-a pv-s--top"><span>Section</span><small>colors-a · top slant</small></div>
-                        <div class="pv-s pv-s--footer pair-a"><span>Footer</span><small>colors-a · flat</small></div>
-                    </div></div></div>
-                </div>
-                <figcaption class="fine muted">Sections own their color and padding. The page owns the order and the seams.</figcaption>
-            </figure>
-
-            <h3 class="subhead" id="sample-page">Sample page</h3>
-            <p class="fine muted">The same stack with real section parts: a photo hero, a text section with background text, two columns, a photo band, the orange band, and a footer. Backgrounds run to the 1920px frame. Proposed centers the content in a column up to 1280px and caps the slant at 40px; Current centers it the same way and keeps the 6% slant. Photos are stand-ins. Heights are real.</p>
+            <h3 class="subhead" id="sample-page">Page anatomy</h3>
+            <p class="fine muted">One page, top to bottom, in the real color pairs and slants: a header, a photo hero, a text section with background text, two columns, a photo band, the orange band, and a footer. Each tag names the part, its color pair, and its slants. The hero follows the hero height proposal below; the preview has no real screen height, so it assumes a typical one for each width and shows it in the hero's corner. Pick a breakpoint or drag the handle to resize the window. Backgrounds run to the 1920px frame. Proposed centers the content in a column up to 1280px and caps the slant at 40px; Current centers it the same way and keeps the 6% slant. Photos are stand-ins. Heights are real.</p>
             <figure class="demo-figure">
                 <div class="vp" data-vp data-vp-guides data-vp-width="1440">
                     <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button><button type="button" data-view-set="current" aria-pressed="false">Current</button></div>
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame pv">
-                        <header class="sp-header pair-a"><div class="sx-in"><strong>Logo</strong><span class="sp-nav"><span>Link</span><span>Link</span><span>Link</span><a class="button button--primary button--display button--sm" href="#sample-page">Action</a></span></div></header>
+                        <header class="sp-header pair-a"><span class="sx-tag">header · colors-a · sticky</span><div class="sx-in"><strong>Logo</strong><span class="sp-nav"><span>Link</span><span>Link</span><span>Link</span><a class="button button--primary button--display button--sm" href="#sample-page">Action</a></span></div></header>
                         <section class="sx sx--photo sp-hero" aria-label="Sample: hero with background photo">
+                            <span class="sx-tag">hero · photo · flat bottom</span>
                             <div class="sx-photo" aria-hidden="true">Background photo</div><span class="sp-ratio" data-photo-ratio aria-hidden="true"></span>
                             <div class="sx-in">
                                 <p class="sx-title">Title</p>
@@ -171,6 +168,7 @@
                             </div>
                         </section>
                         <section class="sx pair-a pv-s--bottom" aria-label="Sample: text section with background text">
+                            <span class="sx-tag">text · colors-a · bottom slant · background text</span>
                             <div class="sx-in">
                                 <p class="sx-title"><span class="sx-bg" aria-hidden="true">Background text</span>Title</p>
                                 <p class="sx-sub">Subtitle</p>
@@ -179,6 +177,7 @@
                             </div>
                         </section>
                         <section class="sx pair-c pv-s--top pv-s--bottom" aria-label="Sample: two columns, text left">
+                            <span class="sx-tag">two columns · colors-c · both slants · background text</span>
                             <div class="sx-in sx-cols">
                                 <div>
                                     <p class="sx-title"><span class="sx-bg" aria-hidden="true">Background text</span>Title</p>
@@ -189,6 +188,7 @@
                             </div>
                         </section>
                         <section class="sx sx--photo pv-s--top pv-s--bottom" aria-label="Sample: section with background photo, both slants">
+                            <span class="sx-tag">photo band · both slants</span>
                             <div class="sx-photo" aria-hidden="true">Background photo</div><span class="sp-ratio" data-photo-ratio aria-hidden="true"></span>
                             <div class="sx-in sx--narrow-in">
                                 <p class="sx-title">Title</p>
@@ -197,6 +197,7 @@
                             </div>
                         </section>
                         <section class="sx pair-e sx--center pv-s--top pv-s--bottom" aria-label="Sample: orange featured band">
+                            <span class="sx-tag">featured band · colors-e · both slants</span>
                             <div class="sx-in">
                                 <p class="sx-title">Title</p>
                                 <p class="sx-text">Body text</p>
@@ -204,15 +205,16 @@
                             </div>
                         </section>
                         <section class="sx pair-a sx--center pv-s--top" aria-label="Sample: closing text section">
+                            <span class="sx-tag">text · colors-a · top slant</span>
                             <div class="sx-in">
                                 <p class="sx-title">Title</p>
                                 <p class="sx-text">Body text</p>
                             </div>
                         </section>
-                        <footer class="sp-footer pair-c"><div class="sx-in"><strong>Logo</strong><span class="sp-nav"><span>Link</span><span>Link</span><span>Link</span></span><small>Fine print</small></div></footer>
+                        <footer class="sp-footer pair-c"><span class="sx-tag">footer · colors-c · flat</span><div class="sx-in"><strong>Logo</strong><span class="sp-nav"><span>Link</span><span>Link</span><span>Link</span></span><small>Fine print</small></div></footer>
                     </div></div></div>
                 </div>
-                <figcaption class="fine muted">Drag past 1280px to see the content stay centered while the color bands and photos keep filling the frame. Past 1920px the frame stops, so photos and slants never stretch further.</figcaption>
+                <figcaption class="fine muted">Sections own their color and padding; the page owns the order and the seams. Drag past 1280px to see the content stay centered while the color bands and photos keep filling the frame. Past 1920px the frame stops, so photos and slants never stretch further.</figcaption>
             </figure>
 
             <h3 class="subhead" id="slants">Slants</h3>
@@ -392,13 +394,32 @@
         });
     </script>
     <script>
-        // Trial readout for the sample page: shows each photo section's width-to-height shape as it resizes.
+        // A typical screen height for a window width, so the hero's 60% (or 70% today) has a screen to
+        // measure against: phones about 390 x 844, tablets 3:4 portrait, then 4:3, 16:10, and 16:9 laptops
+        // and desktops, and 1440px tall ultrawides.
+        function screenHeight(w) {
+            if (w < 600) return Math.round(w * 844 / 390);
+            if (w < 1024) return Math.round(w * 4 / 3);
+            if (w < 1280) return Math.round(w * 3 / 4);
+            if (w < 1536) return Math.round(w / 1.6);
+            return Math.min(1440, Math.round(w * 9 / 16));
+        }
+        // Trial readout for the sample page: shows each photo section's width-to-height shape as it
+        // resizes; the hero's tag also shows the screen size it assumes.
         document.querySelectorAll('[data-photo-ratio]').forEach(function (tag) {
             var section = tag.closest('.sx');
-            new ResizeObserver(function () {
+            var frame = section.closest('.vp-frame');
+            var screen = section.closest('.vp-screen');
+            var hero = section.classList.contains('sp-hero');
+            var observer = new ResizeObserver(function () {
+                var w = screen.offsetWidth, h = screenHeight(w);
+                if (hero) frame.style.setProperty('--vp-h', h + 'px');
                 var r = section.offsetWidth / section.offsetHeight;
-                tag.textContent = 'photo ' + (r >= 1 ? r.toFixed(1) + ':1' : '1:' + (1 / r).toFixed(1));
-            }).observe(section);
+                tag.textContent = 'photo ' + (r >= 1 ? r.toFixed(1) + ':1' : '1:' + (1 / r).toFixed(1)) + (hero ? ' · screen ' + w + ' × ' + h : '');
+            });
+            // Past 1920px the section stops growing but the window does, so watch both.
+            observer.observe(section);
+            observer.observe(screen);
         });
     </script>
 </body>
