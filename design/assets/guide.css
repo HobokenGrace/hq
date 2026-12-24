@@ -697,7 +697,11 @@ footer a { color: var(--hg-color-text); }
 
 /* Live sections inside the responsive preview (guide.css .vp). Real site values:
    cqw is the window width (vw on the site) and @container vp stands in for media queries. */
-.sx { position: relative; overflow: hidden; padding: 48px 32px; }
+/* Section side padding. Proposed: fluid, 16px at 375px growing in a straight line to 32px at 1280px,
+   like the proposed type. Current: 32px (px-8) at every width. */
+.vp-frame { --sx-px: clamp(16px, calc(16px + 16 * (100cqw - 375px) / 905), 32px); }
+[data-view="current"] .vp-frame { --sx-px: 32px; }
+.sx { position: relative; overflow: hidden; padding: 48px var(--sx-px, 32px); }
 /* The content column is centred in the section, like the live site's default (lg:justify-center);
    "left" and "center" set the text alignment inside it. Proposed: drop the left and right column positions. */
 /* flow-root keeps the title's top margin inside the column, so the column top is the padding edge. */
@@ -717,7 +721,7 @@ footer a { color: var(--hg-color-text); }
     font-size: 12px;
 }
 /* Trial: background text placed from the content column (.sx-in), not the section corner.
-   Left: one section side padding (32px) left of the column; -0.04em cancels the display font's
+   Left: one section side padding (--sx-px) left of the column; -0.04em cancels the display font's
    left side bearing, so the offset is measured to the letters.
    Top: the tops of the letters sit halfway down the slant (--slant, the rise), measured from the
    section top. Flat-top sections use the same gap, as if they had a slant. --sx-pad-top is the
@@ -728,7 +732,7 @@ footer a { color: var(--hg-color-text); }
     position: absolute;
     z-index: -1;
     top: calc(var(--slant, min(5cqw, 2.5rem)) / 2 - var(--sx-pad-top) - 0.092em);
-    left: calc(-0.04em - 32px);
+    left: calc(-0.04em - var(--sx-px, 32px));
     font-family: var(--hg-font-display);
     font-size: 20cqw;
     line-height: 0.8;

@@ -207,6 +207,7 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Photo consent:** Where are consent records kept, and who checks them before a photo is published?
 * **Alt text in the CMS:** Should the CMS require alt text and reject the `altText of the image` placeholder?
 * **Hero height:** Adopt the shape-based hero height on [Pages](./pages.html) (60% of the screen, never flatter than 3:1, never taller than 4:5 on phones or 16:9 from 640px)? It drops today's 560px desktop minimum, so short laptop windows get a shorter hero.
+* **Section padding:** Adopt the [Pages](./pages.html#slants) padding proposal? A top slant adds a quarter of the rise to the 48px top padding and a bottom slant the full rise, and the sides grow from 16px at 375px to 32px at 1280px instead of 32px everywhere.
 * **Hero scrim:** Should the site add a shared bottom scrim behind hero text and drop `drop-shadow-md`?
 * **HG in copy:** Is "HG" allowed in body copy, or only inside logos?
 * **Ministry names:** Should the nav say "Grace Kids" and "Students" instead of "Kids"?

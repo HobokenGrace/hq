@@ -13,19 +13,19 @@
     <style>
         /* Page preview, drawn inside the responsive preview (guide.css .vp). 1cqw is 1% of the
            preview window, like 1vw on the site. Heights are shortened; widths and slants are real. */
-        /* Current: the rise is 6vw at every width. Proposed: 5vw up to 800px, then capped at 40px. */
+        /* Current: the rise is 6vw at every width; a top slant sets the top padding to 1.5 times the rise.
+           Proposed: 5vw up to 800px, then capped at 40px. A top slant pads the top by a quarter of the rise plus
+           the normal 48px; a bottom slant pads the bottom by the full rise plus 48px (both views); a flat edge keeps 48px. */
         .pv { --slant: 6cqw; --slant-pad: 9cqw; }
-        [data-view="proposed"] .pv { --slant: min(5cqw, 2.5rem); --slant-pad: min(7.5cqw, 3.75rem); }
+        [data-view="proposed"] .pv { --slant: min(5cqw, 2.5rem); --slant-pad: calc(min(5cqw, 2.5rem) / 4 + 48px); }
         [data-view="current"] .pv-s--top .sx-bg { top: 0; }
         @container vp (min-width: 800px) { [data-view="current"] .pv-s--top .sx-bg { top: -1.5rem; } }
         .pv-s {
             position: relative;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             gap: 4px;
-            min-height: 160px;
-            padding: 48px 32px;
+            padding: 48px var(--sx-px, 32px);
             font-size: 1.25rem;
             font-weight: var(--hg-weight-bold);
             line-height: 1.3;
@@ -40,12 +40,11 @@
         .pv-s--header > * { width: auto; margin: 0; }
         .pv-s--hero { justify-content: flex-end; min-height: 280px; background: linear-gradient(160deg, #3a3f40, #202526); color: #fff; }
         .pv-s--footer { min-height: 120px; border-top: 1px solid var(--hg-color-border); }
-        .pv-seam .pv-s { min-height: 200px; }
         /* Invisible ruler: its height is the current rise, read by the script below for the label. */
         .pv-ruler { position: absolute; width: 0; height: var(--slant); }
         .demo-figure { margin-top: var(--hg-space-4); }
         /* Sample page: header and footer around real sections (guide.css .sx). */
-        .sp-header, .sp-footer { padding: 16px 32px; }
+        .sp-header, .sp-footer { padding: 16px var(--sx-px, 32px); }
         .sp-header .sx-in, .sp-footer .sx-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
         .sp-header { border-bottom: 1px solid var(--hg-color-border); }
         .sp-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 0.875rem; font-weight: var(--hg-weight-bold); text-transform: uppercase; }
@@ -223,7 +222,7 @@
                     <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button><button type="button" data-view-set="current" aria-pressed="false">Current</button></div>
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame pv pv-seam" role="img" aria-label="Close-up of one seam: a white section with a bottom slant meeting a dark section with a top slant">
                         <div class="pv-s pair-a pv-s--bottom"><span class="pv-ruler" aria-hidden="true"></span><span>Upper section</span><small>bottom slant · rise <span data-slant-px>…</span></small></div>
-                        <div class="pv-s pair-c pv-s--top"><span>Lower section</span><small>top slant · 1.5 × rise of top padding</small></div>
+                        <div class="pv-s pair-c pv-s--top"><span>Lower section</span><small>top slant · top padding: 1.5 × rise today, rise ÷ 4 + 48px proposed</small></div>
                     </div></div></div>
                 </div>
                 <figcaption class="fine muted">Current: the rise is 6% of the window, 86px at 1440px and 23px at 390px, so the angle stays about 3.4° and the seam eats more height as the screen grows. Proposed: 5% up to 800px, then the rise holds at 40px, so wide screens get a flatter seam and more room for content.</figcaption>
@@ -235,7 +234,15 @@
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Cap the rise on wide screens</strong></div>
-                    <p>Use 5vw up to 800px, then hold the rise at 40px: <code>min(5vw, 2.5rem)</code>. Phones get a slightly gentler seam, 19px instead of 23px at 390px. On a 1440px screen the seam drops from 86px to 40px. The top padding follows at 1.5 times the rise: <code>min(7.5vw, 3.75rem)</code>.</p>
+                    <p>Use 5vw up to 800px, then hold the rise at 40px: <code>min(5vw, 2.5rem)</code>. Phones get a slightly gentler seam, 19px instead of 23px at 390px. On a 1440px screen the seam drops from 86px to 40px.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Pad each slanted edge by its rise</strong></div>
+                    <p>A flat edge keeps 48px. A top slant adds a quarter of the rise: <code>calc(min(5vw, 2.5rem) / 4 + 3rem)</code>, 53px at 375px and 58px from 800px. A bottom slant adds the full rise, so the text clears the whole cut: <code>calc(min(5vw, 2.5rem) + 3rem)</code>, 67px at 375px and 88px from 800px. Today a top slant sets 9vw on top only, 130px at 1440px and 35px at 390px, so the gap under the seam shrinks on phones.</p>
+                </li>
+                <li class="rule">
+                    <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Narrow the side padding on phones</strong></div>
+                    <p>Sides grow in a straight line from 16px at 375px to 32px at 1280px, like the proposed type: <code>clamp(1rem, 1rem + 16 * (100vw - 375px) / 905, 2rem)</code>. Today every section uses 32px (<code>px-8</code>), which takes 17% of a 375px phone. The header and footer use the same sides so the content edge lines up.</p>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>A seam takes two sections</strong></div>
