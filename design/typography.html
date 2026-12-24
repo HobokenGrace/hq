@@ -7,7 +7,7 @@
     <title>Typography · Hoboken Grace design system</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&amp;family=Oswald:wght@200..700&amp;display=swap">
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
@@ -46,6 +46,22 @@
             .tp-h6 { font-size: 1.125rem; }
             .tp-body { font-size: 1.125rem; }
         }
+
+        /* LOCAL ONLY: type playground controls. */
+        .tp-play { margin-top: var(--hg-space-4); padding: var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
+        .tp-play-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2) var(--hg-space-4); margin-bottom: var(--hg-space-3); font-size: var(--hg-type-small); }
+        .tp-play-bar label { display: inline-flex; align-items: center; gap: var(--hg-space-2); }
+        .tp-play-bar .tp-play-actions { display: flex; gap: var(--hg-space-2); margin-left: auto; }
+        .tp-play-table { width: 100%; border-collapse: collapse; font-size: var(--hg-type-small); }
+        .tp-play-table th, .tp-play-table td { padding: var(--hg-space-1) var(--hg-space-2); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--hg-color-border); }
+        .tp-play-table thead th { font-weight: var(--hg-weight-bold); white-space: nowrap; }
+        .tp-play-table tbody th { white-space: nowrap; }
+        .tp-ctl { display: grid; grid-template-columns: minmax(4rem, 1fr) 3.5rem; align-items: center; gap: var(--hg-space-1); }
+        .tp-ctl input[type=range] { width: 100%; accent-color: var(--hg-color-primary); }
+        .tp-ctl output { font-variant-numeric: tabular-nums; text-align: right; }
+        .tp-play select { font: inherit; padding: 2px 4px; }
+        .tp-play-css { width: 100%; min-height: 9rem; margin-top: var(--hg-space-3); padding: var(--hg-space-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-sm); }
+        .tp-play[data-off] .tp-play-table, .tp-play[data-off] .tp-play-css { opacity: 0.45; pointer-events: none; }
     </style>
 </head>
 <body>
@@ -157,16 +173,19 @@
                 <h3>Live preview</h3>
                 <p>The same sizes at any width. Pick a breakpoint or drag the handle: every size steps up at 640px. Lato for h1 to h3 and body, Bison for h4 to h6, as on the site today.</p>
             </div>
+            <!-- LOCAL ONLY: type playground. Not for commit; remove once values are locked. -->
+            <div class="tp-play" data-type-play></div>
             <div class="vp" data-vp data-vp-width="375">
+                <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-type-view="proposed" aria-pressed="true">Proposed</button><button type="button" data-type-view="current" aria-pressed="false">Current</button></div>
                 <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                     <div class="tp">
-                        <div class="tp-row"><span class="tp-meta">h1 · 36px, 72px from 640px · now <span data-live-size>…</span></span><p class="tp-h1">Heading 1</p></div>
-                        <div class="tp-row"><span class="tp-meta">h2 · 36px, 60px from 640px · now <span data-live-size>…</span></span><p class="tp-h2">Heading 2</p></div>
-                        <div class="tp-row"><span class="tp-meta">h3 · 20px, 30px from 640px · now <span data-live-size>…</span></span><p class="tp-h3">Heading 3</p></div>
-                        <div class="tp-row"><span class="tp-meta">h4 · 20px, 24px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h4">Heading 4</p></div>
-                        <div class="tp-row"><span class="tp-meta">h5 · 18px, 20px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h5">Heading 5</p></div>
-                        <div class="tp-row"><span class="tp-meta">h6 · 16px, 18px from 640px · Bison · now <span data-live-size>…</span></span><p class="tp-h6">Heading 6</p></div>
-                        <div class="tp-row"><span class="tp-meta">Body · 16px, 18px from 640px · now <span data-live-size>…</span></span><div class="tp-prose"><p class="tp-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p class="tp-body">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p><p class="tp-body">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h1 · 36px, 72px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h1">Heading 1<br>Second line</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h2 · 36px, 60px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h2">Heading 2<br>Second line</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h3 · 20px, 30px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h3">Heading 3<br>Second line</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h4 · 20px, 24px from 640px · Bison</span> · now <span data-live-size>…</span></span><p class="tp-h4">Heading 4<br>Second line</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h5 · 18px, 20px from 640px · Bison</span> · now <span data-live-size>…</span></span><p class="tp-h5">Heading 5<br>Second line</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h6 · 16px, 18px from 640px · Bison</span> · now <span data-live-size>…</span></span><p class="tp-h6">Heading 6<br>Second line</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Body · 16px, 18px from 640px</span> · now <span data-live-size>…</span></span><div class="tp-prose"><p class="tp-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p class="tp-body">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p><p class="tp-body">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div>
                     </div>
                 </div></div></div>
             </div>
@@ -214,6 +233,183 @@
             new ResizeObserver(update).observe(text);
             update();
         });
+    </script>
+    <script>
+        // LOCAL ONLY: type playground. Drives the live preview with fluid sizes:
+        // each size grows in a straight line from its min (at the "from" width) to its max (at the "to" width).
+        // Inside the preview, cqw stands in for vw. Settings persist in localStorage.
+        (function () {
+            var root = document.querySelector('[data-type-play]');
+            var tp = document.querySelector('.tp');
+            if (!root || !tp) return;
+            var KEY = 'hg-type-playground-v2';
+            var ROLES = [
+                // Proposed defaults (Nathan's playground settings, Dec 10): all Lato, 375px to 1280px.
+                { id: 'h1', cls: 'tp-h1', font: 'lato', min: 32, max: 48, weight: 600, lh: 1.15, ls: 0 },
+                { id: 'h2', cls: 'tp-h2', font: 'lato', min: 26, max: 40, weight: 600, lh: 1.175, ls: 0 },
+                { id: 'h3', cls: 'tp-h3', font: 'lato', min: 20, max: 32, weight: 600, lh: 1.2, ls: 0 },
+                { id: 'h4', cls: 'tp-h4', font: 'lato', min: 18, max: 24, weight: 600, lh: 1.225, ls: 0 },
+                { id: 'h5', cls: 'tp-h5', font: 'lato', min: 16, max: 18, weight: 600, lh: 1.25, ls: 0 },
+                { id: 'h6', cls: 'tp-h6', font: 'lato', min: 14, max: 16, weight: 600, lh: 1.3, ls: 0 },
+                { id: 'body', cls: 'tp-body', font: 'lato', min: 16, max: 18, weight: 400, lh: 1.3, ls: 0 }
+            ];
+            var CONTROLS = [
+                { key: 'min', label: 'Min size', min: 10, max: 120, step: 1, unit: 'px' },
+                { key: 'max', label: 'Max size', min: 10, max: 160, step: 1, unit: 'px' },
+                { key: 'weight', label: 'Weight', min: 100, max: 900, step: 100, unit: '' },
+                { key: 'lh', label: 'Line height', min: 0.8, max: 2, step: 0.025, unit: '' },
+                { key: 'ls', label: 'Letter spacing', min: -0.1, max: 0.2, step: 0.005, unit: 'em' }
+            ];
+            var FONTS = { lato: 'var(--hg-font-body)', bison: 'var(--hg-font-display)' };
+            function defaults() {
+                return { on: true, from: 375, to: 1280, roles: ROLES.map(function (r) {
+                    return { id: r.id, font: r.font, min: r.min, max: r.max, weight: r.weight, lh: r.lh, ls: r.ls };
+                }) };
+            }
+            var state;
+            try { state = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { state = defaults(); }
+            if (!state.roles || state.roles.length !== ROLES.length) state = defaults();
+
+            function round(n, d) { var f = Math.pow(10, d); return Math.round(n * f) / f; }
+            function fmt(key, v) { return key === 'ls' ? round(v, 3) : key === 'lh' ? round(v, 3) : v; }
+            // Fluid size for the preview: clamp(min, min + (max - min) * (100cqw - from) / (to - from), max).
+            function previewSize(r) {
+                if (r.min === r.max) return r.min + 'px';
+                var lo = Math.min(r.min, r.max), hi = Math.max(r.min, r.max);
+                return 'clamp(' + lo + 'px, calc(' + r.min + 'px + ' + (r.max - r.min) + ' * (100cqw - ' + state.from + 'px) / ' + (state.to - state.from) + '), ' + hi + 'px)';
+            }
+            // Same line for the site, as rem + vw.
+            function siteSize(r) {
+                if (r.min === r.max) return round(r.min / 16, 4) + 'rem';
+                var slope = (r.max - r.min) / (state.to - state.from);
+                var base = r.min - slope * state.from;
+                var lo = Math.min(r.min, r.max), hi = Math.max(r.min, r.max);
+                return 'clamp(' + round(lo / 16, 4) + 'rem, ' + round(base / 16, 4) + 'rem + ' + round(slope * 100, 4) + 'vw, ' + round(hi / 16, 4) + 'rem)';
+            }
+
+            // Proposed / Current buttons in the preview bar: Proposed applies the playground, Current shows the site today.
+            document.querySelectorAll('[data-type-view]').forEach(function (button) {
+                button.addEventListener('click', function () { state.on = button.dataset.typeView === 'proposed'; apply(); });
+            });
+            function apply() {
+                root.toggleAttribute('data-off', !state.on);
+                document.querySelectorAll('[data-type-view]').forEach(function (button) {
+                    button.setAttribute('aria-pressed', String((button.dataset.typeView === 'proposed') === state.on));
+                });
+                state.roles.forEach(function (r, i) {
+                    var role = ROLES[i];
+                    tp.querySelectorAll('.' + role.cls).forEach(function (el) {
+                        if (!state.on) { el.removeAttribute('style'); return; }
+                        el.style.fontSize = previewSize(r);
+                        el.style.fontWeight = r.weight;
+                        el.style.lineHeight = r.lh;
+                        el.style.letterSpacing = r.ls + 'em';
+                        el.style.fontFamily = FONTS[r.font];
+                        el.style.textTransform = r.font === 'bison' ? 'uppercase' : 'none';
+                    });
+                    var row = tp.querySelectorAll('.tp-row')[i];
+                    var spec = row && row.querySelector('[data-tp-spec]');
+                    if (spec) {
+                        if (!spec.dataset.site) spec.dataset.site = spec.textContent;
+                        spec.textContent = state.on
+                            ? (role.id === 'body' ? 'Body' : role.id) + ' · ' + r.min + '→' + r.max + 'px from ' + state.from + ' to ' + state.to + ' · ' + (r.font === 'bison' ? 'Bison' : 'Lato') + ' ' + r.weight
+                            : spec.dataset.site;
+                    }
+                });
+                css.value = cssText();
+                try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+            }
+            function cssText() {
+                var lines = ['/* Fluid type: min at ' + state.from + 'px wide, max at ' + state.to + 'px wide. */'];
+                state.roles.forEach(function (r) {
+                    var sel = r.id === 'body' ? 'body' : r.id;
+                    lines.push(sel + ' {');
+                    lines.push('    font-family: ' + (r.font === 'bison' ? 'var(--hg-font-display)' : 'var(--hg-font-body)') + ';');
+                    if (r.font === 'bison') lines.push('    text-transform: uppercase;');
+                    lines.push('    font-size: ' + siteSize(r) + ';');
+                    lines.push('    font-weight: ' + r.weight + ';');
+                    lines.push('    line-height: ' + fmt('lh', r.lh) + ';');
+                    lines.push('    letter-spacing: ' + (r.ls ? fmt('ls', r.ls) + 'em' : 'normal') + ';');
+                    lines.push('}');
+                });
+                return lines.join('\n');
+            }
+
+            function slider(def, value, onInput) {
+                var wrap = document.createElement('div');
+                wrap.className = 'tp-ctl';
+                var input = document.createElement('input');
+                input.type = 'range'; input.min = def.min; input.max = def.max; input.step = def.step; input.value = value;
+                var out = document.createElement('output');
+                function show() { out.textContent = fmt(def.key, Number(input.value)) + def.unit; }
+                input.addEventListener('input', function () { onInput(Number(input.value)); show(); apply(); });
+                show();
+                wrap.appendChild(input); wrap.appendChild(out);
+                return { el: wrap, input: input, show: show };
+            }
+
+            function build() {
+                root.innerHTML = '';
+                var bar = document.createElement('div');
+                bar.className = 'tp-play-bar';
+                [['from', 'Min size at', 320, 768], ['to', 'Max size at', 1024, 1920]].forEach(function (g) {
+                    var label = document.createElement('label');
+                    label.textContent = g[1] + ' ';
+                    var s = slider({ key: g[0], min: g[2], max: g[3], step: 1, unit: 'px' }, state[g[0]], function (v) { state[g[0]] = v; });
+                    s.el.style.width = '13rem';
+                    label.appendChild(s.el);
+                    bar.appendChild(label);
+                });
+                var actions = document.createElement('span');
+                actions.className = 'tp-play-actions';
+                var reset = document.createElement('button');
+                reset.type = 'button'; reset.className = 'button button--secondary button--sm'; reset.textContent = 'Reset to proposed';
+                reset.addEventListener('click', function () { state = defaults(); build(); apply(); });
+                var copy = document.createElement('button');
+                copy.type = 'button'; copy.className = 'button button--primary button--sm'; copy.textContent = 'Copy CSS';
+                copy.addEventListener('click', function () {
+                    navigator.clipboard.writeText(css.value).then(function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy CSS'; }, 1200); });
+                });
+                actions.appendChild(reset); actions.appendChild(copy);
+                bar.appendChild(actions);
+                root.appendChild(bar);
+
+                var scroll = document.createElement('div');
+                scroll.className = 'table-scroll';
+                var table = document.createElement('table');
+                table.className = 'tp-play-table';
+                table.innerHTML = '<thead><tr><th>Role</th><th>Font</th>' + CONTROLS.map(function (c) { return '<th>' + c.label + '</th>'; }).join('') + '</tr></thead>';
+                var body = document.createElement('tbody');
+                state.roles.forEach(function (r) {
+                    var tr = document.createElement('tr');
+                    var th = document.createElement('th'); th.scope = 'row'; th.textContent = r.id === 'body' ? 'Body' : r.id; tr.appendChild(th);
+                    var fontTd = document.createElement('td');
+                    var sel = document.createElement('select');
+                    sel.innerHTML = '<option value="lato">Lato</option><option value="bison">Bison</option>';
+                    sel.value = r.font;
+                    sel.setAttribute('aria-label', th.textContent + ' font');
+                    sel.addEventListener('change', function () { r.font = sel.value; apply(); });
+                    fontTd.appendChild(sel); tr.appendChild(fontTd);
+                    CONTROLS.forEach(function (c) {
+                        var td = document.createElement('td');
+                        var s = slider(c, r[c.key], function (v) { r[c.key] = v; });
+                        s.input.setAttribute('aria-label', th.textContent + ' ' + c.label.toLowerCase());
+                        td.appendChild(s.el); tr.appendChild(td);
+                    });
+                    body.appendChild(tr);
+                });
+                table.appendChild(body);
+                scroll.appendChild(table);
+                root.appendChild(scroll);
+                root.appendChild(css);
+            }
+            var css = document.createElement('textarea');
+            css.className = 'tp-play-css';
+            css.readOnly = true;
+            css.setAttribute('aria-label', 'CSS for the current type settings');
+            build();
+            apply();
+        })();
     </script>
 </body>
 </html>
