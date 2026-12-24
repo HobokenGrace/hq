@@ -255,7 +255,7 @@ button.logo-stage[data-tip]::after,
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.15s ease;
+    transition: opacity var(--hg-duration-fast) var(--hg-ease-standard);
 }
 button.logo-stage:hover::after,
 button.logo-stage:focus-visible::after,
@@ -294,7 +294,7 @@ button.logo-stage:focus-visible::after,
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background-color var(--hg-duration-fast) var(--hg-ease-standard), border-color var(--hg-duration-fast) var(--hg-ease-standard), color var(--hg-duration-fast) var(--hg-ease-standard);
 }
 .button--primary:hover:not(:disabled),
 .button--primary.is-hover:not(:disabled) { background: var(--hg-color-primary-hover); }
@@ -405,7 +405,7 @@ button.logo-stage:focus-visible::after,
     width: 0;
     height: 2px;
     background: currentColor;
-    transition: width 0.2s ease-in;
+    transition: width var(--hg-duration-base) var(--hg-ease-in);
 }
 .nav-link:hover::after, .nav-link.is-hover::after { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .nav-link::after { transition: none; } }
@@ -644,7 +644,7 @@ footer a { color: var(--hg-color-text); }
    Labels are divided by the preview scale so they read at a steady 11px on screen. */
 .vp-guides { position: absolute; inset: 0; z-index: 50; pointer-events: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: calc(11px / var(--vp-scale, 1)); line-height: 1; }
 .vp-guides > div { position: absolute; display: grid; place-items: center; }
-.vp-guides span { padding: 0.15em 0.35em; border-radius: 3px; background: #c2185b; color: #fff; white-space: nowrap; }
+.vp-guides span { padding: 0.15em 0.35em; border-radius: var(--hg-radius-sm); background: #c2185b; color: #fff; white-space: nowrap; }
 .vp-guide-pad { background: rgba(233, 30, 99, 0.22); box-shadow: inset 0 0 0 calc(1px / var(--vp-scale, 1)) rgba(233, 30, 99, 0.5); }
 .vp-guide-pad--side span { writing-mode: vertical-rl; transform: rotate(180deg); padding: 0.35em 0.15em; }
 .vp-guide-column { border-inline: calc(1px / var(--vp-scale, 1)) dashed #1565c0; place-items: start center !important; }
@@ -738,9 +738,9 @@ footer a { color: var(--hg-color-text); }
     pointer-events: none;
 }
 /* Proposed type (typography playground defaults): each size grows in a straight line from 375px
-   to 1280px wide, then holds. Title is h2, subtitle h3, text body. Lato has no 600, so 600 draws as 700. */
-.sx-title { margin-top: 40px; font-size: clamp(26px, calc(26px + 14 * (100cqw - 375px) / 905), 40px); font-weight: 600; line-height: 1.175; }
-.sx-sub { margin-top: 24px; font-size: clamp(20px, calc(20px + 12 * (100cqw - 375px) / 905), 32px); font-weight: 600; line-height: 1.2; }
+   to 1280px wide, then holds. Title is h2, subtitle h3, text body. Headings use the bold weight token. */
+.sx-title { margin-top: 40px; font-size: clamp(26px, calc(26px + 14 * (100cqw - 375px) / 905), 40px); font-weight: var(--hg-weight-bold); line-height: 1.175; }
+.sx-sub { margin-top: 24px; font-size: clamp(20px, calc(20px + 12 * (100cqw - 375px) / 905), 32px); font-weight: var(--hg-weight-bold); line-height: 1.2; }
 .sx-text { margin-top: 24px; font-size: clamp(16px, calc(16px + 2 * (100cqw - 375px) / 905), 18px); line-height: 1.3; }
 .sx-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
 .sx-cols { display: grid; gap: 32px; }
