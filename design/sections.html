@@ -18,6 +18,8 @@
             --mark: #d6336c;
             display: grid;
             grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr);
+            /* Proposed side padding at the reader's window width: 16px at 375px, 32px from 1280px. */
+            --ax: clamp(16px, calc(16px + 16 * (100vw - 375px) / 905), 32px);
             container-type: inline-size;
             container-name: demo;
         }
@@ -65,14 +67,14 @@
             grid-column: 2;
             position: relative;
             z-index: 1;
-            padding-inline: 32px;
+            padding-inline: var(--ax, 32px);
         }
         .anatomy-gap { position: relative; z-index: 1; grid-column: 2; }
         /* Vertical measure with arrowheads, at the content edge. */
         .anatomy-gap::before {
             content: "";
             position: absolute;
-            inset: 1px auto 1px 40px;
+            inset: 1px auto 1px calc(var(--ax, 32px) + 8px);
             width: 1px;
             background: var(--mark);
         }
@@ -80,7 +82,7 @@
             content: attr(data-gap);
             position: absolute;
             top: 50%;
-            left: 46px;
+            left: calc(var(--ax, 32px) + 14px);
             transform: translateY(-50%);
             color: var(--mark);
             font-size: 0.6875rem;
@@ -89,7 +91,7 @@
         }
         .anatomy-gap i {
             position: absolute;
-            left: 37px;
+            left: calc(var(--ax, 32px) + 5px);
             width: 7px;
             height: 4px;
             background: var(--mark);
@@ -213,8 +215,8 @@
                     <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Background text</span>
                         <div class="vp-guides">
                             <div class="vp-guide-pad" style="top: 0; left: 0; right: 0; height: 48px"><span>48px</span></div>
-                            <div class="vp-guide-pad vp-guide-pad--side" style="top: 48px; bottom: 48px; left: 0; width: 32px"><span>32px</span></div>
-                            <div class="vp-guide-pad vp-guide-pad--side" style="top: 48px; bottom: 48px; right: 0; width: 32px"><span>32px</span></div>
+                            <div class="vp-guide-pad vp-guide-pad--side" style="top: 48px; bottom: 48px; left: 0; width: var(--ax, 32px)"><span data-anatomy-ax>32px</span></div>
+                            <div class="vp-guide-pad vp-guide-pad--side" style="top: 48px; bottom: 48px; right: 0; width: var(--ax, 32px)"><span data-anatomy-ax>32px</span></div>
                             <div class="vp-guide-pad" style="bottom: 0; left: 0; right: 0; height: 48px"><span>48px</span></div>
                         </div>
                     </div>
@@ -239,7 +241,7 @@
                     <p style="grid-row: 10" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px bottom</span></p>
                     <div class="anatomy-gap anatomy-gap--pad" style="grid-row: 10; height: 48px" aria-hidden="true"></div>
                 </div>
-                <figcaption class="fine muted">A text section in <code>colors-a</code>, at the site's real spacing. Sides are 32px (proposed: 16px on phones, growing to 32px at 1280px); the container is 768px, 1280px, or full width, placed left, center, or right. Optional blocks: a background image, the faded background text (top left), and a countdown above the title. Leave out any block and the space above it goes with it.</figcaption>
+                <figcaption class="fine muted">A text section in <code>colors-a</code>, at the site's real spacing. Sides follow the proposal at your window width: 16px at 375px, growing to 32px at 1280px (today the site uses 32px everywhere); the container is 768px, 1280px, or full width, placed left, center, or right. Optional blocks: a background image, the faded background text (top left), and a countdown above the title. Leave out any block and the space above it goes with it.</figcaption>
             </figure>
 
             <h3 class="subhead">The shell</h3>
@@ -347,5 +349,20 @@
     </div>
     <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
     <script src="./assets/guide.js"></script>
+    <script>
+        // Anatomy side labels: print the fluid side padding (--ax) the diagram is drawn with now.
+        (function () {
+            var anatomy = document.querySelector('.anatomy');
+            var cell = anatomy && anatomy.querySelector('.anatomy-cell');
+            if (!cell) return;
+            var labels = anatomy.querySelectorAll('[data-anatomy-ax]');
+            function update() {
+                var px = Math.round(parseFloat(getComputedStyle(cell).paddingLeft)) + 'px';
+                labels.forEach(function (label) { label.textContent = px; });
+            }
+            update();
+            window.addEventListener('resize', update);
+        })();
+    </script>
 </body>
 </html>
