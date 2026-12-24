@@ -68,24 +68,34 @@
             padding-inline: 32px;
         }
         .anatomy-gap { position: relative; z-index: 1; grid-column: 2; }
-        /* The gap drawn as a square of its own size, at the content edge. */
+        /* Vertical measure with arrowheads, at the content edge. */
+        .anatomy-gap::before {
+            content: "";
+            position: absolute;
+            inset: 1px auto 1px 40px;
+            width: 1px;
+            background: var(--mark);
+        }
         .anatomy-gap::after {
             content: attr(data-gap);
             position: absolute;
-            top: 0;
-            left: 32px;
-            box-sizing: border-box;
-            display: grid;
-            place-items: center;
-            height: 100%;
-            aspect-ratio: 1;
-            border: 1px solid var(--mark);
-            background: color-mix(in srgb, var(--mark) 16%, transparent);
+            top: 50%;
+            left: 46px;
+            transform: translateY(-50%);
             color: var(--mark);
             font-size: 0.6875rem;
             font-weight: var(--hg-weight-bold);
             line-height: 1;
         }
+        .anatomy-gap i {
+            position: absolute;
+            left: 37px;
+            width: 7px;
+            height: 4px;
+            background: var(--mark);
+        }
+        .anatomy-gap i:first-child { top: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+        .anatomy-gap i:last-child { bottom: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
         .anatomy-section .demo-title,
         .anatomy-section .demo-sub,
         .anatomy-section .demo-body,
@@ -200,25 +210,25 @@
                 <div class="anatomy">
                     <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Background text</span></div>
                     <p style="grid-row: 1" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px top</span></p>
-                    <div class="anatomy-gap" style="grid-row: 1; height: 48px" data-gap="48" aria-hidden="true"></div>
+                    <div class="anatomy-gap" style="grid-row: 1; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 2" class="anatomy-note anatomy-note--gap"><span>Title margin · 40px</span></p>
-                    <div class="anatomy-gap" style="grid-row: 2; height: 40px" data-gap="40" aria-hidden="true"></div>
+                    <div class="anatomy-gap" style="grid-row: 2; height: 40px" data-gap="40" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 3" class="anatomy-note"><span>Title · h2 · 36px, 60px from 640px</span></p>
                     <div class="anatomy-cell" style="grid-row: 3"><p class="demo-title">Title</p></div>
                     <p style="grid-row: 4" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
-                    <div class="anatomy-gap" style="grid-row: 4; height: 24px" data-gap="24" aria-hidden="true"></div>
+                    <div class="anatomy-gap" style="grid-row: 4; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 5" class="anatomy-note"><span>Subtitle · h3 · 20px, 30px from 640px</span></p>
                     <div class="anatomy-cell" style="grid-row: 5"><p class="demo-sub">Subtitle</p></div>
                     <p style="grid-row: 6" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
-                    <div class="anatomy-gap" style="grid-row: 6; height: 24px" data-gap="24" aria-hidden="true"></div>
+                    <div class="anatomy-gap" style="grid-row: 6; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 7" class="anatomy-note"><span>Text · 16px, 18px from 640px</span></p>
                     <div class="anatomy-cell" style="grid-row: 7"><p class="demo-body">Body text</p></div>
                     <p style="grid-row: 8" class="anatomy-note anatomy-note--gap"><span>32px</span></p>
-                    <div class="anatomy-gap" style="grid-row: 8; height: 32px" data-gap="32" aria-hidden="true"></div>
+                    <div class="anatomy-gap" style="grid-row: 8; height: 32px" data-gap="32" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 9" class="anatomy-note"><span>Actions · lg buttons, 42px tall</span></p>
                     <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a><a class="button button--secondary button--display button--lg" href="#sections">Secondary</a></div></div>
                     <p style="grid-row: 10" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px bottom</span></p>
-                    <div class="anatomy-gap" style="grid-row: 10; height: 48px" data-gap="48" aria-hidden="true"></div>
+                    <div class="anatomy-gap" style="grid-row: 10; height: 48px" data-gap="48" aria-hidden="true"><i></i><i></i></div>
                 </div>
                 <figcaption class="fine muted">A text section in <code>colors-a</code>, at the site's real spacing. Sides are 32px; the container is 768px, 1280px, or full width, placed left, center, or right. Optional blocks: a background image, the faded background text (top left), and a countdown above the title. Leave out any block and the space above it goes with it.</figcaption>
             </figure>
