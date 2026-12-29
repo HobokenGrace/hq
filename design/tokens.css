@@ -62,6 +62,11 @@
     --hg-color-on-accent: #ffffff;
     --hg-color-accent-on-dark: #e58a3a;
     --hg-color-link: #202526;
+    /* Every underline: thin, close to the text, 75% of its own text color. A link's underline fades out on hover. */
+    --hg-underline-color: color-mix(in srgb, currentColor 75%, transparent);
+    --hg-underline-color-hover: transparent;
+    --hg-underline-thickness: 1px;
+    --hg-underline-offset: 0.15em;
     --hg-color-link-strong: #b45c12;
     --hg-color-border: #e0e0e0;
     --hg-color-border-control: #6e6e6e;
@@ -107,8 +112,8 @@
     --hg-type-h5: clamp(1rem, 0.9482rem + 0.221vw, 1.125rem); /* 16 to 18px */
     --hg-type-h6: clamp(0.875rem, 0.8232rem + 0.221vw, 1rem); /* 14 to 16px */
     --hg-type-body: clamp(1rem, 0.9482rem + 0.221vw, 1.125rem); /* 16 to 18px */
-    /* Fixed text sizes outside the heading scale: lead for intro text and large controls, small for captions and meta. */
-    --hg-type-lead: 1.25rem;
+    /* Lead follows body (× 1.25) for intro text and large controls. Small is a fixed 14px for captions and meta. */
+    --hg-type-lead: calc(var(--hg-type-body) * 1.25); /* 20 to 22.5px */
     --hg-type-small: 0.875rem;
     --hg-line-display: 1.1;
     --hg-line-h1: 1.15;

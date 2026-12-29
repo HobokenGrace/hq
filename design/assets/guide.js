@@ -531,3 +531,14 @@
         layout();
     });
 })();
+
+// Accordion ([data-acc]): toggle a row and keep aria-expanded and inert in sync. Styles are in guide.css.
+document.querySelectorAll('[data-acc] .acc-q').forEach(function (button) {
+    button.addEventListener('click', function () {
+        var item = button.closest('.acc-item');
+        var open = !item.classList.contains('is-open');
+        item.classList.toggle('is-open', open);
+        button.setAttribute('aria-expanded', String(open));
+        document.getElementById(button.getAttribute('aria-controls')).inert = !open;
+    });
+});

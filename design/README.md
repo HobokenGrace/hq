@@ -22,7 +22,7 @@ Keep the site's color names from `content/data/style.json`; do not add a paralle
 | Outline button | `border border-main bg-light text-on-light hover:bg-secondary` |
 | Accent (large text, fills, icons, rules) | `bg-primary` or `text-primary` |
 | Accent on dark | `#E58A3A` on `#202526` for small text |
-| Inline link | `underline hover:no-underline` in the text color |
+| Inline link | Text color, `underline`; the underline fades out on hover over 150ms ease-in-out (`--hg-underline-color-hover`) |
 | Standalone link | `font-bold text-primary-strong`, on white only |
 | Divider / field border | `border-main` / `border-on-secondary` |
 | Focus ring | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary` |
@@ -109,7 +109,8 @@ Fonts: Lato for hero titles, headings, and body. Bison is a bold display face, a
 - [WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) for pages, email, and tools: 4.5:1 for text, 3:1 for large text (24px, or 18.67px bold) and UI parts.
 - Primary actions: `primary` on `on-primary`. `accent` only for large text, fills, icons, and rules (3.52:1 on white); `accent-on-dark` for small text on `#202526`.
 - Buttons: Primary (orange), Secondary (dark), Outline (white with a border), Ghost.
-- Inline links: text color, underlined; hover removes the underline. `link-strong` only on white.
+- Every underline is 1px, 0.15em below the text, at 75% of its text color (`--hg-underline-thickness`, `--hg-underline-offset`, `--hg-underline-color`). Set these on all elements, not only links, and underline with `text-decoration-line`: the `text-decoration` shorthand resets them.
+- Links are underlined in the text color; on hover the underline fades out over 150ms. `link-strong` only on white.
 - Dividers use `border`; fields and checkboxes use `border-control`. Focus: 2px `#D06F1A`, 2px offset.
 - Buttons get a hit area 10% taller above and below and 4px wider each side. Sizes sm, md, lg, xl: 30, 36, 42, 48px tall with 14, 16, 18, 20px text; md is the default, and a field matches its button's size. Links and checkbox rows are at least 44px tall.
 - Status and errors use words as well as color. Error text sits with its field and says how to fix it.

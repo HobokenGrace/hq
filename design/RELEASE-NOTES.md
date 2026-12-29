@@ -14,7 +14,7 @@ The guide lives at `brand.hobokengrace.org` (deploy link not yet confirmed; see 
 
 - [tokens.css](./tokens.css) is the only token file: CSS custom properties with `--hg-` names. Add it to a global stylesheet; agents and build tools read it as is.
 - Groups: color, scheme, font, type, line, weight, space, radius, shadow, duration, ease, breakpoint, aspect, and email.
-- **Type scale:** display (hero titles) and h1 to h6 and body are fluid from 375px to 1280px wide; lead and small stay fixed. See [Typography](./typography.html).
+- **Type scale:** display (hero titles) and h1 to h6 and body are fluid from 375px to 1280px wide; lead follows body (× 1.25); small is a fixed 14px. See [Typography](./typography.html).
 - **Motion:** Tailwind's names, `--hg-duration-150`, `-200`, and `-300`, and `--hg-ease-in-out`, `-in`, and `-out`.
 - `bun design/tools/check-tokens.ts` checks that every `--hg-*` name in the guide and docs is defined in `tokens.css`.
 

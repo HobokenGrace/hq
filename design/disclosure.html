@@ -19,14 +19,6 @@
         .rule p { margin-top: 2px; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
         .chip--v1 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
 
-        .acc-item { border-bottom: 1px solid var(--hg-color-border); }
-        .acc-q { display: flex; align-items: center; justify-content: space-between; gap: var(--hg-space-4); width: 100%; min-height: var(--hg-target-min); padding: var(--hg-space-5) 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--hg-type-h4); font-weight: var(--hg-weight-bold); line-height: var(--hg-line-h4); text-align: left; cursor: pointer; }
-        .acc-q svg { flex: none; width: 24px; height: 24px; fill: currentColor; transition: transform var(--hg-duration-300) var(--hg-ease-in-out); }
-        .acc-item.is-open .acc-q svg { transform: rotate(90deg); }
-        .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--hg-duration-300) var(--hg-ease-in-out); }
-        .acc-panel > div { overflow: hidden; }
-        .acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
-        .acc-a { padding-bottom: var(--hg-space-5); font-size: var(--hg-type-lead); line-height: var(--hg-line-body); opacity: 0.9; }
 
         .read-body { position: relative; max-height: calc(var(--hg-line-body) * 5em); overflow: hidden; transition: max-height var(--hg-duration-300) var(--hg-ease-out); }
         .read-body p + p { margin-top: var(--hg-space-2); }
@@ -78,7 +70,7 @@
         .banner-dismiss svg { width: 20px; height: 20px; fill: currentColor; }
 
         @media (prefers-reduced-motion: reduce) {
-            .acc-panel, .acc-q svg, .read-body, .read-fade, .read-btn svg, .tip { transition: none; }
+            .read-body, .read-fade, .read-btn svg, .tip { transition: none; }
         }
     </style>
 </head>
@@ -116,7 +108,7 @@
                             <div class="acc-panel" id="faq-a1"><div><div class="acc-a"><p>We meet in Hoboken. Visit the events page for details.</p></div></div></div>
                         </div>
                         <div class="acc-item">
-                            <h4><button class="acc-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">Where do we meet?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button></h4>
+                            <h4><button class="acc-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">How do I join a group?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button></h4>
                             <div class="acc-panel" id="faq-a2" inert><div><div class="acc-a"><p>Find a <a href="#accordion">group in Hoboken</a> and meet your neighbors.</p></div></div></div>
                         </div>
                     </div>
@@ -252,16 +244,6 @@
     <p class="visually-hidden" aria-live="polite" id="copy-status"></p>
     <script>
         (() => {
-            // FAQ: toggle the row, keep aria-expanded and inert in sync.
-            document.querySelectorAll('[data-acc] .acc-q').forEach((button) => {
-                button.addEventListener('click', () => {
-                    const item = button.closest('.acc-item');
-                    const open = !item.classList.contains('is-open');
-                    item.classList.toggle('is-open', open);
-                    button.setAttribute('aria-expanded', String(open));
-                    document.getElementById(button.getAttribute('aria-controls')).inert = !open;
-                });
-            });
             // Read more: swap the cap and the label.
             document.querySelectorAll('[data-read]').forEach((read) => {
                 const button = read.querySelector('[data-read-btn]');

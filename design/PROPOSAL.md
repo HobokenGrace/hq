@@ -12,6 +12,7 @@ Changes from the website today to v1 and open questions; the guide pages show on
 | --- | --- | --- |
 | Variants | Light bordered event secondary; near-black primary hover | Secondary is dark `#202526` with white text; light bordered variant is Outline; primary hover and pressed use distinct dark oranges |
 | Sizes and targets | Event actions 44px; controls vary | 30/36/42/48px controls, with expanded hit areas; standalone links and checkbox rows at least 44px |
+| Underlines | Default thickness and offset; link hover removes the underline; bold links underline only on hover | Every underline 1px, 0.15em below the text, 75% of the text color; links (bold ones too) are underlined and the underline fades out over 150ms on hover |
 
 ### [Cards and lists](./cards.html)
 | Item | Site today (before) | v1 (after) |
@@ -116,7 +117,7 @@ Changes from the website today to v1 and open questions; the guide pages show on
 | Display / hero | Bison 36/72px | 32→60px, weight 400, line 1.1 |
 | H1–H3 | 36/72, 36/60, 20/30px; weight 400 | Lato 700: 32→48, 26→40, 20→32px |
 | H4–H6 | Bison 20/24, 18/20, 16/18px | Lato 700: 18→24, 16→18, 14→16px |
-| Body | 16/18px, line 1.5 | 16→18px, weight 400, line 1.4; lead 20px and small 14px fixed |
+| Body | 16/18px, line 1.5 | 16→18px, weight 400, line 1.4; lead body × 1.25; small fixed 14px |
 | Scaling | Mobile and 640px-up sizes | Fluid between 375px and 1280px |
 
 ### [Writing and voice](./writing.html)
@@ -202,7 +203,7 @@ Confirmed values occur in the cited source; inferred roles or values are v1 deci
 | `--hg-color-info*`, `--hg-color-success*`, `--hg-color-warning*`, `--hg-color-error*` | Inferred pairs for notices and form feedback. Each text-on-surface pair meets AA. |
 | `--hg-font-body`, `--hg-font-display` | Lato and Bison are confirmed in website [`tailwind.config.js`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js) and [`src/css/font.css`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/font.css). The fallback stacks are inferred: body fallbacks follow the [workers PR #47 bodyFont at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged); display fallbacks are Oswald (from PR #47) plus Arial Narrow and Impact as condensed stand-ins. |
 | `--hg-weight-regular`, `--hg-weight-bold`, `--hg-weight-black` | `regular` (400) and `bold` (700) are confirmed in [`content/data/style.json`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/content/data/style.json): h1-h3 use normal, h4-h6 use bold. `black` (900) is confirmed from the [workers PR #47 wordmark at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged). |
-| `--hg-type-*`, `--hg-line-*` | v1 scale set in live review on 2026-12-29. Display and h1 to h6 and body are fluid from 375px to 1280px wide: display 32 to 60px (h1's sizes, with the top × 1.25), h1 32 to 48px, h2 26 to 40px, h3 20 to 32px, h4 18 to 24px, h5 16 to 18px, h6 14 to 16px, body 16 to 18px. Lead (20px) and small (14px) stay fixed. The site today uses 36/72px h1s at weight 400 and Bison for h4 to h6; see the Typography page. |
+| `--hg-type-*`, `--hg-line-*` | v1 scale set in live review on 2026-12-29. Display and h1 to h6 and body are fluid from 375px to 1280px wide: display 32 to 60px (h1's sizes, with the top × 1.25), h1 32 to 48px, h2 26 to 40px, h3 20 to 32px, h4 18 to 24px, h5 16 to 18px, h6 14 to 16px, body 16 to 18px. Lead is body × 1.25; small is a fixed 14px. The site today uses 36/72px h1s at weight 400 and Bison for h4 to h6; see the Typography page. |
 | `--hg-space-*`, `--hg-target-min`, `--hg-field-height` | Inferred 4px subset of the Tailwind spacing scale, plus v1 half steps from `0.5` to `7.5` (2px to 30px). The CSS variables write the half with an underscore, such as `--hg-space-2_5`. 44px buttons and 3.125rem fields are confirmed in [`main.css`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). The v1 `field-height` is 36px to match the default button. |
 | `--hg-radius-*`, `--hg-shadow-*` | `none` matches `rounded-none` on the site's sections. `sm` (4px for all controls) and `lg` (8px, from `EventDetailActions`) are the v1 scale chosen in review; the site's 6px buttons (`style.json` "md") are not in the scale, and the email card and host panel move from 12px and 10px to 8px. `pill` is from event action pills. `shadow.md` is the Tailwind 3 default used by the web config. The site's drop shadows are not tokens: components stay flat. |
 | `--hg-breakpoint-*`, `--hg-aspect-*` | `breakpoint.*` and `aspect.video` are Tailwind 3 defaults used by the web config. The site adds 9:16, 2:3, and 4:3 in [`tailwind.config.js`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |

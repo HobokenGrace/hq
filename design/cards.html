@@ -93,8 +93,7 @@
         .ev-view {
             display: inline-block;
             margin-top: var(--hg-space-3);
-            text-decoration: underline;
-            text-underline-offset: 0.18em;
+            text-decoration-line: underline;
         }
         .ev-actions {
             display: flex;
@@ -364,7 +363,7 @@
         .people-contact-form { display: grid; gap: var(--hg-space-3); max-width: 40rem; margin-top: var(--hg-space-6); }
         .people-contact-input { width: 100%; height: 50px; padding: 0 var(--hg-space-3); border: 1px solid currentColor; background: transparent; color: inherit; }
         .people-contact-input::placeholder { color: currentColor; opacity: 0.75; }
-        .people-contact-form .button, .people-job-panel .button { justify-self: start; }
+        .people-contact-form .button { justify-self: start; }
         .people-quote-in { max-width: 80rem; margin-left: 8px; padding-left: 24px; border-left: 4px solid rgba(255, 255, 255, 0.5); }
         .people-quote-in blockquote { margin: 0; }
         .people-quote-in footer { padding: 0; border-top: 0; }
@@ -379,14 +378,11 @@
         .people-story-date { margin: var(--hg-space-2) 0 0; }
         @container vp (min-width: 768px) { .people-story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 32px; } .people-story-media { margin-bottom: 16px; } }
         /* Job listing. */
-        .people-jobs { margin: 0; padding: 0; list-style: none; }
-        .people-job-trigger { display: flex; align-items: center; gap: var(--hg-space-4); padding: 20px 0; font-size: 1.5rem; font-weight: 600; }
-        .people-job-title { flex: 1; min-width: 0; }
-        .people-job-type { font-size: 0.875rem; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.75; }
-        .people-job-chev { font-size: 1.5rem; line-height: 1; }
-        .people-job-panel { display: grid; gap: var(--hg-space-4); padding-bottom: 20px; }
-        .people-job-rule { height: 1px; background: currentColor; opacity: 0.25; }
-        .people-job-panel p { margin: 0; }
+        .job-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--hg-space-1) var(--hg-space-3); }
+        .job-type { color: var(--hg-color-text-muted); font-size: var(--hg-type-small); font-weight: var(--hg-weight-regular); }
+        .job-body { display: grid; gap: var(--hg-space-4); justify-items: start; font-size: var(--hg-type-body); }
+        .job-body p { margin: 0; }
+        .job-body .button svg { margin-left: var(--hg-space-2); }
         /* Shared spec list and notes. */
         .people-topic { margin-top: var(--hg-space-8); }
         .people-spec-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hg-space-3) var(--hg-space-4); margin: var(--hg-space-4) 0 0; padding-top: var(--hg-space-3); border-top: 1px solid var(--hg-color-border); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
@@ -1014,7 +1010,7 @@
                     <div><dt>Link</dt><dd>None. The card does not link; contact is a v1 role email.</dd></div>
                 </dl>
                 <p class="fine muted people-note">Counselor cards stack below 640px and use rows from 640px.</p>
-                <p><strong>v1 rules:</strong> one 1:1 ratio (<a href="./imagery.html#crops">Imagery → Crops</a>); name as text, never in the photo; role in sentence case; no personal contact. Use <code>alt=""</code> beside the name, as <a href="./imagery.html#alt">Imagery → Alt text</a> says. The rest are in <a href="#rules">v1 rules</a>.</p>
+                <p><strong>Rules:</strong> one 1:1 ratio (<a href="./imagery.html#crops">Imagery → Crops</a>); name as text, never in the photo; role in sentence case; no personal contact. Use <code>alt=""</code> beside the name, as <a href="./imagery.html#alt">Imagery → Alt text</a> says. The rest are in <a href="#rules">v1 rules</a>.</p>
                 <div class="dd">
                     <figure class="dd-item dd-item--do"><div class="dd-stage"><div><div aria-hidden="true" style="width: 6rem; aspect-ratio: 1; background: var(--hg-color-surface-muted)"></div><p>Alex Morgan (fictional)</p></div></div><figcaption><strong>Do</strong> Put the name beside the photo.</figcaption></figure>
                     <figure class="dd-item dd-item--dont"><div class="dd-stage"><div style="display: grid; place-items: center; width: 6rem; aspect-ratio: 1; background: var(--hg-color-surface-muted)">Alex Morgan (fictional)</div></div><figcaption><strong>Don't</strong> Put the name in the photo.</figcaption></figure>
@@ -1082,25 +1078,22 @@
 
             <div class="people-topic" id="job">
                 <h4>Job listing</h4>
-                <p>A disclosure list, not a table. Each row shows the job title and employment type; opening it reveals the description and Apply now.</p>
-                <div class="people-demo people-demo--medium">
-                    <ul class="people-jobs">
-                        <li>
-                            <p class="people-job-trigger"><span class="people-job-title">Community coordinator</span><span class="people-job-type">Full time</span><span class="people-job-chev" aria-hidden="true">&#8250;</span></p>
-                            <div class="people-job-rule"></div>
-                        </li>
-                        <li>
-                            <p class="people-job-trigger"><span class="people-job-title">Community coordinator</span><span class="people-job-type">Part time</span><span class="people-job-chev" aria-hidden="true">&#8964;</span></p>
-                            <div class="people-job-panel"><p>Help neighbors connect with groups and events in Hoboken.</p><span class="button button--primary button--sm">Apply now</span></div>
-                            <div class="people-job-rule"></div>
-                        </li>
-                    </ul>
+                <p>An accordion: each row shows the title and employment type; opening it shows the description and Apply now.</p>
+                <div class="people-demo people-demo--medium acc" data-acc>
+                    <div class="acc-item">
+                        <h4><button class="acc-q" type="button" id="job-q1" aria-expanded="false" aria-controls="job-a1"><span class="job-head"><span>Community coordinator</span><span class="job-type">Full time</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button></h4>
+                        <div class="acc-panel" id="job-a1" inert><div><div class="acc-a job-body"><p>Help neighbors find groups and events across Hoboken. 40 hours a week, based at the church office.</p><a class="button button--primary button--sm" href="#job" target="_blank" rel="noopener">Apply now<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></div></div></div>
+                    </div>
+                    <div class="acc-item is-open">
+                        <h4><button class="acc-q" type="button" id="job-q2" aria-expanded="true" aria-controls="job-a2"><span class="job-head"><span>Kids ministry assistant</span><span class="job-type">Part time</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button></h4>
+                        <div class="acc-panel" id="job-a2"><div><div class="acc-a job-body"><p>Lead check-in and support Sunday classrooms. 12 hours a week, Sundays and Wednesdays.</p><a class="button button--primary button--sm" href="#job" target="_blank" rel="noopener">Apply now<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="visually-hidden"> (opens in a new tab)</span></a></div></div></div>
+                    </div>
                 </div>
-                <p class="people-note">Keep the disclosure. Add a visible “(opens in a new tab)” note or an external-link icon to Apply now. Use sentence case for the employment type; keep the job title as written.</p>
+                <p class="people-note">Uses the <a href="./disclosure.html#accordion">accordion</a>. Apply now opens the vendor form in a new tab, so it carries an external-link icon and hidden “(opens in a new tab)” text. Employment type is sentence case.</p>
             </div>
 
-            <h4 class="subhead" id="rules">v1 rules</h4>
-            <div class="table-scroll" role="region" aria-label="v1 people rules" tabindex="0">
+            <h4 class="subhead" id="rules">Rules</h4>
+            <div class="table-scroll" role="region" aria-label="People rules" tabindex="0">
                 <table class="data-table">
                     <caption class="fine muted">One set of rules for every people surface.</caption>
                     <thead><tr><th scope="col">Topic</th><th scope="col">Rule</th></tr></thead>

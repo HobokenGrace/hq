@@ -15,8 +15,20 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3, h4 { overflow-wrap: break-word; }
 h2 { font-size: var(--hg-type-h1); line-height: var(--hg-line-h1); font-weight: var(--hg-weight-regular); }
 h3 { font-size: var(--hg-type-lead); line-height: var(--hg-line-lead); }
-a { color: var(--hg-color-link); text-decoration: underline; text-underline-offset: 0.18em; }
-a:hover { text-decoration: none; }
+/* Every underline: thin, close to the text, 75% of its text color. :where() keeps this at zero specificity.
+   Underline with text-decoration-line, not the text-decoration shorthand: the shorthand resets the color and thickness. */
+:where(*) {
+    text-decoration-color: var(--hg-underline-color);
+    text-decoration-thickness: var(--hg-underline-thickness);
+    text-underline-offset: var(--hg-underline-offset);
+}
+/* Links are underlined; the underline fades out on hover. */
+a, .inline-link {
+    color: var(--hg-color-link);
+    text-decoration-line: underline;
+    transition: text-decoration-color var(--hg-duration-150) var(--hg-ease-in-out);
+}
+a:hover, .inline-link:hover, .inline-link.is-hover { text-decoration-color: var(--hg-underline-color-hover); }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
 :focus-visible, .focus-example {
     outline: 2px solid var(--hg-color-focus);
@@ -98,7 +110,8 @@ h1 {
     font-weight: var(--hg-weight-bold);
     text-decoration: none;
 }
-.contents a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+/* Contents links are navigation: no underline until hover. */
+.contents a:hover { text-decoration-line: underline; text-decoration-color: var(--hg-underline-color); }
 
 .guide-section { padding-block: var(--hg-space-10); }
 .guide-section + .guide-section { border-top: 1px solid var(--hg-color-border); }
@@ -369,24 +382,20 @@ button.logo-stage:focus-visible::after,
     cursor: not-allowed;
 }
 .link-list { margin-top: var(--hg-space-4); }
-.inline-link { color: var(--hg-color-link); text-decoration: underline; text-underline-offset: 0.18em; }
-.inline-link:hover { text-decoration: none; }
 .link-strong {
     display: inline-flex;
     align-items: center;
     min-height: var(--hg-target-min);
     color: var(--hg-color-link-strong);
     font-weight: var(--hg-weight-bold);
-    text-decoration: none;
 }
-.link-strong:hover,
-.link-strong.is-hover { text-decoration: underline; text-underline-offset: 0.18em; }
-.inline-link.is-hover { text-decoration: none; }
+.link-strong.is-hover { text-decoration-color: var(--hg-underline-color-hover); }
 
 /* Link with an icon: the icon is 1em, 0.375em from the text, and only the text is underlined. */
 .link-strong--icon { gap: 0.375em; }
-.link-strong--icon:hover, .link-strong--icon.is-hover { text-decoration: none; }
-.link-strong--icon:hover span, .link-strong--icon.is-hover span { text-decoration: underline; text-underline-offset: 0.18em; }
+.link-strong--icon { text-decoration: none; }
+.link-strong--icon span { text-decoration-line: underline; transition: text-decoration-color var(--hg-duration-150) var(--hg-ease-in-out); }
+.link-strong--icon:hover span, .link-strong--icon.is-hover span { text-decoration-color: var(--hg-underline-color-hover); }
 .link-strong--icon svg { flex: none; width: 1em; height: 1em; }
 
 /* Nav link, as in the site header (.sb-component-link): bold uppercase text with a 2px line
@@ -850,3 +859,20 @@ footer a { color: var(--hg-color-text); }
 .dd-item--dont figcaption strong { color: var(--hg-color-error); }
 .dd-item--do figcaption strong::before { content: "✓ "; }
 .dd-item--dont figcaption strong::before { content: "✕ "; }
+/* Accordion. Markup:
+   <div class="acc" data-acc>
+     <div class="acc-item">
+       <h4><button class="acc-q" type="button" id="q1" aria-expanded="false" aria-controls="a1">Question<svg …chevron…></svg></button></h4>
+       <div class="acc-panel" id="a1" inert><div><div class="acc-a">Answer</div></div></div>
+     </div>
+   </div>
+   guide.js toggles .is-open, aria-expanded, and inert. */
+.acc-item { border-bottom: 1px solid var(--hg-color-border); }
+.acc-q { display: flex; align-items: center; justify-content: space-between; gap: var(--hg-space-4); width: 100%; min-height: var(--hg-target-min); padding: var(--hg-space-5) 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--hg-type-h4); font-weight: var(--hg-weight-bold); line-height: var(--hg-line-h4); text-align: left; cursor: pointer; }
+.acc-q svg { flex: none; width: 24px; height: 24px; fill: currentColor; transition: transform var(--hg-duration-300) var(--hg-ease-in-out); }
+.acc-item.is-open .acc-q svg { transform: rotate(90deg); }
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--hg-duration-300) var(--hg-ease-in-out); }
+.acc-panel > div { overflow: hidden; }
+.acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
+.acc-a { padding-bottom: var(--hg-space-5); font-size: var(--hg-type-lead); line-height: var(--hg-line-body); opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { .acc-panel, .acc-q svg { transition: none; } }
