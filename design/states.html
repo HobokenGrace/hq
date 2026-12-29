@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Loading, empty, error. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Loading, empty, error. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -18,7 +18,7 @@
         .rule { padding: var(--hg-space-3) var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
         .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
         .rule p { margin-top: 2px; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
-        .chip--v0 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
+        .chip--v1 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
 
         .skel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--hg-space-4); }
         .load-card { display: grid; align-content: start; gap: var(--hg-space-2); min-height: 15rem; padding: var(--hg-space-3); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
@@ -47,7 +47,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -80,12 +80,12 @@
                     </table>
                 </div>
 
-                <h4 class="mini-head">v0 rules</h4>
+                <h4 class="mini-head">v1 rules</h4>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Reserve the space the content will take</strong></div><p>Give the box its final height and width before the data arrives. The giving form does this with 728px and 682px. A skeleton that starts shorter than the result makes the page jump when it fills.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Shape the skeleton like the content</strong></div><p>Lines for text, a 16:9 block for artwork, field-sized rectangles for a form. Do not use a generic spinner. Under about 300ms, keep what is already on screen or show nothing; a flash of skeleton is worse than the wait.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Announce the wait once</strong></div><p>Put <code>aria-busy="true"</code> on the region that is filling, and one <code>role="status"</code> (<code>aria-live="polite"</code>) line for the wait. Do not announce each bar. Clear <code>aria-busy</code> when the content arrives.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Stand still under reduced motion</strong></div><p>The pulse is the only looping motion in a loading state. Under <code>prefers-reduced-motion: reduce</code>, stop it and keep the bars. The layout must not change.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Reserve the space the content will take</strong></div><p>Give the box its final height and width before the data arrives. The giving form does this with 728px and 682px. A skeleton that starts shorter than the result makes the page jump when it fills.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Shape the skeleton like the content</strong></div><p>Lines for text, a 16:9 block for artwork, field-sized rectangles for a form. Do not use a generic spinner. Under about 300ms, keep what is already on screen or show nothing; a flash of skeleton is worse than the wait.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Announce the wait once</strong></div><p>Put <code>aria-busy="true"</code> on the region that is filling, and one <code>role="status"</code> (<code>aria-live="polite"</code>) line for the wait. Do not announce each bar. Clear <code>aria-busy</code> when the content arrives.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Stand still under reduced motion</strong></div><p>The pulse is the only looping motion in a loading state. Under <code>prefers-reduced-motion: reduce</code>, stop it and keep the bars. The layout must not change.</p></li>
                 </ul>
 
                 <div class="demo-box">
@@ -130,7 +130,7 @@
                     </table>
                 </div>
 
-                <h4 class="mini-head">v0 anatomy</h4>
+                <h4 class="mini-head">v1 anatomy</h4>
                 <ol>
                     <li><strong>Title.</strong> Name the situation in one short line. “No upcoming events found.” works because it says what is missing.</li>
                     <li><strong>Line.</strong> Say why it is empty and when it fills. Keep it true: do not promise events that are not scheduled.</li>
@@ -143,11 +143,11 @@
                         <a class="button button--secondary" href="#empty">Action</a>
                     </div>
                 </div>
-                <p class="fine muted">The title is the site’s wording. The line and action are placeholders for what each screen supplies. The site’s one-line state is already a live region; v0 adds the title and the action without removing it.</p>
+                <p class="fine muted">The title is the site’s wording. The line and action are placeholders for what each screen supplies. The site’s one-line state is already a live region; v1 adds the title and the action without removing it.</p>
 
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>An empty result is not an error</strong></div><p>A successful request that returns nothing gets the empty state, not red text. A failed request gets an error. Do not mix the two.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Keep it where the content would be</strong></div><p>Use the section’s own padding and width, so the page does not collapse. When the state changes after a filter or search, announce it with <code>role="status"</code>; on first load, one visible sentence is enough.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>An empty result is not an error</strong></div><p>A successful request that returns nothing gets the empty state, not red text. A failed request gets an error. Do not mix the two.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Keep it where the content would be</strong></div><p>Use the section’s own padding and width, so the page does not collapse. When the state changes after a filter or search, announce it with <code>role="status"</code>; on first load, one visible sentence is enough.</p></li>
                 </ul>
             </div>
 
@@ -172,12 +172,12 @@
                     </table>
                 </div>
 
-                <h4 class="mini-head">v0 rules</h4>
+                <h4 class="mini-head">v1 rules</h4>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Say what happened, then what to do</strong></div><p>Name the failure in one line and give one next step: try again, use the link below, go to the home page. Never show a code, exception text, or “Oops”. The 404 number is the one place a number is the message.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Reuse the notice, one per failure</strong></div><p>For a section or embed failure, use the error notice from <a href="./badges.html#badges">Badges and notices</a>. Do not stack notices or repeat the site header’s banner. Keep the failed block’s space if it returns.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Match the live region to the moment</strong></div><p>Use <code>role="alert"</code> when the error appears after an action, as the form does. Use <code>role="status"</code> when the message may already be on screen, as the event and feed states do. One region per message, never both.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Keep focus and input</strong></div><p>Do not reset the form or move focus unless the control that held focus is gone. If it is gone, move focus to the message and give it <code>tabindex="-1"</code>, as the event status line does.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Say what happened, then what to do</strong></div><p>Name the failure in one line and give one next step: try again, use the link below, go to the home page. Never show a code, exception text, or “Oops”. The 404 number is the one place a number is the message.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Reuse the notice, one per failure</strong></div><p>For a section or embed failure, use the error notice from <a href="./badges.html#badges">Badges and notices</a>. Do not stack notices or repeat the site header’s banner. Keep the failed block’s space if it returns.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Match the live region to the moment</strong></div><p>Use <code>role="alert"</code> when the error appears after an action, as the form does. Use <code>role="status"</code> when the message may already be on screen, as the event and feed states do. One region per message, never both.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Keep focus and input</strong></div><p>Do not reset the form or move focus unless the control that held focus is gone. If it is gone, move focus to the message and give it <code>tabindex="-1"</code>, as the event status line does.</p></li>
                 </ul>
 
                 <figure class="demo-box">
@@ -191,7 +191,7 @@
                         <p>Sorry, we couldn’t find that page.</p>
                         <a class="button button--primary" href="#error">Go to the home page</a>
                     </div>
-                    <figcaption class="fine muted">The 404 text is the site’s. The action is the v0 addition: the live page has none, and its headings jump from <code>h1</code> to <code>h3</code>.</figcaption>
+                    <figcaption class="fine muted">The 404 text is the site’s. The action is the v1 addition: the live page has none, and its headings jump from <code>h1</code> to <code>h3</code>.</figcaption>
                 </figure>
             </div>
 
@@ -213,11 +213,11 @@
                     </table>
                 </div>
 
-                <h4 class="mini-head">v0 rules</h4>
+                <h4 class="mini-head">v1 rules</h4>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Put the fallback outside the frame</strong></div><p>A link inside a frame that did not load cannot be clicked. Keep a visible link beside or below it, named for the task: “Give on Pushpay”, “Register on Tally”, “Watch on YouTube”.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Hold the frame’s height</strong></div><p>Reserve the rendered height, not the collapsed one. Giving already holds 728px and 682px; Tally starts at 800px and changes height later. Growing from a short frame moves everything below it.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Fail closed and load on demand</strong></div><p>If the status is unknown, say “Registration is currently unavailable.” rather than showing a form that cannot save. Load the player only when asked, keep the iframe title, and never make a third party the only path to the task.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Put the fallback outside the frame</strong></div><p>A link inside a frame that did not load cannot be clicked. Keep a visible link beside or below it, named for the task: “Give on Pushpay”, “Register on Tally”, “Watch on YouTube”.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Hold the frame’s height</strong></div><p>Reserve the rendered height, not the collapsed one. Giving already holds 728px and 682px; Tally starts at 800px and changes height later. Growing from a short frame moves everything below it.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Fail closed and load on demand</strong></div><p>If the status is unknown, say “Registration is currently unavailable.” rather than showing a form that cannot save. Load the player only when asked, keep the iframe title, and never make a third party the only path to the task.</p></li>
                 </ul>
                 <p class="fine muted">Registration details are on <a href="./events.html#event-registration">Events</a>.</p>
             </div>

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Navigation. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Navigation. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -31,7 +31,7 @@
         .mm-links { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
         .mm-links a { font-size: 1rem; }
 
-        /* Search: two floating panels, 24px apart, right-aligned under the trigger. The site is 6px radius; v0 uses 4px. */
+        /* Search: two floating panels, 24px apart, right-aligned under the trigger. The site is 6px radius; v1 uses 4px. */
         .search-demo { display: flex; flex-direction: column; align-items: flex-end; gap: 24px; padding: var(--hg-space-5); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface-muted); }
         .search-panel, .search-results { width: min(100%, 384px); overflow: hidden; border-radius: var(--hg-radius-sm); background: var(--hg-color-surface); box-shadow: var(--hg-shadow-md); }
         .search-panel input { display: block; box-sizing: border-box; width: 100%; padding: 16px 24px; border: 0; background: var(--hg-color-surface); color: var(--hg-color-text); font: inherit; }
@@ -71,7 +71,7 @@
         .rule { padding: var(--hg-space-3) var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
         .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
         .rule p { margin-top: 2px; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
-        .chip--v0 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
+        .chip--v1 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
     </style>
 </head>
 <body>
@@ -79,7 +79,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -119,7 +119,7 @@
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>About 84–88px at every width</strong></div><p><code>py-5</code> adds 20px top and bottom around a logo capped at 48px (<code>max-h-12</code>). The logo's <code>-mt-1</code> trims 4px. Breakpoints do not change the height; only the logo shrinks on narrow screens. A height set in the CMS overrides the cap.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>One row, with a hard link cap</strong></div><p>Logo, 32px gap, primary links, optional secondary links, menu button below lg, search. Desktop shows at most 7 primary links; extra links are only in the mobile menu, and its trigger is hidden at lg. The menu button only renders with 4+ primary links or any secondary link. With 3 links and no secondary link, there is no nav below lg.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Nav link style comes from Buttons and links</strong></div><p>Bold uppercase Lato 16px with the 2px line that grows on hover. Use the documented <a href="./buttons.html#links">Nav link</a>; do not restyle it here. The site does not mark the current page.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Add the landmark and the current page</strong></div><p>Wrap the list in <code>&lt;nav aria-label="Main"&gt;</code>, set <code>aria-current="page"</code> on the active link, and keep every target at least 44px tall.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Add the landmark and the current page</strong></div><p>Wrap the list in <code>&lt;nav aria-label="Main"&gt;</code>, set <code>aria-current="page"</code> on the active link, and keep every target at least 44px tall.</p></li>
                 </ul>
                 <p class="row-label">Top-level header links today</p>
                 <div class="table-scroll">
@@ -179,7 +179,7 @@
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No dialog semantics or focus work</strong></div><p>The trigger has no <code>aria-expanded</code> or <code>aria-controls</code>. The panel has no dialog role or name. Opening does not move focus, there is no focus trap, Escape does nothing, and closing does not restore focus.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No scroll lock</strong></div><p>The panel scrolls itself (<code>overflow-y-auto</code>), but the page behind it is not locked. Only the modal component sets <code>body.style.overflow</code>; the mobile menu does not use it.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>40×40 buttons with no ring</strong></div><p>The trigger and close button are <code>p-2</code> around a 24px icon, so 40px square. Both use <code>focus:outline-none</code>, which leaves keyboard users with no visible focus.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Make it a modal menu</strong></div><p>Add <code>aria-expanded</code> and <code>aria-controls</code>, <code>role="dialog" aria-modal="true"</code>, a name, focus on the first link, a trap, Escape, a scroll lock, and focus return. Use 44px buttons with the 2px focus ring.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Make it a modal menu</strong></div><p>Add <code>aria-expanded</code> and <code>aria-controls</code>, <code>role="dialog" aria-modal="true"</code>, a name, focus on the first link, a trap, Escape, a scroll lock, and focus return. Use 44px buttons with the 2px focus ring.</p></li>
                 </ul>
             </div>
 
@@ -198,12 +198,12 @@
                         <li><a href="#search"><span class="search-path">/path</span><strong>Title</strong><span class="fine muted">Text</span></a></li>
                     </ul>
                 </div>
-                <p class="fine muted note">The site has no visible input label and no <code>aria-controls</code>; the demo adds a hidden label. The site uses a 6px radius and <code>drop-shadow-xl</code>; v0 uses <code>sm</code> (4px) and <code>shadow-md</code>.</p>
+                <p class="fine muted note">The site has no visible input label and no <code>aria-controls</code>; the demo adds a hidden label. The site uses a 6px radius and <code>drop-shadow-xl</code>; v1 uses <code>sm</code> (4px) and <code>shadow-md</code>.</p>
                 <ul class="rules">
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Typing searches after 300ms</strong></div><p>Each result shows the path in 12px mono, the title, and an optional date and excerpt. Empty states read <code>Loading...</code>, <code>No results found</code>, or <code>Search for blogs, stories and pages</code>. There is no form, so Enter does nothing.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Outside click closes; Escape does not</strong></div><p>Opening moves focus to the input. A click outside closes the panel, but keyboard users cannot close it without tabbing back to the button, and focus is not returned on close.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No results announcement</strong></div><p>The results are a plain <code>&lt;ul&gt;</code>, not a combobox or listbox. There is no live region, so screen readers do not hear the count or the empty state. The input has a placeholder only.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Label it and let Escape exit</strong></div><p>Add a label, <code>aria-controls</code>, an Escape handler with focus return, and a polite live region with the result count. Keep the 300ms debounce and the outside click. Make the trigger 44px.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Label it and let Escape exit</strong></div><p>Add a label, <code>aria-controls</code>, an Escape handler with focus return, and a polite live region with the result count. Keep the 300ms debounce and the outside click. Make the trigger 44px.</p></li>
                 </ul>
             </div>
 
@@ -227,7 +227,7 @@
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Social links are text, not icons</strong></div><p>Follow Us lists Instagram, YouTube, and Facebook as normal-case, normal-weight links. The nav underline still runs on hover, and the link fades to 75%. Contact links include email and phone.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Small targets and weak copyright</strong></div><p>Footer links are 16px text with a 4px gap, about 20px tall. The copyright is 14px at 50% opacity: about 3.1:1 on white, below 4.5:1. Both need fixing.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No footer nav landmark</strong></div><p>Each link group is an <code>h3</code> plus a <code>ul</code>. Put the three link groups in <code>&lt;nav aria-label="Footer"&gt;</code> so they appear in the landmark list.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Fix targets, contrast, and new tabs</strong></div><p>Use 44px rows, <code>--hg-color-text-muted</code> for the copyright, and add a visible or hidden “opens another site” note. External links open a new tab today; <code>mailto:</code> and <code>tel:</code> do too, which is wrong.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Fix targets, contrast, and new tabs</strong></div><p>Use 44px rows, <code>--hg-color-text-muted</code> for the copyright, and add a visible or hidden “opens another site” note. External links open a new tab today; <code>mailto:</code> and <code>tel:</code> do too, which is wrong.</p></li>
                 </ul>
             </div>
 
@@ -257,14 +257,14 @@
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Current and disabled look the same</strong></div><p>The current page and unavailable prev/next are <code>&lt;span&gt;</code>s at 25% opacity. The current page has no <code>aria-current</code>; screen readers just hear a number. The faded 3 is about 1.6:1.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Bare arrows and no landmark</strong></div><p>The links say “←” and “→”, not “Previous page” and “Next page”. The row is a plain <code>div</code>, so there is no pagination landmark or list.</p></li>
                     <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No wrap on phones</strong></div><p>The row is <code>flex-row</code> without wrapping. Nine or more items overflow a 375px screen. The demo scrolls sideways; the site does not.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Mark the current page and wrap</strong></div><p>Use <code>&lt;nav aria-label="Pagination"&gt;</code> with a list, <code>aria-current="page"</code>, named arrows, 44px targets, and wrapping at small widths. Use the secondary button from <a href="./buttons.html">Buttons</a>, not the gray palette fill.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Mark the current page and wrap</strong></div><p>Use <code>&lt;nav aria-label="Pagination"&gt;</code> with a list, <code>aria-current="page"</code>, named arrows, 44px targets, and wrapping at small widths. Use the secondary button from <a href="./buttons.html">Buttons</a>, not the gray palette fill.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="breadcrumbs">
                 <h3>Breadcrumbs</h3>
                 <p>The site has no breadcrumbs. <code>src/components</code> at 8145e80 has no breadcrumb component, and no page renders one. The header and page title do that work on most pages; dated events add the back link.</p>
-                <p class="fine muted">v0: not needed now. The header, page title, and back link locate the page. If a future detail page needs a visible path, use <code>&lt;nav aria-label="Breadcrumb"&gt;</code> with an ordered list, <code>/</code> separators, 44px targets, and <code>aria-current="page"</code> on the last item. Do not repeat the page title in the breadcrumb and the h1.</p>
+                <p class="fine muted">v1: not needed now. The header, page title, and back link locate the page. If a future detail page needs a visible path, use <code>&lt;nav aria-label="Breadcrumb"&gt;</code> with an ordered list, <code>/</code> separators, 44px targets, and <code>aria-current="page"</code> on the last item. Do not repeat the page title in the breadcrumb and the h1.</p>
             </div>
 
             <h3 class="subhead" id="gaps">Accessibility gaps</h3>

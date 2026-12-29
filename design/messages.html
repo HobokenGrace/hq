@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Messages and series. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Messages and series. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -53,7 +53,7 @@
         @media (min-width: 640px) { .pair-demo { grid-template-columns: 1fr 1fr; } }
         .pair-demo figcaption { margin-top: var(--hg-space-2); }
 
-        /* Message card row: the site's image-only link, then the v0 labelled row. */
+        /* Message card row: the site's image-only link, then the v1 labelled row. */
         .card-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
         .site-card { position: relative; }
         .site-card .ms-thumb { background: linear-gradient(150deg, #9aa7ab, #4a5558 55%, #b8763a); }
@@ -83,7 +83,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -147,7 +147,7 @@
                 <div><dt>Date range</dt><dd><code>h4</code>, Bison, 20 / 24px, 0.05em tracking, 8px above and below.</dd></div>
                 <div><dt>Message strip</dt><dd>16:9 images, 16px gaps, 5 above 1280px, 4 at 769–1280px, 3 at 601–768px, 1 at 600px and below.</dd></div>
             </dl>
-            <p class="fine muted note"><span class="chip chip--proposal">v0 proposal</span> Add a message count to the text column, such as “6 messages”, and a heading for the strip, such as “More from this series”. Today the count is only implied by the numbers on the cards, and the strip has no label. On phones the title starts directly under the artwork; give it 16px of space.</p>
+            <p class="fine muted note"><span class="chip chip--proposal">v1 proposal</span> Add a message count to the text column, such as “6 messages”, and a heading for the strip, such as “More from this series”. Today the count is only implied by the numbers on the cards, and the strip has no label. On phones the title starts directly under the artwork; give it 16px of space.</p>
             <p class="fine muted note">Variant: if a series has a trailer message (<code>isTrailer</code>), its poster replaces the series artwork in the left slot. A click opens the trailer's YouTube video in the modal when it has one; otherwise the link opens the message. The series artwork is hidden in that case.</p>
 
             <h3 id="message-card" class="subhead">Message card</h3>
@@ -161,7 +161,7 @@
             </div>
             <p class="fine muted note">The image is <code>pt-9/16</code> (56.25%), cropped with <code>object-cover</code>, and scales to 1.05 on hover over 500ms. The number is a CSS counter in the corner, not text or a label. If a message has no artwork, its YouTube poster fills the frame. A message has no speaker field of its own; the name lives on the series. There is no role field on either.</p>
 
-            <p style="margin-top: var(--hg-space-6)"><span class="chip chip--proposal">v0 proposal</span> A labelled row for a message list, where the feed needs names rather than images:</p>
+            <p style="margin-top: var(--hg-space-6)"><span class="chip chip--proposal">v1 proposal</span> A labelled row for a message list, where the feed needs names rather than images:</p>
             <div class="demo demo--medium">
                 <ul class="row-list">
                     <li class="mrow"><div class="mrow-img" aria-hidden="true"></div><div><p class="mrow-title">Title</p><p class="mrow-meta">Speaker · Date</p></div><p class="mrow-time">Series · Duration</p></li>
@@ -220,14 +220,14 @@
             <p class="fine muted note">The YouTube play mark is a click handler on the poster image and a <code>div</code>, not a button. The Cloudinary link is a real link, but its name is the generic <code>aria-label="open video"</code>. Neither player shows a duration or a caption label. See the gaps below.</p>
 
             <h3 id="audio" class="subhead">Audio</h3>
-            <p>There is no audio player in the site code, and a message has no audio field. <code>MessagesSection</code> is only a placeholder for a Subsplash embed (an <code>id</code> and a path); it is not part of the message template and does not render a player of its own. <span class="chip chip--proposal">v0 proposal</span> If audio is added, use the native <code>&lt;audio controls&gt;</code> element with a visible label, a transcript link, no autoplay, and the same 44px target rule as other controls.</p>
+            <p>There is no audio player in the site code, and a message has no audio field. <code>MessagesSection</code> is only a placeholder for a Subsplash embed (an <code>id</code> and a path); it is not part of the message template and does not render a player of its own. <span class="chip chip--proposal">v1 proposal</span> If audio is added, use the native <code>&lt;audio controls&gt;</code> element with a visible label, a transcript link, no autoplay, and the same 44px target rule as other controls.</p>
 
             <h3 id="feed" class="subhead">Feed and pagination</h3>
             <p>The feed is a stack of the series blocks, one after another, on the shared <code>colors-c</code> background. It shows 10 series per page by default; the CMS can change that number. Page 1 is <code>/messages</code>, page 2 and up are <code>/messages/page/N</code>. The shared pagination controls are documented in <a href="./navigation.html">Navigation</a>.</p>
             <p class="fine muted note">Confirmed in the feed query and layout: series sort by <code>date desc</code>, and messages inside a series sort by <code>date desc</code> before the strip re-sorts them oldest first. Out-of-range pages return 404; draft mode keeps a recoverable shell.</p>
 
             <h3 id="artwork" class="subhead">Series artwork</h3>
-            <p>Today the image is shown at its own ratio, in a half-width column from 1024px. Nothing crops it and nothing checks its size, so two series can have different shapes on the same feed. The v0 proposal is one canvas and one safe area.</p>
+            <p>Today the image is shown at its own ratio, in a half-width column from 1024px. Nothing crops it and nothing checks its size, so two series can have different shapes on the same feed. The v1 proposal is one canvas and one safe area.</p>
             <div class="demo demo--medium">
                 <div class="art-rule"><span>Title</span></div>
                 <p class="art-rule-labels fine muted"><span>1920 × 1080 · 16:9</span><span>Dashed: 80% safe area</span></p>

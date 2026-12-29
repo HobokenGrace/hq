@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Motion. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Motion. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -46,7 +46,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -72,13 +72,13 @@
 
             <div class="topic" id="tokens">
                 <h3>Tokens</h3>
-                <p class="fine muted">v0 proposal: a small set of names for values the site already uses. Use a token, not a literal.</p>
+                <p class="fine muted">v1 proposal: a small set of names for values the site already uses. Use a token, not a literal.</p>
                 <div class="table-scroll" role="region" aria-label="Motion tokens" tabindex="0">
                     <table class="data-table">
                         <caption class="visually-hidden">Motion tokens with value and use.</caption>
                         <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row"><code>--hg-duration-fast</code></th><td><code>150ms</code></td><td>Colour, opacity, and hover feedback. The v0 default for controls.</td></tr>
+                            <tr><th scope="row"><code>--hg-duration-fast</code></th><td><code>150ms</code></td><td>Colour, opacity, and hover feedback. The v1 default for controls.</td></tr>
                             <tr><th scope="row"><code>--hg-duration-base</code></th><td><code>200ms</code></td><td>Link underlines and small moves.</td></tr>
                             <tr><th scope="row"><code>--hg-duration-slow</code></th><td><code>300ms</code></td><td>Menus, accordions, and enter or exit transitions. The event description expand and carousel controls use 300ms today.</td></tr>
                             <tr><th scope="row"><code>--hg-ease-standard</code></th><td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td><td>The default curve for colour, small moves, and menus.</td></tr>
@@ -87,8 +87,8 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)"><code>fast</code> takes the site's 150ms default transition and modal; v0 also uses it for control hover, where the site uses 200ms today. <code>base</code> matches the 200ms buttons and nav underline; <code>slow</code> matches the 300ms event description expand and carousel controls. The three curves are the site's Tailwind easing values.</p>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">The site also uses 500ms for image zoom, image fades, and section entrances, and 1s for background image fades. v0 does not token them: they are longer than UI feedback and belong to media, not controls. The nav underline uses the CSS keyword <code>ease-in</code> (cubic-bezier(.42, 0, 1, 1)); the token uses Tailwind's slightly different <code>ease-in</code> so it matches the rest of the site.</p>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)"><code>fast</code> takes the site's 150ms default transition and modal; v1 also uses it for control hover, where the site uses 200ms today. <code>base</code> matches the 200ms buttons and nav underline; <code>slow</code> matches the 300ms event description expand and carousel controls. The three curves are the site's Tailwind easing values.</p>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">The site also uses 500ms for image zoom, image fades, and section entrances, and 1s for background image fades. v1 does not token them: they are longer than UI feedback and belong to media, not controls. The nav underline uses the CSS keyword <code>ease-in</code> (cubic-bezier(.42, 0, 1, 1)); the token uses Tailwind's slightly different <code>ease-in</code> so it matches the rest of the site.</p>
             </div>
 
             <div class="topic" id="demos">

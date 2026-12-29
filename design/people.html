@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: People and staff. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: People and staff. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -68,7 +68,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -78,7 +78,7 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="people-title">People and staff</h2>
-                <p>People appear as staff, counselors, speakers, storytellers, quotes, and job rows. Each surface has its own pattern and there is no person page. V0 uses one portrait ratio, prints the name as text, and sends contact to a role, not a person.</p>
+                <p>People appear as staff, counselors, speakers, storytellers, quotes, and job rows. Each surface has its own pattern and there is no person page. V1 uses one portrait ratio, prints the name as text, and sends contact to a role, not a person.</p>
             </header>
 
             <h3 class="subhead" id="where">Who appears where</h3>
@@ -106,11 +106,11 @@
                     <div><dt>Role</dt><dd>Staff <code>text-xl</code>; counselor <code>text-lg opacity-80</code>.</dd></div>
                     <div><dt>Bio</dt><dd>Counselor only: <code>text-base/relaxed opacity-90</code>.</dd></div>
                     <div><dt>Columns</dt><dd>Staff carousel <code>columns={4}</code> at 1024px+, <code>columns={1}</code> below. Counselor <code>xl:grid-cols-2</code>, 1 below.</dd></div>
-                    <div><dt>Link</dt><dd>None. The card does not link; contact is a v0 role email.</dd></div>
+                    <div><dt>Link</dt><dd>None. The card does not link; contact is a v1 role email.</dd></div>
                 </dl>
                 <p class="fine muted note">The counselor card is <code>flex-col</code> below 640px and <code>sm:flex-row</code> with <code>gap-8</code> from 640px. It is the card on <a href="./cards.html#person-card">Cards → Person card</a>.</p>
-                <p><strong>v0 rules:</strong> one 1:1 ratio (<a href="./imagery.html#crops">Imagery → Crops</a>); name as text, never in the photo; role in sentence case; no personal contact. Use <code>alt=""</code> beside the name, as <a href="./imagery.html#alt">Imagery → Alt text</a> says. The rest are in <a href="#rules">v0 rules</a>.</p>
-                <p class="note"><strong>Today:</strong> no card links anywhere. <strong>v0 proposal:</strong> keep the card as a summary and add a team role address only where a team owns the inbox. Do not add a profile page until there is content to keep current.</p>
+                <p><strong>v1 rules:</strong> one 1:1 ratio (<a href="./imagery.html#crops">Imagery → Crops</a>); name as text, never in the photo; role in sentence case; no personal contact. Use <code>alt=""</code> beside the name, as <a href="./imagery.html#alt">Imagery → Alt text</a> says. The rest are in <a href="#rules">v1 rules</a>.</p>
+                <p class="note"><strong>Today:</strong> no card links anywhere. <strong>v1 proposal:</strong> keep the card as a summary and add a team role address only where a team owns the inbox. Do not add a profile page until there is content to keep current.</p>
             </div>
 
             <div class="topic" id="contact">
@@ -126,7 +126,7 @@
                 </div>
                 <p class="fine muted note">Home newsletter at 1280px: <code>colors-c</code>, <code>max-lg:min-h-screen</code>, <code>px-8</code>, no radius, form <code>max-w-screen-sm</code> with three fields (email spans both columns). Next Steps uses <code>colors-a</code>. Field rules are on <a href="./forms.html#forms">Forms</a>.</p>
                 <p><strong>Contact info:</strong> the footer’s Contact Us list has one office email and one office phone, linked with <code>mailto:</code> and <code>tel:</code> on every page. The person record has no contact fields (<code>ResolvedPerson</code>). Example links: <a href="mailto:events@example.com">events@example.com</a> · <a href="tel:+12015550100">(201) 555-0100</a>. Those values are reserved for examples; this repo holds no real contact details. Formats are on <a href="./writing.html#numbers">Writing → Numbers</a>.</p>
-                <p class="note"><span class="tag">v0 proposal</span> If a page needs a contact block, use this shell with a team role address and the office phone, not a person’s inbox. Make the address the link text, use digits only after <code>tel:</code>, and do not open <code>mailto:</code> or <code>tel:</code> in a new tab. Today the footer links do open one (see gaps).</p>
+                <p class="note"><span class="tag">v1 proposal</span> If a page needs a contact block, use this shell with a team role address and the office phone, not a person’s inbox. Make the address the link text, use digits only after <code>tel:</code>, and do not open <code>mailto:</code> or <code>tel:</code> in a new tab. Today the footer links do open one (see gaps).</p>
             </div>
 
             <div class="topic" id="quote">
@@ -147,7 +147,7 @@
                 <p class="fine muted note"><code>border-l-4 border-white/50</code>, <code>pl-6</code>, <code>ml-2</code>. Quote <code>text-2xl</code>, then <code>sm:text-3xl/normal</code>, <code>mb-6</code>; name <code>font-display tracking-wider text-2xl</code>; role <code>text-lg mt-1.5</code>. <code>blockquote</code> with a <code>footer</code> is correct; the quote starts at opacity 0, so it is hidden if the observer never runs (see gaps).</p>
                 <ul>
                     <li>Write the quote, then the name, then the role. The component adds no dash and no quote marks; punctuate the quote in the text. Keep it to one to three sentences; a quote with no name is not a testimonial.</li>
-                    <li><span class="tag">v0 proposal</span> A person’s quote needs a name and a sentence-case role. A photo is optional and needs consent; see <a href="./imagery.html#consent">Imagery → Consent</a>. For a reference, put it in the name slot and leave the role empty.</li>
+                    <li><span class="tag">v1 proposal</span> A person’s quote needs a name and a sentence-case role. A photo is optional and needs consent; see <a href="./imagery.html#consent">Imagery → Consent</a>. For a reference, put it in the name slot and leave the role empty.</li>
                 </ul>
             </div>
 
@@ -173,7 +173,7 @@
                 <p class="fine muted note">The <code>h1</code> is 72px on desktop and 36px on mobile. The recent stories carousel is one column, autoplays every 5 seconds, and links to All stories.</p>
                 <ul>
                     <li>Use the same title on the card and the page. One checked story has a <code>| Story</code> suffix in the <code>h1</code>; keep suffixes out of the title field.</li>
-                    <li><span class="tag">v0 proposal</span> Carry the date onto the page and add the byline to the card and page. Today the page drops the date, and the feed shows no byline, so a reader cannot tell who wrote it or when.</li>
+                    <li><span class="tag">v1 proposal</span> Carry the date onto the page and add the byline to the card and page. Today the page drops the date, and the feed shows no byline, so a reader cannot tell who wrote it or when.</li>
                     <li>A story checked had only a video and no body. That is valid; keep the title and video and add no filler. For a photo, describe the scene or use <code>alt=""</code> when adjacent text names the story (<a href="./imagery.html#alt">Imagery → Alt text</a>).</li>
                 </ul>
             </div>
@@ -196,14 +196,14 @@
                 </div>
                 <p class="fine muted note">Replica. <code>py-5 text-2xl font-semibold</code>; type <code>text-sm uppercase tracking-wide opacity-75</code>; chevron <code>h-6 w-6 rotate-90</code>; panel <code>grid-rows-[0fr]</code> → <code>1fr</code>; rule at 25%.</p>
                 <p><strong>Today:</strong> all rows start closed and open independently. The panel is a region labelled by its button and is <code>inert</code> while closed, which is the right pattern. Apply opens the application form in a new tab; the accessible name carries the job title and that fact, but the visible label does not.</p>
-                <p class="note"><span class="tag">v0 proposal</span> Keep the disclosure. Add a visible “(opens in a new tab)” note or an external-link icon to Apply now. Use sentence case for the employment type; keep the job title as written.</p>
+                <p class="note"><span class="tag">v1 proposal</span> Keep the disclosure. Add a visible “(opens in a new tab)” note or an external-link icon to Apply now. Use sentence case for the employment type; keep the job title as written.</p>
             </div>
 
-            <h3 class="subhead" id="rules">v0 rules</h3>
-            <div class="table-scroll" role="region" aria-label="v0 people rules" tabindex="0">
+            <h3 class="subhead" id="rules">v1 rules</h3>
+            <div class="table-scroll" role="region" aria-label="v1 people rules" tabindex="0">
                 <table class="data-table">
                     <caption class="fine muted">One set of rules for every people surface.</caption>
-                    <thead><tr><th scope="col">Rule</th><th scope="col">Today</th><th scope="col">v0</th></tr></thead>
+                    <thead><tr><th scope="col">Rule</th><th scope="col">Today</th><th scope="col">v1</th></tr></thead>
                     <tbody>
                         <tr><th scope="row">Portrait</th><td>Staff and counselors use 1:1; galleries use other ratios.</td><td>Use 1:1 for every person. Set a focal point, check 375px and 1280px, and do not mix ratios.</td></tr>
                         <tr><th scope="row">Name</th><td>Text in an <code>h3</code>. The staff title is a Markdown wrapper, so the live card renders <code>&lt;h3&gt;&lt;p&gt;</code>.</td><td>Plain text in an <code>h3</code>. Never set the name in the photo or repeat it in the alt.</td></tr>
@@ -234,7 +234,7 @@
             <h3 class="subhead" id="open">Open questions</h3>
             <ul>
                 <li>Do staff and counselors need a profile page? Today the cards do not link anywhere.</li>
-                <li>Which team role addresses exist, and who answers them? V0 assumes one per team, not one per person.</li>
+                <li>Which team role addresses exist, and who answers them? V1 assumes one per team, not one per person.</li>
                 <li>Should the story page carry the date and byline that the story card shows?</li>
                 <li>Should a speaker link to a staff or counselor record? The series field is plain text today.</li>
             </ul>

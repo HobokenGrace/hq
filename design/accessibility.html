@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Accessibility. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Accessibility. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -37,7 +37,7 @@
         .checklist .src { display: block; margin-top: 2px; font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
         .check-group { margin-top: var(--hg-space-6); font-size: var(--hg-type-body); line-height: var(--hg-line-body); }
         .check-group:first-of-type { margin-top: var(--hg-space-4); }
-        .v0 {
+        .v1 {
             display: inline-block;
             padding: 0 4px;
             border: 1px solid var(--hg-color-border-control);
@@ -57,7 +57,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -72,13 +72,13 @@
 
             <div class="topic" id="target">
                 <h3>Target</h3>
-                <p><strong>v0 proposal: WCAG 2.2 level AA.</strong> The guide did not name a conformance level before this page. This page does not claim the site meets it today; it sets the level to build and test against.</p>
+                <p><strong>v1 proposal: WCAG 2.2 level AA.</strong> The guide did not name a conformance level before this page. This page does not claim the site meets it today; it sets the level to build and test against.</p>
                 <p class="fine muted">AA asks for 4.5:1 body text, 3:1 large text and UI parts, 24×24px targets, and reflow at 400% zoom. Large text starts at 24px regular or 18.67px bold. The house rules go further: 44px targets, a 2px focus ring, and plain labels.</p>
             </div>
 
             <div class="topic" id="checklist">
                 <h3>Checklist</h3>
-                <p>Work down the list before you ship. Each rule links to the page that shows it. Items marked <span class="v0">v0</span> are AA requirements the guide did not state yet.</p>
+                <p>Work down the list before you ship. Each rule links to the page that shows it. Items marked <span class="v1">v1</span> are AA requirements the guide did not state yet.</p>
 
                 <h4 class="check-group" id="color-contrast">Color and contrast</h4>
                 <ul class="checklist" aria-labelledby="color-contrast">
@@ -107,7 +107,7 @@
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Write short labels in plain English and sentence case.</strong> <span class="why">Plain words help every reader, including screen reader users.</span><span class="src"><a href="./writing.html">Writing and voice</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Text resizes to 200% and reflows at 400% zoom without loss.</strong> <span class="v0">v0</span> <span class="why">People who enlarge text must not lose content or sideways scroll.</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
+                        <p><strong>Text resizes to 200% and reflows at 400% zoom without loss.</strong> <span class="v1">v1</span> <span class="why">People who enlarge text must not lose content or sideways scroll.</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
                 </ul>
 
                 <h4 class="check-group" id="focus-keyboard">Focus and keyboard</h4>
@@ -117,7 +117,7 @@
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Never remove the outline. Replace it with a visible ring.</strong> <span class="why">A focused control without a ring is invisible to keyboard users.</span><span class="src"><a href="./layout.html#shadow">Corners, depth, spacing</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Keep focus clear of the sticky header.</strong> <span class="v0">v0</span> <span class="why">A focused control hidden under the header cannot be seen.</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
+                        <p><strong>Keep focus clear of the sticky header.</strong> <span class="v1">v1</span> <span class="why">A focused control hidden under the header cannot be seen.</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
                 </ul>
 
                 <h4 class="check-group" id="targets">Targets</h4>
@@ -127,7 +127,7 @@
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Buttons get an invisible hit area 20% taller and 4px wider on each side.</strong> <span class="why">The target grows without changing the look. Keep the 8px gap so neighbors do not overlap.</span><span class="src"><a href="./buttons.html#buttons">Buttons and links</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>The email “Share event” link is the one documented exception. Do not copy it.</strong> <span class="why">It is under 44px tall; review it in v1.</span><span class="src"><a href="./README.md">README</a></span></p></li>
+                        <p><strong>The email “Share event” link is the one documented exception. Do not copy it.</strong> <span class="why">It is under 44px tall; review it.</span><span class="src"><a href="./README.md">README</a></span></p></li>
                 </ul>
 
                 <h4 class="check-group" id="forms">Forms</h4>

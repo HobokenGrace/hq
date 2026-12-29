@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Writing and voice. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Writing and voice. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -31,7 +31,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -41,7 +41,7 @@
             <header class="section-heading">
                 <p class="section-number">Brand</p>
                 <h2 id="writing-title">Writing and voice</h2>
-                <p>Words carry the brand as much as color and type. This page records how the site writes names, actions, dates, and numbers today, and sets v0 rules for the gaps.</p>
+                <p>Words carry the brand as much as color and type. This page records how the site writes names, actions, dates, and numbers today, and sets v1 rules for the gaps.</p>
             </header>
 
             <div class="topic" id="names">
@@ -61,7 +61,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p><strong>v0 proposal: sentence case for headings, buttons, links, labels, navigation, and page titles.</strong> Proper names keep the capitals in the table. Type labels in sentence case even when Bison or CSS shows them uppercase.</p>
+                <p><strong>v1 proposal: sentence case for headings, buttons, links, labels, navigation, and page titles.</strong> Proper names keep the capitals in the table. Type labels in sentence case even when Bison or CSS shows them uppercase.</p>
                 <p class="fine muted">Inconsistencies to fix, all on the <a href="https://hobokengrace.com">public home page</a> unless noted: <strong>Join a group!</strong>, <strong>Join a Group!</strong>, and <strong>join a group!</strong> on three group cards; <strong>All Events</strong> on a button and <strong>All events</strong> on the heading beside it; <strong>Give</strong> in the nav, <strong>Giving</strong> in the footer, and <strong>Ways to Give</strong> as the page title; <strong>More Ways to give</strong> in the giving section. The home page also calls the weekly content a <strong>message</strong>, a <strong>series</strong>, and a <strong>conversation</strong>, while the nav says <strong>Watch</strong> and the footer says <strong>Messages</strong>. Pick one word for each thing.</p>
                 <p class="fine muted">Punctuation: the site uses curly apostrophes in most copy (<strong>We’re</strong>, <strong>people’s</strong>) but a straight one in <strong>What's the flow of service</strong> on <a href="https://hobokengrace.com/new-here">New Here</a>. Use curly quotes and apostrophes. Do not set body copy in all caps; caps come from the display style and belong to short labels only.</p>
             </div>
@@ -69,7 +69,7 @@
             <div class="topic" id="actions">
                 <h3>Buttons and links</h3>
                 <p>Today most event actions start with a verb (<strong>Register</strong>, <strong>Add to calendar</strong>, <strong>Get directions</strong>, <strong>Copy link</strong>, <strong>Share</strong>), and several home buttons do too (<strong>Watch more</strong>, <strong>Join a Team</strong>, <strong>Give Now</strong>). Others are nouns (<strong>Calendar</strong>, <strong>All Events</strong>) or vague (<strong>Learn more</strong> is the default on many home cards).</p>
-                <p><strong>v0 proposal:</strong> write every control this way.</p>
+                <p><strong>v1 proposal:</strong> write every control this way.</p>
                 <ul class="rule-list">
                     <li><strong>Start with a verb when the control does something.</strong> Register, Get directions, Give now, Join a group. A noun is fine when the link only goes to a place: Events, Calendar, Messages.</li>
                     <li><strong>Name the outcome.</strong> Keep buttons to three words or fewer. <strong>Watch the latest message</strong> beats <strong>Learn more</strong> when the link stands alone; inside a card with a clear heading, <strong>Learn more</strong> may stay.</li>
@@ -96,14 +96,14 @@
                 <p>Event dates are formatted in one place, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/events/format-date.ts">format-date.ts</a>, so the list, calendar views, and detail page cannot drift. Times are Eastern; <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/use-event-clock.ts">use-event-clock.ts</a> keeps an open tab current, and <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/alternate-dates.ts">alternate-dates.ts</a> builds calendar cells from Eastern dates, not the viewer’s time zone. No time zone label appears.</p>
                 <div class="table-scroll" role="region" aria-label="Date, time, and address formats" tabindex="0">
                     <table class="data-table">
-                        <caption class="fine muted">Examples are from <code>format-date.ts</code>, the live events list, and the Friday Afternoon Prayer event page, checked 10 Dec 2026. “Confirmed” means the format comes from the code and the live page; “v0” is a proposal.</caption>
+                        <caption class="fine muted">Examples are from <code>format-date.ts</code>, the live events list, and the Friday Afternoon Prayer event page, checked 10 Dec 2026. “Confirmed” means the format comes from the code and the live page; “v1” is a proposal.</caption>
                         <thead><tr><th scope="col">Format</th><th scope="col">Write</th><th scope="col">Example</th><th scope="col">Status</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row">Full date</th><td>Weekday, full month, day, year</td><td class="format-example">Friday, January 8, 2027</td><td>v0; email uses <strong>Saturday, December 12</strong> without the year</td></tr>
+                            <tr><th scope="row">Full date</th><td>Weekday, full month, day, year</td><td class="format-example">Friday, January 8, 2027</td><td>v1; email uses <strong>Saturday, December 12</strong> without the year</td></tr>
                             <tr><th scope="row">Short date</th><td>Short weekday, short month, day</td><td class="format-example">Fri, Dec 11</td><td>Confirmed; list rows drop the weekday (<strong>Dec 11</strong>)</td></tr>
                             <tr><th scope="row">Time</th><td>12-hour clock, always minutes, lowercase</td><td class="format-example">12:00pm</td><td>Confirmed</td></tr>
                             <tr><th scope="row">Time range</th><td>Spaced hyphen; one meridiem when shared</td><td class="format-example">12:00 - 1:00pm</td><td>Confirmed; <strong>10:30am - 1:00pm</strong> shows both</td></tr>
-                            <tr><th scope="row">Recurring</th><td>Plural weekday, middle dot, time</td><td class="format-example">Sundays · 10:00am</td><td>v0; site prose says <strong>Every Thursday at 7:00pm</strong></td></tr>
+                            <tr><th scope="row">Recurring</th><td>Plural weekday, middle dot, time</td><td class="format-example">Sundays · 10:00am</td><td>v1; site prose says <strong>Every Thursday at 7:00pm</strong></td></tr>
                             <tr><th scope="row">All day</th><td>Short date, middle dot, <strong>All day</strong></td><td class="format-example">Sat, Dec 12 · All day</td><td>Confirmed; range <strong>Feb 6 - 8 · All day</strong></td></tr>
                             <tr><th scope="row">Address</th><td>Place, spaced en dash, street, city</td><td class="format-example">Hoboken Grace – 409 14th St, Hoboken</td><td>Confirmed; no ZIP, no <strong>NJ</strong></td></tr>
                         </tbody>
@@ -122,7 +122,7 @@
 
             <div class="topic" id="numbers">
                 <h3>Numbers, contact details, and punctuation</h3>
-                <p><strong>v0 proposal:</strong> the phone format, serial comma, and ampersand use are confirmed on the site; the rest are rules to adopt.</p>
+                <p><strong>v1 proposal:</strong> the phone format, serial comma, and ampersand use are confirmed on the site; the rest are rules to adopt.</p>
                 <div class="table-scroll" role="region" aria-label="Numbers, phone, email, and punctuation rules" tabindex="0">
                     <table class="data-table">
                         <caption class="visually-hidden">Rules for numbers, contact details, and punctuation, with examples.</caption>
@@ -145,7 +145,7 @@
 
             <div class="topic" id="voice">
                 <h3>Voice and tone</h3>
-                <p><strong>v0 proposal: warm, plain, and direct.</strong> Write to one person as <strong>you</strong>; speak as <strong>we</strong>. Assume the reader has never been to church and may not know the words. Explain a term the first time or link to a page that does; never make someone feel behind for asking. Invite, do not pressure. Say what happens next.</p>
+                <p><strong>v1 proposal: warm, plain, and direct.</strong> Write to one person as <strong>you</strong>; speak as <strong>we</strong>. Assume the reader has never been to church and may not know the words. Explain a term the first time or link to a page that does; never make someone feel behind for asking. Invite, do not pressure. Say what happens next.</p>
                 <div class="pairs">
                     <div class="pair">
                         <p class="do"><span>Do</span>We’re glad you’re here.</p>
@@ -175,7 +175,7 @@
 
             <div class="topic" id="forms">
                 <h3>Form and error messages</h3>
-                <p>A form is a conversation. Use the same voice as the page, and say what happens after someone submits. Placement, sizes, and the error state are on <a href="./forms.html#forms">Forms</a>; this section covers the words. <strong>v0 proposal:</strong> write each part this way.</p>
+                <p>A form is a conversation. Use the same voice as the page, and say what happens after someone submits. Placement, sizes, and the error state are on <a href="./forms.html#forms">Forms</a>; this section covers the words. <strong>v1 proposal:</strong> write each part this way.</p>
                 <div class="table-scroll" role="region" aria-label="Form label, helper, error, and button wording" tabindex="0">
                     <table class="data-table">
                         <caption class="visually-hidden">What each part of a form says.</caption>
@@ -203,7 +203,7 @@
 
             <div class="topic" id="plain">
                 <h3>Plain language and accessibility</h3>
-                <p><strong>v0 proposal:</strong> check every page against these.</p>
+                <p><strong>v1 proposal:</strong> check every page against these.</p>
                 <ul class="rule-list">
                     <li><strong>Write for a skimmer.</strong> Put the point first, then the detail. Keep paragraphs to two or three sentences on the web.</li>
                     <li><strong>Headings describe their section.</strong> A reader should understand the page from the headings alone. Avoid <strong>More</strong>, <strong>Info</strong>, and <strong>Learn more</strong> as headings; the hierarchy rule is on <a href="./accessibility.html#checklist">Accessibility</a>.</li>

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Pages. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Pages. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -138,7 +138,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -327,7 +327,7 @@
                     <p>Hero and section titles should stay h2 in the markup, with a visible h1 from the page shell. The page title should be readable, not only announced.</p>
                 </li>
             </ul>
-            <p class="fine muted status-key">Current: true on the site today. Proposal: a v0 change waiting for review. Target: where we want it to go.</p>
+            <p class="fine muted status-key">Current: true on the site today. Proposal: a v1 change waiting for review. Target: where we want it to go.</p>
             <p class="fine muted note">The hero proposal, for <code>HERO_HEIGHT_CLASSES</code> in <code>HeroSection/index.tsx</code>. Each step is <code>clamp(flattest, 60% of the screen, tallest)</code>; <code>clamp()</code> keeps its minimum when the minimum is larger, which is what lets 3:1 win. From 640px the shapes stop growing at the 1920px page frame. Content taller than the rule still grows the hero, and <code>py-12</code> stays.</p>
 <pre class="code-block"><code>const HERO_HEIGHT_CLASSES = [
     'min-h-[clamp(33.33vw,60dvh,125vw)]',                             // phones: 3:1 to 4:5

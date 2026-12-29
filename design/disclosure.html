@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Accordions, tabs, dialogs. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Accordions, tabs, dialogs. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -17,7 +17,7 @@
         .rule { padding: var(--hg-space-3) var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
         .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
         .rule p { margin-top: 2px; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
-        .chip--v0 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
+        .chip--v1 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
 
         .acc-item { border-bottom: 1px solid var(--hg-color-border); }
         .acc-q { display: flex; align-items: center; justify-content: space-between; gap: var(--hg-space-4); width: 100%; min-height: var(--hg-target-min); padding: var(--hg-space-5) 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--hg-type-heading); font-weight: var(--hg-weight-bold); line-height: var(--hg-line-heading); text-align: left; cursor: pointer; }
@@ -87,7 +87,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -97,7 +97,7 @@
             <header class="section-heading">
                 <p class="section-number">Components</p>
                 <h2 id="disclosure-title">Accordions, tabs, dialogs</h2>
-                <p>These components show and hide content. The site has an FAQ accordion, a Read more disclosure, a full-screen media modal, a carousel, and a dismissible banner. It has no tabs and no tooltip component. Match the pattern to the job: accordion for short answers, disclosure for long text, dialog for one focused task, tooltip for a hint only. The anatomy lists describe the v0 build; each Today paragraph gives the current site.</p>
+                <p>These components show and hide content. The site has an FAQ accordion, a Read more disclosure, a full-screen media modal, a carousel, and a dismissible banner. It has no tabs and no tooltip component. Match the pattern to the job: accordion for short answers, disclosure for long text, dialog for one focused task, tooltip for a hint only. The anatomy lists describe the v1 build; each Today paragraph gives the current site.</p>
                 <p class="fine muted">Confirmed on the website at <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec">8145e80</a>. Motion uses the <a href="./motion.html#tokens">timing tokens</a>; keyboard rules are in the <a href="./accessibility.html#focus-keyboard">Accessibility checklist</a>.</p>
             </header>
 
@@ -125,9 +125,9 @@
                 </div>
                 <p class="fine muted">This demo allows several open, like the site. <code>inert</code> removes the clipped answer from the tab order while closed; the site does not do this. The replica uses the bold token; the site uses semibold.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Use a button inside the heading</strong></div><p><code>&lt;h3&gt;&lt;button aria-expanded aria-controls&gt;</code>. The heading stays for navigation; the button supplies Enter, Space, focus, and the state. The component hard-codes <code>h3</code>; under a section <code>h3</code>, the questions need <code>h4</code>.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Allow several open in an FAQ</strong></div><p>People compare answers. Use single-open only for a chooser whose answers are one line. The site already allows several.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Hide closed answers from AT</strong></div><p>Animating grid rows keeps the text exposed. Add <code>inert</code> while closed, or use <code>hidden</code> when you do not need the animation. Never leave links focusable in a closed answer.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Use a button inside the heading</strong></div><p><code>&lt;h3&gt;&lt;button aria-expanded aria-controls&gt;</code>. The heading stays for navigation; the button supplies Enter, Space, focus, and the state. The component hard-codes <code>h3</code>; under a section <code>h3</code>, the questions need <code>h4</code>.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Allow several open in an FAQ</strong></div><p>People compare answers. Use single-open only for a chooser whose answers are one line. The site already allows several.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Hide closed answers from AT</strong></div><p>Animating grid rows keeps the text exposed. Add <code>inert</code> while closed, or use <code>hidden</code> when you do not need the animation. Never leave links focusable in a closed answer.</p></li>
                 </ul>
             </div>
 
@@ -146,8 +146,8 @@
                     </div>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Change the label, keep the state</strong></div><p>“Read more” becomes “Show less”. Keep <code>aria-expanded</code> in sync and leave the button in place when open, so the reader can close it without scrolling.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Fade into the surface; keep required text out</strong></div><p>The fade ends in <code>--hg-color-surface</code>; on a dark section it must end in that section's colour. Keep prices, dates, safety notes, and consent text outside the disclosure.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Change the label, keep the state</strong></div><p>“Read more” becomes “Show less”. Keep <code>aria-expanded</code> in sync and leave the button in place when open, so the reader can close it without scrolling.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Fade into the surface; keep required text out</strong></div><p>The fade ends in <code>--hg-color-surface</code>; on a dark section it must end in that section's colour. Keep prices, dates, safety notes, and consent text outside the disclosure.</p></li>
                 </ul>
             </div>
 
@@ -177,10 +177,10 @@
                         </div>
                     </dialog>
                 </div>
-                <p class="fine muted">This demo uses the native <code>&lt;dialog&gt;</code> element with <code>showModal()</code>: the page becomes inert, focus stays inside, and Escape closes. The script returns focus to “Open dialog”. <code>body:has(dialog[open])</code> locks page scroll. v0 sizes: <strong>compact 400px</strong> for a confirmation, <strong>standard 560px</strong> for a short form or video (the demo), <strong>wide 720px</strong> for media or a table. Below 640px, full width with 16px margins. Today the site uses full screen for media.</p>
+                <p class="fine muted">This demo uses the native <code>&lt;dialog&gt;</code> element with <code>showModal()</code>: the page becomes inert, focus stays inside, and Escape closes. The script returns focus to “Open dialog”. <code>body:has(dialog[open])</code> locks page scroll. v1 sizes: <strong>compact 400px</strong> for a confirmation, <strong>standard 560px</strong> for a short form or video (the demo), <strong>wide 720px</strong> for media or a table. Below 640px, full width with 16px margins. Today the site uses full screen for media.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Use native &lt;dialog&gt;</strong></div><p>It supplies the top layer, the backdrop, inert page content, Escape, and a focus trap. Do not rebuild those with a fixed div. Add a name and return focus in the close handler.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>One task, opened by a user</strong></div><p>Do not stack dialogs or open one on page load. News and cookie notices belong in the banner or the page. If the task needs to scroll, the dialog scrolls inside itself, not the page.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Use native &lt;dialog&gt;</strong></div><p>It supplies the top layer, the backdrop, inert page content, Escape, and a focus trap. Do not rebuild those with a fixed div. Add a name and return focus in the close handler.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>One task, opened by a user</strong></div><p>Do not stack dialogs or open one on page load. News and cookie notices belong in the banner or the page. If the task needs to scroll, the dialog scrolls inside itself, not the page.</p></li>
                 </ul>
             </div>
 
@@ -188,7 +188,7 @@
                 <h3>Tabs</h3>
                 <p>Today the site has no tabs. Nothing in <code>src/components</code> uses <code>role="tab"</code>, <code>tablist</code>, <code>aria-selected</code>, or <code>tabpanel</code> at <code>8145e80</code>. The events code uses a <code>view</code> query value and separate pages for presentation, not an in-page tab set (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx"><code>EventAlternateView.tsx</code></a>).</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Do not introduce tabs</strong></div><p>Use an accordion for a few short answers, or links and separate pages when each view is a destination. If tabs are ever justified for views of one data set, use <code>tablist</code>/<code>tab</code>/<code>tabpanel</code>, <code>aria-selected</code>, roving <code>tabindex</code>, Left/Right/Home/End, and a panel kept in the DOM.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Do not introduce tabs</strong></div><p>Use an accordion for a few short answers, or links and separate pages when each view is a destination. If tabs are ever justified for views of one data set, use <code>tablist</code>/<code>tab</code>/<code>tabpanel</code>, <code>aria-selected</code>, roving <code>tabindex</code>, Left/Right/Home/End, and a panel kept in the DOM.</p></li>
                 </ul>
             </div>
 
@@ -203,8 +203,8 @@
                 </div>
                 <p class="fine muted">Hover or Tab to the button. The tooltip is tied with <code>aria-describedby</code>, so it is also read on focus. Press Escape to dismiss it.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Supplementary only</strong></div><p>Never put the only label, the only instruction, or an error in a tooltip. If the text is needed to use the control, show it on the page. No links or buttons inside.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Hover and focus, not title</strong></div><p>Wire the trigger with <code>aria-describedby</code>, give the tip <code>role="tooltip"</code>, show it on hover and keyboard focus, hide it on blur and Escape, and use <code>--hg-duration-fast</code>. Keep the 4px radius and dark surface. <code>title</code> is hover-only, unstyled, and announced inconsistently; keep the control's <code>aria-label</code> instead.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Supplementary only</strong></div><p>Never put the only label, the only instruction, or an error in a tooltip. If the text is needed to use the control, show it on the page. No links or buttons inside.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Hover and focus, not title</strong></div><p>Wire the trigger with <code>aria-describedby</code>, give the tip <code>role="tooltip"</code>, show it on hover and keyboard focus, hide it on blur and Escape, and use <code>--hg-duration-fast</code>. Keep the 4px radius and dark surface. <code>title</code> is hover-only, unstyled, and announced inconsistently; keep the control's <code>aria-label</code> instead.</p></li>
                 </ul>
             </div>
 
@@ -213,7 +213,7 @@
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx#L17-L72">Carousel L17–72</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/carousel.css"><code>carousel.css</code></a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/public/js/main.js#L50-L85"><code>main.js</code> L50–85</a> (Glide setup; the hover pause is Glide's default). Autoplay: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryLayout/index.tsx#L72-L78">StoryLayout L72–78</a>.</p>
                 <p>Today the carousel is Glide with a track, two round arrows, and a bullet per slide. Arrows are about 37px (<code>2.3rem</code>), white at 90%, with 24px chevrons. They have no accessible name: the <code>aria-label</code> is passed to the SVG component, which drops it, and the button has none (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx#L52-L59">L52–59</a>; labels at L54 and L57). Bullets are empty buttons; the dot comes from CSS <code>::before</code> (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx#L60-L68">L60–68</a>), so they have no name. The story carousel autoplays every 5 seconds. Hovering pauses it while the pointer is over it; an arrow press pauses it for good. Keyboard focus does not pause it, and there is no Pause control.</p>
                 <ol>
-                    <li><strong>Track and slides.</strong> The window that clips the slides; v0 shows one slide per view on phones.</li>
+                    <li><strong>Track and slides.</strong> The window that clips the slides; v1 shows one slide per view on phones.</li>
                     <li><strong>Arrows.</strong> Previous and next, 44px, at the sides. The name goes on the button.</li>
                     <li><strong>Bullets.</strong> One per slide, named, with <code>aria-current</code> on the active one.</li>
                     <li><strong>Status and pause.</strong> A polite “Slide 1 of 3”, plus a visible Pause when autoplay is on.</li>
@@ -241,8 +241,8 @@
                 </div>
                 <p class="fine muted">This demo does not autoplay. Every control is a named 44px button, and the status line announces the slide change. The site's arrows and bullets fail both checks today.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>No autoplay without a pause</strong></div><p>If it must move, show a Pause control, stop on hover and focus, stop when the tab is hidden, and start paused under <code>prefers-reduced-motion</code>. See <a href="./motion.html#donts">Motion</a> and the <a href="./accessibility.html#motion">Accessibility checklist</a>.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Name the controls; keep the art still</strong></div><p>Put “Previous slide” and “Next slide” on the buttons and <code>aria-hidden</code> on the chevrons. Each bullet reads “Slide 2 of 3: Title”. Switch slides instantly under reduced motion; the site's 300ms control transitions can stay.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>No autoplay without a pause</strong></div><p>If it must move, show a Pause control, stop on hover and focus, stop when the tab is hidden, and start paused under <code>prefers-reduced-motion</code>. See <a href="./motion.html#donts">Motion</a> and the <a href="./accessibility.html#motion">Accessibility checklist</a>.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Name the controls; keep the art still</strong></div><p>Put “Previous slide” and “Next slide” on the buttons and <code>aria-hidden</code> on the chevrons. Each bullet reads “Slide 2 of 3: Title”. Switch slides instantly under reduced motion; the site's 300ms control transitions can stay.</p></li>
                 </ul>
             </div>
 
@@ -257,7 +257,7 @@
                     </div>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v0">v0</span><strong>Keep the name, grow the target</strong></div><p>Use the message in the label and 44px for the button, then move focus to the next banner or the page heading. Decide how long “dismissed” lasts; page state is predictable, a silent forever is not. Never auto-hide on a timer.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Keep the name, grow the target</strong></div><p>Use the message in the label and 44px for the button, then move focus to the next banner or the page heading. Decide how long “dismissed” lasts; page state is predictable, a silent forever is not. Never auto-hide on a timer.</p></li>
                 </ul>
             </div>
 

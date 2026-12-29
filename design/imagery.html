@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Photography and imagery. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Photography and imagery. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -69,7 +69,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -109,7 +109,7 @@
                 </li>
             </ul>
             <p class="fine muted note">Photos: <a href="https://hobokengrace.com">hobokengrace.com</a>. Hotlinked from the public site; not stored in this repo.</p>
-            <p><span class="tag tag--proposal">v0 proposal</span> Shoot and choose photos this way:</p>
+            <p><span class="tag tag--proposal">v1 proposal</span> Shoot and choose photos this way:</p>
             <ul class="rules">
                 <li>Show real people, rooms, and places from Hoboken Grace and Hoboken. No stock photos.</li>
                 <li>Use natural light. Avoid a flash or a studio setup that looks staged.</li>
@@ -133,7 +133,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="note"><span class="tag tag--proposal">v0 proposal</span> Put a bottom-up scrim behind hero text. Use the same value as <code>.ex-hero</code> on <a href="./layout.html#layout">Corners, depth, and spacing</a>:</p>
+            <p class="note"><span class="tag tag--proposal">v1 proposal</span> Put a bottom-up scrim behind hero text. Use the same value as <code>.ex-hero</code> on <a href="./layout.html#layout">Corners, depth, and spacing</a>:</p>
 <pre class="code-block"><code>background:
   linear-gradient(to top, rgba(32, 37, 38, 0.75), rgba(32, 37, 38, 0) 70%),
   var(--photo);</code></pre>
@@ -171,7 +171,7 @@
             </ul>
             <p class="note">Corners: images have no radius of their own. Only a radius set in the CMS or by the container rounds them. A card with 8px corners clips its image to the same shape; a full-width photo stays square. See <a href="./layout.html#radius">radius</a> on the layout page.</p>
             <p><strong>Focal point.</strong> Event artwork already crops around the editor's Sanity hotspot: the URL sets <code>fit=crop</code>, <code>crop=focalpoint</code>, and <code>fp-x</code>/<code>fp-y</code>, so faces and titles stay in frame. The image block does not read a hotspot. CMS photos are cropped by Cloudinary <code>c_lfill</code> (center), and mobile background crops use <code>g_auto</code>.</p>
-            <p><span class="tag tag--proposal">v0 proposal</span> Set a focal point on every CMS photo before publishing. Check it at 16:9, 1:1, and 9:16. Keep faces and words out of the bottom 6vw on a slanted section, because the slant cuts the photo there. Caption a photo only when it adds something; today the gallery is the only place with captions, in a white 70% box at the bottom left. Do not repeat the alt text in the caption.</p>
+            <p><span class="tag tag--proposal">v1 proposal</span> Set a focal point on every CMS photo before publishing. Check it at 16:9, 1:1, and 9:16. Keep faces and words out of the bottom 6vw on a slanted section, because the slant cuts the photo there. Caption a photo only when it adds something; today the gallery is the only place with captions, in a white 70% box at the bottom left. Do not repeat the alt text in the caption.</p>
 
             <h3 class="subhead" id="alt">Alt text</h3>
             <p>Alt text is for people who cannot see the photo. Write it for the job the photo does on the page, not for the file. Today the image block renders <code>alt={altText || ''}</code>, and CSS backgrounds have no alt at all.</p>
@@ -195,10 +195,10 @@
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted note">On the home page today, 9 images carry the placeholder <code>alt="altText of the image"</code>. <span class="tag tag--proposal">v0 proposal</span> Make alt text required in the CMS, and treat that string as empty.</p>
+            <p class="fine muted note">On the home page today, 9 images carry the placeholder <code>alt="altText of the image"</code>. <span class="tag tag--proposal">v1 proposal</span> Make alt text required in the CMS, and treat that string as empty.</p>
 
             <h3 class="subhead" id="consent">Consent and privacy</h3>
-            <p><span class="tag tag--proposal">v0 proposal</span> The website code has no consent field, and the public pages checked show no photo policy. Agree on these rules before the next photo shoot:</p>
+            <p><span class="tag tag--proposal">v1 proposal</span> The website code has no consent field, and the public pages checked show no photo policy. Agree on these rules before the next photo shoot:</p>
             <ul class="rules">
                 <li>Ask an adult before you publish a recognizable photo of them. A wide crowd shot at a public event is not the same as a close-up; when in doubt, ask.</li>
                 <li>No identifiable child without a guardian's consent. Do not publish a child's name, age, or school with a photo.</li>
@@ -220,7 +220,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="note"><span class="tag tag--proposal">v0 proposal</span> Export at twice the largest size the photo will display, then stop. Recommended maximums:</p>
+            <p class="note"><span class="tag tag--proposal">v1 proposal</span> Export at twice the largest size the photo will display, then stop. Recommended maximums:</p>
             <div class="table-scroll" role="region" aria-label="Recommended maximum image sizes" tabindex="0">
                 <table class="data-table">
                     <caption class="fine muted">Maximum size to upload. The CDN makes the smaller versions.</caption>

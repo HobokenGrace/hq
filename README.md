@@ -10,35 +10,25 @@ _Everything we build supports the mission of helping people find their way back 
 
 ### 1. Onboarding
 
-Start here if you are a new volunteer.
-
-* [General Onboarding](./onboarding/general-onboarding.md)
-* [Team Culture & Core Values](./onboarding/team-culture.md)
-* [System Access Requests](./onboarding/access-requests.md)
+Start here if you are a new volunteer. Onboarding docs are not in this repository yet.
 
 ### 2. Team Documentation
 
-Specific guidelines and standard operating procedures for each team.
-
-* [Web Team](./teams/web/README.md)
-* [Data Team](./teams/data/README.md)
-* [Analytics Team](./teams/analytics/README.md)
-* [Concierge Team](./teams/concierge/README.md)
+Specific guidelines and standard operating procedures for each team are in the [Team Overview](./teams/README.md), which covers the Web, Data & Automation, Analytics, and Concierge teams.
 
 ### 3. Engineering & Architecture
 
 Standards and guides for our engineering volunteers.
 
-* [Coding Guidelines](./engineering/guidelines.md)
-* [Git Workflow & PRs](./engineering/git-workflow.md)
-* [Internal Architecture](./engineering/architecture-notes.md)
+* [Coding Guidelines](./engineering/GUIDELINES.md)
 * [Design System](./design/README.md)
+
+Git workflow and architecture docs are not in this repository yet.
 
 ### 4. Processes & Operations
 
-* [Incident Response](./processes/incident-response.md)
-* [Meeting Cadence](./processes/meeting-cadence.md)
+Incident response and meeting cadence docs are not in this repository yet.
 
 ## Contributing
 
-If you identify a process that needs updating or a document that can be improved, please review our [Contributing Guidelines](./CONTRIBUTING.md) before opening a Pull Request.
+If you identify a process that needs updating or a document that can be improved, please open a Pull Request.

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Hoboken Grace design system v0: Forms. Shared shell: assets/guide.css and assets/guide.js. -->
+<!-- Hoboken Grace design system v1: Forms. Shared shell: assets/guide.css and assets/guide.js. -->
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -184,7 +184,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -309,7 +309,7 @@
             <div class="topic" id="choices">
                 <h3>Checkbox and radio</h3>
                 <p><strong>Today the site has a checkbox and no radio.</strong> The form block ships a checkbox, email, select, text, and textarea control, but no radio control. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/CheckboxFormControl/index.tsx#L9-L46"><code>CheckboxFormControl</code> L9–46</a> renders a real input, hides it with <code>opacity-0</code>, and draws a 1.5em box (24px at 16px text) as a <code>::before</code> on the label (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L253-L269">main.css L253–269</a>). The label is the only visible target, the box draws a <code>✓</code> character when checked, and nothing replaces the hidden input’s focus outline.</p>
-                <p><strong>v0 proposal: a 20px box, the label in a 44px row, and the 2px focus ring.</strong> The control keeps the field tokens: the box uses <code>--hg-color-border-control</code>, the checked fill is <code>--hg-color-primary</code>, and the error border is <code>--hg-color-error</code>.</p>
+                <p><strong>v1 proposal: a 20px box, the label in a 44px row, and the 2px focus ring.</strong> The control keeps the field tokens: the box uses <code>--hg-color-border-control</code>, the checked fill is <code>--hg-color-primary</code>, and the error border is <code>--hg-color-error</code>.</p>
                 <ul>
                     <li><strong>Row.</strong> Use <code>.check-label</code>: <code>min-height: var(--hg-target-min)</code> (44px), an 8px gap, and the label text inside the hit area. A 20px box is too small to hit on its own.</li>
                     <li><strong>Box.</strong> 20px square with a 4px radius; a radio is a 20px circle. Checked is a primary fill with a white tick or dot, so the shape carries the state as well as the colour.</li>
@@ -337,7 +337,7 @@
             <div class="topic" id="textarea">
                 <h3>Textarea</h3>
                 <p><strong>Today CMS forms can use a five-row textarea.</strong> <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextareaFormControl/index.tsx#L19-L47"><code>TextareaFormControl</code> L19–47</a> renders a label and a <code>&lt;textarea rows="5"&gt;</code> with <code>.sb-textarea</code>. The shared rule gives it full width, 12px side padding, 12px top and bottom padding, a 1px <code>currentColor</code> border, a transparent background, and no radius (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L233-L245">main.css L233–245</a>). It has no fixed height, keeps the browser’s resize handle, and has no character limit or count.</p>
-                <p><strong>v0 proposal: at least 112px tall, vertical resize only, and the same border, padding, radius, and text size as the field of its size.</strong> A count appears only when a <code>maxlength</code> exists.</p>
+                <p><strong>v1 proposal: at least 112px tall, vertical resize only, and the same border, padding, radius, and text size as the field of its size.</strong> A count appears only when a <code>maxlength</code> exists.</p>
                 <ul>
                     <li><strong>Height.</strong> <code>min-height: 7rem</code> (112px) at md, about four lines. Let it grow with the answer; never set a fixed height that clips a long one.</li>
                     <li><strong>Resize.</strong> <code>resize: vertical</code>. Horizontal resize breaks the column on a phone.</li>
@@ -363,7 +363,7 @@
             <div class="topic" id="validation">
                 <h3>Validation</h3>
                 <p><strong>Today validation is the browser’s.</strong> Controls set <code>required</code> (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L30-L32"><code>TextFormControl</code> L30–32</a>), so the browser shows its own message. No visible Required or Optional text appears; the native attribute is the only marker. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx"><code>FormBlock</code></a> only reports the request result: one form-level error from the worker (L69–78), cleared on any input, even in another field (L45–49), and one <code>role="status"</code> plus one <code>role="alert"</code> line (L131–136). There is no summary, no per-field message, and no <code>aria-invalid</code> or <code>aria-describedby</code> in the field controls.</p>
-                <p><strong>v0 proposal: validate on submit, then live on fields that already show an error.</strong></p>
+                <p><strong>v1 proposal: validate on submit, then live on fields that already show an error.</strong></p>
                 <ol>
                     <li><strong>On submit, check every field.</strong> Show each error under its field. Never leave the browser balloon as the only message.</li>
                     <li><strong>After a failed submit, re-check a field on input or change while its error is showing.</strong> Do not show errors to someone who is still typing before the first submit.</li>
@@ -438,7 +438,7 @@
                             <span class="embed-button">Button</span>
                         </div>
                     </div>
-                    <figcaption class="fine muted">Replica of the open Tally panel. Tally draws the fields and the button; the page sets the frame, the 8px pull-out, and the starting height. Today the heading is “Event Registration”; v0 writes “Event registration”.</figcaption>
+                    <figcaption class="fine muted">Replica of the open Tally panel. Tally draws the fields and the button; the page sets the frame, the 8px pull-out, and the starting height. Today the heading is “Event Registration”; v1 writes “Event registration”.</figcaption>
                 </figure>
                 <p class="row-label">Fail-closed states</p>
                 <div class="table-scroll">
@@ -499,7 +499,7 @@
                 </figure>
                 <p class="fine muted gap-note"><strong>Gap today:</strong> the skeleton pulses with no reduced-motion guard (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L272"><code>PushpayEmbed</code> L272</a>). Its status label and fallback link are working. Pushpay is not an iframe, so there is no frame title to set; keep the widget under a visible heading.</p>
 
-                <p class="row-label">v0: match the guide where the vendor allows it</p>
+                <p class="row-label">v1: match the guide where the vendor allows it</p>
                 <ul>
                     <li><strong>Theme at the vendor.</strong> Set Lato for the form body, <code>--hg-color-primary</code> (#b45c12) with white text for the submit button, and <code>--hg-radius-sm</code> (4px) for fields and buttons inside Tally, JotForm, or the Pushpay giving link. Page CSS cannot cross a cross-origin frame or a shadow root; do not fake it with overlays.</li>
                     <li><strong>Title every iframe.</strong> Name the purpose, such as “Register for {Title}” or “Counseling Center Application”. A title is required even when the vendor’s form shows its own heading. Pushpay is not an iframe, so name the section instead.</li>
