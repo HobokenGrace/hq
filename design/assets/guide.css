@@ -876,3 +876,29 @@ footer a { color: var(--hg-color-text); }
 .acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
 .acc-a { padding-bottom: var(--hg-space-5); font-size: var(--hg-type-lead); line-height: var(--hg-line-body); opacity: 0.9; }
 @media (prefers-reduced-motion: reduce) { .acc-panel, .acc-q svg { transition: none; } }
+
+/* Carousel. Markup: .car[data-carousel] contains .car-slides and .car-slide,
+   named [data-car-prev] and [data-car-next] buttons, optional [data-car-dot]
+   buttons, and [data-car-status]. For cards, add [data-car-track] to the
+   slide container and use .car-card-slide; guide.js keeps inactive slides inert. */
+.car-slides { overflow: hidden; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
+.car-slide { display: grid; place-items: center; gap: 2px; aspect-ratio: 16 / 9; background: repeating-linear-gradient(135deg, #f3f3f3 0 8px, #e9e9e9 8px 16px); color: var(--hg-color-text-muted); font-size: var(--hg-type-small); }
+.car-slide[hidden] { display: none; }
+.car-slide strong { color: var(--hg-color-text); font-size: var(--hg-type-lead); }
+.car-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--hg-space-3); margin-top: var(--hg-space-2); }
+.car-arrows, .car-dots { display: flex; gap: var(--hg-space-1); }
+.car-arrow, .car-dot { display: grid; place-items: center; width: var(--hg-target-min); height: var(--hg-target-min); padding: 0; border: 0; border-radius: var(--hg-radius-pill); background: var(--hg-color-surface-muted); color: var(--hg-color-text); cursor: pointer; }
+.car-dot { background: none; }
+.car-dot::before { content: ""; width: 10px; height: 10px; border-radius: var(--hg-radius-pill); background: var(--hg-color-border-control); }
+.car-dot[aria-current="true"]::before { background: var(--hg-color-primary); }
+.car-arrow svg { width: 20px; height: 20px; fill: currentColor; }
+
+.car-slides--cards { border: 0; border-radius: 0; }
+.car-track { display: flex; transition: transform var(--hg-duration-300) var(--hg-ease-in-out); }
+.car-card-slide { flex: 0 0 100%; min-width: 0; }
+.car-card { max-width: 25rem; }
+.car-card-art { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--hg-color-surface-muted); color: var(--hg-color-text-muted); }
+.car-card-art--person { aspect-ratio: 1; }
+.car-card h5 { margin: var(--hg-space-2) 0 0; font-size: var(--hg-type-h4); }
+.car-card p { margin: 0; color: var(--hg-color-text-muted); }
+@media (prefers-reduced-motion: reduce) { .car-track { transition: none; } }

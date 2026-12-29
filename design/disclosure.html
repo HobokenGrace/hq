@@ -50,17 +50,6 @@
         .tip-wrap:hover .tip, .tip-wrap:focus-within .tip { opacity: 1; visibility: visible; }
         .tip-wrap.is-dismissed .tip { opacity: 0; visibility: hidden; }
 
-        .car-slides { overflow: hidden; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
-        .car-slide { display: grid; place-items: center; gap: 2px; aspect-ratio: 16 / 9; background: repeating-linear-gradient(135deg, #f3f3f3 0 8px, #e9e9e9 8px 16px); color: var(--hg-color-text-muted); font-size: var(--hg-type-small); }
-        .car-slide[hidden] { display: none; }
-        .car-slide strong { color: var(--hg-color-text); font-size: var(--hg-type-lead); }
-        .car-controls { display: flex; align-items: center; justify-content: space-between; gap: var(--hg-space-3); margin-top: var(--hg-space-2); }
-        .car-arrows, .car-dots { display: flex; gap: var(--hg-space-1); }
-        .car-arrow, .car-dot { display: grid; place-items: center; width: var(--hg-target-min); height: var(--hg-target-min); padding: 0; border: 0; border-radius: var(--hg-radius-pill); background: var(--hg-color-surface-muted); color: var(--hg-color-text); cursor: pointer; }
-        .car-dot { background: none; }
-        .car-dot::before { content: ""; width: 10px; height: 10px; border-radius: var(--hg-radius-pill); background: var(--hg-color-border-control); }
-        .car-dot[aria-current="true"]::before { background: var(--hg-color-primary); }
-        .car-arrow svg { width: 20px; height: 20px; fill: currentColor; }
 
         .banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2) var(--hg-space-3); padding: var(--hg-space-3); border-radius: var(--hg-radius-sm); background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text); }
         .banner p { flex: 1; min-width: 12rem; }
@@ -266,22 +255,6 @@
                 const wrap = trigger.closest('.tip-wrap');
                 trigger.addEventListener('keydown', (event) => { if (event.key === 'Escape') wrap.classList.add('is-dismissed'); });
                 trigger.addEventListener('blur', () => wrap.classList.remove('is-dismissed'));
-            });
-            // Carousel: show one slide, update named bullets and the status line.
-            document.querySelectorAll('[data-carousel]').forEach((carousel) => {
-                const slides = [...carousel.querySelectorAll('.car-slide')];
-                const dots = [...carousel.querySelectorAll('[data-car-dot]')];
-                const status = carousel.querySelector('[data-car-status]');
-                let index = 0;
-                const show = (next) => {
-                    index = (next + slides.length) % slides.length;
-                    slides.forEach((slide, i) => { slide.hidden = i !== index; });
-                    dots.forEach((dot, i) => i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'));
-                    status.textContent = `Slide ${index + 1} of ${slides.length}`;
-                };
-                carousel.querySelector('[data-car-prev]').addEventListener('click', () => show(index - 1));
-                carousel.querySelector('[data-car-next]').addEventListener('click', () => show(index + 1));
-                dots.forEach((dot) => dot.addEventListener('click', () => show(Number(dot.dataset.carDot))));
             });
             // Banner: dismissal is immediate and lasts for this page view.
             document.querySelectorAll('[data-banner-close]').forEach((button) => {

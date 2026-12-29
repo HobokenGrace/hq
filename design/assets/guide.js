@@ -542,3 +542,32 @@ document.querySelectorAll('[data-acc] .acc-q').forEach(function (button) {
         document.getElementById(button.getAttribute('aria-controls')).inert = !open;
     });
 });
+
+// Carousel ([data-carousel]): move cards or reveal a slide; sync bullets and status.
+document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+    var track = carousel.querySelector('[data-car-track]');
+    var slides = Array.from(carousel.querySelectorAll(track ? '.car-card-slide' : '.car-slide'));
+    var dots = Array.from(carousel.querySelectorAll('[data-car-dot]'));
+    var status = carousel.querySelector('[data-car-status]');
+    if (!slides.length) return;
+    var index = 0;
+    function show(next, announce) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+            if (track) {
+                slide.inert = i !== index;
+                slide.setAttribute('aria-hidden', String(i !== index));
+            } else slide.hidden = i !== index;
+        });
+        if (track) track.style.transform = 'translateX(' + (-index * 100) + '%)';
+        dots.forEach(function (dot, i) {
+            if (i === index) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+        if (status && announce) status.textContent = 'Slide ' + (index + 1) + ' of ' + slides.length;
+    }
+    carousel.querySelector('[data-car-prev]').addEventListener('click', function () { show(index - 1, true); });
+    carousel.querySelector('[data-car-next]').addEventListener('click', function () { show(index + 1, true); });
+    dots.forEach(function (dot) { dot.addEventListener('click', function () { show(Number(dot.dataset.carDot), true); }); });
+    show(0, false);
+});
