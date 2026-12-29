@@ -1,0 +1,70 @@
+# Hoboken Grace design system v1 release notes
+
+**DRAFT — 2026-12-29.** Not released. Scope pending confirmation.
+
+## What v1 is
+
+Version 1 is the first published release of the Hoboken Grace design system. It gives the website, email, and internal tools one set of tokens, rules, components, and website patterns. Start at the [guide overview](./index.html) or the [README](./README.md).
+
+The guide lives at `brand.hobokengrace.org` (deploy link not yet confirmed; see Known gaps). Consuming repos copy `tokens.css` and `tokens.json` from the hq repo at a pinned commit and record that commit in a comment. They do not import this repo at runtime.
+
+## What's included
+
+### Tokens
+
+- [tokens.css](./tokens.css) for browsers, as CSS custom properties with `--hg-` names.
+- [tokens.json](./tokens.json) for build tools and templates. It follows the DTCG format: nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, and CSS variable name. A validator lives under `design/tools/`.
+- Groups: color, scheme, font, type, space, radius, shadow, motion, breakpoint, aspect, and email.
+- Values are literal. Every token in the CSS has a JSON token with the same value.
+
+### Guide pages (22)
+
+- **Foundations:** [Colors](./colors.html), [Logos](./logo.html), [Typography](./typography.html), [Icons](./icons.html), [Motion](./motion.html), [Corners, depth, and spacing](./layout.html), [Accessibility](./accessibility.html)
+- **Components:** [Buttons and links](./buttons.html), [Cards](./cards.html), [Forms](./forms.html), [Badges and notices](./badges.html), [Tables](./tables.html), [Navigation](./navigation.html), [Accordions, tabs, dialogs](./disclosure.html), [Loading, empty, error](./states.html)
+- **Patterns:** [Sections](./sections.html), [Pages](./pages.html), [Events](./events.html), [Messages and series](./messages.html), [People and staff](./people.html)
+- **Content:** [Writing and voice](./writing.html), [Photography and imagery](./imagery.html)
+
+### Logo library
+
+The [Logos page](./logo.html) covers the main [logo](./logo/hg-logo.svg), its [white version](./logo/hoboken-grace/hoboken-grace-logo-white.svg), and department, ministry, and brand logos. Each card can copy or download SVG, PNG, or JPG. White versions are for dark backgrounds. Entries marked Draft are not final.
+
+### Email guidance
+
+The README [Email section](./README.md#email) covers the template, the 560px card, header, CTA, system font stacks, and the full shell from the workers PR #47 template (merged 2026-12-07).
+
+## Changes since the v0 preview
+
+- **Tokens:** `tokens.json` now follows the DTCG format (shadow objects, fontFamily arrays, no `string` type), with a validator under `design/tools/`.
+- **Docs:** The pages and README say v1 instead of v0. Workers PR #47 is marked merged. Root README links are fixed.
+- **Audit:** All guide pages had a link and contrast audit. Clear errors are fixed.
+
+## Decided for v1 (pending scope confirmation)
+
+- **Ship scope:** All 22 guide pages and the tokens ship, with accepted proposals marked as rules. Pending confirmation.
+- **Hero height:** Adopt the shape-based hero height on [Pages](./pages.html). `TBD at scope call`.
+- **Section padding:** Adopt the slant-aware and fluid section padding on [Pages](./pages.html#slants). `TBD at scope call`.
+- **Type playground:** Remove the local type playground from [Typography](./typography.html). `TBD at scope call`.
+- **DTCG tokens:** `tokens.json` follows the DTCG spec. Pending confirmation.
+- **Text:** Docs say v1 and no longer call workers PR #47 open.
+- **Live site:** Publish at `brand.hobokengrace.org`. Pending confirmation; see Known gaps.
+
+## Still open
+
+Brand and accessibility decisions remain open: palette approval, the Bison licence and the Oswald stand-in, ministry names, the accessibility target and sign-off, and review items from the email template. The [README Open questions](./README.md#open-questions) lists them all. The README [token sources](./README.md#token-sources) shows what is confirmed or inferred.
+
+## How to adopt
+
+- **Website (Tailwind):** Follow [README: Website (Tailwind)](./README.md#website-tailwind). Keep the site's existing color names and read values from `tokens.json`.
+- **Internal tools:** Follow [README: Internal tools](./README.md#internal-tools). Import `tokens.css` in the shared stylesheet and use the role names.
+- **Email:** Follow [README: Email](./README.md#email). Use literal values and copy the full shell from the workers PR #47 template.
+
+Record the hq commit you copied from in the consuming repo.
+
+## Known gaps
+
+- **Deploy link:** [wrangler.jsonc](./wrangler.jsonc) configures the `brand` Worker to deploy `design/` on pushes to main that touch `design/`, but the link to `brand.hobokengrace.org` is not confirmed yet.
+- **First publish:** hq `main` has no `design/` folder yet. v1 is the first published release.
+- **Bison font:** The repo does not host Bison. The display stack falls back to Oswald.
+- **Draft logos:** Entries marked Draft on the Logos page are not final.
+- **Images:** Example photos are hotlinked from the public site. No image files are in the repo.
+- **Email guide page:** The standalone email guide page is removed for now. Email guidance lives in the README.
