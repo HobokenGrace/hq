@@ -15,7 +15,7 @@ The guide lives at `brand.hobokengrace.org` (deploy link not yet confirmed; see 
 - [tokens.css](./tokens.css) for browsers, as CSS custom properties with `--hg-` names.
 - [tokens.json](./tokens.json) for build tools and templates. It follows the DTCG format: nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, and CSS variable name. A validator lives under `design/tools/`.
 - Groups: color, scheme, font, type, space, radius, shadow, motion, breakpoint, aspect, and email.
-- Values are literal. Every token in the CSS has a JSON token with the same value.
+- Values use DTCG types: colors are objects with a `hex` fallback, sizes and durations are `value` and `unit` objects, and font stacks are arrays. Every token in the CSS has a JSON token with the same value.
 
 ### Guide pages (22)
 
@@ -34,7 +34,7 @@ The README [Email section](./README.md#email) covers the template, the 560px car
 
 ## Changes since the v0 preview
 
-- **Tokens:** `tokens.json` now follows the DTCG format (shadow objects, fontFamily arrays, no `string` type), with a validator under `design/tools/`.
+- **Tokens:** `tokens.json` now follows the DTCG 2025.10 format (color, dimension, and duration objects, shadow objects, fontFamily arrays, no `string` type), with a validator under `design/tools/` (`bun design/tools/check-tokens.ts`). Half-step spacing keys are now `0_5` to `7_5`, and build code reads colors from `$value.hex`.
 - **Docs:** The pages and README say v1 instead of v0. Workers PR #47 is marked merged. Root README links are fixed.
 - **Audit:** All guide pages had a link and contrast audit. Clear errors are fixed.
 
@@ -62,7 +62,7 @@ Record the hq commit you copied from in the consuming repo.
 
 ## Known gaps
 
-- **Deploy link:** [wrangler.jsonc](./wrangler.jsonc) configures the `brand` Worker to deploy `design/` on pushes to main that touch `design/`, but the link to `brand.hobokengrace.org` is not confirmed yet.
+- **Deploy link:** `wrangler.jsonc` configures the `brand` Worker to deploy `design/` on pushes to main that touch `design/`, but the link to `brand.hobokengrace.org` is not confirmed yet.
 - **First publish:** hq `main` has no `design/` folder yet. v1 is the first published release.
 - **Bison font:** The repo does not host Bison. The display stack falls back to Oswald.
 - **Draft logos:** Entries marked Draft on the Logos page are not final.
