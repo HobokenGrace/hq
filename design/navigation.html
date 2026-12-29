@@ -89,13 +89,13 @@
             <header class="section-heading">
                 <p class="section-number">Components</p>
                 <h2 id="navigation-title">Navigation</h2>
-                <p>The site has one sticky header, one footer, and a search panel. Below the large breakpoint, the header becomes a full-screen menu. Back links and pagination cover the two ways back.</p>
+                <p>The site has a sticky header, footer, and search panel. Below lg, the header becomes a full-screen menu.</p>
             </header>
 
             <div class="topic" id="header">
                 <h3>Header</h3>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L39-L94">Header L39–94</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L177-L189">nav underline</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L384-L394">colors-a</a>. Header labels and classes checked on the rendered home page.</p>
-                <p>The header is one row inside a <code>max-w-screen-xl</code> container on the home page; the CMS can set 2xl or full width. It is <strong>sticky</strong> with <code>top-0 z-40</code> and uses <code>colors-a</code> by default: white, <code>#202526</code> text. The CMS can pick another pair. There is no shadow, border, or hide-on-scroll state.</p>
+                <p><strong>Site today:</strong> The header is sticky and white with <code>#202526</code> text. The CMS can change the colors and width.</p>
                 <figure class="demo-figure">
                     <div class="vp" data-vp data-vp-width="1024"><div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                         <div class="hg-header"><div class="hg-row">
@@ -115,10 +115,10 @@
                     <figcaption class="fine muted">At lg (1024px): logo, primary links, search. The site shows seven top-level links; this demo uses six <code>Link</code> roles.</figcaption>
                 </figure>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Sticky, white, unchanged on scroll</strong></div><p>The header stays at <code>top-0</code> over the page. It keeps the same color pair and has no border or shadow when content scrolls under it.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>About 84–88px at every width</strong></div><p><code>py-5</code> adds 20px top and bottom around a logo capped at 48px (<code>max-h-12</code>). The logo's <code>-mt-1</code> trims 4px. Breakpoints do not change the height; only the logo shrinks on narrow screens. A height set in the CMS overrides the cap.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>One row, with a hard link cap</strong></div><p>Logo, 32px gap, primary links, optional secondary links, menu button below lg, search. Desktop shows at most 7 primary links; extra links are only in the mobile menu, and its trigger is hidden at lg. The menu button only renders with 4+ primary links or any secondary link. With 3 links and no secondary link, there is no nav below lg.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Nav link style comes from Buttons and links</strong></div><p>Bold uppercase Lato 16px with the 2px line that grows on hover. Use the documented <a href="./buttons.html#links">Nav link</a>; do not restyle it here. The site does not mark the current page.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Sticky, white, unchanged on scroll</strong></div><p>The header stays at <code>top-0</code> with the same colors and no border or shadow.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>About 84–88px at every width</strong></div><p>Site today: about 84–88px tall. A CMS height can override the logo cap.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>One row, with a hard link cap</strong></div><p>Site today: desktop shows at most 7 primary links. Extra links appear only on mobile. With 3 or fewer primary links and no secondary links, mobile navigation is absent.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Nav link style comes from Buttons and links</strong></div><p>Use the <a href="./buttons.html#links">Nav link</a>. Site today does not mark the current page.</p></li>
                     <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Add the landmark and the current page</strong></div><p>Wrap the list in <code>&lt;nav aria-label="Main"&gt;</code>, set <code>aria-current="page"</code> on the active link, and keep every target at least 44px tall.</p></li>
                 </ul>
                 <p class="row-label">Top-level header links today</p>
@@ -137,13 +137,13 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="fine muted note">Both header and footer render items through <code>Action</code>; every item is link type today, so all use <code>.sb-component-link</code> (the footer adds <code>normal-case font-normal</code>). There is no filled CTA: Give is the seventh nav link. The home page has no secondary links, so the optional secondary list is empty. Page anatomy and the white header/footer rule are on <a href="./pages.html">Pages</a>.</p>
+                <p class="fine muted note">Site today: Give is a nav link, not a filled CTA. See <a href="./pages.html">Pages</a> for page anatomy and header/footer color.</p>
             </div>
 
             <div class="topic" id="mobile-menu">
                 <h3>Mobile menu</h3>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L97-L169">Header L97–169</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Action/index.tsx#L292-L294">Action L292–294</a>.</p>
-                <p>A 40×40 icon button below lg opens a fixed <code>inset-0</code> panel with <code>px-4 sm:px-8 py-5</code> in its own secondary color pair (<code>secondaryColors</code>, default <code>colors-a</code>). It holds the logo, a close button, every primary link, and every secondary link. Submenus render inline and always open in mobile mode. The close button and top-level links clear the open state.</p>
+                <p><strong>Site today:</strong> Below lg, a 40×40 button opens a full-screen menu. Submenus are always open.</p>
                 <div class="two-up" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));">
                     <figure class="demo-figure">
                         <div class="vp" data-vp data-vp-width="375"><div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
@@ -176,9 +176,9 @@
                     </figure>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No dialog semantics or focus work</strong></div><p>The trigger has no <code>aria-expanded</code> or <code>aria-controls</code>. The panel has no dialog role or name. Opening does not move focus, there is no focus trap, Escape does nothing, and closing does not restore focus.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No scroll lock</strong></div><p>The panel scrolls itself (<code>overflow-y-auto</code>), but the page behind it is not locked. Only the modal component sets <code>body.style.overflow</code>; the mobile menu does not use it.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>40×40 buttons with no ring</strong></div><p>The trigger and close button are <code>p-2</code> around a 24px icon, so 40px square. Both use <code>focus:outline-none</code>, which leaves keyboard users with no visible focus.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No dialog semantics or focus work</strong></div><p>No dialog name or role, expanded state, focus management, or Escape.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No scroll lock</strong></div><p>The menu scrolls, but the page behind it does not lock.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>40×40 buttons with no ring</strong></div><p>The 40×40 trigger and close buttons have no visible focus ring.</p></li>
                     <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Make it a modal menu</strong></div><p>Add <code>aria-expanded</code> and <code>aria-controls</code>, <code>role="dialog" aria-modal="true"</code>, a name, focus on the first link, a trap, Escape, a scroll lock, and focus return. Use 44px buttons with the 2px focus ring.</p></li>
                 </ul>
             </div>
@@ -186,7 +186,7 @@
             <div class="topic" id="search">
                 <h3>Search</h3>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L81-L192">Search L81–192</a>. Outside-click and focus handling: L57–79.</p>
-                <p>Search is a header panel, not a page. A 40×40 icon button (<code>w-10 h-10</code>) toggles it; it already has <code>aria-expanded</code> and an Open/Close label. The input sits below the header at <code>top-20</code> (80px), right-aligned, full row width on phones and at most 384px from sm. Results sit at <code>top-40</code> (160px) with a max height of <code>calc(75vh - 10rem)</code>.</p>
+                <p><strong>Site today:</strong> A 40×40 button opens the header search panel.</p>
                 <div class="search-demo">
                     <button class="hg-icon-btn" type="button" aria-label="Open search (example)"><svg viewBox="0 0 512 512" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208z"/></svg></button>
                     <div class="search-panel">
@@ -200,9 +200,9 @@
                 </div>
                 <p class="fine muted note">The site has no visible input label and no <code>aria-controls</code>; the demo adds a hidden label. The site uses a 6px radius and <code>drop-shadow-xl</code>; v1 uses <code>sm</code> (4px) and <code>shadow-md</code>.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Typing searches after 300ms</strong></div><p>Each result shows the path in 12px mono, the title, and an optional date and excerpt. Empty states read <code>Loading...</code>, <code>No results found</code>, or <code>Search for blogs, stories and pages</code>. There is no form, so Enter does nothing.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Outside click closes; Escape does not</strong></div><p>Opening moves focus to the input. A click outside closes the panel, but keyboard users cannot close it without tabbing back to the button, and focus is not returned on close.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No results announcement</strong></div><p>The results are a plain <code>&lt;ul&gt;</code>, not a combobox or listbox. There is no live region, so screen readers do not hear the count or the empty state. The input has a placeholder only.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Typing searches after 300ms</strong></div><p>Results show a path, title, optional date, and excerpt. Enter does nothing.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Outside click closes; Escape does not</strong></div><p>Opening focuses the input. Outside click closes the panel; Escape and focus return are missing.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No results announcement</strong></div><p>No live result count or empty-state announcement. The input has only a placeholder.</p></li>
                     <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Label it and let Escape exit</strong></div><p>Add a label, <code>aria-controls</code>, an Escape handler with focus return, and a polite live region with the result count. Keep the 300ms debounce and the outside click. Make the trigger 44px.</p></li>
                 </ul>
             </div>
@@ -210,7 +210,7 @@
             <div class="topic" id="footer">
                 <h3>Footer</h3>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx#L125-L270">Footer L125–270</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx#L75-L86">link list</a>.</p>
-                <p>Four groups on the home page: Location &amp; Times, Follow Us, Contact Us, and Quick Links (14 links), plus a brand block with the logo, description, and copyright. The grid is 1 column, then 2 at sm, 3 at md, and 10 at xl. The brand spans the full row until xl, then takes 4 of 10 columns; Location &amp; Times and Quick Links take 2 each, and Follow Us and Contact Us share one 2-column cell. The footer uses <code>colors-a</code>, 64px block padding and 32px sides on the home page. Group titles are 30px display in brand orange; links are 16px with a 4px gap. There is no newsletter and no privacy or terms link; the only legal text is the copyright.</p>
+                <p><strong>Site today:</strong> Four link groups and a brand block. The grid has 1, 2, 3, then 10 columns. No privacy or terms link.</p>
                 <div class="foot">
                     <div class="foot-grid">
                         <div>
@@ -224,9 +224,9 @@
                     </div>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Social links are text, not icons</strong></div><p>Follow Us lists Instagram, YouTube, and Facebook as normal-case, normal-weight links. The nav underline still runs on hover, and the link fades to 75%. Contact links include email and phone.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Small targets and weak copyright</strong></div><p>Footer links are 16px text with a 4px gap, about 20px tall. The copyright is 14px at 50% opacity: about 3.1:1 on white, below 4.5:1. Both need fixing.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No footer nav landmark</strong></div><p>Each link group is an <code>h3</code> plus a <code>ul</code>. Put the three link groups in <code>&lt;nav aria-label="Footer"&gt;</code> so they appear in the landmark list.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Social links are text, not icons</strong></div><p>Social links are text. Contact links include email and phone.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Small targets and weak copyright</strong></div><p>Links are about 20px tall. Copyright contrast is about 3.1:1 on white, below 4.5:1.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No footer nav landmark</strong></div><p>Put the three link groups in <code>&lt;nav aria-label="Footer"&gt;</code>.</p></li>
                     <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Fix targets, contrast, and new tabs</strong></div><p>Use 44px rows, <code>--hg-color-text-muted</code> for the copyright, and add a visible or hidden “opens another site” note. External links open a new tab today; <code>mailto:</code> and <code>tel:</code> do too, which is wrong.</p></li>
                 </ul>
             </div>
@@ -234,19 +234,19 @@
             <div class="topic" id="back-links">
                 <h3>Back links</h3>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventBackLink.tsx#L16-L34">EventBackLink L16–34</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/list-navigation.ts#L33-L58">list-navigation</a>.</p>
-                <p>Dated event pages use one return link at the top. It is 44px tall, 14px bold uppercase, with a 16px left arrow and an 8px gap. The label is “All events” by default, or the title of the list page the visitor came from. The link returns to that list with its <code>view</code> and <code>calendar</code> filters.</p>
+                <p>Dated events use a 44px return link with a 16px arrow and 8px gap. It returns to the list with its filters.</p>
                 <p><a class="back-link" href="#back-links"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Label</span></a></p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Name the destination</strong></div><p>Use “All events” or the list title, not “Back”. The visitor should know where the link goes before clicking. The saved origin lives in session storage under <code>hg:event-list-origin</code>.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Good target and focus</strong></div><p><code>min-h-11</code> gives a 44px target. The arrow is <code>aria-hidden</code>, and the link has the 2px focus ring. This is the pattern to reuse on other detail pages.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Fall back without browser history</strong></div><p>If the list origin is unknown, the link falls back to the events list plus the current filters. It never calls <code>history.back()</code>; keep it that way.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Name the destination</strong></div><p>Use “All events” or the list title, not “Back”.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Good target and focus</strong></div><p>Reuse the 44px target, hidden arrow, and 2px focus ring.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Fall back without browser history</strong></div><p>If the origin is unknown, return to the events list with current filters, not browser history.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="pagination">
                 <h3>Pagination</h3>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/utils/FeedLayoutPagination.tsx#L41-L135">FeedLayoutPagination L41–135</a>.</p>
-                <p>Feed layouts (blog, stories, message series) show pagination only with 2+ pages. The row can reach 11 items: previous, first, ellipsis, a 5-page window, ellipsis, last, next. Buttons are 44px tall with the display font at 24px, a light gray fill, 6px radius, 16px side padding, and 16px between items. Page 1 is the base path; page N is <code>/page/N</code>.</p>
+                <p>Site today: feeds show pagination at 2+ pages, with up to 11 items. Page 1 uses the base path; later pages use <code>/page/N</code>.</p>
                 <p class="row-label">Today, page 3 of 12</p>
                 <div class="table-scroll">
                     <div class="pager">
@@ -254,16 +254,16 @@
                     </div>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Current and disabled look the same</strong></div><p>The current page and unavailable prev/next are <code>&lt;span&gt;</code>s at 25% opacity. The current page has no <code>aria-current</code>; screen readers just hear a number. The faded 3 is about 1.6:1.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Bare arrows and no landmark</strong></div><p>The links say “←” and “→”, not “Previous page” and “Next page”. The row is a plain <code>div</code>, so there is no pagination landmark or list.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No wrap on phones</strong></div><p>The row is <code>flex-row</code> without wrapping. Nine or more items overflow a 375px screen. The demo scrolls sideways; the site does not.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Current and disabled look the same</strong></div><p>Both are faded. The current page has no <code>aria-current</code> and contrast is about 1.6:1.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Bare arrows and no landmark</strong></div><p>Arrows have no descriptive labels; pagination has no landmark or list.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No wrap on phones</strong></div><p>Nine or more items overflow at 375px. The site does not scroll the row.</p></li>
                     <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Mark the current page and wrap</strong></div><p>Use <code>&lt;nav aria-label="Pagination"&gt;</code> with a list, <code>aria-current="page"</code>, named arrows, 44px targets, and wrapping at small widths. Use the secondary button from <a href="./buttons.html">Buttons</a>, not the gray palette fill.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="breadcrumbs">
                 <h3>Breadcrumbs</h3>
-                <p>The site has no breadcrumbs. <code>src/components</code> at 8145e80 has no breadcrumb component, and no page renders one. The header and page title do that work on most pages; dated events add the back link.</p>
+                <p>Site today: no breadcrumbs. <code>src/components</code> at 8145e80 has no breadcrumb component; dated events use a back link.</p>
                 <p class="fine muted">v1: not needed now. The header, page title, and back link locate the page. If a future detail page needs a visible path, use <code>&lt;nav aria-label="Breadcrumb"&gt;</code> with an ordered list, <code>/</code> separators, 44px targets, and <code>aria-current="page"</code> on the last item. Do not repeat the page title in the breadcrumb and the h1.</p>
             </div>
 
@@ -285,7 +285,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted note">All source links use website commit <code>8145e80</code>. Header submenus and mega menus exist in <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Action/index.tsx#L328-L403">Action L328–403</a> but the home page does not use them. On desktop they open on hover only, so keyboard users cannot reach them; do not turn them on without a focus/click state.</p>
+            <p class="fine muted note">All source links use website commit <code>8145e80</code>. Desktop submenus open on hover only. Do not enable them without focus and click states. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Action/index.tsx#L328-L403">Source</a>.</p>
         </section>
         </main>
     </div>

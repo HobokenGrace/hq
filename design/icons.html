@@ -11,33 +11,23 @@
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
-        /* Icon demos. Sizes are the subject, so set them literally. */
-        /* Every icon on this page takes the text color; stroke icons keep their fill="none". */
-        main svg:not([fill]) { fill: currentColor; }
+
         .size-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--hg-space-6); margin-top: var(--hg-space-4); }
         .size { display: grid; justify-items: center; gap: var(--hg-space-2); font-size: var(--hg-type-small); }
-        .size svg { width: var(--s); height: var(--s); fill: currentColor; }
+        .size svg { width: var(--s); height: var(--s); }
         .icon-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); margin-top: var(--hg-space-4); }
-        .icon-line > svg { flex: none; width: 1em; height: 1em; fill: currentColor; }
-        /* One-off 44px target on top of the button styles. */
+        .icon-line > svg { flex: none; width: 1em; height: 1em; }
         .icon-button { width: var(--hg-target-min); height: var(--hg-target-min); }
         .icon-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--hg-space-2); margin-top: var(--hg-space-4); }
         .icon-tile { display: flex; align-items: center; gap: var(--hg-space-2); min-height: var(--hg-target-min); padding: var(--hg-space-2) var(--hg-space-3); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-sm); font-size: var(--hg-type-small); }
-        .icon-tile svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+        .icon-tile svg { flex: none; width: 20px; height: 20px; }
         .icon-tile--muted { color: var(--hg-color-text-muted); }
         .icon-tile--primary { border-color: var(--hg-color-primary); background: var(--hg-color-primary); color: var(--hg-color-on-primary); }
         .icon-tile--dark { border-color: var(--hg-color-palette-dark); background: var(--hg-color-palette-dark); color: var(--hg-color-palette-on-dark); }
         .icon-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--hg-space-3); padding: 0; margin: var(--hg-space-4) 0 0; list-style: none; }
         .icon-card { display: grid; justify-items: start; gap: var(--hg-space-2); padding: var(--hg-space-3); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
-        .icon-card svg { width: 24px; height: 24px; fill: currentColor; }
+        .icon-card svg { width: 24px; height: 24px; }
         .icon-card strong { font-size: var(--hg-type-small); }
-        .do-dont { display: grid; gap: var(--hg-space-4); margin-top: var(--hg-space-4); }
-        .do-dont .panel { border-top: 4px solid var(--hg-color-success); }
-        .do-dont .panel + .panel { border-top-color: var(--hg-color-error); }
-        .do-dont h4 { margin-bottom: var(--hg-space-2); font-size: var(--hg-type-body); }
-        .do-dont ul { padding-left: 1.1em; }
-        .do-dont li + li { margin-top: var(--hg-space-1); }
-        @media (min-width: 720px) { .do-dont { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     </style>
 </head>
 <body>
@@ -55,59 +45,28 @@
             <header class="section-heading">
                 <p class="section-number">Foundations</p>
                 <h2 id="icons-title">Icons</h2>
-                <p>Use one family, size icons with the text, and hide decorative icons from screen readers. <a href="./buttons.html">Buttons and links</a> covers the button and link parts.</p>
+                <p><a href="./buttons.html">Buttons and links</a> covers the button and link parts.</p>
             </header>
 
             <div class="topic" id="icon-set">
                 <h3>Icon set</h3>
-                <p>Today the site draws its own SVGs. There is no icon package in <code>package.json</code>; the files live in <a href="https://github.com/HobokenGrace/hgmain/tree/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/svgs">src/components/svgs</a>.</p>
-                <div class="table-scroll" role="region" aria-label="Icon families in use" tabindex="0">
-                    <table class="data-table">
-                        <caption class="visually-hidden">Icon families in the site's src/components/svgs folder, with file counts and examples.</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Family</th>
-                                <th scope="col">Files</th>
-                                <th scope="col">ViewBox</th>
-                                <th scope="col">Examples</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">24×24 filled</th>
-                                <td>22</td>
-                                <td><code>0 0 24 24</code></td>
-                                <td>Menu, close, chevrons, play, social marks</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Font Awesome Free 6</th>
-                                <td>32</td>
-                                <td><code>320–640 × 512</code></td>
-                                <td>Calendar, search, plus, document, people</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">One-off</th>
-                                <td>2</td>
-                                <td><code>16 × 16</code>, <code>256 × 256</code></td>
-                                <td>External arrow, YouTube badge</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">56 files at 8145e80. Every icon is filled; no component draws with stroke. The icon components use no other set.</p>
-                <p style="margin-top: var(--hg-space-4)"><strong>v1 proposal:</strong> use Font Awesome Free 6 Solid for UI icons and Font Awesome Brands for social marks. It is the larger family (32 of 54 UI icons) and its solid shapes match the 20px icon in a button. Replace the 24×24 set as pages change; do not mix the two in one control.</p>
-                <p class="fine muted">Font Awesome Free icons are CC BY 4.0. The attribution for the icons drawn in this guide is in <code>NOTICE.md</code>. The 24×24 set has no source or licence note in the repo; confirm before reusing it.</p>
+                <p><strong>Site today:</strong> <a href="https://github.com/HobokenGrace/hgmain/tree/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/svgs">Local SVGs</a> mix Font Awesome and a 24×24 filled set.</p>
+                <p style="margin-top: var(--hg-space-4)"><strong>v1 proposal:</strong> use <a href="https://lucide.dev">Lucide</a> for UI icons; replace the 24×24 set as pages change. Use one family on a screen; don't mix families in one control.</p>
+                <p class="fine muted">24×24 viewBox; 2px stroke; round caps and joins; <code>stroke="currentColor"</code>. Strokes scale at 16px and 20px; React's <a href="https://lucide.dev/guide/react/basics/stroke-width"><code>nonScalingStroke</code></a> keeps them constant.</p>
+                <p class="fine muted">Packages: <a href="https://lucide.dev/guide/lucide"><code>lucide</code></a> (JS), <a href="https://lucide.dev/guide/react"><code>lucide-react</code></a> (React), <a href="https://github.com/lucide-icons/lucide/tree/main/packages/lucide-static"><code>lucide-static</code></a> (SVG). The <a href="https://github.com/lucide-icons/lucide/blob/main/LICENSE">ISC license</a> requires copyright and permission notices; listed Feather-derived icons also carry MIT terms.</p>
+                <p class="fine muted"><strong>Open question:</strong> <a href="https://lucide.dev/guide/version-1">Lucide v1 removed brand icons</a>. Which set should supply social marks?</p>
+                <p class="fine muted">Site today: Font Awesome Free is CC BY 4.0; see <code>NOTICE.md</code>. Confirm the 24×24 set's missing source and licence before reuse.</p>
             </div>
 
             <div class="topic" id="sizes">
                 <h3>Sizes</h3>
-                <p>Today the site uses 12, 16, 20, 24, 28, and 32px. 20px is the default: 31 of the 45 SVGs on the home page are 20px, 12 are 24px, one is 16px, and the last is a 72px YouTube badge.</p>
+
                 <div class="size-row" role="list" aria-label="Icon sizes">
-                    <div class="size" role="listitem" style="--s: 16px"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></svg><span>16px · small</span></div>
-                    <div class="size" role="listitem" style="--s: 20px"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></svg><span>20px · default</span></div>
-                    <div class="size" role="listitem" style="--s: 24px"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></svg><span>24px · large</span></div>
+                    <div class="size" role="listitem" style="--s: 16px"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>16px · small</span></div>
+                    <div class="size" role="listitem" style="--s: 20px"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>20px · default</span></div>
+                    <div class="size" role="listitem" style="--s: 24px"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>24px · large</span></div>
                 </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">The same calendar at 16, 20, and 24px. The 28px calendar and the 32px play overlay are existing exceptions, not part of the standalone scale.</p>
+
                 <p class="row-label" style="margin-top: var(--hg-space-4)">v1 proposal</p>
                 <div class="table-scroll" role="region" aria-label="Proposed icon sizes" tabindex="0">
                     <table class="data-table">
@@ -126,103 +85,70 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="icon-line">Label <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg> label, and a <a class="link-strong link-strong--icon" href="#sizes"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></svg><span>Link</span></a></p>
-                <p class="fine muted">Inline icons are <code>1em</code> and sit <code>0.375em</code> from the text. A button's icon follows the button size. Do not add 12px, 28px, or 32px to new work; the events app and the video player use them today.</p>
+                <p class="icon-line">Label <svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> label, and a <a class="link-strong link-strong--icon" href="#sizes"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>Link</span></a></p>
+                <p class="fine muted">Match button icon size to button size. Don't use 12px, 28px, or 32px in new work.</p>
             </div>
 
             <div class="topic" id="icons-with-text">
                 <h3>Icons with text</h3>
-                <p class="fine muted">Use an icon to support the label, not replace it. Put an arrow after the label; put other icons before it.</p>
+                <p class="fine muted">Use icons to support labels, not replace them.</p>
                 <div class="button-row">
-                    <button class="button button--primary button--icon-start" type="button"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></svg> Label</button>
-                    <button class="button button--secondary button--icon-start" type="button"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg> Label</button>
+                    <button class="button button--primary button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg> Label</button>
+                    <button class="button button--secondary button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> Label</button>
                 </div>
                 <p class="row-label">Link</p>
-                <a class="link-strong link-strong--icon" href="#icons-with-text"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></svg><span>Link</span></a>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">The button keeps 8px between icon and label. The link uses <code>1em</code> and <code>0.375em</code>; only the text underlines on hover.</p>
+                <a class="link-strong link-strong--icon" href="#icons-with-text"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>Link</span></a>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">Only the link text underlines on hover.</p>
             </div>
 
             <div class="topic" id="icon-only">
                 <h3>Icon-only buttons</h3>
-                <p class="fine muted">A symbol alone needs a name and a 44px target. The events app already uses 44×44; the header search and menu are 40×40 today.</p>
+                <p class="fine muted">Name icon-only buttons; use a 44px target. Site today: header buttons are 40×40.</p>
                 <div class="button-row">
-                    <button class="button button--primary button--icon icon-button" type="button" aria-label="Add"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg></button>
-                    <button class="button button--secondary button--icon icon-button" type="button" aria-label="Search"><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></button>
-                    <button class="button button--ghost button--icon icon-button" type="button" aria-label="Calendar"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></svg></button>
+                    <button class="button button--primary button--icon icon-button" type="button" aria-label="Add"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></button>
+                    <button class="button button--secondary button--icon icon-button" type="button" aria-label="Search"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg></button>
+                    <button class="button button--ghost button--icon icon-button" type="button" aria-label="Calendar"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg></button>
                 </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">Each button is named <strong>Add</strong>, <strong>Search</strong>, or <strong>Calendar</strong>; the icon is <code>aria-hidden="true"</code>. Do not put <code>aria-label</code> on the SVG. Today the modal close and carousel arrows pass <code>aria-label</code> to the icon component, which accepts only <code>className</code> and drops it, so those buttons have no name. See <a href="./buttons.html">Buttons and links</a> and <a href="./layout.html">Corners, depth, and spacing</a> for the target rules.</p>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">Hide decorative icons with <code>aria-hidden="true"</code>; put <code>aria-label</code> on the button, not the SVG. <strong>Known gap:</strong> modal close and carousel arrows lack names. See <a href="./buttons.html">Buttons and links</a> and <a href="./layout.html">target sizes</a>.</p>
             </div>
 
             <div class="topic" id="color">
                 <h3>Color</h3>
-                <p class="fine muted">Icons use <code>fill-current</code>, so they take the text color. The carousel is the only place that adds <code>text-primary</code>; v1 drops it so its arrows follow the text color too.</p>
+                <p class="fine muted"><strong>v1 proposal:</strong> carousel arrows follow text color.</p>
                 <div class="icon-tiles">
-                    <div class="icon-tile"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>Text</div>
-                    <div class="icon-tile icon-tile--muted"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>Muted text</div>
-                    <div class="icon-tile icon-tile--primary"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>On primary</div>
-                    <div class="icon-tile icon-tile--dark"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>On dark</div>
+                    <div class="icon-tile"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Text</div>
+                    <div class="icon-tile icon-tile--muted"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Muted text</div>
+                    <div class="icon-tile icon-tile--primary"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>On primary</div>
+                    <div class="icon-tile icon-tile--dark"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>On dark</div>
                 </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">Keep <code>currentColor</code>. An icon always takes the color of the text next to it; to change its color, change the text color. Do not give an icon its own color, such as accent orange beside dark text. See <a href="./colors.html">Colors</a>.</p>
+                <p class="fine muted">Keep <code>currentColor</code>; change the text color to change the icon. See <a href="./colors.html">Colors</a>.</p>
             </div>
 
             <div class="topic" id="do-dont">
                 <h3>Do and don't</h3>
-                <div class="do-dont">
-                    <div class="panel fine">
-                        <h4>Do</h4>
-                        <ul>
-                            <li>Use one family on a screen.</li>
-                            <li>Keep icons in <code>currentColor</code>.</li>
-                            <li>Size inline icons at <code>1em</code> and keep <code>0.375em</code> from the text.</li>
-                            <li>Name icon-only buttons and give them a 44px target.</li>
-                            <li>Hide decorative icons with <code>aria-hidden="true"</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="panel fine">
-                        <h4>Don't</h4>
-                        <ul>
-                            <li>Mix the 24×24 set and Font Awesome solids in one control.</li>
-                            <li>Use <code>stroke</code> with the solid set.</li>
-                            <li>Give an icon a different color from its text.</li>
-                            <li>Use an icon alone when its meaning is not clear.</li>
-                            <li>Put <code>aria-label</code> on the SVG instead of the button.</li>
-                        </ul>
-                    </div>
+                <div class="dd">
+                    <figure class="dd-item dd-item--do"><div class="dd-stage"><span class="icon-line"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> Add</span></div><figcaption><strong>Do</strong> Match icon and text color.</figcaption></figure>
+                    <figure class="dd-item dd-item--dont"><div class="dd-stage"><span class="icon-line"><span style="color: var(--hg-color-primary)"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></span> Add</span></div><figcaption><strong>Don't</strong> Color the icon separately.</figcaption></figure>
                 </div>
+                <div class="dd">
+                    <figure class="dd-item dd-item--do"><div class="dd-stage"><button class="button button--primary button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg> Events</button></div><figcaption><strong>Do</strong> Put icons before labels.</figcaption></figure>
+                    <figure class="dd-item dd-item--dont"><div class="dd-stage"><button class="button button--primary button--icon-start" type="button">Events <svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg></button></div><figcaption><strong>Don't</strong> Put non-arrow icons after labels.</figcaption></figure>
+                </div>
+                <p class="fine muted">Put arrows after labels. Don't use an unclear icon alone.</p>
             </div>
 
             <div class="topic" id="common-icons">
                 <h3>Common icons</h3>
-                <p class="fine muted">Five icons from the Font Awesome set, drawn from the site's own files.</p>
+                <p class="fine muted"><strong>v1 proposal:</strong> Lucide equivalents of common site icons.</p>
                 <ul class="icon-cards">
-                    <li class="icon-card">
-                        <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/></svg>
-                        <strong>Calendar</strong>
-                        <span class="fine muted">Event lists and the home page · 20px</span>
-                    </li>
-                    <li class="icon-card">
-                        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg>
-                        <strong>Magnifying glass</strong>
-                        <span class="fine muted">Search · 16px</span>
-                    </li>
-                    <li class="icon-card">
-                        <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 144L48 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l144 0 0 144c0 17.7 14.3 32 32 32s32-14.3 32-32l0-144 144 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-144 0 0-144z"/></svg>
-                        <strong>Plus</strong>
-                        <span class="fine muted">“More ways to give” on the home page · 20px</span>
-                    </li>
-                    <li class="icon-card">
-                        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128z"/></svg>
-                        <strong>Document</strong>
-                        <span class="fine muted">“2026 Impact Report” on the home page · 20px</span>
-                    </li>
-                    <li class="icon-card">
-                        <svg viewBox="0 0 640 512" aria-hidden="true"><path d="M144 0a80 80 0 1 1 0 160A80 80 0 1 1 144 0zM512 0a80 80 0 1 1 0 160A80 80 0 1 1 512 0zM0 298.7C0 239.8 47.8 192 106.7 192l42.7 0c15.9 0 31 3.5 44.6 9.7c-1.3 7.2-1.9 14.7-1.9 22.3c0 38.2 16.8 72.5 43.3 96c-.2 0-.4 0-.7 0L21.3 320C9.6 320 0 310.4 0 298.7zM405.3 320c-.2 0-.4 0-.7 0c26.6-23.5 43.3-57.8 43.3-96c0-7.6-.7-15-1.9-22.3c13.6-6.3 28.7-9.7 44.6-9.7l42.7 0C592.2 192 640 239.8 640 298.7c0 11.8-9.6 21.3-21.3 21.3l-213.3 0zM224 224a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zM128 485.3C128 411.7 187.7 352 261.3 352l117.3 0C452.3 352 512 411.7 512 485.3c0 14.7-11.9 26.7-26.7 26.7l-330.7 0c-14.7 0-26.7-11.9-26.7-26.7z"/></svg>
-                        <strong>People group</strong>
-                        <span class="fine muted">“Join a Team” on the home page · 20px</span>
-                    </li>
+                    <li class="icon-card"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><strong>Calendar</strong></li>
+                    <li class="icon-card"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><strong>Magnifying glass</strong></li>
+                    <li class="icon-card"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg><strong>Plus</strong></li>
+                    <li class="icon-card"><svg aria-hidden="true" class="lucide lucide-file-text" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg><strong>Document</strong></li>
+                    <li class="icon-card"><svg aria-hidden="true" class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg><strong>People group</strong></li>
                 </ul>
-                <p class="fine muted" style="margin-top: var(--hg-space-3)">Also on the home page: menu and close (24px), chevron left and right (24px, primary), arrow right circle (20px), and YouTube, Apple, and Google Play (20px). These are from the older 24×24 set; v1 replaces them with Font Awesome equivalents.</p>
-                <p class="fine muted">Icons drawn on this page: Font Awesome Free 6 Solid, CC BY 4.0, from the site's <a href="https://github.com/HobokenGrace/hgmain/tree/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/svgs">src/components/svgs</a>. Source checked at 8145e80: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Action/index.tsx#L384">Action</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L116">Header</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L84">Search</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L13">EventActions</a>.</p>
+
+                <p class="fine muted">Icons drawn on this page: <a href="https://unpkg.com/lucide-static@1.96.0/icons/">lucide-static 1.96.0</a>. Site sources at 8145e80: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Action/index.tsx#L384">Action</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L116">Header</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L84">Search</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L13">EventActions</a>.</p>
             </div>
         </section>
         </main>

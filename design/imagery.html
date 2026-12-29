@@ -79,11 +79,9 @@
             <header class="section-heading">
                 <p class="section-number">Brand</p>
                 <h2 id="imagery-title">Photography and imagery</h2>
-                <p>Photos show real people and real places. Use this page to choose a photo, place text on it, crop it, write the alt text, and publish it at a useful size.</p>
             </header>
 
             <h3 class="subhead" id="what-for">What we use photos for</h3>
-            <p>Today the site uses photos in five places:</p>
             <div class="table-scroll" role="region" aria-label="Where photos appear on the site" tabindex="0">
                 <table class="data-table">
                     <caption class="fine muted">Page structure is on <a href="./pages.html#pages">Pages</a>; card sizes are on <a href="./cards.html#cards">Cards</a>.</caption>
@@ -99,28 +97,34 @@
             </div>
 
             <h3 class="subhead" id="style">Style</h3>
-            <p>On the public site today, the photos on the home, events, about, and give pages show adults talking outside a cafe, a bright lobby, a waterfront park with the Manhattan skyline, a worship service, and a baptism. Light is daylight or the room's existing light. Color is natural, and the CSS has no filter or duotone classes. Heroes use wide crops; cards use tighter crops. Some section photos are faded to 11–12% opacity or whited out to sit behind text.</p>
+            <p>Site today: natural or existing light, wide hero crops, tighter card crops. Some section photos fade to 11–12% or white.</p>
             <ul class="photo-grid" role="list" aria-label="Photo style examples from the public site">
                 <li>
                     <figure>
                         <img src="https://res.cloudinary.com/dzs7qxusf/image/upload/q_60,f_auto,w_800/v1796927788/events-hero.jpg" alt="Adults talking outside a cafe on a sunny Hoboken street." width="800" height="533" loading="lazy" decoding="async">
-                        <figcaption class="fine">Events page hero. A real street, real daylight, and people in the middle of a conversation.</figcaption>
+                        <figcaption class="fine">Events page hero.</figcaption>
                     </figure>
                 </li>
             </ul>
             <p class="fine muted note">Photos: <a href="https://hobokengrace.com">hobokengrace.com</a>. Hotlinked from the public site; not stored in this repo.</p>
             <p><span class="tag tag--proposal">v1 proposal</span> Shoot and choose photos this way:</p>
             <ul class="rules">
-                <li>Show real people, rooms, and places from Hoboken Grace and Hoboken. No stock photos.</li>
-                <li>Use natural light. Avoid a flash or a studio setup that looks staged.</li>
-                <li>Show people doing something: talking, serving, singing, eating. Posed groups looking at the camera are the exception.</li>
-                <li>Keep color natural. No heavy filters, duotones, or text burned into a photo.</li>
-                <li>For a section background, choose a wide photo of a room or a place. Save close-ups of faces for stories and people cards.</li>
+                <li>Show real Hoboken Grace and Hoboken people and places; no stock.</li>
+                <li>Use natural light; avoid flash or staged studios.</li>
+                <li>Show people doing things. Posed groups are the exception.</li>
+                <li>Keep color natural; no heavy filters, duotones, or text burned into photos.</li>
+                <li>Use wide rooms or places for backgrounds; reserve face close-ups for stories and people cards.</li>
             </ul>
 
+            <p><span class="tag tag--proposal">v1 proposal</span> Natural color:</p>
+            <div class="dd">
+                <figure class="dd-item dd-item--do"><div class="dd-stage"><img src="https://res.cloudinary.com/dzs7qxusf/image/upload/q_60,f_auto,w_800/v1796927788/events-hero.jpg" alt="People talking on a naturally colored street." style="width:100%;height:12rem;object-fit:cover"></div><figcaption><strong>Do</strong> Keep color natural.</figcaption></figure>
+                <figure class="dd-item dd-item--dont"><div class="dd-stage"><img src="https://res.cloudinary.com/dzs7qxusf/image/upload/q_60,f_auto,w_800/v1796927788/events-hero.jpg" alt="The same street with a heavy color filter." style="width:100%;height:12rem;object-fit:cover;filter:sepia(1) saturate(3)"></div><figcaption><strong>Don't</strong> Apply heavy filters.</figcaption></figure>
+            </div>
+
             <h3 class="subhead" id="text-on-photos">Text on photos</h3>
-            <p>Text on a photo must meet <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG AA contrast</a>: 4.5:1 for normal text and 3:1 for large text and non-text UI. Check the lightest part of the photo behind the text, not the average. The site's <code>drop-shadow-md</code> softens an edge; it does not make the background darker.</p>
-            <p>Today the hero has no gradient scrim. The hero title gets <code>drop-shadow-md</code> only. Other places use opacity instead:</p>
+            <p>Text on photos must meet <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG AA</a>: 4.5:1 normal text; 3:1 large text and non-text UI. Check the lightest area behind text. <code>drop-shadow-md</code> does not darken the photo.</p>
+            <p>Site today: hero titles use <code>drop-shadow-md</code>, without a scrim. Other treatments:</p>
             <div class="table-scroll" role="region" aria-label="How the site separates text from photos today" tabindex="0">
                 <table class="data-table">
                     <caption class="fine muted">Values used on the site today.</caption>
@@ -137,49 +141,49 @@
 <pre class="code-block"><code>background:
   linear-gradient(to top, rgba(32, 37, 38, 0.75), rgba(32, 37, 38, 0) 70%),
   var(--photo);</code></pre>
-            <div class="hero-compare">
-                <figure class="hero-demo">
-                    <div class="demo-hero demo-hero--current">
+            <div class="dd">
+                <figure class="dd-item dd-item--dont">
+                    <div class="dd-stage"><div class="demo-hero demo-hero--current" style="width:100%">
                         <p class="demo-kicker">Label</p>
                         <p class="demo-title">Title</p>
                         <span class="button button--primary button--sm" aria-hidden="true">Button</span>
-                    </div>
-                    <figcaption class="fine muted">Today: white text and a drop shadow on a light photo. The text can disappear.</figcaption>
+                    </div></div>
+                    <figcaption><strong>Don't</strong> Rely on a shadow alone (site today).</figcaption>
                 </figure>
-                <figure class="hero-demo">
-                    <div class="demo-hero demo-hero--scrim">
+                <figure class="dd-item dd-item--do">
+                    <div class="dd-stage"><div class="demo-hero demo-hero--scrim" style="width:100%">
                         <p class="demo-kicker">Label</p>
                         <p class="demo-title">Title</p>
                         <span class="button button--primary button--sm" aria-hidden="true">Button</span>
-                    </div>
-                    <figcaption class="fine muted">Proposed: the same photo with the scrim. Check the text against the lightest pixel behind it.</figcaption>
+                    </div></div>
+                    <figcaption><strong>Do</strong> Use a scrim (v1 proposal); check contrast.</figcaption>
                 </figure>
             </div>
-            <p class="fine muted note">When a photo is texture rather than the subject, the site does the opposite: it fades the photo to 11–12% over white and uses dark text. That is a wash, not a scrim. Do not use a dark scrim on a light section.</p>
+            <p class="fine muted note">For texture, the site uses a wash: 11–12% opacity over white with dark text. Do not use a dark scrim on a light section.</p>
             <figure class="photo-example">
                 <img src="https://res.cloudinary.com/dzs7qxusf/image/upload/q_60,f_auto,w_800/v1731964518/crowd-whiteout_gn4x1u.jpg" alt="A congregation seen from the back of a dark auditorium, with a projection screen at the front." width="800" height="533" loading="lazy" decoding="async">
-                <figcaption class="fine muted">A photo washed out for a section background. The text stays dark; the photo is texture.</figcaption>
+                <figcaption class="fine muted">Washed-out section background.</figcaption>
             </figure>
 
             <h3 class="subhead" id="crops">Crops and ratios</h3>
-            <p>Use the site's ratios. They are confirmed in <code>tailwind.config.js</code> and in the media gallery, and the tokens are <code>--hg-aspect-video</code>, <code>--hg-aspect-portrait</code>, <code>--hg-aspect-two-three</code>, and <code>--hg-aspect-four-three</code>. <a href="./layout.html#layout">Corners, depth, and spacing</a> lists the breakpoints and the ratio tokens; <a href="./cards.html#cards">Cards</a> shows which ratio each card uses.</p>
+            <p>Ratios are confirmed in <code>tailwind.config.js</code> and the gallery. Tokens: <code>--hg-aspect-video</code>, <code>--hg-aspect-portrait</code>, <code>--hg-aspect-two-three</code>, <code>--hg-aspect-four-three</code>. See <a href="./layout.html#layout">spacing</a> and <a href="./cards.html#cards">Cards</a>. <span class="fine muted">Sources: <a href="./layout.html#layout">Corners, depth, and spacing</a>.</span></p>
             <ul>
                 <li><strong>16:9</strong> for video, event cards, post cards, and most media.</li>
                 <li><strong>9:16</strong> for portrait image blocks.</li>
                 <li><strong>2:3, 3:2, 3:4, and 4:3</strong> for the media gallery.</li>
                 <li><strong>1:1</strong> for person cards and gallery tiles.</li>
             </ul>
-            <p class="note">Corners: images have no radius of their own. Only a radius set in the CMS or by the container rounds them. A card with 8px corners clips its image to the same shape; a full-width photo stays square. See <a href="./layout.html#radius">radius</a> on the layout page.</p>
-            <p><strong>Focal point.</strong> Event artwork already crops around the editor's Sanity hotspot: the URL sets <code>fit=crop</code>, <code>crop=focalpoint</code>, and <code>fp-x</code>/<code>fp-y</code>, so faces and titles stay in frame. The image block does not read a hotspot. CMS photos are cropped by Cloudinary <code>c_lfill</code> (center), and mobile background crops use <code>g_auto</code>.</p>
-            <p><span class="tag tag--proposal">v1 proposal</span> Set a focal point on every CMS photo before publishing. Check it at 16:9, 1:1, and 9:16. Keep faces and words out of the bottom 6vw on a slanted section, because the slant cuts the photo there. Caption a photo only when it adds something; today the gallery is the only place with captions, in a white 70% box at the bottom left. Do not repeat the alt text in the caption.</p>
+            <p class="note">Images inherit corners only from their container or CMS. An 8px card clips its image; full-width photos stay square. See <a href="./layout.html#radius">radius</a>.</p>
+            <p><strong>Site today:</strong> Event artwork uses the editor’s hotspot. Image blocks do not; CMS images crop to center, mobile backgrounds automatically.</p>
+            <p><span class="tag tag--proposal">v1 proposal</span> Set each CMS photo’s focal point. Check 16:9, 1:1, and 9:16. Keep faces and words above the bottom 6vw on slanted sections. Add captions only when useful; do not repeat alt text. Today gallery captions use a 70% white box at bottom left.</p>
 
             <h3 class="subhead" id="alt">Alt text</h3>
-            <p>Alt text is for people who cannot see the photo. Write it for the job the photo does on the page, not for the file. Today the image block renders <code>alt={altText || ''}</code>, and CSS backgrounds have no alt at all.</p>
+            <p>Write alt text for the photo’s purpose. Site today: image blocks default to empty alt; CSS backgrounds have none.</p>
             <ul class="rules">
-                <li><strong>Decorative:</strong> use <code>alt=""</code>. This covers section backgrounds, a border, and a photo that only repeats the text beside it.</li>
-                <li><strong>Informative:</strong> describe what matters in one short sentence. Name the subject and the action.</li>
+                <li><strong>Decorative:</strong> use <code>alt=""</code> for backgrounds, borders, and photos that repeat nearby text.</li>
+                <li><strong>Informative:</strong> name subject and action in one short sentence.</li>
                 <li><strong>In a link:</strong> name the destination, not the picture.</li>
-                <li><strong>Portrait with the name beside it:</strong> use <code>alt=""</code>, because the name is already read.</li>
+                <li><strong>Portrait with adjacent name:</strong> use <code>alt=""</code>.</li>
                 <li>Do not start with “Image of” or “Photo of”. Do not repeat the caption or the headline.</li>
             </ul>
             <div class="table-scroll" role="region" aria-label="Alt text examples" tabindex="0">
@@ -198,15 +202,15 @@
             <p class="fine muted note">On the home page today, 9 images carry the placeholder <code>alt="altText of the image"</code>. <span class="tag tag--proposal">v1 proposal</span> Make alt text required in the CMS, and treat that string as empty.</p>
 
             <h3 class="subhead" id="consent">Consent and privacy</h3>
-            <p><span class="tag tag--proposal">v1 proposal</span> The website code has no consent field, and the public pages checked show no photo policy. Agree on these rules before the next photo shoot:</p>
+            <p><span class="tag tag--proposal">v1 proposal</span> Agree on consent rules before the next shoot. Site today: no consent field or public photo policy found.</p>
             <ul class="rules">
-                <li>Ask an adult before you publish a recognizable photo of them. A wide crowd shot at a public event is not the same as a close-up; when in doubt, ask.</li>
+                <li>Ask adults before publishing recognizable photos. Wide public-event crowds differ from close-ups; when in doubt, ask.</li>
                 <li>No identifiable child without a guardian's consent. Do not publish a child's name, age, or school with a photo.</li>
-                <li>At events, say that photos will be taken and give people a way to opt out.</li>
-                <li>Do not use a photo from pastoral care, giving, or a personal story without the person's permission.</li>
-                <li>Keep a record of the consent with the photo, and remove a photo when someone asks.</li>
+                <li>At events, announce photography and offer an opt-out.</li>
+                <li>Get permission for pastoral care, giving, and personal-story photos.</li>
+                <li>Record consent; remove photos on request.</li>
             </ul>
-            <p class="fine muted note">Open question: where consent records live. A proposal is to keep them in the photo library, next to the original file.</p>
+            <p class="fine muted note">Open question: where should consent records live? Proposal: in the photo library beside the original.</p>
 
             <h3 class="subhead" id="formats">File formats and size</h3>
             <div class="table-scroll" role="region" aria-label="Image formats and sizes the site serves today" tabindex="0">
@@ -236,9 +240,9 @@
                 </table>
             </div>
             <ul class="rules">
-                <li>Upload a JPEG or WebP source. Do not upload a PNG screenshot of a photo. Let Cloudinary or Sanity serve AVIF or WebP.</li>
-                <li>Do not upscale. If the original is smaller than the slot, use a smaller photo or a gradient placeholder.</li>
-                <li>Check the photo at 360px and at 2000px before publishing. Keep the original in the photo library, not in this repo.</li>
+                <li>Upload JPEG or WebP, not PNG screenshots. Serve AVIF or WebP via Cloudinary or Sanity.</li>
+                <li>Do not upscale; use a smaller photo or gradient placeholder.</li>
+                <li>Check at 360px and 2000px. Keep originals in the photo library, not this repo.</li>
             </ul>
             <p class="fine muted note">Code checked at <code>8145e802</code> on <code>origin/prod</code>: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/ImageBlock/index.tsx">ImageBlock</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/utils/background-image.tsx">BackgroundImage</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/artwork.ts">artwork.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/utils/get-img-url.ts">get-img-url.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css">main.css</a>, and <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/tailwind.config.js">tailwind.config.js</a>. Public pages checked: home, events, about, give.</p>
         </section>

@@ -78,15 +78,15 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="people-title">People and staff</h2>
-                <p>People appear as staff, counselors, speakers, storytellers, quotes, and job rows. Each surface has its own pattern and there is no person page. V1 uses one portrait ratio, prints the name as text, and sends contact to a role, not a person.</p>
+                <p>Staff, counselors, speakers, storytellers, quotes, and job rows use different patterns. There is no person page. V1 uses one portrait ratio, text names, and role-based contact.</p>
             </header>
 
             <h3 class="subhead" id="where">Who appears where</h3>
-            <p>Staff and leaders: <code>/about</code>, 25 people in four groups, 4 cards at 1024px+ and 1 below, with 1:1 photos. Counselors: counselinghoboken.com, 5 people, 2 cards at 1280px and 1 below, with a bio. Speakers: a series text field only. Storytellers: <code>/stories</code>, 44 stories, 6 per page, card → page. Quote: <code>/about</code>, 1, a Bible reference. Job openings: <code>/careers</code>, 7 (6 staff, 1 intern). Counts from December 2026; card shapes are on <a href="./cards.html#cards">Cards</a>.</p>
+            <p>Site today: staff and counselors use 1:1 cards. Speakers are text. Stories link to pages; jobs use disclosures. Counts: December 2026. <span class="fine muted">Sources: <a href="./cards.html#cards">Cards</a>.</span></p>
 
             <div class="topic" id="person-card">
                 <h3>Person card</h3>
-                <p>Two cards carry a person. The staff card is a featured item (<code>FeaturedItemsSection</code>) on About. The counselor card is <code>FeaturedPeopleSection</code> on the counseling site. Both use a 1:1 photo; only the counselor card has a bio. A speaker is not a card: it is text under the series (see <a href="#gaps">gaps</a>).</p>
+                <p>About uses a staff featured item (<code>FeaturedItemsSection</code>). The counseling site uses <code>FeaturedPeopleSection</code>. Both use 1:1 photos; only counselors have bios. Speakers are text under a series (see <a href="#gaps">gaps</a>).</p>
                 <div class="vp" data-vp data-vp-width="1280">
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                         <div class="staff-demo">
@@ -99,7 +99,7 @@
                         </div>
                     </div></div></div>
                 </div>
-                <p class="fine muted note">Staff carousel (<code>columns={4}</code>) at 1280px: 4 cards; <code>columns={1}</code> below 1024px. Drag to 375px for 1. The site pages it with arrows; it is not a wrapped grid. The source renders a desktop and a mobile carousel, so 25 people produce 50 cards in the HTML. Photos here are placeholders.</p>
+                <p class="fine muted note">Site today: staff carousel shows 4 cards at 1024px+, 1 below. It uses arrows, not a wrapped grid.</p>
                 <dl class="spec-list">
                     <div><dt>Photo</dt><dd>1:1, <code>aspect-square object-cover</code> (<code>c_lfill</code>), center crop, no radius. Staff fills the column; counselor <code>max-w-64</code>.</dd></div>
                     <div><dt>Name</dt><dd>Staff 48px (<code>text-5xl</code>, <code>font-display</code>); counselor 30px (<code>text-3xl font-semibold</code>). Text, not part of the photo.</dd></div>
@@ -108,14 +108,18 @@
                     <div><dt>Columns</dt><dd>Staff carousel <code>columns={4}</code> at 1024px+, <code>columns={1}</code> below. Counselor <code>xl:grid-cols-2</code>, 1 below.</dd></div>
                     <div><dt>Link</dt><dd>None. The card does not link; contact is a v1 role email.</dd></div>
                 </dl>
-                <p class="fine muted note">The counselor card is <code>flex-col</code> below 640px and <code>sm:flex-row</code> with <code>gap-8</code> from 640px. It is the card on <a href="./cards.html#person-card">Cards → Person card</a>.</p>
+                <p class="fine muted note">Counselor cards stack below 640px and use rows from 640px. <span class="fine muted">Sources: <a href="./cards.html#person-card">Cards → Person card</a>.</span></p>
                 <p><strong>v1 rules:</strong> one 1:1 ratio (<a href="./imagery.html#crops">Imagery → Crops</a>); name as text, never in the photo; role in sentence case; no personal contact. Use <code>alt=""</code> beside the name, as <a href="./imagery.html#alt">Imagery → Alt text</a> says. The rest are in <a href="#rules">v1 rules</a>.</p>
+                <div class="dd">
+                    <figure class="dd-item dd-item--do"><div class="dd-stage"><div><div aria-hidden="true" style="width: 6rem; aspect-ratio: 1; background: var(--hg-color-surface-muted)"></div><p>Name</p></div></div><figcaption><strong>Do</strong> Put the name beside the photo.</figcaption></figure>
+                    <figure class="dd-item dd-item--dont"><div class="dd-stage"><div style="display: grid; place-items: center; width: 6rem; aspect-ratio: 1; background: var(--hg-color-surface-muted)">Name</div></div><figcaption><strong>Don't</strong> Put the name in the photo.</figcaption></figure>
+                </div>
                 <p class="note"><strong>Today:</strong> no card links anywhere. <strong>v1 proposal:</strong> keep the card as a summary and add a team role address only where a team owns the inbox. Do not add a profile page until there is content to keep current.</p>
             </div>
 
             <div class="topic" id="contact">
                 <h3>Contact section</h3>
-                <p>Today <code>ContactSection</code> is a newsletter block. The home page and Next Steps use it for signup; neither shows an address. Contact details are in the footer. The section is a title, subtitle, body, an optional form, and an optional media column. It splits into two columns only when media is present.</p>
+                <p>Site today: home and Next Steps use the contact section for newsletter signup. Contact details are in the footer. Media adds a second column.</p>
                 <div class="vp" data-vp data-vp-width="1280">
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                         <div class="contact">
@@ -124,14 +128,14 @@
                         </div>
                     </div></div></div>
                 </div>
-                <p class="fine muted note">Home newsletter at 1280px: <code>colors-c</code>, <code>max-lg:min-h-screen</code>, <code>px-8</code>, no radius, form <code>max-w-screen-sm</code> with three fields (email spans both columns). Next Steps uses <code>colors-a</code>. Field rules are on <a href="./forms.html#forms">Forms</a>.</p>
+                <p class="fine muted note">Site today: the home newsletter uses <code>colors-c</code>; Next Steps uses <code>colors-a</code>. <span class="fine muted">Sources: <a href="./forms.html#forms">Forms</a>.</span></p>
                 <p><strong>Contact info:</strong> the footer’s Contact Us list has one office email and one office phone, linked with <code>mailto:</code> and <code>tel:</code> on every page. The person record has no contact fields (<code>ResolvedPerson</code>). Example links: <a href="mailto:events@example.com">events@example.com</a> · <a href="tel:+12015550100">(201) 555-0100</a>. Those values are reserved for examples; this repo holds no real contact details. Formats are on <a href="./writing.html#numbers">Writing → Numbers</a>.</p>
                 <p class="note"><span class="tag">v1 proposal</span> If a page needs a contact block, use this shell with a team role address and the office phone, not a person’s inbox. Make the address the link text, use digits only after <code>tel:</code>, and do not open <code>mailto:</code> or <code>tel:</code> in a new tab. Today the footer links do open one (see gaps).</p>
             </div>
 
             <div class="topic" id="quote">
                 <h3>Quote and testimonial</h3>
-                <p>Only one quote was found on the pages checked: a Bible reference on About, with no photo. The attribution uses a name and an optional title, in that order.</p>
+                <p>The only quote found is a Bible reference on About, without a photo. Attribution uses a name, then an optional title.</p>
                 <div class="vp" data-vp data-vp-width="1280">
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                         <div class="quote">
@@ -144,7 +148,7 @@
                         </div>
                     </div></div></div>
                 </div>
-                <p class="fine muted note"><code>border-l-4 border-white/50</code>, <code>pl-6</code>, <code>ml-2</code>. Quote <code>text-2xl</code>, then <code>sm:text-3xl/normal</code>, <code>mb-6</code>; name <code>font-display tracking-wider text-2xl</code>; role <code>text-lg mt-1.5</code>. <code>blockquote</code> with a <code>footer</code> is correct; the quote starts at opacity 0, so it is hidden if the observer never runs (see gaps).</p>
+                <p class="fine muted note">Site today: the quote can remain hidden if its observer fails.</p>
                 <ul>
                     <li>Write the quote, then the name, then the role. The component adds no dash and no quote marks; punctuate the quote in the text. Keep it to one to three sentences; a quote with no name is not a testimonial.</li>
                     <li><span class="tag">v1 proposal</span> A person’s quote needs a name and a sentence-case role. A photo is optional and needs consent; see <a href="./imagery.html#consent">Imagery → Consent</a>. For a reference, put it in the name slot and leave the role empty.</li>
@@ -153,7 +157,7 @@
 
             <div class="topic" id="story-card">
                 <h3>Story card</h3>
-                <p>Stories use <code>PostFeedSection</code>; <code>StoriesSection</code>, <code>FeaturedStoriesSection</code>, and <code>RecentStoriesSection</code> wrap it, and the feed page uses <code>StoryFeedLayout</code>. On <code>/stories</code> the feed is variant A: 3 columns from 768px, 1 below. The whole card links to the story. Today the card shows only the image and date; the component can also show a title, excerpt, and byline when the CMS flags are on.</p>
+                <p>Site today: the story card links to the story and shows an image and date. The title, excerpt, and byline are available but disabled.</p>
                 <div class="vp" data-vp data-vp-width="1280">
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                         <div class="story"><div class="story-grid">
@@ -163,24 +167,24 @@
                         </div></div>
                     </div></div></div>
                 </div>
-                <p class="fine muted note">Live card: image and date only, no radius or border. Image <code>pt-9/16</code>, <code>mb-6 lg:mb-4</code>; grid <code>gap-x-6 gap-y-12 md:grid-cols-3 lg:gap-x-8</code>. When enabled: title <code>text-2xl</code>, date <code>mt-2</code>, excerpt and byline <code>mt-6</code>. Hover <code>hover:scale-105</code> over 500ms.</p>
+                <p class="fine muted note">Site today: story cards have no radius or border.</p>
                 <p><strong>Today:</strong> 44 stories, 6 per page, 8 pages. The feed intro is an <code>h2</code> with an <code>h3</code>, and the page has no <code>h1</code> (see gaps). The title, excerpt, and byline are off, and the image alt is the placeholder <code>altText of the image</code>, so a card link is named by its date and that placeholder. When enabled, the byline is <code>By Name in Category</code>, and both parts link when the record exists.</p>
             </div>
 
             <div class="topic" id="story-page">
                 <h3>Story page</h3>
-                <p><code>StoryLayout</code> renders one centered column: <code>h1</code> title (<code>max-w-screen-md</code>, centered), optional 16:9 video (<code>aspect-video mb-6</code>), body (<code>max-w-screen-md</code>), optional bottom sections, then recent stories (<code>variant-e</code>, <code>colors-c</code>, <code>autoplayDuration={5}</code>) and a secondary All stories button. There is no date, author, hero photo, or back link.</p>
-                <p class="fine muted note">The <code>h1</code> is 72px on desktop and 36px on mobile. The recent stories carousel is one column, autoplays every 5 seconds, and links to All stories.</p>
+                <p>Site today: a centered title, optional 16:9 video, body, optional sections, and recent stories. No date, author, hero photo, or back link.</p>
+                <p class="fine muted note">Site today: the <code>h1</code> is 72px desktop, 36px mobile. Recent stories autoplay every 5 seconds.</p>
                 <ul>
                     <li>Use the same title on the card and the page. One checked story has a <code>| Story</code> suffix in the <code>h1</code>; keep suffixes out of the title field.</li>
                     <li><span class="tag">v1 proposal</span> Carry the date onto the page and add the byline to the card and page. Today the page drops the date, and the feed shows no byline, so a reader cannot tell who wrote it or when.</li>
-                    <li>A story checked had only a video and no body. That is valid; keep the title and video and add no filler. For a photo, describe the scene or use <code>alt=""</code> when adjacent text names the story (<a href="./imagery.html#alt">Imagery → Alt text</a>).</li>
+                    <li>A story with only video and no body is valid. Keep the title and video; add no filler. For a photo, describe the scene or use <code>alt=""</code> when adjacent text names the story (<a href="./imagery.html#alt">Imagery → Alt text</a>).</li>
                 </ul>
             </div>
 
             <div class="topic" id="job">
                 <h3>Job listing</h3>
-                <p>A disclosure list, not a table. Each row keeps the job title and employment type visible; the description and Apply now appear when it opens. The site shows 7 rows: 6 staff and 1 intern.</p>
+                <p>A disclosure list, not a table. Each row shows the job title and employment type; opening it reveals the description and Apply now. Today: 7 rows, 6 staff and 1 intern.</p>
                 <div class="demo demo--medium">
                     <ul class="jobs">
                         <li>
@@ -194,7 +198,7 @@
                         </li>
                     </ul>
                 </div>
-                <p class="fine muted note">Replica. <code>py-5 text-2xl font-semibold</code>; type <code>text-sm uppercase tracking-wide opacity-75</code>; chevron <code>h-6 w-6 rotate-90</code>; panel <code>grid-rows-[0fr]</code> → <code>1fr</code>; rule at 25%.</p>
+                <p class="fine muted note">Site today: rows open independently.</p>
                 <p><strong>Today:</strong> all rows start closed and open independently. The panel is a region labelled by its button and is <code>inert</code> while closed, which is the right pattern. Apply opens the application form in a new tab; the accessible name carries the job title and that fact, but the visible label does not.</p>
                 <p class="note"><span class="tag">v1 proposal</span> Keep the disclosure. Add a visible “(opens in a new tab)” note or an external-link icon to Apply now. Use sentence case for the employment type; keep the job title as written.</p>
             </div>
@@ -220,23 +224,23 @@
                     <caption class="fine muted">Confirmed in the source at <code>8145e80</code> and the live pages. General carousel and form gaps are on <a href="./accessibility.html#gaps">Accessibility</a>.</caption>
                     <thead><tr><th scope="col">Gap</th><th scope="col">Where</th><th scope="col">Fix</th></tr></thead>
                     <tbody>
-                        <tr><td>Staff name heading contains a paragraph.</td><td><code>FeaturedItem:146-158</code>; the live About card renders <code>&lt;h3&gt;&lt;p&gt;</code>.</td><td>Render the name as inline text. Do not wrap block Markdown in a heading.</td></tr>
-                        <tr><td>Carousel arrows and bullets have no accessible name.</td><td><code>Carousel:52-58</code> passes <code>aria-label</code> to the SVG component, which drops it; <code>:60-67</code> renders empty bullet buttons.</td><td>Name each button, mark the current bullet, add a pause control.</td></tr>
-                        <tr><td>Quote content starts at opacity 0.</td><td><code>QuoteSection:75,100,117,131</code>; <code>main.css:528-536</code>; <code>DefaultBaseLayout:99-105</code>.</td><td>Keep text visible without JavaScript, or hide it only after the observer is attached.</td></tr>
-                        <tr><td>The story feed has no <code>h1</code>.</td><td><code>StoryFeedLayout:29-40</code> renders it only when there are no top sections. <code>/stories</code> has a text intro.</td><td>Render the page title as <code>h1</code> in every case.</td></tr>
-                        <tr><td>Story cards have no story name.</td><td><code>PostFeedSection:216-241</code>; the live <code>/stories</code> card shows only the image and date, and the image alt is the placeholder.</td><td>Render the title in the card and give the image useful alt text, or <code>alt=""</code> when the title names the story.</td></tr>
-                        <tr><td>Speakers are headings, and each contains paragraphs.</td><td><code>MessageSeriesSection:52-58,173-181</code>: the names go into an <code>h3</code>.</td><td>Use a paragraph or list. A person’s name is not a section heading.</td></tr>
-                        <tr><td>Email and phone links open a new tab.</td><td><code>Link:17-21</code> adds <code>target="_blank"</code> to every external link; <code>Footer:259-264</code> renders the contact links.</td><td>Skip the new tab for <code>mailto:</code> and <code>tel:</code>.</td></tr>
+                        <tr><td>Staff name heading contains a paragraph.</td><td>About staff card.</td><td>Render the name as inline text. Do not wrap block Markdown in a heading.</td></tr>
+                        <tr><td>Carousel arrows and bullets have no accessible name.</td><td>Carousel controls.</td><td>Name each button, mark the current bullet, add a pause control.</td></tr>
+                        <tr><td>Quote content starts at opacity 0.</td><td>Quote.</td><td>Keep text visible without JavaScript, or hide it only after the observer is attached.</td></tr>
+                        <tr><td>The story feed has no <code>h1</code>.</td><td><code>/stories</code>.</td><td>Render the page title as <code>h1</code> in every case.</td></tr>
+                        <tr><td>Story cards have no story name.</td><td><code>/stories</code>.</td><td>Render the title in the card and give the image useful alt text, or <code>alt=""</code> when the title names the story.</td></tr>
+                        <tr><td>Speakers are headings, and each contains paragraphs.</td><td>Message series.</td><td>Use a paragraph or list. A person’s name is not a section heading.</td></tr>
+                        <tr><td>Email and phone links open a new tab.</td><td>Footer.</td><td>Skip the new tab for <code>mailto:</code> and <code>tel:</code>.</td></tr>
                     </tbody>
                 </table>
             </div>
 
             <h3 class="subhead" id="open">Open questions</h3>
             <ul>
-                <li>Do staff and counselors need a profile page? Today the cards do not link anywhere.</li>
-                <li>Which team role addresses exist, and who answers them? V1 assumes one per team, not one per person.</li>
+                <li>Do staff and counselors need a profile page?</li>
+                <li>Which team role addresses exist, and who answers them? V1 assumes one per team.</li>
                 <li>Should the story page carry the date and byline that the story card shows?</li>
-                <li>Should a speaker link to a staff or counselor record? The series field is plain text today.</li>
+                <li>Should a speaker link to a staff or counselor record?</li>
             </ul>
 
             <p class="fine muted note">Code checked at <code>8145e802</code> on <code>origin/prod</code>: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/FeaturedItemsSection/index.tsx">FeaturedItemsSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/FeaturedItemsSection/FeaturedItem/index.tsx">FeaturedItem</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/FeaturedPeopleSection/index.tsx">FeaturedPeopleSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/ContactSection/index.tsx">ContactSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/QuoteSection/index.tsx">QuoteSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/PostFeedSection/index.tsx">PostFeedSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryLayout/index.tsx">StoryLayout</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryFeedLayout/index.tsx">StoryFeedLayout</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/JobListingsSection/index.tsx">JobListingsSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/MessageSeriesSection/index.tsx">MessageSeriesSection</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx">Carousel</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx">Footer</a>. Public pages checked: <a href="https://hobokengrace.com/about">/about</a>, <a href="https://hobokengrace.com/stories">/stories</a>, one story page, one message page, <a href="https://hobokengrace.com/careers">/careers</a>, <a href="https://hobokengrace.com/nextsteps">/nextsteps</a>, and the counseling site.</p>

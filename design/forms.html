@@ -196,6 +196,10 @@
                 <h2 id="forms-title">Forms</h2>
                 <p>Label every field. Show errors under the field in words.</p>
             </header>
+            <div class="dd">
+                <figure class="dd-item dd-item--do"><div class="dd-stage"><div class="field"><label for="label-example-good">Email</label><input id="label-example-good" type="email" placeholder="name@example.com"></div></div><figcaption><strong>Do</strong> Keep a visible field label.</figcaption></figure>
+                <figure class="dd-item dd-item--dont"><div class="dd-stage"><div class="field"><input type="email" aria-label="Email, placeholder-only example" placeholder="Email"></div></div><figcaption><strong>Don't</strong> Use the placeholder as the label.</figcaption></figure>
+            </div>
             <div class="topic">
                 <h3>Form fields</h3>
                 <figure class="diagram">
@@ -261,7 +265,7 @@
                     </div>
                 </div>
                 <p class="row-label" style="margin-top: var(--hg-space-8)">Sizes</p>
-                <p class="fine muted">Fields come in the same four sizes as buttons, so a field and the button next to it line up. Height, text, padding, and the chevron grow together; md is the default.</p>
+                <p class="fine muted">Fields match the four button sizes. Height, text, padding, and chevron grow together; md is the default.</p>
                 <div class="field-sizes">
                     <p class="row-label">sm<br><span class="fine muted">30px · 14px</span></p>
                     <div class="field field--sm">
@@ -308,7 +312,7 @@
 
             <div class="topic" id="choices">
                 <h3>Checkbox and radio</h3>
-                <p><strong>Today the site has a checkbox and no radio.</strong> The form block ships a checkbox, email, select, text, and textarea control, but no radio control. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/CheckboxFormControl/index.tsx#L9-L46"><code>CheckboxFormControl</code> L9–46</a> renders a real input, hides it with <code>opacity-0</code>, and draws a 1.5em box (24px at 16px text) as a <code>::before</code> on the label (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L253-L269">main.css L253–269</a>). The label is the only visible target, the box draws a <code>✓</code> character when checked, and nothing replaces the hidden input’s focus outline.</p>
+                <p><strong>Site today:</strong> Checkbox only; no radio or visible focus ring. The 24px box shows a check mark. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/CheckboxFormControl/index.tsx#L9-L46">Source 1</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L253-L269">Source 2</a>.</p>
                 <p><strong>v1 proposal: a 20px box, the label in a 44px row, and the 2px focus ring.</strong> The control keeps the field tokens: the box uses <code>--hg-color-border-control</code>, the checked fill is <code>--hg-color-primary</code>, and the error border is <code>--hg-color-error</code>.</p>
                 <ul>
                     <li><strong>Row.</strong> Use <code>.check-label</code>: <code>min-height: var(--hg-target-min)</code> (44px), an 8px gap, and the label text inside the hit area. A 20px box is too small to hit on its own.</li>
@@ -331,12 +335,12 @@
                     <label class="check-label choice"><input type="radio" name="demo-radio" value="option-1" checked aria-describedby="choice-help"> Option</label>
                     <label class="check-label choice"><input type="radio" name="demo-radio" value="option-2" aria-describedby="choice-help"> Option</label>
                 </fieldset>
-                <p class="fine muted gap-note"><strong>Gaps today.</strong> Keyboard focus stays on the invisible input, so no ring is visible (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L253-L257">main.css L253–257</a>). The box is 24px, the label row has no 44px minimum (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L258-L260">L258–260</a>), and there is no radio field at all. The check glyph is the part to keep: it does not rely on colour alone.</p>
+                <p class="fine muted gap-note"><strong>Gaps today:</strong> No visible focus, 44px minimum row, or radio. Keep the check mark. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L253-L257">Source 1</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L258-L260">Source 2</a>.</p>
             </div>
 
             <div class="topic" id="textarea">
                 <h3>Textarea</h3>
-                <p><strong>Today CMS forms can use a five-row textarea.</strong> <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextareaFormControl/index.tsx#L19-L47"><code>TextareaFormControl</code> L19–47</a> renders a label and a <code>&lt;textarea rows="5"&gt;</code> with <code>.sb-textarea</code>. The shared rule gives it full width, 12px side padding, 12px top and bottom padding, a 1px <code>currentColor</code> border, a transparent background, and no radius (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L233-L245">main.css L233–245</a>). It has no fixed height, keeps the browser’s resize handle, and has no character limit or count.</p>
+                <p><strong>Site today:</strong> Five-row textarea, resizable both ways, with no character limit or count. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextareaFormControl/index.tsx#L19-L47">Source 1</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L233-L245">Source 2</a>.</p>
                 <p><strong>v1 proposal: at least 112px tall, vertical resize only, and the same border, padding, radius, and text size as the field of its size.</strong> A count appears only when a <code>maxlength</code> exists.</p>
                 <ul>
                     <li><strong>Height.</strong> <code>min-height: 7rem</code> (112px) at md, about four lines. Let it grow with the answer; never set a fixed height that clips a long one.</li>
@@ -357,12 +361,12 @@
                         <p class="field-error" id="textarea-error-message">Error message</p>
                     </div>
                 </div>
-                <p class="fine muted gap-note">The second field has no limit, so it has no count. <strong>Gap today:</strong> the shared field rule removes the outline with no replacement (<code>focus:outline-none</code>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L233-L237">main.css L233–237</a>), the textarea resizes in both directions by default, and the component has no maximum length.</p>
+                <p class="fine muted gap-note"><strong>Gap today:</strong> No visible focus ring; resize is unrestricted and no maximum length exists. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L233-L237">Source</a>.</p>
             </div>
 
             <div class="topic" id="validation">
                 <h3>Validation</h3>
-                <p><strong>Today validation is the browser’s.</strong> Controls set <code>required</code> (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L30-L32"><code>TextFormControl</code> L30–32</a>), so the browser shows its own message. No visible Required or Optional text appears; the native attribute is the only marker. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx"><code>FormBlock</code></a> only reports the request result: one form-level error from the worker (L69–78), cleared on any input, even in another field (L45–49), and one <code>role="status"</code> plus one <code>role="alert"</code> line (L131–136). There is no summary, no per-field message, and no <code>aria-invalid</code> or <code>aria-describedby</code> in the field controls.</p>
+                <p><strong>Site today:</strong> Browser validation and a form-level request error only. Required and optional fields have no visible marker. No error summary, field messages, <code>aria-invalid</code>, or <code>aria-describedby</code>. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L30-L32">Source 1</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx">Source 2</a>.</p>
                 <p><strong>v1 proposal: validate on submit, then live on fields that already show an error.</strong></p>
                 <ol>
                     <li><strong>On submit, check every field.</strong> Show each error under its field. Never leave the browser balloon as the only message.</li>
@@ -372,7 +376,7 @@
                     <li><strong>Mark required and optional as <a href="./writing.html#forms">Writing</a> says.</strong> If most fields are required, write “(optional)” on the few optional ones. Do not use an asterisk alone.</li>
                     <li><strong>On success, say what happened and what comes next</strong> in a <code>role="status"</code> region. Keep the answers if the request fails.</li>
                 </ol>
-                <p class="fine muted">The demo has four fields, so it uses the summary. It validates in the browser only; nothing is sent. The words follow <a href="./writing.html#forms">Writing</a> and the full checklist is on <a href="./accessibility.html#forms">Accessibility</a>.</p>
+                <p class="fine muted">This four-field demo uses a summary and validates locally; nothing is sent. See <a href="./writing.html#forms">Writing</a> and <a href="./accessibility.html#forms">Accessibility</a>.</p>
                 <form class="form-demo" id="validation-demo" novalidate>
                     <div class="form-summary" id="vf-summary" aria-labelledby="vf-summary-title" tabindex="-1" hidden>
                         <p id="vf-summary-title">Check the fields.</p>
@@ -403,12 +407,12 @@
                         <p><strong>Thanks. We’ll be in touch.</strong></p>
                     </div>
                 </form>
-                <p class="fine muted gap-note"><strong>Gap on the home page: the newsletter fields use placeholder text as the visible label.</strong> First and last name have <code>aria-label</code> only; email has an <code>sr-only</code> label. All three show only a placeholder. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L22-L29"><code>TextFormControl</code> L22–29</a> falls back to <code>aria-label</code> when no label element is rendered, and <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L44-L64">L44–64</a> still renders the placeholder. The gap is also listed on <a href="./accessibility.html#gaps">Accessibility</a>.</p>
+                <p class="fine muted gap-note"><strong>Gap today:</strong> Newsletter fields use placeholders as visible labels. See <a href="./accessibility.html#gaps">Accessibility</a>. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L22-L29">Source 1</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx#L44-L64">Source 2</a>.</p>
             </div>
 
             <div class="topic" id="embedded-forms">
                 <h3>Embedded forms</h3>
-                <p><strong>Three vendors provide forms the site does not draw itself.</strong> The page can set the frame, its place, and its starting height; it cannot restyle fields inside a cross-origin iframe or inside Pushpay’s open shadow root. The table records what each vendor controls today; the replicas below show the frame, not the vendor’s exact form.</p>
+                <p><strong>Three vendors provide forms.</strong> The page controls the frame, placement, and starting height, but cannot restyle fields in a cross-origin iframe or Pushpay’s open shadow root. Replicas show the frame, not the exact form.</p>
                 <div class="table-scroll">
                     <table class="data-table">
                         <caption class="fine muted">Confirmed in the prod source at 8145e80. “Page” means the site’s own CSS and components.</caption>
@@ -424,7 +428,7 @@
                 </div>
 
                 <p class="row-label">Tally: event registration</p>
-                <p>Today a site-registered event renders the Tally frame only after the status fetch says <code>open</code> (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetails.tsx#L283-L321"><code>EventDetails</code> L283–321</a>). The heading is “Event Registration” and the price sits under it. The frame is 800px tall until Tally’s resizer measures it. The embed URL hides Tally’s title and background and asks for left alignment and dynamic height (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/tally-form.ts#L1-L6"><code>tally-form.ts</code> L1–6</a>). Its title and label are both “Register for {Title}” (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L49-L69"><code>EventTallyEmbed</code> L49–69</a>).</p>
+                <p><strong>Site today:</strong> Tally opens only for available site registration. The heading is “Event Registration”; the frame starts at 800px and is titled “Register for {Title}”. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetails.tsx#L283-L321">Source 1</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/tally-form.ts#L1-L6">Source 2</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L49-L69">Source 3</a>.</p>
                 <figure class="embed-figure">
                     <div class="embed-replica" aria-hidden="true">
                         <div class="embed-bar"><span>Tally iframe</span><span>800px start · vendor resizes</span></div>
@@ -455,10 +459,10 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="fine muted gap-note">If the frame itself fails after it is allowed, the area keeps an empty frame: there is no message and no fallback link (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L55-L68">EventTallyEmbed L55–68</a>). The 800px start can also move the page when the vendor resizes it. The title and label are present, which is the part to keep.</p>
+                <p class="fine muted gap-note"><strong>Gap today:</strong> A failed Tally frame has no message or fallback link. The 800px start can shift the page. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L55-L68">Source</a>.</p>
 
                 <p class="row-label">JotForm: applications</p>
-                <p>Two forms are allowlisted: the Counseling Center Application and the Financial Assistance Application. An unknown form ID or page purpose renders nothing (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/JotFormEmbedSection/index.tsx#L10-L19"><code>JotFormEmbedSection</code> L10–19</a>, L79–81). The section pads 48px and 16px, and the frame sits in a white, <code>max-w-5xl</code> card with an 8px radius and clipped overflow. The iframe starts at 900px, runs full width with no border, and is sandboxed with forms, scripts, same origin, popups, and top navigation by user activation allowed (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/JotFormEmbedSection/index.tsx#L83-L107">L83–107</a>). Its title is the section title or the approved form name. The fields, font, colours, button, and radius live in JotForm.</p>
+                <p><strong>Site today:</strong> Only the Counseling Center and Financial Assistance applications are allowed. Unknown forms fail closed. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/JotFormEmbedSection/index.tsx#L10-L19">Source 1</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/JotFormEmbedSection/index.tsx#L83-L107">Source 2</a>.</p>
                 <figure class="embed-figure">
                     <div class="embed-replica" aria-hidden="true">
                         <div class="embed-bar"><span>JotForm iframe</span><span>900px start · white 8px card</span></div>
@@ -473,10 +477,10 @@
                     </div>
                     <figcaption class="fine muted">Replica of the JotForm card. The two approved forms are full applications, so the frame is long; the page sets only the white wrapper, the width, and the starting height.</figcaption>
                 </figure>
-                <p class="fine muted gap-note"><strong>Gap today:</strong> an allowed JotForm that is blocked or fails to load leaves a blank area with no fallback link, and the 900px start can shift when JotForm resizes. The allowlist itself fails closed when a form is not approved.</p>
+                <p class="fine muted gap-note"><strong>Gap today:</strong> Failed JotForm embeds have no fallback link. The 900px start can shift the page.</p>
 
                 <p class="row-label">Pushpay: giving</p>
-                <p>Giving is one Pushpay widget, not an iframe. The site sets the vendor config, preloads the loader, and hosts the widget in <code>#pushpay-embedded-giving-fallback</code> inside a wrapper. The host keeps a 728px minimum below 640px and 682px above; a skeleton with a status label fills it and links to the hosted form if the widget never renders (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L239-L291"><code>PushpayEmbed</code> L239–291</a>). The section controls layout and copy; Pushpay controls every field, label, and button inside its open shadow root (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/index.tsx#L158-L165"><code>EmbedGivingSection</code> L158–165</a>).</p>
+                <p><strong>Site today:</strong> Pushpay is a widget, not an iframe. Its minimum height is 728px below 640px and 682px above. The loading skeleton links to the hosted form. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L239-L291">Source 1</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/index.tsx#L158-L165">Source 2</a>.</p>
                 <figure class="embed-figure">
                     <div class="embed-replica" aria-hidden="true">
                         <div class="embed-bar"><span>Pushpay shadow root</span><span>728px min · 682px from 640px</span></div>
@@ -497,7 +501,7 @@
                     </div>
                     <figcaption class="fine muted">Replica of the loading skeleton, not the real giving form. Pushpay replaces it with its own form; the page keeps the footprint and the fallback link.</figcaption>
                 </figure>
-                <p class="fine muted gap-note"><strong>Gap today:</strong> the skeleton pulses with no reduced-motion guard (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L272"><code>PushpayEmbed</code> L272</a>). Its status label and fallback link are working. Pushpay is not an iframe, so there is no frame title to set; keep the widget under a visible heading.</p>
+                <p class="fine muted gap-note"><strong>Gap today:</strong> The skeleton pulses without a reduced-motion guard. Keep the widget under a visible heading. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L272">Source</a>.</p>
 
                 <p class="row-label">v1: match the guide where the vendor allows it</p>
                 <ul>
@@ -506,7 +510,7 @@
                     <li><strong>Reserve the space and keep the failure state.</strong> Keep the frame’s starting height and minimum height. Tally stays fail-closed; add a visible fallback link when an allowed frame fails, as the giving form has. This is an open question in the <a href="./README.md">README</a>.</li>
                     <li><strong>One action.</strong> Do not add a second submit button outside the frame. Use sentence case for labels and buttons the vendor lets you edit, as <a href="./writing.html#forms">Writing</a> asks.</li>
                 </ul>
-                <p class="fine muted gap-note"><strong>Working today:</strong> the Tally and JotForm iframes both have titles; the Tally panel fails closed with a status region; the giving skeleton is a status region with a fallback link. <strong>Still open:</strong> vendor forms bring their own labels, focus styles, and error handling, which the guide cannot verify from this repo.</p>
+                <p class="fine muted gap-note"><strong>Open:</strong> Vendor labels, focus styles, and error handling cannot be verified from this repo.</p>
             </div>
         </section>
         </main>

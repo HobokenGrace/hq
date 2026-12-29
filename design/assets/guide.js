@@ -278,7 +278,7 @@
             group.querySelectorAll('.logo-variant').forEach(function (other) {
                 other.setAttribute('aria-pressed', String(other === chip));
             });
-            stage.classList.remove('logo-stage--white', 'logo-stage--muted', 'logo-stage--dark');
+            stage.classList.remove('logo-stage--white', 'logo-stage--dark');
             chip.classList.forEach(function (c) { if (c.indexOf('logo-stage--') === 0) stage.classList.add(c); });
             stage.style.background = chip.dataset.bg || '';
             if (chip.dataset.bg) stage.dataset.bg = chip.dataset.bg;

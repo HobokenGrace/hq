@@ -72,40 +72,44 @@
 
             <div class="topic" id="target">
                 <h3>Target</h3>
-                <p><strong>v1 proposal: WCAG 2.2 level AA.</strong> The guide did not name a conformance level before this page. This page does not claim the site meets it today; it sets the level to build and test against.</p>
+                <p><strong>v1 proposal: WCAG 2.2 level AA.</strong> This sets a build and test target, not a claim of current conformance.</p>
                 <p class="fine muted">AA asks for 4.5:1 body text, 3:1 large text and UI parts, 24×24px targets, and reflow at 400% zoom. Large text starts at 24px regular or 18.67px bold. The house rules go further: 44px targets, a 2px focus ring, and plain labels.</p>
             </div>
 
             <div class="topic" id="checklist">
                 <h3>Checklist</h3>
-                <p>Work down the list before you ship. Each rule links to the page that shows it. Items marked <span class="v1">v1</span> are AA requirements the guide did not state yet.</p>
+                <p>Items marked <span class="v1">v1</span> are AA requirements not previously stated in the guide.</p>
 
                 <h4 class="check-group" id="color-contrast">Color and contrast</h4>
                 <ul class="checklist" aria-labelledby="color-contrast">
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Body text is at least 4.5:1. Large text and UI parts are at least 3:1.</strong> <span class="why">Low contrast is the most common AA failure.</span><span class="src"><a href="./sections.html#sections">Sections</a> · <a href="./README.md">README</a></span></p></li>
+                        <p><strong>Body text is at least 4.5:1. Large text and UI parts are at least 3:1.</strong><span class="src"><a href="./sections.html#sections">Sections</a> · <a href="./README.md">README</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Put body text on section pairs a, c, f, and h. Use b, d, e, and g for large text only.</strong> <span class="why">The legacy pairs do not reach 4.5:1 for body text.</span><span class="src"><a href="./sections.html#sections">Sections</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Keep accent orange for large text, fills, icons, and rules.</strong> <span class="why">It is 3.52:1 on white, below 4.5:1 for body text.</span><span class="src"><a href="./colors.html#colors">Colors</a> · <a href="./sections.html#sections">Sections</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Use #E58A3A for small accent text on #202526.</strong> <span class="why">The on-dark accent reads at small sizes where brand orange does not.</span><span class="src"><a href="./README.md">README</a></span></p></li>
+                        <p><strong>Use #E58A3A for small accent text on #202526.</strong><span class="src"><a href="./README.md">README</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Check text on photos against the lightest part behind it, not the average.</strong> <span class="why">A dark overlay can still leave a bright spot under the text.</span><span class="src"><a href="./imagery.html#text-on-photos">Photography and imagery</a></span></p></li>
+                        <p><strong>Check text on photos against the lightest part behind it, not the average.</strong><span class="src"><a href="./imagery.html#text-on-photos">Photography and imagery</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Inline links stay in the text color and keep an underline; hover removes it.</strong> <span class="why">The underline means the link does not rely on color alone.</span><span class="src"><a href="./buttons.html#links">Buttons and links</a></span></p></li>
+                        <p><strong>Inline links stay in the text color and keep an underline; hover removes it.</strong><span class="src"><a href="./buttons.html#links">Buttons and links</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Use the bold standalone link on white only.</strong> <span class="why">It reaches 4.22:1 on #F3F3F3, below 4.5:1 for normal text.</span><span class="src"><a href="./buttons.html#links">Buttons and links</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Pair every status color with a word.</strong> <span class="why">Color alone does not reach screen readers or color-blind readers.</span><span class="src"><a href="./badges.html#badges">Badges and notices</a></span></p></li>
+                        <p><strong>Pair every status color with a word.</strong><span class="src"><a href="./badges.html#badges">Badges and notices</a></span></p></li>
                 </ul>
 
+                <div class="dd">
+                    <figure class="dd-item dd-item--do"><div class="dd-stage"><button type="button" class="button button--primary" style="outline: 2px solid var(--hg-color-focus); outline-offset: 2px">Continue</button></div><figcaption><strong>Do</strong> Show a focus ring.</figcaption></figure>
+                    <figure class="dd-item dd-item--dont"><div class="dd-stage"><button type="button" class="button button--primary">Continue</button></div><figcaption><strong>Don't</strong> Hide keyboard focus.</figcaption></figure>
+                </div>
                 <h4 class="check-group" id="text">Text</h4>
                 <ul class="checklist" aria-labelledby="text">
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Letter spacing stays normal. Do not add tracking.</strong> <span class="why">Tight or wide tracking makes small text harder to read.</span><span class="src"><a href="./typography.html#type">Typography</a></span></p></li>
+                        <p><strong>Letter spacing stays normal. Do not add tracking.</strong><span class="src"><a href="./typography.html#type">Typography</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Write short labels in plain English and sentence case.</strong> <span class="why">Plain words help every reader, including screen reader users.</span><span class="src"><a href="./writing.html">Writing and voice</a></span></p></li>
+                        <p><strong>Write short labels in plain English and sentence case.</strong><span class="src"><a href="./writing.html">Writing and voice</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Text resizes to 200% and reflows at 400% zoom without loss.</strong> <span class="v1">v1</span> <span class="why">People who enlarge text must not lose content or sideways scroll.</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
                 </ul>
@@ -115,9 +119,9 @@
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Every focusable element shows a 2px ring in <code>--hg-color-focus</code> with a 2px offset.</strong> <span class="why">Keyboard users need to see where they are. The ring passes 3:1 on white, #F3F3F3, and #202526.</span><span class="src"><a href="./layout.html#layout">Corners, depth, spacing</a> · <a href="./buttons.html#buttons">Buttons and links</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Never remove the outline. Replace it with a visible ring.</strong> <span class="why">A focused control without a ring is invisible to keyboard users.</span><span class="src"><a href="./layout.html#shadow">Corners, depth, spacing</a></span></p></li>
+                        <p><strong>Never remove the outline. Replace it with a visible ring.</strong><span class="src"><a href="./layout.html#shadow">Corners, depth, spacing</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Keep focus clear of the sticky header.</strong> <span class="v1">v1</span> <span class="why">A focused control hidden under the header cannot be seen.</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
+                        <p><strong>Keep focus clear of the sticky header.</strong> <span class="v1">v1</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
                 </ul>
 
                 <h4 class="check-group" id="targets">Targets</h4>
@@ -133,7 +137,7 @@
                 <h4 class="check-group" id="forms">Forms</h4>
                 <ul class="checklist" aria-labelledby="forms">
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Label every field with a visible label tied by <code>for</code> and <code>id</code>.</strong> <span class="why">Screen readers announce the label with the field; a placeholder disappears.</span><span class="src"><a href="./forms.html#forms">Forms</a></span></p></li>
+                        <p><strong>Label every field with a visible label tied by <code>for</code> and <code>id</code>.</strong><span class="src"><a href="./forms.html#forms">Forms</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Put the error under its field, in words, and say how to fix it.</strong> <span class="why">Use <code>aria-invalid</code> and <code>aria-describedby</code> so the message is announced with the field.</span><span class="src"><a href="./forms.html#forms">Forms</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
@@ -143,9 +147,9 @@
                 <h4 class="check-group" id="images-icons">Images and icons</h4>
                 <ul class="checklist" aria-labelledby="images-icons">
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Give every meaningful image alt text that says what matters. Use <code>alt=""</code> only for decoration.</strong> <span class="why">Screen readers read the alt instead of the image.</span><span class="src"><a href="./imagery.html#alt">Photography and imagery</a> · <a href="./logo.html#logo">Logos</a></span></p></li>
+                        <p><strong>Give every meaningful image alt text that says what matters. Use <code>alt=""</code> only for decoration.</strong><span class="src"><a href="./imagery.html#alt">Photography and imagery</a> · <a href="./logo.html#logo">Logos</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Give icon-only buttons an accessible name. Hide decorative icons with <code>aria-hidden</code>.</strong> <span class="why">An icon has no text for a screen reader.</span><span class="src"><a href="./buttons.html#buttons">Buttons and links</a></span></p></li>
+                        <p><strong>Give icon-only buttons an accessible name. Hide decorative icons with <code>aria-hidden</code>.</strong><span class="src"><a href="./buttons.html#buttons">Buttons and links</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Tell people when a link leaves the site.</strong> <span class="why">The ↗ arrow is not announced; add hidden text that says “opens another site.”</span><span class="src"><a href="./buttons.html#links">Buttons and links</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
@@ -155,56 +159,56 @@
                 <h4 class="check-group" id="motion">Motion</h4>
                 <ul class="checklist" aria-labelledby="motion">
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Respect <code>prefers-reduced-motion: reduce</code>: remove movement, keep the state change.</strong> <span class="why">Motion can make people sick; the menu still has to open and the error still has to show.</span><span class="src"><a href="./motion.html#reduced-motion">Motion</a></span></p></li>
+                        <p><strong>Respect <code>prefers-reduced-motion: reduce</code>: remove movement, keep the state change.</strong><span class="src"><a href="./motion.html#reduced-motion">Motion</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Auto-playing carousels need a visible Pause control and must stop on hover and focus.</strong> <span class="why">People need to stop movement they did not start. Nothing may flash more than three times a second.</span><span class="src"><a href="./motion.html#donts">Motion</a></span></p></li>
+                        <p><strong>Auto-playing carousels need a visible Pause control and must stop on hover and focus.</strong><span class="src"><a href="./motion.html#donts">Motion</a></span></p></li>
                 </ul>
 
                 <h4 class="check-group" id="structure">Structure</h4>
                 <ul class="checklist" aria-labelledby="structure">
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Set <code>lang</code> on <code>html</code> and give every page a unique title.</strong> <span class="why">Screen readers use both to announce the page.</span><span class="src"><a href="./layout.html#layout">Corners, depth, spacing</a></span></p></li>
+                        <p><strong>Set <code>lang</code> on <code>html</code> and give every page a unique title.</strong><span class="src"><a href="./layout.html#layout">Corners, depth, spacing</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Use one <code>h1</code>, then <code>h2</code> for sections and <code>h3</code> under them. Do not skip levels.</strong> <span class="why">Headings are the page outline for screen reader users.</span><span class="src"><a href="./pages.html#pages">Pages</a></span></p></li>
+                        <p><strong>Use one <code>h1</code>, then <code>h2</code> for sections and <code>h3</code> under them. Do not skip levels.</strong><span class="src"><a href="./pages.html#pages">Pages</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Use <code>header</code>, <code>nav</code>, <code>main</code>, and <code>footer</code> landmarks. Keep one <code>main</code> and label each <code>nav</code>.</strong> <span class="why">Landmarks let people jump between regions.</span><span class="src"><a href="./layout.html#layout">Corners, depth, spacing</a></span></p></li>
+                        <p><strong>Use <code>header</code>, <code>nav</code>, <code>main</code>, and <code>footer</code> landmarks. Keep one <code>main</code> and label each <code>nav</code>.</strong><span class="src"><a href="./layout.html#layout">Corners, depth, spacing</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Put the skip link first and point it at <code>#main</code>. It must become visible on focus.</strong> <span class="why">Keyboard users skip the header on every page.</span><span class="src"><a href="./layout.html#layout">Corners, depth, spacing</a></span></p></li>
+                        <p><strong>Put the skip link first and point it at <code>#main</code>. It must become visible on focus.</strong><span class="src"><a href="./layout.html#layout">Corners, depth, spacing</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Tables need a caption, <code>th scope</code>, and a labelled scroll region with <code>tabindex="0"</code>.</strong> <span class="why">Headers are announced with cells, and the region scrolls from the keyboard.</span><span class="src"><a href="./tables.html#tables">Tables</a></span></p></li>
+                        <p><strong>Tables need a caption, <code>th scope</code>, and a labelled scroll region with <code>tabindex="0"</code>.</strong><span class="src"><a href="./tables.html#tables">Tables</a></span></p></li>
                 </ul>
             </div>
 
             <div class="topic" id="how-to-check">
                 <h3>How to check</h3>
-                <p>Five passes. Do the first four by hand; the last one finds only some problems.</p>
+                <p>Do the first four passes by hand; automated checks find only some issues.</p>
                 <ol class="methods">
-                    <li><strong>Contrast picker.</strong> Inspect the text or control, open the color picker in DevTools, and read the ratio. Check default, hover, focus, and disabled states. Large text needs 3:1; everything else needs 4.5:1.</li>
+                    <li><strong>Contrast picker.</strong> Use the DevTools color picker. Check default, hover, focus and disabled states. Large text needs 3:1; other text needs 4.5:1.</li>
                     <li><strong>Keyboard only.</strong> Click the page, then press Tab from the top. The skip link comes first, every control shows a ring, the order follows the screen, Enter and Space work, and Esc closes menus. Shift+Tab back; no control traps focus, and the sticky header never covers the focused item.</li>
                     <li><strong>Zoom.</strong> Set 200% text size, then 400% zoom in a 1280px window. Content reflows to one column at 320 CSS px with no sideways scroll, except a data table inside its own scroll region.</li>
                     <li><strong>Screen reader.</strong> On a Mac, press Cmd+F5 for VoiceOver and use Safari. Walk the main task with the rotor: headings in order, names on images and icon buttons, labels and errors on fields, and one main landmark.</li>
-                    <li><strong>Lighthouse or axe.</strong> Run it once and fix what it reports. Then repeat the keyboard and screen reader passes. These tools find only some issues; a clean report is not proof of AA.</li>
+                    <li><strong>Lighthouse or axe.</strong> Fix reported issues, then repeat keyboard and screen reader checks. A clean report does not prove AA.</li>
                 </ol>
             </div>
 
             <div class="topic" id="gaps">
                 <h3>Known gaps today</h3>
-                <p class="fine muted">From the guide's open questions and the saved home page (December 2026), checked against the site source at 8145e80. This is not a full audit; it lists only gaps already documented or confirmed here.</p>
+                <p class="fine muted">Documented or confirmed gaps from the guide and December 2026 home page, checked against source at 8145e80. Not a full audit.</p>
                 <div class="table-scroll" role="region" aria-label="Known accessibility gaps" tabindex="0">
                     <table class="data-table">
                         <caption class="visually-hidden">Accessibility gaps in the guide and the current home page</caption>
                         <thead><tr><th scope="col">Gap</th><th scope="col">What we found</th><th scope="col">Source</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row">Secondary button edge</th><td>The #E0E0E0 border on white is 1.32:1, under the 3:1 UI minimum. The button is hard to spot on a white page.</td><td><a href="./README.md">README</a> · <a href="./buttons.html#buttons">Buttons</a></td></tr>
+                            <tr><th scope="row">Secondary button edge</th><td>#E0E0E0 on white: 1.32:1, below 3:1.</td><td><a href="./README.md">README</a> · <a href="./buttons.html#buttons">Buttons</a></td></tr>
                             <tr><th scope="row">Email share target</th><td>The “Share event” link in event emails is under 44px tall.</td><td><a href="./README.md">README</a></td></tr>
-                            <tr><th scope="row">Focus removed</th><td>The header drops focus outlines. Fields set <code>focus:outline-none</code> with no replacement, and carousel arrows and bullets remove the outline too.</td><td><a href="./layout.html#shadow">Layout</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css">main.css</a> · Snapshot</td></tr>
-                            <tr><th scope="row">Icon controls</th><td>Carousel bullet buttons (27 on the home page in December 2026) have no text or aria-label. Carousel arrows and the modal close pass their <code>aria-label</code> to the icon component, which drops it, so those buttons have no name.</td><td>Snapshot · <a href="./icons.html#icon-only">Icons</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx">Carousel</a></td></tr>
-                            <tr><th scope="row">Header targets</th><td>The header search and menu buttons are 40×40, below the 44px house rule. The events app already uses 44×44.</td><td><a href="./icons.html#icon-only">Icons</a></td></tr>
-                            <tr><th scope="row">Image alt text</th><td>9 images use <code>alt="altText of the image"</code>. Story card links have no text, so their name is that placeholder. CSS background images have no alt at all.</td><td>Snapshot · <a href="./imagery.html#alt">Imagery</a></td></tr>
-                            <tr><th scope="row">Skip link</th><td>The skip link has <code>target="_blank"</code>, so it opens a new tab, and it stays visually hidden when focused.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Link/index.tsx">Link</a></td></tr>
+                            <tr><th scope="row">Focus removed</th><td>Header, fields, carousel arrows and bullets lack focus outlines.</td><td><a href="./layout.html#shadow">Layout</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css">main.css</a> · Snapshot</td></tr>
+                            <tr><th scope="row">Icon controls</th><td>Carousel bullets, arrows and modal close lack accessible names; 27 bullets on the December 2026 home page.</td><td>Snapshot · <a href="./icons.html#icon-only">Icons</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx">Carousel</a></td></tr>
+                            <tr><th scope="row">Header targets</th><td>Header search and menu: 40×40; house rule: 44px. Events app: 44×44.</td><td><a href="./icons.html#icon-only">Icons</a></td></tr>
+                            <tr><th scope="row">Image alt text</th><td>9 images have placeholder alt text; story links inherit it. Background images have no alt.</td><td>Snapshot · <a href="./imagery.html#alt">Imagery</a></td></tr>
+                            <tr><th scope="row">Skip link</th><td>Skip link opens a new tab and stays hidden on focus.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Link/index.tsx">Link</a></td></tr>
                             <tr><th scope="row">Landmarks</th><td>Two <code>main</code> elements, one inside the other, and no <code>nav</code> landmark around the header links.</td><td>Snapshot</td></tr>
-                            <tr><th scope="row">Autoplay</th><td>The story carousel advances every 5 seconds. It pauses while the pointer is over it and stops after an arrow press, but keyboard focus does not pause it and there is no Pause control.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx">Carousel</a></td></tr>
-                            <tr><th scope="row">Signup labels</th><td>All 3 signup fields use placeholder text as the only visible label. First and last name have <code>aria-label</code> only; email has an <code>sr-only</code> label.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx">TextFormControl</a></td></tr>
+                            <tr><th scope="row">Autoplay</th><td>Stories autoplay every 5 seconds; focus does not pause them and there is no Pause control.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx">Carousel</a></td></tr>
+                            <tr><th scope="row">Signup labels</th><td>All 3 signup fields lack visible labels; names have <code>aria-label</code>, email an <code>sr-only</code> label.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx">TextFormControl</a></td></tr>
                         </tbody>
                     </table>
                 </div>

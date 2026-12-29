@@ -148,11 +148,11 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="pages-title">Pages</h2>
-                <p>Every page is a stack: a header, a hero, full-width sections, a footer. Sections alternate color and meet at a slant. That rhythm is the site's look.</p>
+                <p>Pages stack a header, hero, full-width sections, and footer. Sections alternate colors and meet at a slant.</p>
             </header>
 
             <h3 class="subhead" id="sample-page">Page anatomy</h3>
-            <p class="fine muted">One page, top to bottom, in the real color pairs and slants: a header, a photo hero, a text section with background text, two columns, a photo band, the orange band, and a footer. Each tag names the part, its color pair, and its slants. The hero follows the hero height proposal below; the preview has no real screen height, so it assumes a typical one for each width and shows it in the hero's corner. Pick a breakpoint or drag the handle to resize the window. Backgrounds run to the 1920px frame. Proposed centers the content in a column up to 1280px and caps the slant at 40px; Current centers it the same way and keeps the 6% slant. Photos are stand-ins. Heights are real.</p>
+            <p class="fine muted">Resize the preview. Proposed caps the centered content at 1280px and slants at 40px. Current uses a 6% slant. The frame stops at 1920px.</p>
             <figure class="demo-figure">
                 <div class="vp" data-vp data-vp-guides data-vp-width="1440">
                     <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button><button type="button" data-view-set="current" aria-pressed="false">Current</button></div>
@@ -218,7 +218,7 @@
             </figure>
 
             <h3 class="subhead" id="slants">Slants</h3>
-            <p class="fine">The diagonal seam between two sections is the site's signature. Every seam has the same slope: high on the left, falling to the right.</p>
+            <p class="fine">Slants run from high left to low right.</p>
             <figure class="demo-figure">
                 <div class="vp" data-vp data-vp-guides data-vp-width="1440">
                     <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button><button type="button" data-view-set="current" aria-pressed="false">Current</button></div>
@@ -233,6 +233,10 @@
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>One slope, never mirrored</strong></div>
                     <p>Every seam falls from left to right by 6vw. Do not flip the direction, change the angle, or zigzag between sections.</p>
+                    <div class="dd">
+                        <figure class="dd-item dd-item--do"><div class="dd-stage" style="background: var(--hg-scheme-c-background); padding: 0; overflow: hidden"><div aria-hidden="true" style="width: 100%; height: 7rem; background: var(--hg-scheme-a-background); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%)"></div></div><figcaption><strong>Do</strong> Slant down to the right.</figcaption></figure>
+                        <figure class="dd-item dd-item--dont"><div class="dd-stage" style="background: var(--hg-scheme-c-background); padding: 0; overflow: hidden"><div aria-hidden="true" style="width: 100%; height: 7rem; background: var(--hg-scheme-a-background); clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%)"></div></div><figcaption><strong>Don't</strong> Mirror the slant.</figcaption></figure>
+                    </div>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Cap the rise on wide screens</strong></div>
@@ -248,19 +252,19 @@
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>A seam takes two sections</strong></div>
-                    <p>Turn on a bottom slant on the upper section and a top slant on the lower one. The lower section moves up 6vw so the two edges lock together. With only one of the two, use neither: the edge stays flat.</p>
+                    <p>Pair the upper bottom slant with the lower top slant. The lower section moves up 6vw. Otherwise, use a flat edge.</p>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>Header, hero top, and footer stay flat</strong></div>
-                    <p>The page opens flat under the header and closes flat into the footer. Slants live between content sections.</p>
+                    <p>Keep the header, hero top, and footer flat.</p>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="chip chip--target">Target</span><strong>Slant only where the color changes</strong></div>
-                    <p>A seam between two sections of the same color is invisible. Use a flat edge there, and save the slant for a change, such as white to dark or dark to orange.</p>
+                    <p>Use a flat edge between sections of the same color. Save slants for color changes, such as white to dark or dark to orange.</p>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>Leave room for the cut</strong></div>
-                    <p>A top slant sets the top padding to 9vw. Give a bottom-slanted section at least 80px (<code>pb-20</code>) of bottom padding. Background images and background text are cut by the slant, so keep faces and words out of the corners.</p>
+                    <p>Site today: top padding is 9vw; bottom-slanted sections need at least 80px (<code>pb-20</code>). Keep faces and words out of cut corners.</p>
                 </li>
             </ul>
             <p class="fine muted note">In the CMS these are the <strong>Top background slant</strong> and <strong>Bottom background slant</strong> switches on every section. The CSS:</p>
@@ -272,7 +276,7 @@
             <p class="fine muted note">The proposal swaps every <code>6vw</code> for <code>min(5vw, 2.5rem)</code> and <code>9vw</code> for <code>min(7.5vw, 3.75rem)</code>.</p>
 
             <h3 class="subhead" id="color-rhythm">Color rhythm</h3>
-            <p class="fine">Pages alternate light and dark. Most sections are white (<code>colors-a</code>) or near-black (<code>colors-c</code>). Orange (<code>colors-e</code>) is the accent band.</p>
+            <p class="fine">Alternate white (<code>colors-a</code>) and near-black (<code>colors-c</code>); use orange (<code>colors-e</code>) as an accent band.</p>
             <ul class="rhythm" aria-label="Section colors on the home page, top to bottom: c, a, c, c, a, e, c, a, c, c, a, c">
                 <li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-e">e</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li>
             </ul>
@@ -280,7 +284,7 @@
             <ul class="rules" style="margin-top: var(--hg-space-4)">
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>Alternate white and near-black</strong></div>
-                    <p>Switch between <code>colors-a</code> and <code>colors-c</code> as you go down the page. The change in color is what separates one section from the next.</p>
+                    <p>Alternate <code>colors-a</code> and <code>colors-c</code>.</p>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>Use orange as a band, not a background</strong></div>
@@ -292,7 +296,7 @@
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="chip chip--target">Target</span><strong>Repeat a color only to group</strong></div>
-                    <p>Two same-color sections in a row read as one block. Do it on purpose, for example a video and its related posts, and join them with a flat edge.</p>
+                    <p>Join consecutive same-color sections with a flat edge.</p>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="chip chip--target">Target</span><strong>Keep to a, c, and e on pages</strong></div>
@@ -320,7 +324,7 @@
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="badge">Current</span><strong>Use one h1 per page</strong></div>
-                    <p>Today the page layout renders one screen-reader-only h1 with the page title. Section titles are all h2. Keep it that way; do not add a second h1 in a section.</p>
+                    <p>Site today: one screen-reader-only page <code>h1</code>; section titles are <code>h2</code>. Do not add another <code>h1</code>.</p>
                 </li>
                 <li class="rule">
                     <div class="rule-head"><span class="chip chip--target">Target</span><strong>Make the h1 visible</strong></div>
@@ -379,7 +383,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted note">The full-width image does not have to be the hero section. Any page layout can render it.</p>
+            <p class="fine muted note">Any page layout can render the full-width image; it need not be the hero.</p>
         </section>
         </main>
     </div>

@@ -233,7 +233,6 @@ h1 {
 }
 .logo-stage img { display: block; width: 240px; max-width: 100%; height: auto; }
 .logo-stage--white { background: var(--hg-color-surface); }
-.logo-stage--muted { background: var(--hg-color-surface-muted); }
 /* White logo artwork. The 2px focus outline sits outside the tile, so it stays visible on this dark stage. */
 .logo-stage--dark { background: var(--hg-color-text); }
 /* Click-to-copy logo: hover text says what a click does. */
@@ -818,3 +817,31 @@ footer a { color: var(--hg-color-text); }
 @container vp (min-width: 800px) {
     [data-view="current"] .sx-bg { top: -2cqw; font-size: 17cqw; }
 }
+
+/* Do and don't: a pair of live examples. Markup:
+   <div class="dd">
+     <figure class="dd-item dd-item--do"><div class="dd-stage">example</div><figcaption><strong>Do</strong> short reason</figcaption></figure>
+     <figure class="dd-item dd-item--dont"><div class="dd-stage">example</div><figcaption><strong>Don't</strong> short reason</figcaption></figure>
+   </div>
+   Add .dd-stage--muted or .dd-stage--dark for another background. The label carries the meaning; the color only repeats it. */
+.dd { display: grid; gap: var(--hg-space-4); margin-top: var(--hg-space-4); }
+@media (min-width: 720px) { .dd { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dd-item {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--hg-color-border);
+    border-top: 4px solid var(--hg-color-success);
+    border-radius: var(--hg-radius-lg);
+}
+.dd-item--dont { border-top-color: var(--hg-color-error); }
+.dd-stage { display: grid; place-items: center; min-height: 8rem; padding: var(--hg-space-6); background: var(--hg-color-surface); }
+.dd-stage--muted { background: var(--hg-color-surface-muted); }
+.dd-stage--dark { background: var(--hg-color-text); color: var(--hg-color-surface); }
+.dd-item figcaption { padding: var(--hg-space-3) var(--hg-space-4); border-top: 1px solid var(--hg-color-border); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
+.dd-item figcaption strong { margin-right: var(--hg-space-1); }
+.dd-item--do figcaption strong { color: var(--hg-color-success); }
+.dd-item--dont figcaption strong { color: var(--hg-color-error); }
+.dd-item--do figcaption strong::before { content: "✓ "; }
+.dd-item--dont figcaption strong::before { content: "✕ "; }

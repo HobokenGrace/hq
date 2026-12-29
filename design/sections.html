@@ -205,11 +205,11 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="sections-title">Sections</h2>
-                <p>Every section is the same frame. Change the color pair, width, and position. Keep the blocks in order.</p>
+                <p>Use the same frame and block order; change color pair, width, and position.</p>
             </header>
 
             <h3 class="subhead">Anatomy of a section</h3>
-            <p class="fine muted">Built from the website's text section (<code>TextSection</code>). Every other section uses the same frame.</p>
+            <p class="fine muted">Based on <code>TextSection</code>; all sections share this frame.</p>
             <figure class="anatomy-figure">
                 <div class="anatomy">
                     <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Background text</span>
@@ -261,7 +261,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted note">The page frame stops at 1920px, so background photos and slants never stretch past it. Sections stay full width inside the frame; their content sits in a centered column, at most 1280px wide.</p>
+            <p class="fine muted note">The page frame stops at 1920px, including backgrounds and slants. Sections fill it; centered content is at most 1280px wide.</p>
 
             <h3 class="subhead">Building blocks</h3>
             <div class="table-scroll">
@@ -281,7 +281,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted note">Spacing above comes from the site's heading margins and the <code>mt-6</code> and <code>mt-8</code> classes. Other sections add a badge above the title (hero) or a media column (two columns).</p>
+            <p class="fine muted note">Spacing uses heading margins and <code>mt-6</code> and <code>mt-8</code>. Heroes add a badge; two-column sections add media.</p>
 
             <h3 class="subhead">Color pairs</h3>
             <p class="fine">Put body text on a, c, f, or h. Pairs b, d, e, and g are legacy pairs for large text only.</p>
@@ -295,6 +295,11 @@
                 <li class="pair"><div class="pair-face pair-g">Aa</div><div class="pair-meta"><b>g · grey</b>Light grey, orange text</div></li>
                 <li class="pair"><div class="pair-face pair-h">Aa</div><div class="pair-meta"><b>h · grey</b>Mid grey, dark text</div></li>
             </ul>
+
+            <div class="dd">
+                <figure class="dd-item dd-item--do"><div class="dd-stage" style="background: var(--hg-scheme-a-background); color: var(--hg-scheme-a-text)">Body text</div><figcaption><strong>Do</strong> Use pair a for body text.</figcaption></figure>
+                <figure class="dd-item dd-item--dont"><div class="dd-stage" style="background: var(--hg-scheme-b-background); color: var(--hg-scheme-b-text)">Body text</div><figcaption><strong>Don't</strong> Use pair b for body text.</figcaption></figure>
+            </div>
 
             <h3 class="subhead">Examples</h3>
             <p class="fine muted">Real sections at the site's sizes. Pick a breakpoint or drag the handle: titles grow at 640px, buttons stop stacking at 640px, and two columns sit side by side from 1024px. Text comes first; flip it to put media first.</p>

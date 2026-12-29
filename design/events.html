@@ -108,22 +108,21 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="events-title">Events</h2>
-                <p>The site has an events list and a page for each date. The list is a CMS section, so editors put the title, intro, and calendar links around it. A date page is built from the event document, not from page sections.</p>
+                <p>Site today: the list is a CMS section; editors add its title, intro, and calendar links. Each date page comes from the event document, not page sections.</p>
                 <p class="fine muted">Confirmed on the website at <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec">8145e80</a> and on the live <code>/events</code> pages. Dates use the format in <a href="./README.md">README</a>. The row's own spec is on <a href="./cards.html#event-list-row">Cards</a>; button rules are on <a href="./buttons.html">Buttons and links</a>.</p>
             </header>
 
             <div class="topic" id="event-list">
                 <h3>Event list</h3>
-                <p>Today the site shows upcoming dates as one link per row: artwork, a date line, the title, and the place. A 1px divider separates rows. The region has no visible heading; editors place a text section above it.</p>
+                <p>Site today: one linked row per upcoming date, separated by a 1px divider. Editors add the visible heading above the list.</p>
                 <ul>
-                    <li><strong>Region.</strong> <code>&lt;section aria-label="Upcoming events"&gt;</code>, 32px side padding and 40px block padding, 1024px column. The editor text above supplies the visible h2.</li>
-                    <li><strong>Page links.</strong> Optional pills above the list, 44px tall, 14px bold, full radius, 1px border. External links add a 12px arrow. The nav is named “Event pages”.</li>
-                    <li><strong>Row.</strong> The whole row is one link. 84px artwork on phones, 120px from 640px; 16:9; 12px gap, 16px from 640px; 12px block padding; 6px hover shape. Hover fills the row with the muted surface.</li>
-                    <li><strong>Artwork.</strong> The event's image, clipped to 16:9, or a calendar icon on the muted surface. The first 3 rows load eagerly. On hover the image scales to 105% over 300ms.</li>
+                    <li><strong>Region:</strong> 32px sides, 40px block padding; 1024px column. Editor text supplies the h2.</li>
+                    <li><strong>Page links:</strong> optional pills, 44px high, 14px bold, full radius, 1px border; 12px external arrow. Nav name: “Event pages”.</li>
+                    <li><strong>Row:</strong> one link; 16:9 artwork: 84px, 120px from 640px. Gap: 12px, 16px from 640px; padding: 12px block; muted hover, 6px radius.</li>
+                    <li><strong>Artwork:</strong> image or calendar icon. First 3 load eagerly; hover scales to 105% over 300ms.</li>
                     <li><strong>Date line.</strong> 12px, black weight, uppercase, <code>primary-strong</code> (#b45c12). A cancelled date starts with “Cancelled · ”.</li>
                     <li><strong>Title.</strong> 18px bold. <strong>Place.</strong> 14px at 70% opacity: the venue name, “Online”, or the street.</li>
                 </ul>
-                <p class="fine muted">Classes: row <code>-mx-2 flex items-center gap-3 rounded-md px-2 py-3 sm:gap-4</code>; artwork <code>aspect-video w-[84px] sm:w-[120px]</code>; date <code>text-xs font-black uppercase tracking-wide text-primary-strong</code>; title <code>text-lg font-bold</code>; place <code>text-sm opacity-70</code>.</p>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventList.tsx">EventList.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EventsListSection.tsx">EventsListSection.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventsListPage.tsx">EventsListPage.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/artwork.ts">artwork.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/use-event-clock.ts">use-event-clock.ts</a>.</p>
                 <div class="vp" data-vp data-vp-width="1280">
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
@@ -151,32 +150,31 @@
                         </div>
                     </div></div></div>
                 </div>
-                <p class="fine muted">Drag the preview to 375px: the artwork drops to 84px and the row gap to 12px. Hover is not shown.</p>
-                <p><strong>States.</strong> Ended dates disappear on a 30-second clock that also ticks when the tab regains focus. An empty list shows “No upcoming events found.” in a live region. A series shows at most <code>listShows</code> rows, 6 by default. There is no recurring badge and no registration badge; “Full” appears only on the date page and in the alternate views. Cancelled rows keep their place and read “Cancelled · date”. The unlaunched week view says “No events this week.” when empty; the other alternate views say “No upcoming events found.”</p>
+                <p class="fine muted">At 375px: 84px artwork, 12px gap. Hover is not shown.</p>
+                <p><strong>Site today:</strong> Ended dates disappear; empty lists announce “No upcoming events found.” Series show up to <code>listShows</code> dates (default 6). Cancelled dates stay visible. No recurring or registration badge; “Full” appears on detail and alternate views. Empty week view: “No events this week.”</p>
             </div>
 
             <div class="topic" id="event-navigation">
                 <h3>List navigation and filters</h3>
-                <p>Today the events route carries two query values. <code>?calendar=&lt;key&gt;</code> narrows the rows to one calendar. <code>?view=</code> accepts <code>list</code>, <code>grid</code>, <code>week</code>, <code>calendar</code>, and <code>featured</code>; the list itself reads only the calendar and carries the view into event links so the back link returns to it. There is no visible filter or view control on the page. Editors build a page per calendar and add the pills above the list, so each page has its own sections around the same list.</p>
-                <p>The launch list ignores <code>view</code>; the alternate views are written but not mounted yet, per the comment in <code>EventList.tsx</code>. The value is kept so an event page's back link returns to the same view. That back link reads the last list page from session storage, labels itself after that page, and falls back to “All events” plus the current calendar and view. The list window is 14 days back and 12 months ahead; the list itself hides dates that have ended.</p>
+                <p>Site today: calendar-specific pages link to a shared list. There are no visible filters or view controls.</p>
+                <p>Site today: alternate views are not mounted. The back link returns to the last list, or “All events” if unavailable.</p>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/list-navigation.ts">list-navigation.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx">EventAlternateView.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventBackLink.tsx">EventBackLink.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/events/occurrences.ts">occurrences.ts</a>.</p>
             </div>
 
             <div class="topic" id="event-detail">
                 <h3>Event detail page</h3>
-                <p>Today each date has its own page. It is one article, ordered for phones, then split into two columns from 768px: what the event is on the left, what a visitor can do on the right (a 320px column).</p>
+                <p>Site today: one article per date, stacked on phones; from 768px, content sits left and actions in a 320px right column.</p>
                 <ol>
-                    <li><strong>Back link.</strong> 44px tall, 14px bold uppercase, 16px arrow. It names the list page the visitor came from.</li>
-                    <li><strong>Artwork.</strong> 16:9, full width, 8px radius, eager and high priority. It is left out when the event has no image.</li>
-                    <li><strong>Header.</strong> The title is an h1 at 36px, 60px from 640px, regular weight, tight tracking. An optional subtitle is 20px.</li>
-                    <li><strong>Facts.</strong> Date line with the weekday at 16px black weight uppercase; the place line at 16px black weight; “Hosted by {host}” below. One live region carries the status.</li>
-                    <li><strong>Description.</strong> Markdown body, cut at 5 lines with a 3-line fade. “Read more” expands it and becomes “Show less”. The collapsed copy is also clickable.</li>
-                    <li><strong>Action column.</strong> “Event Registration” (24px bold) and price when registration is offered; the Tally form or Register link; Join online or editor buttons when present; a divider; then the shared action row.</li>
+                    <li><strong>Back:</strong> 44px high; 14px bold uppercase; 16px arrow. Name the originating list.</li>
+                    <li><strong>Artwork:</strong> 16:9, full width, 8px radius; eager and high priority. Omit if absent.</li>
+                    <li><strong>Header:</strong> h1 36px, 60px from 640px; regular, tight tracking. Optional subtitle: 20px.</li>
+                    <li><strong>Facts:</strong> weekday/date and place: 16px black; date uppercase. Show “Hosted by {host}”; announce status.</li>
+                    <li><strong>Description:</strong> Markdown, 5-line clamp and 3-line fade. “Read more” expands; “Show less” collapses. Collapsed text is clickable.</li>
+                    <li><strong>Actions:</strong> 24px bold “Event Registration”, price, Tally form or Register link; optional Join online and editor buttons; divider; action row.</li>
                     <li><strong>Location.</strong> Directions text and a Google Maps embed, 256px tall, no radius.</li>
-                    <li><strong>Other dates.</strong> “Upcoming dates” and “Past dates” at 24px bold. Date links are 44px tall, 14px black weight uppercase. Past dates beyond the newest 10 fold into a native disclosure.</li>
+                    <li><strong>Other dates:</strong> 24px bold headings; 44px links, 14px black uppercase. Disclose past dates after the newest 10.</li>
                 </ol>
-                <p class="fine muted">Classes: layout <code>md:grid-cols-[minmax(0,1fr)_20rem]</code>; hero <code>aspect-video w-full rounded-lg</code>; title <code>text-4xl sm:text-6xl</code>; facts <code>text-base font-black uppercase</code>; map <code>h-64 w-full border-0</code>.</p>
-                <p><strong>Variants.</strong> No artwork starts at the header. An event with <code>online</code> set shows “Join online” when it has a safe meeting URL and drops the map; directions stay only when it also has a street address or pin. When there are no other dates, that block is hidden. With no registration the panel is absent and the facts section takes the <code>register</code> anchor.</p>
+                <p><strong>Site today:</strong> Without artwork, start at the header. Online events omit the map and show “Join online” for a safe URL; keep directions for an address or pin. Hide empty dates and registration blocks; without registration, the facts carry the <code>register</code> anchor.</p>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetails.tsx">EventDetails.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventPage.tsx">EventPage.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventOtherDates.tsx">EventOtherDates.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDescription.tsx">EventDescription.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/presentation.ts">presentation.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventBackLink.tsx">EventBackLink.tsx</a>.</p>
                 <div class="vp" data-vp data-vp-width="1280">
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
@@ -231,12 +229,12 @@
                         </div>
                     </div></div></div>
                 </div>
-                <p class="fine muted">Drag to 375px: the facts, description, action column, location, and dates stack in that order. The page keeps one h1 and one status live region. A page whose date has passed keeps its content and reads “Event ended”.</p>
+                <p class="fine muted">At 375px: facts, description, actions, location, then dates. One h1 and status live region remain. Past pages keep their content and say “Event ended”.</p>
             </div>
 
             <div class="topic" id="event-actions">
                 <h3>Actions</h3>
-                <p>Today the page uses one button shape: 44px tall, <code>inline-flex min-h-11 items-center gap-2 rounded-md px-5 font-sans text-sm font-bold</code>. Primary is <code>bg-primary-strong text-on-primary hover:bg-dark</code>; secondary is <code>border border-main bg-light text-on-light hover:bg-secondary</code>. The detail row is a labelled group, “Event actions”.</p>
+                <p>Site today: 44px buttons; primary uses <code>primary-strong</code>, secondary uses a border. The detail action row is named “Event actions”.</p>
                 <div class="table-scroll">
                     <table class="data-table">
                         <caption class="fine muted">Detail page controls, in source order, after the registration panel.</caption>
@@ -254,7 +252,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p>On phones the action row wraps; from 768px the detail column stacks the buttons and makes them full width. A menu is a disclosure, not a menu widget: links stay in the HTML while closed, Escape closes it and returns focus to the trigger, and a press outside closes it. The menu is 8px radius with <code>shadow-md</code> and 44px items.</p>
+                <p>On phones, actions wrap; from 768px, buttons stack at full width. The 8px-radius menu has <code>shadow-md</code> and 44px items. Escape closes it and restores focus; an outside press closes it.</p>
                 <div class="ev-inline">
                     <div>
                         <p class="ev-icons">
@@ -273,13 +271,13 @@
                     </div>
                 </div>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetailActions.tsx">EventDetailActions.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx">EventActions.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventButtons.tsx">EventButtons.tsx</a>.</p>
-                <p><strong>Icon-only buttons.</strong> The 44×44px round buttons come from <code>EventActions</code> (<code>h-11 w-11 rounded-full</code>, icon <code>h-4 w-4</code>): transparent, muted hover. Register is tinted with the site's <code>text-primary</code> (#d06f1a, the guide's <code>accent</code>); calendar and share use the text colour. Each name includes the event title: “Register for {Title}”, “Add {Title} to calendar”, “Share {Title}”. They are used only by the unlaunched featured and “coming up” views, not by the list rows.</p>
+                <p><strong>Site today:</strong> Icon buttons are 44×44px with 16px icons and muted hover. Register uses <code>text-primary</code> (#d06f1a, <code>accent</code>); calendar and share use text color. Include the event title in each accessible name. These appear in alternate views, not list rows.</p>
             </div>
 
             <div class="topic" id="event-registration">
                 <h3>Registration</h3>
-                <p>Today registration is fail-closed. The page renders a Tally iframe only when the event uses site registration and the live status says <code>open</code>. A small fetch to <code>/functions/events/status</code> runs in the browser; until it answers, the panel says “Checking registration availability…”. When an external registration is open, a full-width “Register” link points to the other site. Price sits under the heading as <code>$10</code>, or <code>$12.50</code> when it has cents; it is not sent to Tally.</p>
-                <p>The Tally frame uses <code>-mx-2 -mt-1 w-[calc(100%+1rem)] max-w-none border-0</code>, is 800px tall until Tally's resizer measures it, and is pulled out 8px on each side and 4px up so its fields line up with the heading. Its title is “Register for {Title}”. The embed URL hides Tally's title and background and asks for left alignment and dynamic height. Hidden fields carry <code>event_id</code>, <code>event_name</code>, <code>event_date</code>, <code>event_location</code>, <code>department</code>, <code>host_name</code>, <code>ask_phone</code>, <code>add_guests</code>, <code>add_registrations</code>, and <code>custom_question</code>. The vendor script loads after the page; a capture-phase message guard accepts the resizer only from the form frame and the Tally origins.</p>
+                <p>Site today: registration fails closed. Show the Tally form only when site registration is open. External registration uses a full-width link. Price appears under the heading, e.g. <code>$10</code> or <code>$12.50</code>; it is not sent to Tally.</p>
+                <p>Site today: Tally starts at 800px, then resizes. Its iframe title is “Register for {Title}”. Only messages from the form frame and Tally origins can resize it.</p>
                 <div class="table-scroll">
                     <table class="data-table">
                         <caption class="fine muted">What the registration panel shows.</caption>
@@ -302,7 +300,7 @@
 
             <div class="topic" id="event-dates">
                 <h3>Date and time</h3>
-                <p>Today one formatter serves the list, the detail page, the other dates, and the calendar views. It reads Eastern time and produces these strings:</p>
+                <p>Site today: one Eastern-time formatter serves the list, detail, other dates, and calendar views:</p>
                 <div class="table-scroll">
                     <table class="data-table">
                         <caption class="fine muted">Examples with generic values, confirmed in format-date.ts.</caption>
@@ -319,36 +317,40 @@
                         </tbody>
                     </table>
                 </div>
-                <p>Rules: a short month, a middle dot with spaces, a spaced hyphen (never an en dash), a 12-hour clock that always shows minutes, and lowercase am and pm. The meridiem appears once when both ends are on the same day and share it, and on both ends when they differ. The year appears only when the date is outside the current Eastern year, and on both ends of a range that crosses days. All-day ranges repeat the day number alone within one month and the month when they cross one. The detail page and the other-date links add the short weekday.</p>
-                <p>The Tally hidden field is one exception: <code>tallyDate</code> writes <code>12/12/2026 4:00 PM</code> for the form, not for display. Event emails use the longer format in the README.</p>
+                <p>Use Eastern time, a short month, spaced middle dot and hyphen, and a 12-hour clock with minutes and lowercase am/pm. Repeat meridiem only when needed. Show the year outside the current Eastern year and on both dates of a multi-day range. Detail and other dates add the short weekday.</p>
+                <p>Tally’s <code>tallyDate</code> uses <code>12/12/2026 4:00 PM</code>, not the display format. Email uses the README format.</p>
                 <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/events/format-date.ts">format-date.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/presentation.ts">presentation.ts</a>.</p>
             </div>
 
             <div class="topic" id="event-accessibility">
                 <h3>Accessibility notes</h3>
-                <p>Working today: the list row is one link with no nested controls; its artwork is hidden from the link name. The empty list is a live region. The action row is a named group, copy and share confirm in a polite live region, and the menus restore focus on Escape. The detail page keeps one h1, one always-present status region, a 44px back link, and 44px icon buttons with names that include the event title. The map iframe has a title and the Tally iframe has both a title and a label.</p>
+                <p>Site today: rows are single links; empty and status messages use live regions. Action menus restore focus on Escape; iframe titles and icon names identify their purpose.</p>
                 <ul>
-                    <li><strong>List focus ring.</strong> The row's ring has no offset, so it hugs the 6px shape (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventList.tsx#L150">EventList.tsx:150</a>). The rest of the site uses a 2px offset.</li>
-                    <li><strong>Share icon.</strong> The icon-only “Share” button draws the chain-link icon that “Copy link” uses on the detail page (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L83">EventActions.tsx:83</a>).</li>
-                    <li><strong>Open menus stay open.</strong> A disclosure closes on Escape or an outside press, not when Tab moves focus out (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetailActions.tsx#L59">EventDetailActions.tsx:59–75</a>).</li>
-                    <li><strong>Calendar days.</strong> Event-day buttons are 40px tall, under the 44px target, and quiet days are unlabelled spans, so a screen reader reads bare numbers (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx#L262">EventAlternateView.tsx:262</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx#L270">270–275</a>). Each event-day name also lists every title.</li>
-                    <li><strong>Secondary border.</strong> White with a #e0e0e0 border is 1.32:1 against white, below the 3:1 non-text contrast for a control boundary (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetailActions.tsx#L26">EventDetailActions.tsx:26–28</a>). The README already asks about it.</li>
-                    <li><strong>Tally height.</strong> The frame starts at 800px and the vendor script changes it later, so the page can shift under the reader (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L55">EventTallyEmbed.tsx:55–68</a>).</li>
+                    <li><strong>Gap:</strong> List focus ring has no offset; elsewhere: 2px. (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventList.tsx#L150">EventList.tsx:150</a>)</li>
+                    <li><strong>Gap:</strong> Share uses the same chain-link icon as Copy link. (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L83">EventActions.tsx:83</a>)</li>
+                    <li><strong>Gap:</strong> Menus stay open when focus leaves with Tab. (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetailActions.tsx#L59">EventDetailActions.tsx:59–75</a>)</li>
+                    <li><strong>Gap:</strong> Calendar event buttons are 40px, below the 44px target. Quiet dates have no labels; event-day names list every title. (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx#L262">EventAlternateView.tsx:262</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx#L270">270–275</a>)</li>
+                    <li><strong>Gap:</strong> #e0e0e0 on white is 1.32:1, below the 3:1 control boundary requirement. See the README question. (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetailActions.tsx#L26">EventDetailActions.tsx:26–28</a>)</li>
+                    <li><strong>Gap:</strong> The 800px Tally frame can shift as it resizes. (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventTallyEmbed.tsx#L55">EventTallyEmbed.tsx:55–68</a>)</li>
                 </ul>
-                <p class="fine muted">The collapsed description is clickable with a mouse but is not a focus stop; “Read more” is the keyboard route, so no function is lost. Motion on the description and the fade honours reduced motion.</p>
+                <p class="fine muted">“Read more” is the keyboard route for the collapsed description. Its motion and fade honor reduced motion.</p>
             </div>
 
             <div class="topic" id="event-proposals">
                 <h3>v1 proposals</h3>
-                <p class="fine muted">Everything above is confirmed from the prod source. These are proposals, not site behaviour.</p>
+                <p class="fine muted">Above: confirmed prod behavior. Below: proposals.</p>
                 <ul>
-                    <li>Use one primary action per view. Today registration and “Add to calendar” can both be filled on the same page.</li>
+                    <li>Use one primary action per view. Today registration and “Add to calendar” can both be filled.</li>
                     <li>Move the event action row to the standard button scale; 44px sits between <code>lg</code> (42px) and <code>xl</code> (48px). Keep the 44px minimum target.</li>
                     <li>Replace the 6px row and button radius with <code>sm</code> 4px for controls and <code>lg</code> 8px for artwork and cards.</li>
                     <li>Add a visible calendar filter if a list can show more than one calendar; today only the URL can filter it.</li>
                     <li>If the row needs recurring or registration status, add a short word, not a colour-only badge. Today the site has neither.</li>
                     <li>Sentence case: “Event registration” instead of “Event Registration”.</li>
                 </ul>
+                <div class="dd">
+                    <figure class="dd-item dd-item--do"><div class="dd-stage"><div class="ev-btnrow"><span class="ev-btn ev-btn--primary">Register</span><span class="ev-btn ev-btn--secondary">Add to calendar</span></div></div><figcaption><strong>Do</strong> One primary action (v1 proposal).</figcaption></figure>
+                    <figure class="dd-item dd-item--dont"><div class="dd-stage"><div class="ev-btnrow"><span class="ev-btn ev-btn--primary">Register</span><span class="ev-btn ev-btn--primary">Add to calendar</span></div></div><figcaption><strong>Don't</strong> Give both primary emphasis.</figcaption></figure>
+                </div>
             </div>
         </section>
         </main>

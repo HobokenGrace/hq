@@ -56,16 +56,16 @@
             <header class="section-heading">
                 <p class="section-number">Foundations</p>
                 <h2 id="motion-title">Motion</h2>
-                <p>Motion shows what changed and where to look. Keep it short, use it for feedback, and respect reduced-motion settings.</p>
+                <p>Use short motion for feedback; respect reduced-motion settings.</p>
             </header>
 
             <div class="topic" id="principles">
                 <h3>Principles</h3>
                 <ul class="motion-rules">
-                    <li><strong>Functional.</strong> Move something to explain a state change: a menu opens, a field shows an error, a hover confirms a control. Do not animate for decoration.</li>
-                    <li><strong>Short.</strong> Most feedback is 150ms. Use 200ms for a small move and 300ms for a menu or accordion. If it feels slow, it is too long.</li>
-                    <li><strong>Flat.</strong> The system does not lift. Buttons and links change colour or a line; they do not rise, grow, or add a shadow. The site zooms images on hover today; do not extend that to controls.</li>
-                    <li><strong>Enter once.</strong> A section may fade or slide in when it enters the viewport, once. No loops, no pulsing decoration, and no motion that runs in the background.</li>
+                    <li><strong>Functional.</strong> Explain state changes, such as an opening menu, field error, or hover. Do not animate for decoration.</li>
+                    <li><strong>Short.</strong> Use 150ms for most feedback, 200ms for small moves, and 300ms for menus or accordions.</li>
+                    <li><strong>Flat.</strong> Buttons and links change colour or a line; no lift, growth, or shadow. Today images zoom on hover; do not extend this to controls.</li>
+                    <li><strong>Enter once.</strong> A section may fade or slide in once on entering the viewport. No loops, pulsing decoration, or background motion.</li>
                 </ul>
                 <p class="fine muted" style="margin-top: var(--hg-space-3)">See <a href="./layout.html">Corners, depth, and spacing</a> for the flat rules and <a href="./buttons.html#links">Buttons and links</a> for hover states.</p>
             </div>
@@ -112,35 +112,26 @@
 
             <div class="topic" id="reduced-motion">
                 <h3>Reduced motion</h3>
-                <p>Under <code>prefers-reduced-motion: reduce</code>, remove movement. Keep the state change instant, or use a short opacity fade. Do not remove the change itself: a menu still opens, and a field still shows its error.</p>
+                <p>Under <code>prefers-reduced-motion: reduce</code>, remove movement. Keep state changes instant or use a short opacity fade; menus and errors must still appear.</p>
                 <pre class="code-block"><code>@media (prefers-reduced-motion: reduce) {
     .menu, .accordion, .slide { transition: none; }
 }</code></pre>
-                <p class="fine muted">This page follows the same rule. Set Reduce motion in your operating system, then press Replay: the box jumps to the end.</p>
+                <p class="fine muted">Set Reduce motion in your operating system and press Replay: the box jumps to the end.</p>
             </div>
 
             <div class="topic" id="today">
                 <h3>What the site does today</h3>
-                <p class="fine muted">Confirmed at <code>8145e80</code> on <code>origin/prod</code>. The site mostly uses Tailwind defaults, with a few longer fades.</p>
+                <p class="fine muted">Confirmed at <code>8145e80</code> on <code>origin/prod</code>: mostly Tailwind defaults, with longer fades.</p>
                 <div class="table-scroll" role="region" aria-label="Motion on the current site" tabindex="0">
                     <table class="data-table">
                         <caption class="visually-hidden">Motion on the current site, with values and sources.</caption>
                         <thead><tr><th scope="col">Item</th><th scope="col">Today</th><th scope="col">Source</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row">Default transition</th><td><code>150ms cubic-bezier(.4, 0, .2, 1)</code></td><td>Tailwind 3 default, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/tailwind.config.js"><code>tailwind.config.js</code></a></td></tr>
-                            <tr><th scope="row">Buttons, social icons, item hover</th><td><code>200ms</code> with Tailwind <code>ease-in</code>; opacity to .8 or a colour change</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css"><code>src/css/main.css</code></a></td></tr>
-                            <tr><th scope="row">Nav link underline</th><td><code>width</code> 0 to 100% over <code>200ms</code> with CSS <code>ease-in</code></td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css"><code>src/css/main.css</code></a></td></tr>
-                            <tr><th scope="row">Image hover</th><td>Scale to 1.05 over <code>500ms</code></td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/PostFeedSection/index.tsx"><code>PostFeedSection</code></a></td></tr>
-                            <tr><th scope="row">Image load</th><td>Opacity over <code>500ms</code> after <code>200ms</code>, <code>ease-out</code></td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/ImageBlock/index.tsx"><code>ImageBlock</code></a></td></tr>
-                            <tr><th scope="row">Section entrance</th><td>Fade <code>75ms</code> plus <code>25ms</code> delay; slide <code>200ms</code>; rise or scale <code>500ms</code></td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css"><code>src/css/main.css</code></a></td></tr>
-                            <tr><th scope="row">Event description expand</th><td>Max height and chevron <code>300ms</code>, <code>ease-out</code>; under reduced motion the height jumps and the fade and chevron transitions turn off; the scroll into view stays smooth because of the page-wide <code>scroll-behavior: smooth</code></td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDescription.tsx"><code>EventDescription</code></a></td></tr>
-                            <tr><th scope="row">Search and modal</th><td><code>300ms</code> transition timeout; the modal scales from .5 over <code>150ms</code></td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx"><code>Search</code></a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Modal/index.tsx"><code>Modal</code></a></td></tr>
-                            <tr><th scope="row">Carousel</th><td>Slide opacity <code>100ms</code>; slides move over <code>600ms</code>; arrows <code>150ms</code> and <code>300ms</code>; bullets <code>300ms</code>; stories autoplay every 5s</td><td>Glide 3 <code>glide.theme.css</code> (imported by <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/carousel.css"><code>carousel.css</code></a>), <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/public/js/main.js#L77"><code>main.js</code></a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryLayout/index.tsx"><code>StoryLayout</code></a></td></tr>
-                            <tr><th scope="row">Smooth scroll</th><td>Always on for the page</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css"><code>src/css/main.css</code></a></td></tr>
+                            <tr><th scope="row">Site today</th><td>Controls use 200ms; image hover uses 500ms. Reduced motion is partial; smooth scroll remains.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css">main.css</a></td></tr>
+                            <tr><th scope="row">Carousel gap</th><td>Stories autoplay every 5s without a Pause button.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryLayout/index.tsx">StoryLayout</a></td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">Reduced motion is partial. <code>EventDescription</code> reads the setting when clicked, skips the height animation, and turns off its fade and chevron transitions with <code>motion-reduce:transition-none</code>. It asks for an <code>auto</code> scroll, but the page-wide rule below still makes it smooth. No global rule exists, and <code>html { scroll-behavior: smooth }</code> always applies. The story carousel pauses while the pointer is over it and stops after an arrow press, but it has no pause button.</p>
             </div>
 
             <div class="topic" id="donts">

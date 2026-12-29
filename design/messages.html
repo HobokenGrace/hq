@@ -93,7 +93,7 @@
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="messages-title">Messages and series</h2>
-                <p>A message is one sermon. A series groups messages around one title and one piece of artwork. The site has a feed of series and a page per message, but no page per series.</p>
+                <p>A message is one sermon. A series groups messages under one title and artwork; it has no separate page.</p>
             </header>
 
             <h3 id="routes" class="subhead">Routes</h3>
@@ -112,7 +112,7 @@
             <p class="fine muted note">Confirmed in <code>src/pages/messages/</code> and the feed layout: the page size is <code>10</code> (<code>MESSAGES_DEFAULT_PAGE_SIZE</code>), and a page can override it. Series sort by series date, newest first. The message strip re-sorts its messages oldest first.</p>
 
             <h3 id="series-block" class="subhead">Series block</h3>
-            <p>The block does two jobs: it names the series, then lists its messages. Artwork and text sit side by side from 1024px and stack below that. The text column bottom-aligns to the artwork.</p>
+            <p>Artwork and text sit side by side from 1024px; below that they stack. Text bottom-aligns to artwork.</p>
             <div class="vp" data-vp data-vp-width="1440">
                 <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                     <div class="ms">
@@ -138,7 +138,7 @@
                     </div>
                 </div></div></div>
             </div>
-            <p class="fine muted note">Replica in <code>colors-c</code>, the pair used on <code>/messages</code>. The artwork slot is drawn 16:9 for the demo; today it keeps the uploaded ratio. The six-card strip shows five at 1440px; drag the preview to 375px to see the stack and the single-card peek. The faint word behind is the section's background text.</p>
+            <p class="fine muted note"><code>/messages</code> uses <code>colors-c</code>. The demo artwork is 16:9; today it keeps its uploaded ratio. Drag from 1440px to 375px to see the stack and single-card peek.</p>
             <dl class="spec-list">
                 <div><dt>Artwork</dt><dd>Own ratio today, max 50% of the row from 1024px. No radius, no border.</dd></div>
                 <div><dt>Gap</dt><dd>32px between artwork and text at 1024px+.</dd></div>
@@ -147,11 +147,11 @@
                 <div><dt>Date range</dt><dd><code>h4</code>, Bison, 20 / 24px, 0.05em tracking, 8px above and below.</dd></div>
                 <div><dt>Message strip</dt><dd>16:9 images, 16px gaps, 5 above 1280px, 4 at 769–1280px, 3 at 601–768px, 1 at 600px and below.</dd></div>
             </dl>
-            <p class="fine muted note"><span class="chip chip--proposal">v1 proposal</span> Add a message count to the text column, such as “6 messages”, and a heading for the strip, such as “More from this series”. Today the count is only implied by the numbers on the cards, and the strip has no label. On phones the title starts directly under the artwork; give it 16px of space.</p>
-            <p class="fine muted note">Variant: if a series has a trailer message (<code>isTrailer</code>), its poster replaces the series artwork in the left slot. A click opens the trailer's YouTube video in the modal when it has one; otherwise the link opens the message. The series artwork is hidden in that case.</p>
+            <p class="fine muted note"><span class="chip chip--proposal">v1 proposal</span> Add a message count and strip heading. Today neither is explicit. Add 16px between artwork and title on phones.</p>
+            <p class="fine muted note">A trailer poster replaces series artwork. It opens its YouTube video in a modal, or the message if no video exists.</p>
 
             <h3 id="message-card" class="subhead">Message card</h3>
-            <p>Each message in the strip is a link around a 16:9 image. On <code>/messages</code> the card prints no message title, speaker, date, series, or duration. A title appears only if the block is given a <code>showTitle</code> prop; the series schema has no such field, and the rendered feed shows none. The look is documented with the other cards: <a href="./cards.html#message-series-card">Cards → Message series card</a>.</p>
+            <p>Today <code>/messages</code> links 16:9 images without titles or metadata. See <a href="./cards.html#message-series-card">Cards → Message series card</a>.</p>
             <div class="demo demo--medium">
                 <div class="card-row">
                     <div class="site-card"><div class="ms-thumb"></div><span class="ms-num">1</span></div>
@@ -159,7 +159,7 @@
                     <div class="site-card"><div class="ms-thumb"></div><span class="ms-num">3</span></div>
                 </div>
             </div>
-            <p class="fine muted note">The image is <code>pt-9/16</code> (56.25%), cropped with <code>object-cover</code>, and scales to 1.05 on hover over 500ms. The number is a CSS counter in the corner, not text or a label. If a message has no artwork, its YouTube poster fills the frame. A message has no speaker field of its own; the name lives on the series. There is no role field on either.</p>
+            <p class="fine muted note">Today images crop to 16:9 and zoom on hover. Without artwork, use the YouTube poster. Speaker belongs to the series; neither has a role field.</p>
 
             <p style="margin-top: var(--hg-space-6)"><span class="chip chip--proposal">v1 proposal</span> A labelled row for a message list, where the feed needs names rather than images:</p>
             <div class="demo demo--medium">
@@ -167,10 +167,10 @@
                     <li class="mrow"><div class="mrow-img" aria-hidden="true"></div><div><p class="mrow-title">Title</p><p class="mrow-meta">Speaker · Date</p></div><p class="mrow-time">Series · Duration</p></li>
                 </ul>
             </div>
-            <p class="fine muted note">There is no duration field on a message and no audio field. Show duration only if the CMS gains a real field; do not count it from the video ID. Use the same row when a search result or a related list needs message metadata.</p>
+            <p class="fine muted note">No duration or audio field exists today. Show duration only from a real CMS field, not a video ID. Use this row for search and related lists.</p>
 
             <h3 id="message-page" class="subhead">Message page</h3>
-            <p>One column, centered, in this order: title, subtitle, date, video, body, series block, <em>All Series</em>. The body is markdown, so notes and links are body content, not a separate block. The optional header image sits above the page on a dark band and is a background image, not a hero heading.</p>
+            <p>Center one column: title, subtitle, date, video, markdown body, series block, <em>All Series</em>. An optional background image sits above on a dark band.</p>
             <div class="vp" data-vp data-vp-width="1280">
                 <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                     <div class="pg">
@@ -188,7 +188,7 @@
                     </div>
                 </div></div></div>
             </div>
-            <p class="fine muted note">Then the series block from above, then a dark text section with a secondary <em>All Series</em> button. There are no previous and next message links. The current message also appears in its own series strip, but is not marked. The schema's <code>hideDate</code> is not read: the date always shows. The schema's <code>description</code> is not rendered; the body is.</p>
+            <p class="fine muted note">Today there are no previous/next links; the current message is unmarked in its series. The date always shows; <code>description</code> is not rendered.</p>
 
             <h3 id="video" class="subhead">Video</h3>
             <div class="table-scroll">
@@ -217,17 +217,17 @@
                     </figure>
                 </div>
             </div>
-            <p class="fine muted note">The YouTube play mark is a click handler on the poster image and a <code>div</code>, not a button. The Cloudinary link is a real link, but its name is the generic <code>aria-label="open video"</code>. Neither player shows a duration or a caption label. See the gaps below.</p>
+            <p class="fine muted note">Today YouTube is not keyboard accessible; Cloudinary has a generic name. Neither shows duration or a caption label. See gaps below.</p>
 
             <h3 id="audio" class="subhead">Audio</h3>
-            <p>There is no audio player in the site code, and a message has no audio field. <code>MessagesSection</code> is only a placeholder for a Subsplash embed (an <code>id</code> and a path); it is not part of the message template and does not render a player of its own. <span class="chip chip--proposal">v1 proposal</span> If audio is added, use the native <code>&lt;audio controls&gt;</code> element with a visible label, a transcript link, no autoplay, and the same 44px target rule as other controls.</p>
+            <p>Today messages have no audio player or audio field. <span class="chip chip--proposal">v1 proposal</span> If audio is added, use the native <code>&lt;audio controls&gt;</code> element with a visible label, a transcript link, no autoplay, and the same 44px target rule as other controls.</p>
 
             <h3 id="feed" class="subhead">Feed and pagination</h3>
-            <p>The feed is a stack of the series blocks, one after another, on the shared <code>colors-c</code> background. It shows 10 series per page by default; the CMS can change that number. Page 1 is <code>/messages</code>, page 2 and up are <code>/messages/page/N</code>. The shared pagination controls are documented in <a href="./navigation.html">Navigation</a>.</p>
+            <p>The feed stacks series on <code>colors-c</code>. The CMS can change the default of 10 per page. Page 1 is <code>/messages</code>; later pages use <code>/messages/page/N</code>. See <a href="./navigation.html">Navigation</a> for pagination.</p>
             <p class="fine muted note">Confirmed in the feed query and layout: series sort by <code>date desc</code>, and messages inside a series sort by <code>date desc</code> before the strip re-sorts them oldest first. Out-of-range pages return 404; draft mode keeps a recoverable shell.</p>
 
             <h3 id="artwork" class="subhead">Series artwork</h3>
-            <p>Today the image is shown at its own ratio, in a half-width column from 1024px. Nothing crops it and nothing checks its size, so two series can have different shapes on the same feed. The v1 proposal is one canvas and one safe area.</p>
+            <p>Today artwork keeps its ratio, uncropped and unchecked, in a half-width column from 1024px. v1 proposes one canvas and safe area.</p>
             <div class="demo demo--medium">
                 <div class="art-rule"><span>Title</span></div>
                 <p class="art-rule-labels fine muted"><span>1920 × 1080 · 16:9</span><span>Dashed: 80% safe area</span></p>
@@ -236,9 +236,14 @@
                 <li><strong>Canvas:</strong> 16:9, 1920×1080. The series logo files already come in this size for full title lockups; other marks are horizontal, stacked, or a single mark (see <a href="./logo.html#logo">Logos → Series group</a>).</li>
                 <li><strong>Safe area:</strong> center the title lockup inside the middle 80%. Do not run text to the edge; the card is about 590px wide on a 1280px feed and about 310px on a phone.</li>
                 <li><strong>One message:</strong> title only. No date, speaker, or small print inside the image; the page prints those as text next to it, and small print will not read at about 310px.</li>
-                <li><strong>Contrast:</strong> keep the title on a flat field or a quiet part of the image. Do not rely on a thin outline, and do not put white text on a pale photo. The image is decorative in the markup (<code>alt=""</code>) because the series title is adjacent; the title still has to be readable for sighted users.</li>
+                <li><strong>Contrast:</strong> use a flat field or quiet image area; do not rely on a thin outline. Use <code>alt=""</code> because the series title is adjacent.</li>
                 <li><strong>Reuse:</strong> use the same image for the feed card, the message page series block, and any share card. One series, one artwork.</li>
             </ul>
+
+            <div class="dd">
+                <figure class="dd-item dd-item--do"><div class="dd-stage dd-stage--dark"><strong style="color: var(--hg-color-surface)">Series title</strong></div><figcaption><strong>Do</strong> Use a quiet, contrasting field.</figcaption></figure>
+                <figure class="dd-item dd-item--dont"><div class="dd-stage dd-stage--muted"><strong style="color: var(--hg-color-surface)">Series title</strong></div><figcaption><strong>Don't</strong> Put white text on a pale image.</figcaption></figure>
+            </div>
 
             <h3 id="accessibility" class="subhead">Accessibility gaps</h3>
             <div class="table-scroll">
@@ -246,15 +251,15 @@
                     <caption class="fine muted">Confirmed on the live pages and in the source at <code>8145e80</code>.</caption>
                     <thead><tr><th scope="col">Gap</th><th scope="col">Where</th><th scope="col">Fix</th></tr></thead>
                     <tbody>
-                        <tr><td>No <code>h1</code> on the feed when it has a hero, and none on a message page.</td><td><code>MessageSeriesFeedLayout:34-45</code> renders <code>h1</code> only when there are no top sections; <code>MessagePage:40</code> uses the shared title <code>h2</code>.</td><td>One <code>h1</code> per page: the page title on the feed, the message title on a message.</td></tr>
-                        <tr><td>Message links can have no accessible name.</td><td><code>MessageSeriesSection:244-260</code> wraps only the image; live cards render <code>alt="" role="presentation"</code>.</td><td>Name the link with the message title, visible or visually hidden. Keep the artwork alt empty only when the link already has a name.</td></tr>
-                        <tr><td>Carousel arrows and bullets are unnamed.</td><td><code>Carousel:53-58, 62-67</code>; <code>svgs/chevron-left.tsx:3</code> drops the <code>aria-label</code> passed to it. Slide numbers are pseudo-content (<code>css/carousel.css:184-200</code>).</td><td>Label both arrows and each bullet; mark the current slide; expose “3 of 6” as text.</td></tr>
-                        <tr><td>The YouTube facade is mouse-only.</td><td><code>YouTubeVideo:41-60</code>: a click on the image and on a <code>div</code>. The iframe title is optional (<code>:64</code>, <code>MessagePage:53</code>).</td><td>Use a real button named “Play: Title”; require an iframe title and keep the poster alt empty.</td></tr>
-                        <tr><td>Autoplay is hard-coded.</td><td><code>YouTubeVideo:24</code> adds <code>?autoplay=1</code>; the trailer (<code>MessageSeriesSection:119</code>) and Cloudinary modal (<code>VideoSection:126</code>) autoplay too.</td><td>Start playback from the user's click only, state that it will play, and never autoplay with sound.</td></tr>
-                        <tr><td>The video modal has no dialog semantics or focus handling.</td><td><code>Modal:44-80</code>; Escape works (<code>:30-36</code>), but focus does not move in, stay in, or return. The close button has no name: its <code>aria-label</code> is passed to the icon component, which drops it (<code>:66-73</code>).</td><td><code>role="dialog"</code>, <code>aria-modal="true"</code>, a name, focus on open and return on close, and a visible close label.</td></tr>
-                        <tr><td>Speakers and dates are headings.</td><td><code>MessageSeriesSection:174, 183</code>: <code>h3</code> speakers, <code>h4</code> date range. Page 1 has 20 of these headings.</td><td>Use paragraphs or a definition list; reserve headings for sections.</td></tr>
-                        <tr><td>Motion ignores the preference.</td><td>Image hover zooms to 1.05 over 500ms (<code>MessageSeriesSection:249</code>); the carousel transitions in 100ms (<code>css/carousel.css:62-64</code>) and moves in 600ms (<code>public/js/main.js:77</code>). No <code>prefers-reduced-motion</code> rule.</td><td>Remove the zoom and the slide movement when reduced motion is on; keep the state change. See <a href="./motion.html">Motion</a>.</td></tr>
-                        <tr><td>Pagination hides the current page from assistive tech.</td><td><code>FeedLayoutPagination:66-67</code> renders the current page as a <code>span</code> at 25% opacity; arrows are glyph links (<code>:53, 89</code>).</td><td><code>aria-current="page"</code>, a text name for each control, and a disabled state that is announced. See <a href="./navigation.html">Navigation</a>.</td></tr>
+                        <tr><td>Missing <code>h1</code></td><td>Feed with hero and message page.</td><td>Use one page-title <code>h1</code>.</td></tr>
+                        <tr><td>Unnamed message links</td><td>Artwork-only cards.</td><td>Name each link with its title; keep artwork alt empty only when named.</td></tr>
+                        <tr><td>Unnamed carousel controls</td><td>Arrows and bullets.</td><td>Label controls, mark the current slide, and expose “3 of 6” as text.</td></tr>
+                        <tr><td>Mouse-only video; optional iframe title</td><td>YouTube facade.</td><td>Use a “Play: Title” button, require an iframe title, and use empty poster alt.</td></tr>
+                        <tr><td>Autoplay</td><td>Video and trailers.</td><td>Play only on user request; say it will play. Never autoplay with sound.</td></tr>
+                        <tr><td>Modal lacks semantics and focus handling</td><td>Video modal; close button unnamed.</td><td>Use named <code>role="dialog"</code>, <code>aria-modal="true"</code>, focus on open and return, and a visible close label.</td></tr>
+                        <tr><td>Metadata as headings</td><td>Speakers and dates.</td><td>Use paragraphs or a definition list.</td></tr>
+                        <tr><td>Motion ignores preference</td><td>Image zoom and carousel.</td><td>Remove movement for reduced motion; keep state changes. See <a href="./motion.html">Motion</a>.</td></tr>
+                        <tr><td>Pagination current page hidden from assistive tech</td><td>Pagination.</td><td>Use <code>aria-current="page"</code>, named controls and an announced disabled state. See <a href="./navigation.html">Navigation</a>.</td></tr>
                     </tbody>
                 </table>
             </div>
