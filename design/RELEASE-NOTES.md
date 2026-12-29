@@ -6,16 +6,17 @@
 
 Version 1 is the first published release of the Hoboken Grace design system. It gives the website, email, and internal tools one set of tokens, rules, components, and website patterns. Start at the [guide overview](./index.html) or the [README](./README.md).
 
-The guide lives at `brand.hobokengrace.org` (deploy link not yet confirmed; see Known gaps). Consuming repos copy `tokens.css` and `tokens.json` from the hq repo at a pinned commit and record that commit in a comment. They do not import this repo at runtime.
+The guide lives at `brand.hobokengrace.org` (deploy link not yet confirmed; see Known gaps). Consuming repos copy `tokens.css` from the hq repo at a pinned commit, import it in their global stylesheet, and record that commit in a comment. They do not import this repo at runtime.
 
 ## What's included
 
 ### Tokens
 
-- [tokens.css](./tokens.css) for browsers, as CSS custom properties with `--hg-` names.
-- [tokens.json](./tokens.json) for build tools and templates. It follows the DTCG format: nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, and CSS variable name. A validator lives under `design/tools/`.
-- Groups: color, scheme, font, type, space, radius, shadow, motion, breakpoint, aspect, and email.
-- Values use DTCG types: colors are objects with a `hex` fallback, sizes and durations are `value` and `unit` objects, and font stacks are arrays. Every token in the CSS has a JSON token with the same value.
+- [tokens.css](./tokens.css) is the only token file: CSS custom properties with `--hg-` names. Add it to a global stylesheet; agents and build tools read it as is.
+- Groups: color, scheme, font, type, line, weight, space, radius, shadow, duration, ease, breakpoint, aspect, and email.
+- **Type scale:** display (hero titles) and h1 to h6 and body are fluid from 375px to 1280px wide; lead and small stay fixed. See [Typography](./typography.html).
+- **Motion:** Tailwind's names, `--hg-duration-150`, `-200`, and `-300`, and `--hg-ease-in-out`, `-in`, and `-out`.
+- `bun design/tools/check-tokens.ts` checks that every `--hg-*` name in the guide and docs is defined in `tokens.css`.
 
 ### Guide pages (22)
 
@@ -34,17 +35,19 @@ The README [Email section](./README.md#email) covers the template, the 560px car
 
 ## Changes since the v0 preview
 
-- **Tokens:** `tokens.json` now follows the DTCG 2025.10 format (color, dimension, and duration objects, shadow objects, fontFamily arrays, no `string` type), with a validator under `design/tools/` (`bun design/tools/check-tokens.ts`). Half-step spacing keys are now `0_5` to `7_5`, and build code reads colors from `$value.hex`.
+- **Tokens:** `tokens.css` is the only token file; `tokens.json` is removed. The type scale is fluid and adds display and h1 to h6 tokens in place of title and heading. Motion tokens use Tailwind's names.
 - **Docs:** The pages and README say v1 instead of v0. Workers PR #47 is marked merged. Root README links are fixed.
 - **Audit:** All 23 guide pages had a link and contrast audit. It found no broken internal links and no wrong contrast numbers in the docs. Token pairs that miss AA are listed under Known gaps.
 
 ## Decided for v1 (pending scope confirmation)
 
 - **Ship scope:** All 22 guide pages and the tokens ship, and accepted proposals will be marked as rules. Pending confirmation; no page is changed this way yet.
-- **Hero height:** Adopt the shape-based hero height on [Pages](./pages.html). `TBD at scope call`.
-- **Section padding:** Adopt the slant-aware and fluid section padding on [Pages](./pages.html#slants). `TBD at scope call`.
-- **Type playground:** Remove the local type playground from [Typography](./typography.html). `TBD at scope call`.
-- **DTCG tokens:** `tokens.json` follows the DTCG spec. Pending confirmation.
+- **Hero height:** Adopt the shape-based hero height on [Pages](./pages.html).
+- **Section padding:** Adopt the slant-aware and fluid section padding on [Pages](./pages.html#slants).
+- **Type scale:** The v1 scale on [Typography](./typography.html), set in live review. The type playground ships, closed by default.
+- **Tokens:** One plain `tokens.css`; no JSON token file.
+- **Accessibility:** WCAG 2.2 level AA is the target for pages, email, and internal tools.
+- **Motion:** Tailwind's duration and easing names.
 - **Text:** Docs say v1 and no longer call workers PR #47 open.
 - **Live site:** Publish at `brand.hobokengrace.org`. Pending confirmation; see Known gaps.
 
@@ -54,7 +57,7 @@ Brand and accessibility decisions remain open: palette approval, the Bison licen
 
 ## How to adopt
 
-- **Website (Tailwind):** Follow [README: Website (Tailwind)](./README.md#website-tailwind). Keep the site's existing color names and read values from `tokens.json`.
+- **Website (Tailwind):** Follow [README: Website (Tailwind)](./README.md#website-tailwind). Import `tokens.css` and point the site's existing color names and the type scale at its variables.
 - **Internal tools:** Follow [README: Internal tools](./README.md#internal-tools). Import `tokens.css` in the shared stylesheet and use the role names.
 - **Email:** Follow [README: Email](./README.md#email). Use literal values and copy the full shell from the workers PR #47 template.
 

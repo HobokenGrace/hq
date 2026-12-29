@@ -1,4 +1,4 @@
-/* Hoboken Grace design tokens, v1. See README.md for sources and usage. */
+/* Hoboken Grace design tokens, v1. The only token file: add it to a global stylesheet. See README.md for sources and usage. */
 :root {
     /* Brand palette. The official Hoboken Grace colors. */
     --hg-primary: #d06f1a;
@@ -155,11 +155,11 @@
     --hg-shadow-none: none;
     --hg-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 
-    /* Motion. Durations are for UI feedback; 500ms image fades are not tokens. */
-    --hg-duration-fast: 150ms;
-    --hg-duration-base: 200ms;
-    --hg-duration-slow: 300ms;
-    --hg-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+    /* Motion, with Tailwind's names (duration-150, ease-in-out). Durations are for UI feedback; 500ms image fades are not tokens. */
+    --hg-duration-150: 150ms;
+    --hg-duration-200: 200ms;
+    --hg-duration-300: 300ms;
+    --hg-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --hg-ease-in: cubic-bezier(0.4, 0, 1, 1);
     --hg-ease-out: cubic-bezier(0, 0, 0.2, 1);
 

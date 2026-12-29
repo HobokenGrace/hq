@@ -4,12 +4,11 @@ Start here when you build a page, an internal tool, or an email. V1 shares desig
 
 Open [the style guide](./index.html) in a browser from a local checkout. No build step is required. The Cloudflare Worker `brand` serves this folder as static files ([`wrangler.jsonc`](./wrangler.jsonc)); [`.assetsignore`](./.assetsignore) lists files it does not serve. Each topic has its own page; the sidebar comes from the `NAV` list in [`assets/guide.js`](./assets/guide.js). To add a page, copy an existing one and add it to `NAV`. The guide loads Lato and Oswald from Google Fonts and uses system fonts if they are unavailable.
 
-* [tokens.css](./tokens.css) for browsers.
-* [tokens.json](./tokens.json) for build tools and templates. It follows the DTCG 2025.10 format: nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, CSS variable name, and the CSS ratio for aspect tokens. Values use DTCG types: color objects (sRGB components plus a `hex` fallback), dimension and duration objects (`value` and `unit`), font family arrays, cubic Bézier number arrays, shadow layer objects (an empty list for `none`), and numbers for aspect ratios because DTCG has no ratio type. Every token in the CSS has a JSON token with the same value. Run `bun design/tools/check-tokens.ts` to validate the JSON and its match with `tokens.css`.
+[tokens.css](./tokens.css) is the only token file: CSS custom properties named `--hg-*`. Add it to a global stylesheet and use the names. Run `bun design/tools/check-tokens.ts` to check that every `--hg-*` name in the guide and these docs is defined in it.
 
 ## Use the tokens
 
-A consuming repo copies `design/tokens.css` and `design/tokens.json` from the hq repo at a pinned commit; it does not import this repo at runtime. For the website, `design-tokens/` is a good home. Record the hq commit you copied from in a comment in the consuming repo. The snippets below use `./design-tokens/`.
+A consuming repo copies `design/tokens.css` from the hq repo at a pinned commit and imports it in its global stylesheet; it does not import this repo at runtime. For the website, `design-tokens/` is a good home. Record the hq commit you copied from in a comment in the consuming repo. The snippets below use `./design-tokens/`.
 
 ### Website (Tailwind)
 
@@ -32,34 +31,44 @@ The site already defines its colors from `content/data/style.json` in `tailwind.
 | Field border | `border-on-secondary` |
 | Focus ring | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary` |
 
-When a build step needs a color, read the token's `$value.hex` fallback and keep the existing name:
+Import `tokens.css` in the global stylesheet, then point the existing Tailwind names at its variables:
 
 ```js
 // tailwind.config.js
-// Copied from HobokenGrace/hq at <hq-commit>.
-const tokens = require('./design-tokens/tokens.json');
-const color = (token) => token.$value.hex;
-
+// tokens.css copied from HobokenGrace/hq at <hq-commit> and imported in the global stylesheet.
 theme: {
     extend: {
         colors: {
-            // The same names and values as content/data/style.json.
-            main: color(tokens.color.palette.main),
-            light: color(tokens.color.palette.light),
-            'on-light': color(tokens.color.palette['on-light']),
-            dark: color(tokens.color.palette.dark),
-            'on-dark': color(tokens.color.palette['on-dark']),
-            primary: color(tokens.color.palette.primary),
-            'on-primary': color(tokens.color.palette['on-primary']),
-            'primary-strong': color(tokens.color.palette['primary-strong']),
-            secondary: color(tokens.color.palette.secondary),
-            'on-secondary': color(tokens.color.palette['on-secondary']),
-            complementary: color(tokens.color.palette.complementary),
-            'on-complementary': color(tokens.color.palette['on-complementary'])
+            // The same names as content/data/style.json.
+            main: 'var(--hg-color-palette-main)',
+            light: 'var(--hg-color-palette-light)',
+            'on-light': 'var(--hg-color-palette-on-light)',
+            dark: 'var(--hg-color-palette-dark)',
+            'on-dark': 'var(--hg-color-palette-on-dark)',
+            primary: 'var(--hg-color-palette-primary)',
+            'on-primary': 'var(--hg-color-palette-on-primary)',
+            'primary-strong': 'var(--hg-color-palette-primary-strong)',
+            secondary: 'var(--hg-color-palette-secondary)',
+            'on-secondary': 'var(--hg-color-palette-on-secondary)',
+            complementary: 'var(--hg-color-palette-complementary)',
+            'on-complementary': 'var(--hg-color-palette-on-complementary)'
+        },
+        fontSize: {
+            // The v1 type scale. Each size is fluid from 375px to 1280px; see the Typography page.
+            display: ['var(--hg-type-display)', { lineHeight: 'var(--hg-line-display)' }],
+            h1: ['var(--hg-type-h1)', { lineHeight: 'var(--hg-line-h1)' }],
+            h2: ['var(--hg-type-h2)', { lineHeight: 'var(--hg-line-h2)' }],
+            h3: ['var(--hg-type-h3)', { lineHeight: 'var(--hg-line-h3)' }],
+            h4: ['var(--hg-type-h4)', { lineHeight: 'var(--hg-line-h4)' }],
+            h5: ['var(--hg-type-h5)', { lineHeight: 'var(--hg-line-h5)' }],
+            h6: ['var(--hg-type-h6)', { lineHeight: 'var(--hg-line-h6)' }],
+            body: ['var(--hg-type-body)', { lineHeight: 'var(--hg-line-body)' }]
         }
     }
 }
 ```
+
+Tailwind 3 cannot apply opacity modifiers such as `bg-primary/50` to a `var()` color. Where the site needs one, copy the literal value from `tokens.css`.
 
 The radius scale is `none` 0, `sm` 4px, `lg` 8px, and `pill`. Tailwind's defaults already match: `rounded-none`, `rounded` (4px), `rounded-lg`, and `rounded-full`. Use `sm` for controls such as buttons and fields, `lg` for cards and panels, and `pill` rarely. Do not use `rounded-md` or `rounded-xl`. Keep components flat; `shadow-md` is only for menus and popovers that float over the page. The guide's layout page shows each rule next to what the site does today.
 
@@ -142,7 +151,7 @@ Each page below states what the site does today, with sources at website `origin
 * **[Accessibility](./accessibility.html):** v1 targets WCAG 2.2 level AA for pages, emails, and internal tools. The page collects this guide's rules into one checklist (contrast, text, focus, targets, forms, images, motion, structure), each linked to where it is shown, plus five checks to run before shipping and the gaps confirmed on the home page today.
 * **[Photography and imagery](./imagery.html):** where photos go, a proposed style (real people and places, natural light, no stock), and text on photos: white hero text needs a bottom scrim, not only `drop-shadow-md`. It covers crops and focal points, alt text with good and bad examples, proposed consent rules for adults and children, and the formats and sizes the site serves from Cloudinary and the Sanity CDN. Example photos are hotlinked from the public site; no image files are in the repo.
 * **[Icons](./icons.html):** the site draws 56 inline SVGs in `src/components/svgs/`: 22 from a 24×24 filled set, 32 from Font Awesome Free 6, and 2 one-offs. V1 adopts Font Awesome Free 6 Solid for UI icons and Brands for social marks. Inline icons are `1em` with a `0.375em` gap; standalone icons are 16, 20, or 24px in `currentColor`. Name icon-only buttons, give them a 44px target, and hide decorative icons with `aria-hidden="true"`.
-* **[Motion](./motion.html):** three durations, `fast` 150ms for colour and hover, `base` 200ms for underlines and small moves, and `slow` 300ms for menus and accordions, with `standard`, `in`, and `out` easing. Under reduced motion, remove movement but keep the state change. No parallax, no looping decoration, and no autoplay without a pause control.
+* **[Motion](./motion.html):** three durations with Tailwind's names, `150` for colour and hover, `200` for underlines and small moves, and `300` for menus and accordions, with `in-out`, `in`, and `out` easing. Under reduced motion, remove movement but keep the state change. No parallax, no looping decoration, and no autoplay without a pause control.
 
 ## Diagrams
 
@@ -158,31 +167,31 @@ The Typography, Sections, and Pages guides show live previews in a pretend brows
 
 | Tokens | Source and decision |
 | --- | --- |
-| `color.palette.*` (except the logo fills) | Confirmed in website [`content/data/style.json`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/content/data/style.json). `palette-link` records the legacy `link.color`; no component reads it. The site exposes the palette in [`tailwind.config.js`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |
-| `color.palette.logo-orange`, `color.palette.logo-gray` | Confirmed from [`design/logo/hg-logo.svg`](./logo/hg-logo.svg), an unmodified Figma export from the shared Brand folder. These are logo fills, not UI roles. |
-| `scheme.*` | Confirmed pairs from `.colors-a` to `.colors-h` in website [`src/css/main.css`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). B, D, E, and G are legacy large-text pairs. |
-| `color.background`, `color.surface`, `color.surface-muted`, `color.text`, `color.text-muted` | Confirmed values: white page and `.colors-a`, `light` surface, `secondary` muted surface, `onLight` text, and `onSecondary` muted text. The role names are v1. |
-| `color.primary`, `color.on-primary`, `color.primary-hover`, `color.primary-pressed` | Confirmed in website [`EventDetailActions.tsx`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/components/events/EventDetailActions.tsx): primary buttons use `bg-primary-strong text-on-primary hover:bg-dark`. Hover and pressed are a v1 proposal: `primary-strong` darkened 28% (`#82420D`, 7.7:1 with white) and 50% (`#5A2E09`, 11.5:1), because the site's near-black hover reads the same as pressed. |
-| `color.secondary`, `color.on-secondary`, `color.secondary-hover`, `color.secondary-border` | Confirmed in the same file: secondary pills use `border border-main bg-light text-on-light hover:bg-secondary`. The token names describe the button, not the site's `secondary` palette color. |
-| `color.accent`, `color.on-accent` | Confirmed: `primary` in `style.json` and `.colors-e` in `main.css`; the email CTA uses it. Brand orange is for large text and non-text use only. |
-| `color.accent-on-dark` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged) as the header accent. |
-| `color.link`, `color.link-strong` | Inferred for `link`: site markdown links (`.sb-markdown a` in `main.css`) are underlined and inherit the surrounding text color; v1 fixes the token to the text color `#202526`. Inferred for `link-strong`: a v1 role using `primaryStrong` for bold standalone links on white only. |
-| `color.border`, `color.border-control`, `color.focus` | Confirmed for `border` (`main`) and `focus` (`outline-primary`, 2px, offset 2px). Inferred for `border-control`: a v1 choice using `onSecondary` for a 3:1 field border. |
-| `color.info*`, `color.success*`, `color.warning*`, `color.error*` | Inferred pairs for notices and form feedback. Each text-on-surface pair meets AA. |
-| `font.body`, `font.display` | Lato and Bison are confirmed in website [`tailwind.config.js`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js) and [`src/css/font.css`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/font.css). The fallback stacks are inferred: body fallbacks follow the [workers PR #47 bodyFont at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged); display fallbacks are Oswald (from PR #47) plus Arial Narrow and Impact as condensed stand-ins. |
-| `type.weight.regular`, `type.weight.bold`, `type.weight.black` | `regular` (400) and `bold` (700) are confirmed in [`content/data/style.json`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/content/data/style.json): h1-h3 use normal, h4-h6 use bold. `black` (900) is confirmed from the [workers PR #47 wordmark at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged). |
-| `type.size.*`, `type.line.*` | Inferred six-step scale from the site's Tailwind `sm`, `base`, `xl`, `2xl`, `4xl`, and `7xl` sizes. Line heights follow Tailwind normal, relaxed, and snug, plus the site's `1.15` heading value in `main.css`. |
-| `space.*`, `space.target-min`, `space.field-height` | Inferred 4px subset of the Tailwind spacing scale, plus v1 half steps from `0.5` to `7.5` (2px to 30px). The JSON keys and CSS variables write the half with an underscore, such as `space.2_5` and `--hg-space-2_5`, because DTCG names cannot contain a dot. 44px buttons and 3.125rem fields are confirmed in [`main.css`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). The v1 `field-height` is 36px to match the default button. |
-| `radius.*`, `shadow.*` | `none` matches `rounded-none` on the site's sections. `sm` (4px for all controls) and `lg` (8px, from `EventDetailActions`) are the v1 scale chosen in review; the site's 6px buttons (`style.json` "md") are not in the scale, and the email card and host panel move from 12px and 10px to 8px. `pill` is from event action pills. `shadow.md` is the Tailwind 3 default used by the web config. The site's drop shadows are not tokens: components stay flat. |
-| `breakpoint.*`, `aspect.*` | `breakpoint.*` and `aspect.video` are Tailwind 3 defaults used by the web config. The site adds 9:16, 2:3, and 4:3 in [`tailwind.config.js`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |
-| `email.*` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged): 560px white card, `#E5E5E5` border, `#202526` header, `#E58A3A` accent, `#F3F3F3` host panel, `#D06F1A` CTA with a 6px radius and 22px bold display text, `#BC5A12` links, `#6E6E6E` footer, and the Lato/Oswald stacks. The card and panel radius is a v1 decision: 8px, where the template uses 12px and 10px. |
-| `motion.duration.*`, `motion.ease.*` | Values confirmed at website `8145e80`: the 150ms Tailwind default and modal, 200ms buttons and nav underline, 300ms event description expand and carousel controls, and the Tailwind easing curves. The names and the 150ms control-hover default are v1. The site's 500ms and 1s media motion is not tokenized. |
+| `--hg-color-palette-*` (except the logo fills) | Confirmed in website [`content/data/style.json`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/content/data/style.json). `palette-link` records the legacy `link.color`; no component reads it. The site exposes the palette in [`tailwind.config.js`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |
+| `--hg-color-palette-logo-orange`, `--hg-color-palette-logo-gray` | Confirmed from [`design/logo/hg-logo.svg`](./logo/hg-logo.svg), an unmodified Figma export from the shared Brand folder. These are logo fills, not UI roles. |
+| `--hg-scheme-*` | Confirmed pairs from `.colors-a` to `.colors-h` in website [`src/css/main.css`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). B, D, E, and G are legacy large-text pairs. |
+| `--hg-color-background`, `--hg-color-surface`, `--hg-color-surface-muted`, `--hg-color-text`, `--hg-color-text-muted` | Confirmed values: white page and `.colors-a`, `light` surface, `secondary` muted surface, `onLight` text, and `onSecondary` muted text. The role names are v1. |
+| `--hg-color-primary`, `--hg-color-on-primary`, `--hg-color-primary-hover`, `--hg-color-primary-pressed` | Confirmed in website [`EventDetailActions.tsx`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/components/events/EventDetailActions.tsx): primary buttons use `bg-primary-strong text-on-primary hover:bg-dark`. Hover and pressed are a v1 proposal: `primary-strong` darkened 28% (`#82420D`, 7.7:1 with white) and 50% (`#5A2E09`, 11.5:1), because the site's near-black hover reads the same as pressed. |
+| `--hg-color-secondary`, `--hg-color-on-secondary`, `--hg-color-secondary-hover`, `--hg-color-secondary-border` | Confirmed in the same file: secondary pills use `border border-main bg-light text-on-light hover:bg-secondary`. The token names describe the button, not the site's `secondary` palette color. |
+| `--hg-color-accent`, `--hg-color-on-accent` | Confirmed: `primary` in `style.json` and `.colors-e` in `main.css`; the email CTA uses it. Brand orange is for large text and non-text use only. |
+| `--hg-color-accent-on-dark` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged) as the header accent. |
+| `--hg-color-link`, `--hg-color-link-strong` | Inferred for `link`: site markdown links (`.sb-markdown a` in `main.css`) are underlined and inherit the surrounding text color; v1 fixes the token to the text color `#202526`. Inferred for `link-strong`: a v1 role using `primaryStrong` for bold standalone links on white only. |
+| `--hg-color-border`, `--hg-color-border-control`, `--hg-color-focus` | Confirmed for `border` (`main`) and `focus` (`outline-primary`, 2px, offset 2px). Inferred for `border-control`: a v1 choice using `onSecondary` for a 3:1 field border. |
+| `--hg-color-info*`, `--hg-color-success*`, `--hg-color-warning*`, `--hg-color-error*` | Inferred pairs for notices and form feedback. Each text-on-surface pair meets AA. |
+| `--hg-font-body`, `--hg-font-display` | Lato and Bison are confirmed in website [`tailwind.config.js`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js) and [`src/css/font.css`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/font.css). The fallback stacks are inferred: body fallbacks follow the [workers PR #47 bodyFont at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged); display fallbacks are Oswald (from PR #47) plus Arial Narrow and Impact as condensed stand-ins. |
+| `--hg-weight-regular`, `--hg-weight-bold`, `--hg-weight-black` | `regular` (400) and `bold` (700) are confirmed in [`content/data/style.json`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/content/data/style.json): h1-h3 use normal, h4-h6 use bold. `black` (900) is confirmed from the [workers PR #47 wordmark at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged). |
+| `--hg-type-*`, `--hg-line-*` | v1 scale set in live review on 2026-12-29. Display and h1 to h6 and body are fluid from 375px to 1280px wide: display 32 to 60px (h1's sizes, with the top × 1.25), h1 32 to 48px, h2 26 to 40px, h3 20 to 32px, h4 18 to 24px, h5 16 to 18px, h6 14 to 16px, body 16 to 18px. Lead (20px) and small (14px) stay fixed. The site today uses 36/72px h1s at weight 400 and Bison for h4 to h6; see the Typography page. |
+| `--hg-space-*`, `--hg-target-min`, `--hg-field-height` | Inferred 4px subset of the Tailwind spacing scale, plus v1 half steps from `0.5` to `7.5` (2px to 30px). The CSS variables write the half with an underscore, such as `--hg-space-2_5`. 44px buttons and 3.125rem fields are confirmed in [`main.css`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/css/main.css). The v1 `field-height` is 36px to match the default button. |
+| `--hg-radius-*`, `--hg-shadow-*` | `none` matches `rounded-none` on the site's sections. `sm` (4px for all controls) and `lg` (8px, from `EventDetailActions`) are the v1 scale chosen in review; the site's 6px buttons (`style.json` "md") are not in the scale, and the email card and host panel move from 12px and 10px to 8px. `pill` is from event action pills. `shadow.md` is the Tailwind 3 default used by the web config. The site's drop shadows are not tokens: components stay flat. |
+| `--hg-breakpoint-*`, `--hg-aspect-*` | `breakpoint.*` and `aspect.video` are Tailwind 3 defaults used by the web config. The site adds 9:16, 2:3, and 4:3 in [`tailwind.config.js`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/tailwind.config.js). |
+| `--hg-email-*` | Confirmed in the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged): 560px white card, `#E5E5E5` border, `#202526` header, `#E58A3A` accent, `#F3F3F3` host panel, `#D06F1A` CTA with a 6px radius and 22px bold display text, `#BC5A12` links, `#6E6E6E` footer, and the Lato/Oswald stacks. The card and panel radius is a v1 decision: 8px, where the template uses 12px and 10px. |
+| `--hg-duration-*`, `--hg-ease-*` | Values confirmed at website `8145e80`: the 150ms Tailwind default and modal, 200ms buttons and nav underline, 300ms event description expand and carousel controls, and the Tailwind easing curves. The names follow Tailwind: durations are named by their milliseconds (`150`, `200`, `300`, as `duration-150`), and the curves are `in-out`, `in`, and `out`. The 150ms control-hover default is v1. The site's 500ms and 1s media motion is not tokenized. |
 
 Website links point to the private [`HobokenGrace/hgmain`](https://github.com/HobokenGrace/hgmain) repo. The token sources above are from `origin/prod` at `ce7e84327`. See the site's [`format-date.ts`](https://github.com/HobokenGrace/hgmain/blob/ce7e84327f1ba161fe85df20f1a10b567e4e5b8e/src/events/format-date.ts) and the [workers PR #47 template at 20accca](https://github.com/HobokenGrace/workers/blob/20acccad270a121565d59a84862e4859b479aef5/apps/webhook-tally/src/events/email-templates.ts) (merged) for the two event date formats.
 
 ## Propose a change
 
-In a proposal for this repo, name the screen or email that needs the change. Include before-and-after screenshots and any affected contrast ratios. Update the CSS, JSON, guide, and source notes together. Get review before teams adopt the change.
+In a proposal for this repo, name the screen or email that needs the change. Include before-and-after screenshots and any affected contrast ratios. Update `tokens.css`, the guide, and the source notes together, and run the token check. Get review before teams adopt the change.
 
 ## Open questions
 
@@ -195,7 +204,7 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Legacy link color:** `palette-link` `#B31097` is in `style.json`, but no component reads it. Keep it for compatibility or retire it?
 * **Notice colors:** The info, success, warning, and error pairs are v1 choices. Confirm them with brand and accessibility review.
 * **Media motion:** Should the site's 500ms image motion and 1s background fade become tokens? v1 leaves them out.
-* **Control hover duration:** The site uses 200ms for buttons; v1 proposes 150ms (`fast`). Which should the site adopt?
+* **Control hover duration:** The site uses 200ms for buttons; v1 proposes 150ms (`--hg-duration-150`). Which should the site adopt?
 * **Reduced motion on the site:** Only `EventDescription` honours reduced motion. Page-wide smooth scroll always applies, and the story carousel autoplays with no pause button. Who owns the fix?
 * **24×24 icon licence:** The site's 24×24 icon set has no source or licence note. Confirm it, or retire it as v1 proposes.
 * **Icon size exceptions:** Events uses 12px and 28px icons and the video player 32px. Keep them as exceptions or fold them into 16/20/24?

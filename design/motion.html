@@ -22,13 +22,13 @@
         .demo-caption strong { font-size: var(--hg-type-body); }
 
         /* Each demo uses the motion tokens. */
-        .demo-button { transition: background-color var(--hg-duration-fast) var(--hg-ease-standard); }
+        .demo-button { transition: background-color var(--hg-duration-150) var(--hg-ease-in-out); }
         .demo-link { position: relative; color: var(--hg-color-text); font-weight: var(--hg-weight-bold); text-decoration: none; text-transform: uppercase; }
-        .demo-link::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: currentColor; transition: width var(--hg-duration-base) var(--hg-ease-in); }
+        .demo-link::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 0; height: 2px; background: currentColor; transition: width var(--hg-duration-200) var(--hg-ease-in); }
         .demo-link:hover::after, .demo-link:focus-visible::after { width: 100%; }
 
         .demo-track { position: relative; width: 14rem; max-width: 100%; height: 2.5rem; border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-pill); background: var(--hg-color-surface); }
-        .demo-box { position: absolute; top: 0.375rem; left: 0.375rem; width: 1.75rem; height: 1.75rem; border-radius: var(--hg-radius-sm); background: var(--hg-color-accent); transition: left var(--hg-duration-slow) var(--hg-ease-standard); }
+        .demo-box { position: absolute; top: 0.375rem; left: 0.375rem; width: 1.75rem; height: 1.75rem; border-radius: var(--hg-radius-sm); background: var(--hg-color-accent); transition: left var(--hg-duration-300) var(--hg-ease-in-out); }
         .demo-box.is-moved { left: calc(100% - 2.125rem); }
         .demo-box.is-resetting { transition: none; }
         .demo-controls { margin-top: var(--hg-space-2); }
@@ -78,16 +78,16 @@
                         <caption class="visually-hidden">Motion tokens with value and use.</caption>
                         <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row"><code>--hg-duration-fast</code></th><td><code>150ms</code></td><td>Colour, opacity, and hover feedback. The v1 default for controls.</td></tr>
-                            <tr><th scope="row"><code>--hg-duration-base</code></th><td><code>200ms</code></td><td>Link underlines and small moves.</td></tr>
-                            <tr><th scope="row"><code>--hg-duration-slow</code></th><td><code>300ms</code></td><td>Menus, accordions, and enter or exit transitions. The event description expand and carousel controls use 300ms today.</td></tr>
-                            <tr><th scope="row"><code>--hg-ease-standard</code></th><td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td><td>The default curve for colour, small moves, and menus.</td></tr>
+                            <tr><th scope="row"><code>--hg-duration-150</code></th><td><code>150ms</code></td><td>Colour, opacity, and hover feedback. The v1 default for controls.</td></tr>
+                            <tr><th scope="row"><code>--hg-duration-200</code></th><td><code>200ms</code></td><td>Link underlines and small moves.</td></tr>
+                            <tr><th scope="row"><code>--hg-duration-300</code></th><td><code>300ms</code></td><td>Menus, accordions, and enter or exit transitions. The event description expand and carousel controls use 300ms today.</td></tr>
+                            <tr><th scope="row"><code>--hg-ease-in-out</code></th><td><code>cubic-bezier(0.4, 0, 0.2, 1)</code></td><td>The default curve for colour, small moves, and menus.</td></tr>
                             <tr><th scope="row"><code>--hg-ease-in</code></th><td><code>cubic-bezier(0.4, 0, 1, 1)</code></td><td>Starts slow. Buttons, social icons, item hover, and the link underline.</td></tr>
                             <tr><th scope="row"><code>--hg-ease-out</code></th><td><code>cubic-bezier(0, 0, 0.2, 1)</code></td><td>Ends slow. Entrances, such as an image fading in.</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)"><code>fast</code> takes the site's 150ms default transition and modal; v1 also uses it for control hover, where the site uses 200ms today. <code>base</code> matches the 200ms buttons and nav underline; <code>slow</code> matches the 300ms event description expand and carousel controls. The three curves are the site's Tailwind easing values.</p>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">The names are Tailwind's: a duration is named by its milliseconds, as in <code>duration-150</code>, and the curves match <code>ease-in-out</code>, <code>ease-in</code>, and <code>ease-out</code>. <code>150</code> is the site's default transition and modal; v1 also uses it for control hover, where the site uses 200ms today. <code>200</code> matches the buttons and nav underline; <code>300</code> matches the event description expand and carousel controls.</p>
                 <p class="fine muted" style="margin-top: var(--hg-space-2)">The site also uses 500ms for image zoom, image fades, and section entrances, and 1s for background image fades. v1 does not token them: they are longer than UI feedback and belong to media, not controls. The nav underline uses the CSS keyword <code>ease-in</code> (cubic-bezier(.42, 0, 1, 1)); the token uses Tailwind's slightly different <code>ease-in</code> so it matches the rest of the site.</p>
             </div>
 
@@ -97,15 +97,15 @@
                 <div class="demo-grid">
                     <div class="demo">
                         <div class="demo-stage"><button class="button button--primary demo-button" type="button">Primary</button></div>
-                        <div class="demo-caption"><strong>Button</strong><span><code>duration-fast</code> · <code>ease-standard</code>. The background changes; the button does not move.</span></div>
+                        <div class="demo-caption"><strong>Button</strong><span><code>duration-150</code> · <code>ease-in-out</code>. The background changes; the button does not move.</span></div>
                     </div>
                     <div class="demo">
                         <div class="demo-stage"><a class="demo-link" href="#demos">Link</a></div>
-                        <div class="demo-caption"><strong>Link underline</strong><span><code>duration-base</code> · <code>ease-in</code>. A 2px line grows from the left, 2px below the text.</span></div>
+                        <div class="demo-caption"><strong>Link underline</strong><span><code>duration-200</code> · <code>ease-in</code>. A 2px line grows from the left, 2px below the text.</span></div>
                     </div>
                     <div class="demo">
                         <div class="demo-stage"><div class="demo-track" aria-hidden="true"><span class="demo-box" data-motion-box></span></div></div>
-                        <div class="demo-caption"><strong>Slide</strong><span id="slide-note"><code>duration-slow</code> · <code>ease-standard</code>. The box moves; it does not fade or grow.</span><div class="demo-controls"><button class="button button--secondary button--sm" type="button" data-motion-replay aria-describedby="slide-note">Replay</button></div></div>
+                        <div class="demo-caption"><strong>Slide</strong><span id="slide-note"><code>duration-300</code> · <code>ease-in-out</code>. The box moves; it does not fade or grow.</span><div class="demo-controls"><button class="button button--secondary button--sm" type="button" data-motion-replay aria-describedby="slide-note">Replay</button></div></div>
                     </div>
                 </div>
             </div>

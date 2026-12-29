@@ -255,7 +255,7 @@ button.logo-stage[data-tip]::after,
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--hg-duration-fast) var(--hg-ease-standard);
+    transition: opacity var(--hg-duration-150) var(--hg-ease-in-out);
 }
 button.logo-stage:hover::after,
 button.logo-stage:focus-visible::after,
@@ -294,7 +294,7 @@ button.logo-stage:focus-visible::after,
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--hg-duration-fast) var(--hg-ease-standard), border-color var(--hg-duration-fast) var(--hg-ease-standard), color var(--hg-duration-fast) var(--hg-ease-standard);
+    transition: background-color var(--hg-duration-150) var(--hg-ease-in-out), border-color var(--hg-duration-150) var(--hg-ease-in-out), color var(--hg-duration-150) var(--hg-ease-in-out);
 }
 .button--primary:hover:not(:disabled),
 .button--primary.is-hover:not(:disabled) { background: var(--hg-color-primary-hover); }
@@ -405,7 +405,7 @@ button.logo-stage:focus-visible::after,
     width: 0;
     height: 2px;
     background: currentColor;
-    transition: width var(--hg-duration-base) var(--hg-ease-in);
+    transition: width var(--hg-duration-200) var(--hg-ease-in);
 }
 .nav-link:hover::after, .nav-link.is-hover::after { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .nav-link::after { transition: none; } }

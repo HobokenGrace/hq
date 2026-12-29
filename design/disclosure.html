@@ -21,21 +21,21 @@
 
         .acc-item { border-bottom: 1px solid var(--hg-color-border); }
         .acc-q { display: flex; align-items: center; justify-content: space-between; gap: var(--hg-space-4); width: 100%; min-height: var(--hg-target-min); padding: var(--hg-space-5) 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--hg-type-h4); font-weight: var(--hg-weight-bold); line-height: var(--hg-line-h4); text-align: left; cursor: pointer; }
-        .acc-q svg { flex: none; width: 24px; height: 24px; fill: currentColor; transition: transform var(--hg-duration-slow) var(--hg-ease-standard); }
+        .acc-q svg { flex: none; width: 24px; height: 24px; fill: currentColor; transition: transform var(--hg-duration-300) var(--hg-ease-in-out); }
         .acc-item.is-open .acc-q svg { transform: rotate(90deg); }
-        .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--hg-duration-slow) var(--hg-ease-standard); }
+        .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--hg-duration-300) var(--hg-ease-in-out); }
         .acc-panel > div { overflow: hidden; }
         .acc-item.is-open .acc-panel { grid-template-rows: 1fr; }
         .acc-a { padding-bottom: var(--hg-space-5); font-size: var(--hg-type-lead); line-height: var(--hg-line-body); opacity: 0.9; }
 
-        .read-body { position: relative; max-height: calc(var(--hg-line-body) * 5em); overflow: hidden; transition: max-height var(--hg-duration-slow) var(--hg-ease-out); }
+        .read-body { position: relative; max-height: calc(var(--hg-line-body) * 5em); overflow: hidden; transition: max-height var(--hg-duration-300) var(--hg-ease-out); }
         .read-body p + p { margin-top: var(--hg-space-2); }
-        .read-fade { position: absolute; inset-inline: 0; bottom: 0; height: calc(var(--hg-line-body) * 3em); background: linear-gradient(to bottom, transparent, var(--hg-color-surface)); pointer-events: none; transition: opacity var(--hg-duration-slow) var(--hg-ease-out); }
+        .read-fade { position: absolute; inset-inline: 0; bottom: 0; height: calc(var(--hg-line-body) * 3em); background: linear-gradient(to bottom, transparent, var(--hg-color-surface)); pointer-events: none; transition: opacity var(--hg-duration-300) var(--hg-ease-out); }
         .read.is-open .read-body { max-height: 30rem; }
         .read.is-open .read-fade { opacity: 0; }
         .read-btn { display: inline-flex; align-items: center; gap: var(--hg-space-1); min-height: var(--hg-target-min); margin-top: calc(var(--hg-space-2) * -1); padding: 0; border: 0; background: none; color: var(--hg-color-primary); font: inherit; font-size: var(--hg-type-small); font-weight: var(--hg-weight-bold); cursor: pointer; }
         .read-btn:hover { opacity: 0.75; }
-        .read-btn svg { width: 12px; height: 12px; fill: currentColor; transform: rotate(90deg); transition: transform var(--hg-duration-slow) var(--hg-ease-out); }
+        .read-btn svg { width: 12px; height: 12px; fill: currentColor; transform: rotate(90deg); transition: transform var(--hg-duration-300) var(--hg-ease-out); }
         .read.is-open .read-btn svg { transform: rotate(-90deg); }
 
         .dialog { width: min(560px, calc(100% - var(--hg-space-6))); max-height: calc(100dvh - var(--hg-space-6)); padding: 0; border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface); color: var(--hg-color-text); }
@@ -54,7 +54,7 @@
         .icon-btn { display: grid; place-items: center; width: var(--hg-target-min); height: var(--hg-target-min); border: 0; border-radius: var(--hg-radius-pill); background: var(--hg-color-surface-muted); color: var(--hg-color-text); cursor: pointer; }
         .icon-btn:hover { background: var(--hg-color-border); }
         .icon-btn svg { width: 16px; height: 16px; fill: currentColor; }
-        .tip { position: absolute; bottom: calc(100% + var(--hg-space-2)); left: 50%; z-index: 1; transform: translateX(-50%); padding: 2px var(--hg-space-2); border-radius: var(--hg-radius-sm); background: var(--hg-color-palette-dark); color: var(--hg-color-palette-on-dark); font-size: 0.75rem; font-weight: var(--hg-weight-bold); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--hg-duration-fast) var(--hg-ease-standard); }
+        .tip { position: absolute; bottom: calc(100% + var(--hg-space-2)); left: 50%; z-index: 1; transform: translateX(-50%); padding: 2px var(--hg-space-2); border-radius: var(--hg-radius-sm); background: var(--hg-color-palette-dark); color: var(--hg-color-palette-on-dark); font-size: 0.75rem; font-weight: var(--hg-weight-bold); white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity var(--hg-duration-150) var(--hg-ease-in-out); }
         .tip-wrap:hover .tip, .tip-wrap:focus-within .tip { opacity: 1; visibility: visible; }
         .tip-wrap.is-dismissed .tip { opacity: 0; visibility: hidden; }
 
@@ -204,7 +204,7 @@
                 <p class="fine muted">Hover or Tab to the button. The tooltip is tied with <code>aria-describedby</code>, so it is also read on focus. Press Escape to dismiss it.</p>
                 <ul class="rules">
                     <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Supplementary only</strong></div><p>Never put the only label, the only instruction, or an error in a tooltip. If the text is needed to use the control, show it on the page. No links or buttons inside.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Hover and focus, not title</strong></div><p>Wire the trigger with <code>aria-describedby</code>, give the tip <code>role="tooltip"</code>, show it on hover and keyboard focus, hide it on blur and Escape, and use <code>--hg-duration-fast</code>. Keep the 4px radius and dark surface. <code>title</code> is hover-only, unstyled, and announced inconsistently; keep the control's <code>aria-label</code> instead.</p></li>
+                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Hover and focus, not title</strong></div><p>Wire the trigger with <code>aria-describedby</code>, give the tip <code>role="tooltip"</code>, show it on hover and keyboard focus, hide it on blur and Escape, and use <code>--hg-duration-150</code>. Keep the 4px radius and dark surface. <code>title</code> is hover-only, unstyled, and announced inconsistently; keep the control's <code>aria-label</code> instead.</p></li>
                 </ul>
             </div>
 
