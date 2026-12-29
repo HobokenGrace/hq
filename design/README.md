@@ -5,7 +5,7 @@ Start here when you build a page, an internal tool, or an email. V1 shares desig
 Open [the style guide](./index.html) in a browser from a local checkout. No build step is required. The Cloudflare Worker `brand` serves this folder as static files ([`wrangler.jsonc`](./wrangler.jsonc)); [`.assetsignore`](./.assetsignore) lists files it does not serve. Each topic has its own page; the sidebar comes from the `NAV` list in [`assets/guide.js`](./assets/guide.js). To add a page, copy an existing one and add it to `NAV`. The guide loads Lato and Oswald from Google Fonts and uses system fonts if they are unavailable.
 
 * [tokens.css](./tokens.css) for browsers.
-* [tokens.json](./tokens.json) for build tools and templates. It uses a DTCG-style shape (not fully spec-compliant yet): nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, and CSS variable name. Values are literal, so templates and email can read them directly. Every token in the CSS has a JSON token with the same value.
+* [tokens.json](./tokens.json) for build tools and templates. It follows the DTCG 2025.10 format: nested groups, `$value`, `$type`, `$description`, and an `org.hobokengrace` extension with the status, source, CSS variable name, and the CSS ratio for aspect tokens. Values use DTCG types: color objects (sRGB components plus a `hex` fallback), dimension and duration objects (`value` and `unit`), font family arrays, cubic Bézier number arrays, shadow layer objects (an empty list for `none`), and numbers for aspect ratios because DTCG has no ratio type. Every token in the CSS has a JSON token with the same value. Run `bun design/tools/check-tokens.ts` to validate the JSON and its match with `tokens.css`.
 
 ## Use the tokens
 
@@ -32,30 +32,30 @@ The site already defines its colors from `content/data/style.json` in `tailwind.
 | Field border | `border-on-secondary` |
 | Focus ring | `focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary` |
 
-When a build step needs a token, read its `$value` and keep the existing name:
+When a build step needs a color, read the token's `$value.hex` fallback and keep the existing name:
 
 ```js
 // tailwind.config.js
 // Copied from HobokenGrace/hq at <hq-commit>.
 const tokens = require('./design-tokens/tokens.json');
-const value = (token) => token.$value;
+const color = (token) => token.$value.hex;
 
 theme: {
     extend: {
         colors: {
             // The same names and values as content/data/style.json.
-            main: value(tokens.color.palette.main),
-            light: value(tokens.color.palette.light),
-            'on-light': value(tokens.color.palette['on-light']),
-            dark: value(tokens.color.palette.dark),
-            'on-dark': value(tokens.color.palette['on-dark']),
-            primary: value(tokens.color.palette.primary),
-            'on-primary': value(tokens.color.palette['on-primary']),
-            'primary-strong': value(tokens.color.palette['primary-strong']),
-            secondary: value(tokens.color.palette.secondary),
-            'on-secondary': value(tokens.color.palette['on-secondary']),
-            complementary: value(tokens.color.palette.complementary),
-            'on-complementary': value(tokens.color.palette['on-complementary'])
+            main: color(tokens.color.palette.main),
+            light: color(tokens.color.palette.light),
+            'on-light': color(tokens.color.palette['on-light']),
+            dark: color(tokens.color.palette.dark),
+            'on-dark': color(tokens.color.palette['on-dark']),
+            primary: color(tokens.color.palette.primary),
+            'on-primary': color(tokens.color.palette['on-primary']),
+            'primary-strong': color(tokens.color.palette['primary-strong']),
+            secondary: color(tokens.color.palette.secondary),
+            'on-secondary': color(tokens.color.palette['on-secondary']),
+            complementary: color(tokens.color.palette.complementary),
+            'on-complementary': color(tokens.color.palette['on-complementary'])
         }
     }
 }
@@ -189,7 +189,6 @@ In a proposal for this repo, name the screen or email that needs the change. Inc
 * **Palette:** Which colors and pairings belong in the official brand palette? Review the v1 role choices, the logo colors, the legacy schemes, and the notice colors.
 * **Bison licence:** Who can confirm where we can use and host it? The public guide names Bison but does not include the font file.
 * **Oswald stand-in:** Is Oswald approved as the Bison stand-in in email and the guide? The template from workers PR #47 (merged) already uses it.
-* **DTCG compliance:** Before adopting DTCG tooling, v1 should use spec types: shadow objects, fontFamily arrays, and no `string` type.
 * **Email link orange:** The email uses `#BC5A12` for small links (4.56:1); the site uses `#B45C12` (4.69:1). Align before release?
 * **Secondary button border:** The border is `#E0E0E0` on white (1.32:1) from the site's secondary style. It is hard to spot; review the boundary.
 * **Email Share event target:** The `Share event` link is under 44px tall, matching the template from workers PR #47 (merged). Review the target size.

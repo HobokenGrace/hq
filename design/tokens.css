@@ -1,4 +1,4 @@
-/* Hoboken Grace design tokens, v0. See README.md for sources and usage. */
+/* Hoboken Grace design tokens, v1. See README.md for sources and usage. */
 :root {
     /* Brand palette. The official Hoboken Grace colors. */
     --hg-primary: #d06f1a;
@@ -164,7 +164,7 @@
     --hg-aspect-two-three: 2 / 3;
     --hg-aspect-four-three: 4 / 3;
 
-    /* Email. Confirmed in the workers PR #47 template (open; visually approved). */
+    /* Email. Confirmed in the workers PR #47 template (merged; visually approved). */
     --hg-email-card-width: 560px;
     --hg-email-card-border: #e5e5e5;
     --hg-email-card-radius: 8px;
