@@ -66,6 +66,7 @@ const STROKE_STYLES = new Set([
 
 const TOKEN_PROPERTIES = new Set([
     '$value',
+    '$ref',
     '$type',
     '$description',
     '$extensions',
@@ -78,6 +79,7 @@ const GROUP_PROPERTIES = new Set([
     '$extensions',
     '$deprecated',
     '$extends',
+    '$ref',
 ]);
 
 type ComponentRange = { min: number; max: number; maxExclusive?: boolean };
@@ -144,6 +146,52 @@ function aliasPath(value: string): string {
     return value.slice(1, -1);
 }
 
+function isTokenObject(value: Record<string, Json>, root: Json): boolean {
+    if ('$value' in value) return true;
+    if (!('$ref' in value) || !Object.keys(value).every((key) => key.startsWith('$'))) return false;
+    if (typeof value.$ref !== 'string') return true;
+    if (value.$ref.includes('/$value')) return true;
+    const resolved = resolveJsonPointer(root, value.$ref);
+    // A $ref-only object pointing at a group is a group extension ($extends).
+    if (resolved.found && isPlainObject(resolved.value) && !('$value' in resolved.value)) return false;
+    return true;
+}
+
+function resolveJsonPointer(root: Json, pointer: string): { found: boolean; value?: Json } {
+    if (pointer === '#') return { found: true, value: root };
+    if (!pointer.startsWith('#/')) return { found: false };
+    let current: Json = root;
+    for (const raw of pointer.slice(2).split('/')) {
+        const part = raw.replace(/~1/g, '/').replace(/~0/g, '~');
+        if (Array.isArray(current)) {
+            if (!/^(0|[1-9]\d*)$/.test(part)) return { found: false };
+            const index = Number(part);
+            if (index >= current.length) return { found: false };
+            current = current[index];
+        } else if (isPlainObject(current)) {
+            if (!(part in current)) return { found: false };
+            current = current[part];
+        } else {
+            return { found: false };
+        }
+    }
+    return { found: true, value: current };
+}
+
+// Map a token-level JSON Pointer ("#/group/token" or "#/group/token/$value")
+// to its token path. Property-level pointers (e.g. "#/group/token/$value/components/0")
+// return undefined and rely on an explicit $type.
+function pointerTokenPath(pointer: string): string | undefined {
+    if (!pointer.startsWith('#/')) return undefined;
+    const parts = pointer
+        .slice(2)
+        .split('/')
+        .map((part) => part.replace(/~1/g, '/').replace(/~0/g, '~'));
+    if (parts[parts.length - 1] === '$value') parts.pop();
+    if (parts.length === 0 || parts.includes('$value')) return undefined;
+    return parts.join('.');
+}
+
 function checkName(name: string): string | undefined {
     if (name.startsWith('$')) return 'names must not start with "$"';
     if (name.includes('.')) return 'names must not contain "."';
@@ -175,7 +223,8 @@ export function collectTokens(doc: unknown, label = 'tokens.json'): TokenCollect
         // Read group properties first so token type inheritance does not depend
         // on key order in the JSON object.
         for (const key of Object.keys(node)) {
-            if (!key.startsWith('$')) continue;
+            // $root is a reserved token name inside a group, not a group property.
+            if (!key.startsWith('$') || key === '$root') continue;
             const value = node[key];
             if (key === '$type') {
                 if (typeof value !== 'string' || !(KNOWN_TYPES as readonly string[]).includes(value)) {
@@ -186,6 +235,27 @@ export function collectTokens(doc: unknown, label = 'tokens.json'): TokenCollect
                 } else {
                     groupType = value;
                 }
+            } else if (key === '$description') {
+                if (typeof value !== 'string') {
+                    failures.push(`${label}: group ${groupPath}: $description must be a string (got ${show(value)})`);
+                }
+            } else if (key === '$deprecated') {
+                if (typeof value !== 'boolean' && typeof value !== 'string') {
+                    failures.push(
+                        `${label}: group ${groupPath}: $deprecated must be a boolean or a string (got ${show(value)})`,
+                    );
+                }
+            } else if (key === '$ref') {
+                if (typeof value !== 'string' || !value.startsWith('#')) {
+                    failures.push(
+                        `${label}: group ${groupPath}: $ref must be a JSON pointer string starting with "#" ` +
+                            `(got ${show(value)})`,
+                    );
+                } else if (!resolveJsonPointer(doc, value).found) {
+                    failures.push(
+                        `${label}: group ${groupPath}: broken $ref ${JSON.stringify(value)}: no document target`,
+                    );
+                }
             } else if (!GROUP_PROPERTIES.has(key)) {
                 failures.push(
                     `${label}: group ${groupPath}: unknown reserved property ${key} ` +
@@ -195,8 +265,22 @@ export function collectTokens(doc: unknown, label = 'tokens.json'): TokenCollect
         }
 
         for (const key of Object.keys(node)) {
-            if (key.startsWith('$')) continue;
+            if (key.startsWith('$') && key !== '$root') continue;
             const value = node[key];
+
+            if (key === '$root') {
+                if (!isPlainObject(value) || !isTokenObject(value, doc)) {
+                    failures.push(`${label}: group ${groupPath}: $root must be a token object with $value or $ref`);
+                    continue;
+                }
+                const childParts = [...pathParts, key];
+                tokens.set(childParts.join('.'), {
+                    path: childParts.join('.'),
+                    token: value,
+                    groupType,
+                });
+                continue;
+            }
 
             const nameError = checkName(key);
             if (nameError) {
@@ -209,7 +293,7 @@ export function collectTokens(doc: unknown, label = 'tokens.json'): TokenCollect
             }
 
             const childParts = [...pathParts, key];
-            if ('$value' in value) {
+            if (isTokenObject(value, doc)) {
                 tokens.set(childParts.join('.'), {
                     path: childParts.join('.'),
                     token: value,
@@ -240,14 +324,19 @@ function tokenType(
         const target = tokens.get(targetPath);
         return target ? tokenType(target, tokens, seen) : undefined;
     }
+    if (typeof entry.token.$ref === 'string') {
+        const targetPath = pointerTokenPath(entry.token.$ref);
+        if (!targetPath) return undefined;
+        if (seen.has(entry.path)) return undefined;
+        seen.add(entry.path);
+        const target = tokens.get(targetPath);
+        return target ? tokenType(target, tokens, seen) : undefined;
+    }
     return entry.groupType;
 }
 
-/**
- * Validate every token in tokens.json. Returns a readable list of failures.
- */
-export function validateTokens(doc: unknown, label = 'tokens.json'): string[] {
-    const { tokens, failures } = collectTokens(doc, label);
+function validateTokenCollection(collection: TokenCollection, doc: unknown, label: string): string[] {
+    const { tokens, failures } = collection;
     const ctx: ValidationContext = { label, tokens, failures };
 
     const fail = (at: string, message: string) => {
@@ -609,7 +698,7 @@ export function validateTokens(doc: unknown, label = 'tokens.json'): string[] {
         value.forEach((stop, index) => {
             const stopAt = `${at}[${index}]`;
             if (isAliasString(stop)) {
-                checkReference(stop, 'gradient', stopAt);
+                checkReference(stop, 'color', stopAt);
                 return;
             }
             if (!isPlainObject(stop)) {
@@ -682,6 +771,26 @@ export function validateTokens(doc: unknown, label = 'tokens.json'): string[] {
             }
         }
 
+        if ('$description' in token && typeof token.$description !== 'string') {
+            fail(at, `$description must be a string (got ${show(token.$description)})`);
+        }
+        if (
+            '$deprecated' in token &&
+            typeof token.$deprecated !== 'boolean' &&
+            typeof token.$deprecated !== 'string'
+        ) {
+            fail(at, `$deprecated must be a boolean or a string (got ${show(token.$deprecated)})`);
+        }
+
+        const isRefToken = '$ref' in token && !('$value' in token);
+        if (isRefToken) {
+            if (typeof token.$ref !== 'string' || !token.$ref.startsWith('#')) {
+                fail(at, `$ref must be a JSON pointer string starting with "#" (got ${show(token.$ref)})`);
+            } else if (!resolveJsonPointer(doc, token.$ref).found) {
+                fail(at, `broken $ref ${JSON.stringify(token.$ref)}: no document target`);
+            }
+        }
+
         const ownType = token.$type;
         if (ownType !== undefined) {
             if (typeof ownType !== 'string') {
@@ -697,7 +806,19 @@ export function validateTokens(doc: unknown, label = 'tokens.json'): string[] {
 
         let type: string | undefined = typeof ownType === 'string' ? ownType : undefined;
         if (type === undefined) {
-            if (isAliasString(token.$value)) {
+            if (isRefToken && typeof token.$ref === 'string') {
+                const targetPath = pointerTokenPath(token.$ref);
+                if (targetPath) {
+                    const target = tokens.get(targetPath);
+                    if (target) type = tokenType(target, tokens);
+                }
+                if (type === undefined && token.$ref.startsWith('#')) {
+                    const resolved = resolveJsonPointer(doc, token.$ref);
+                    if (resolved.found && isPlainObject(resolved.value) && typeof resolved.value.$type === 'string') {
+                        type = resolved.value.$type;
+                    }
+                }
+            } else if (isAliasString(token.$value)) {
                 const targetPath = aliasPath(token.$value);
                 const target = tokens.get(targetPath);
                 if (target) type = tokenType(target, tokens);
@@ -712,6 +833,11 @@ export function validateTokens(doc: unknown, label = 'tokens.json'): string[] {
         }
 
         if (!(KNOWN_TYPES as readonly string[]).includes(type)) continue;
+        if (isRefToken) {
+            // JSON Pointer alias: the target is validated where it is defined;
+            // there is no local $value shape to validate here.
+            continue;
+        }
         validators[type](token.$value, `${at}: $value`);
     }
 
@@ -733,6 +859,13 @@ export function validateTokens(doc: unknown, label = 'tokens.json'): string[] {
     }
 
     return [...new Set(failures)];
+}
+
+/**
+ * Validate every token in tokens.json. Returns a readable list of failures.
+ */
+export function validateTokens(doc: unknown, label = 'tokens.json'): string[] {
+    return validateTokenCollection(collectTokens(doc, label), doc, label);
 }
 
 function stripCssComments(css: string): string {
@@ -839,7 +972,15 @@ function resolveTokenValue(
         const target = tokens.get(aliasPath(value));
         return target ? resolveTokenValue(target, tokens, seen) : undefined;
     }
-    return value;
+    if (value !== undefined) return value;
+    if (typeof entry.token.$ref === 'string') {
+        const targetPath = pointerTokenPath(entry.token.$ref);
+        if (!targetPath || seen.has(entry.path)) return undefined;
+        seen.add(entry.path);
+        const target = tokens.get(targetPath);
+        return target ? resolveTokenValue(target, tokens, seen) : undefined;
+    }
+    return undefined;
 }
 
 function extensionFor(entry: IndexedToken): Json {
@@ -887,18 +1028,30 @@ function expectedCssForToken(
             if (type === 'number') {
                 const ext = extensionFor(entry);
                 if (ext && typeof ext.cssValue === 'string') {
-                    const ratioMatch = /^\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*$/.exec(ext.cssValue);
+                    const ratioMatch = /^\s*(-?\d+(?:\.\d+)?)\s*\/\s*(-?\d+(?:\.\d+)?)\s*$/.exec(ext.cssValue);
+                    let expectedNumber: number | undefined;
                     if (ratioMatch) {
                         const numerator = Number(ratioMatch[1]);
                         const denominator = Number(ratioMatch[2]);
-                        if (Math.abs(value - numerator / denominator) > 1e-9) {
-                            return {
-                                type,
-                                error:
-                                    `extension cssValue ${JSON.stringify(ext.cssValue)} does not match ` +
-                                    `the number value ${value}`,
-                            };
+                        if (denominator !== 0) expectedNumber = numerator / denominator;
+                    } else {
+                        const trimmed = ext.cssValue.trim();
+                        if (trimmed !== '') {
+                            const parsed = Number(trimmed);
+                            if (Number.isFinite(parsed)) expectedNumber = parsed;
                         }
+                    }
+                    if (
+                        expectedNumber === undefined ||
+                        !Number.isFinite(expectedNumber) ||
+                        Math.abs(value - expectedNumber) > 1e-9
+                    ) {
+                        return {
+                            type,
+                            error:
+                                `extension cssValue ${JSON.stringify(ext.cssValue)} does not match ` +
+                                `the number value ${value}`,
+                        };
                     }
                     return { type, css: ext.cssValue };
                 }
@@ -935,17 +1088,10 @@ function cssValuesEquivalent(
     return compactCss(expectedCss) === compactCss(actualCss);
 }
 
-/**
- * Check that every --hg-* custom property in tokens.css has a JSON token with
- * an equivalent value, and that every token cssVar appears in tokens.css.
- */
-export function checkCss(doc: unknown, cssText: string, label = 'tokens.json'): string[] {
-    const { tokens, failures } = collectTokens(doc, label);
-    const extensions = new Map<string, string>();
+function collectCssProperties(cssText: string, failures: string[]): Map<string, string> {
     const cssLabel = 'tokens.css';
-
-    const cleanCss = stripCssComments(cssText);
     const cssProps = new Map<string, string>();
+    const cleanCss = stripCssComments(cssText);
     const declRe = /(--hg-[A-Za-z0-9_-]+)\s*:\s*([^;]+);/g;
     for (const match of cleanCss.matchAll(declRe)) {
         const name = match[1];
@@ -953,24 +1099,39 @@ export function checkCss(doc: unknown, cssText: string, label = 'tokens.json'): 
         if (cssProps.has(name)) {
             failures.push(`${cssLabel}: duplicate custom property ${name}`);
         }
-        if (!name.startsWith('--hg-')) continue;
         cssProps.set(name, value);
     }
+    return cssProps;
+}
 
-    // Only --hg-* properties are covered by the JSON token set.
-    const hgProps = new Map<string, string>();
-    for (const [name, value] of cssProps) {
-        if (name.startsWith('--hg-')) hgProps.set(name, value);
-    }
+/**
+ * Check that every --hg-* custom property in tokens.css has a JSON token with
+ * an equivalent value, and that every token has a cssVar in tokens.css.
+ */
+function checkCssCollection(
+    collection: TokenCollection,
+    cssText: string,
+    label: string,
+): { failures: string[]; cssCount: number } {
+    const { tokens, failures } = collection;
+    const extensions = new Map<string, string>();
+    const cssLabel = 'tokens.css';
+    const cssProps = collectCssProperties(cssText, failures);
 
     for (const entry of tokens.values()) {
         const ext = extensionFor(entry);
-        if (ext === undefined) continue;
+        if (ext === undefined) {
+            failures.push(`${label}: ${entry.path}: missing $extensions["org.hobokengrace"].cssVar`);
+            continue;
+        }
         if (!isPlainObject(ext)) {
             failures.push(`${label}: ${entry.path}: $extensions["org.hobokengrace"] must be an object`);
             continue;
         }
-        if (ext.cssVar === undefined) continue;
+        if (ext.cssVar === undefined) {
+            failures.push(`${label}: ${entry.path}: missing $extensions["org.hobokengrace"].cssVar`);
+            continue;
+        }
         if (typeof ext.cssVar !== 'string' || !ext.cssVar.startsWith('--hg-')) {
             failures.push(
                 `${label}: ${entry.path}: extension cssVar must be a --hg-* custom property name (got ${show(ext.cssVar)})`,
@@ -985,14 +1146,14 @@ export function checkCss(doc: unknown, cssText: string, label = 'tokens.json'): 
             extensions.set(ext.cssVar, entry.path);
         }
 
-        if (!hgProps.has(ext.cssVar)) {
+        if (!cssProps.has(ext.cssVar)) {
             failures.push(
                 `${label}: ${entry.path} declares cssVar ${ext.cssVar} but ${cssLabel} does not define it`,
             );
         }
     }
 
-    for (const [name, cssValue] of hgProps) {
+    for (const [name, cssValue] of cssProps) {
         const tokenPath = extensions.get(name);
         if (!tokenPath) {
             failures.push(`${cssLabel}: ${name} has no JSON token with cssVar ${name}`);
@@ -1027,7 +1188,11 @@ export function checkCss(doc: unknown, cssText: string, label = 'tokens.json'): 
         }
     }
 
-    return [...new Set(failures)];
+    return { failures: [...new Set(failures)], cssCount: cssProps.size };
+}
+
+export function checkCss(doc: unknown, cssText: string, label = 'tokens.json'): string[] {
+    return checkCssCollection(collectTokens(doc, label), cssText, label).failures;
 }
 
 export interface CheckResult {
@@ -1037,21 +1202,21 @@ export interface CheckResult {
 }
 
 export function validateAll(doc: unknown, cssText: string, label = 'tokens.json'): CheckResult {
-    const failures = [
-        ...validateTokens(doc, label),
-        ...checkCss(doc, cssText, label),
-    ];
-    const uniqueFailures = [...new Set(failures)];
-    const { tokens } = collectTokens(doc, label);
-    const cleanCss = stripCssComments(cssText);
-    const cssProps = new Set<string>();
-    for (const match of cleanCss.matchAll(/(--hg-[A-Za-z0-9_-]+)\s*:\s*[^;]+;/g)) {
-        cssProps.add(match[1]);
-    }
+    const collection = collectTokens(doc, label);
+    const tokenFailures = validateTokenCollection(
+        { tokens: collection.tokens, failures: [...collection.failures] },
+        doc,
+        label,
+    );
+    const cssResult = checkCssCollection(
+        { tokens: collection.tokens, failures: [...collection.failures] },
+        cssText,
+        label,
+    );
     return {
-        failures: uniqueFailures,
-        tokenCount: tokens.size,
-        cssCount: cssProps.size,
+        failures: [...new Set([...tokenFailures, ...cssResult.failures])],
+        tokenCount: collection.tokens.size,
+        cssCount: cssResult.cssCount,
     };
 }
 

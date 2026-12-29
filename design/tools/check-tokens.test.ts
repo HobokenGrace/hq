@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { checkCss, validateTokens } from './check-tokens';
+import { checkCss, collectTokens, validateTokens } from './check-tokens';
 
 const colorToken = (value: unknown = { colorSpace: 'srgb', components: [1, 0, 0], hex: '#ff0000' }) => ({
     $value: value,
@@ -94,6 +94,79 @@ describe('validateTokens', () => {
         });
         expect(failures.some((failure) => failure.includes('invalid token or group name'))).toBe(true);
     });
+
+    test('rejects a non-string $description and a non-boolean/string $deprecated', () => {
+        const tokenFailures = validateTokens({
+            color: {
+                text: {
+                    ...colorToken(),
+                    $description: 42,
+                    $deprecated: 5,
+                },
+            },
+        });
+        expect(tokenFailures.some((failure) => failure.includes('$description must be a string'))).toBe(true);
+        expect(tokenFailures.some((failure) => failure.includes('$deprecated must be a boolean or a string'))).toBe(
+            true,
+        );
+
+        const groupFailures = validateTokens({
+            color: {
+                $description: 42,
+                $deprecated: 5,
+                text: colorToken(),
+            },
+        });
+        expect(groupFailures.some((failure) => failure.includes('$description must be a string'))).toBe(true);
+        expect(groupFailures.some((failure) => failure.includes('$deprecated must be a boolean or a string'))).toBe(
+            true,
+        );
+    });
+
+    test('accepts a gradient-stop alias that resolves to a color token', () => {
+        const failures = validateTokens({
+            color: { red: colorToken() },
+            gradient: { fade: { $type: 'gradient', $value: ['{color.red}'] } },
+        });
+        expect(failures).toEqual([]);
+    });
+
+    test('accepts a $root token inside a group', () => {
+        const doc = {
+            color: {
+                accent: {
+                    $root: colorToken(),
+                    light: colorToken(),
+                },
+            },
+        };
+        expect(validateTokens(doc)).toEqual([]);
+        expect(collectTokens(doc).tokens.has('color.accent.$root')).toBe(true);
+    });
+
+    test('accepts a $ref JSON-pointer alias token and rejects a broken pointer', () => {
+        const valid = validateTokens({
+            color: {
+                base: colorToken(),
+                alias: { $ref: '#/color/base' },
+                aliasValue: { $ref: '#/color/base/$value', $type: 'color' },
+            },
+        });
+        expect(valid).toEqual([]);
+
+        const broken = validateTokens({
+            color: { alias: { $ref: '#/color/missing', $type: 'color' } },
+        });
+        expect(broken.some((failure) => failure.includes('broken $ref'))).toBe(true);
+    });
+
+    test('accepts a group $ref extension', () => {
+        const failures = validateTokens({
+            base: { background: colorToken() },
+            button: { $ref: '#/base', background: colorToken() },
+        });
+        expect(failures).toEqual([]);
+    });
 });
 
 describe('checkCss', () => {
@@ -120,5 +193,47 @@ describe('checkCss', () => {
         const failures = checkCss(doc, ':root { --hg-space-4: 1rem; }');
         expect(failures.some((failure) => failure.includes('has no JSON token with cssVar --hg-space-4'))).toBe(true);
         expect(failures.some((failure) => failure.includes('does not define it'))).toBe(true);
+    });
+
+    test('requires a numeric cssValue to agree with a number token $value', () => {
+        const numberDoc = {
+            type: {
+                line: {
+                    $value: 1.5,
+                    $type: 'number',
+                    $extensions: { 'org.hobokengrace': { cssVar: '--hg-line-test', cssValue: '99' } },
+                },
+            },
+        };
+        const failures = checkCss(numberDoc, ':root { --hg-line-test: 99; }');
+        expect(failures.some((failure) => failure.includes('does not match the number value 1.5'))).toBe(true);
+
+        const matchingDoc = {
+            type: {
+                line: {
+                    $value: 1.5,
+                    $type: 'number',
+                    $extensions: { 'org.hobokengrace': { cssVar: '--hg-line-test', cssValue: '1.5' } },
+                },
+            },
+        };
+        expect(checkCss(matchingDoc, ':root { --hg-line-test: 1.5; }')).toEqual([]);
+    });
+
+    test('rejects a JSON token with no cssVar extension', () => {
+        const failures = checkCss(
+            {
+                color: {
+                    primary: {
+                        $value: { colorSpace: 'srgb', components: [1, 0, 0], hex: '#ff0000' },
+                        $type: 'color',
+                    },
+                },
+            },
+            '',
+        );
+        expect(failures.some((failure) => failure.includes('missing $extensions["org.hobokengrace"].cssVar'))).toBe(
+            true,
+        );
     });
 });
