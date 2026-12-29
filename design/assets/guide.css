@@ -13,8 +13,8 @@ body {
 }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3, h4 { overflow-wrap: break-word; }
-h2 { font-size: var(--hg-type-title); line-height: var(--hg-line-display); font-weight: var(--hg-weight-regular); }
-h3 { font-size: var(--hg-type-lead); line-height: var(--hg-line-heading); }
+h2 { font-size: var(--hg-type-h1); line-height: var(--hg-line-h1); font-weight: var(--hg-weight-regular); }
+h3 { font-size: var(--hg-type-lead); line-height: var(--hg-line-lead); }
 a { color: var(--hg-color-link); text-decoration: underline; text-underline-offset: 0.18em; }
 a:hover { text-decoration: none; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
@@ -72,7 +72,7 @@ button, input, select, textarea { color: inherit; font: inherit; }
 h1 {
     margin-block: var(--hg-space-2);
     font-family: var(--hg-font-display);
-    font-size: clamp(var(--hg-type-title), 8vw, var(--hg-type-display));
+    font-size: var(--hg-type-display);
     line-height: var(--hg-line-display);
     font-weight: 500;
     text-transform: uppercase;
@@ -471,8 +471,8 @@ button.logo-stage:focus-visible::after,
 }
 .event-card h4 {
     margin: var(--hg-space-2) 0 var(--hg-space-1);
-    font-size: var(--hg-type-heading);
-    line-height: var(--hg-line-heading);
+    font-size: var(--hg-type-h4);
+    line-height: var(--hg-line-h4);
 }
 .event-card .date { color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
 .event-card p + p { margin-top: var(--hg-space-2); }

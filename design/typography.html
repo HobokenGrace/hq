@@ -7,11 +7,12 @@
     <title>Typography · Hoboken Grace design system</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&amp;family=Oswald:wght@200..700&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&amp;family=Oswald:wght@500;700&amp;display=swap">
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
         .heading-table .sample-cell { width: 19rem; }
+        .heading-table code { white-space: nowrap; }
         .heading-table .sample {
             display: block;
             font-size: var(--s);
@@ -28,6 +29,7 @@
         .tp { display: grid; gap: 20px; padding: 40px 16px; }
         .tp-row { display: grid; gap: 4px; }
         .tp-meta { color: var(--hg-color-text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+        .tp-display { font-family: var(--hg-font-display); font-size: 2.25rem; line-height: 1.15; font-weight: 500; text-transform: uppercase; }
         .tp-h1, .tp-h2 { font-size: 2.25rem; line-height: 1.15; font-weight: 400; }
         .tp-h3 { font-size: 1.25rem; line-height: 1.375; font-weight: 400; }
         .tp-h4 { font-size: 1.25rem; line-height: 1.375; font-weight: 700; }
@@ -38,7 +40,7 @@
         .tp-prose .tp-body + .tp-body { margin-top: 1em; }
         .tp-h4, .tp-h5, .tp-h6 { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; }
         @container vp (min-width: 640px) {
-            .tp-h1 { font-size: 4.5rem; }
+            .tp-display, .tp-h1 { font-size: 4.5rem; }
             .tp-h2 { font-size: 3.75rem; }
             .tp-h3 { font-size: 1.875rem; }
             .tp-h4 { font-size: 1.5rem; }
@@ -47,7 +49,12 @@
             .tp-body { font-size: 1.125rem; }
         }
 
-        /* LOCAL ONLY: type playground controls. */
+        /* Live preview and playground: closed by default. */
+        .tp-details { margin-top: var(--hg-space-8); }
+        .tp-details > summary { cursor: pointer; }
+        .tp-details > summary h3 { display: inline; }
+        .tp-details > p { margin-top: var(--hg-space-2); max-width: 70ch; }
+        /* Type playground controls. */
         .tp-play { margin-top: var(--hg-space-4); padding: var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
         .tp-play-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2) var(--hg-space-4); margin-bottom: var(--hg-space-3); font-size: var(--hg-type-small); }
         .tp-play-bar label { display: inline-flex; align-items: center; gap: var(--hg-space-2); }
@@ -60,6 +67,9 @@
         .tp-ctl input[type=range] { width: 100%; accent-color: var(--hg-color-primary); }
         .tp-ctl output { font-variant-numeric: tabular-nums; text-align: right; }
         .tp-play select { font: inherit; padding: 2px 4px; }
+        .tp-play-text { display: grid; gap: var(--hg-space-1); margin-bottom: var(--hg-space-3); font-size: var(--hg-type-small); font-weight: var(--hg-weight-bold); }
+        .tp-play-text textarea { width: 100%; padding: var(--hg-space-2); font: inherit; font-weight: var(--hg-weight-regular); resize: vertical; border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-sm); }
+        .tp-ctl input[type=range]:disabled { opacity: 0.4; }
         .tp-play-css { width: 100%; min-height: 9rem; margin-top: var(--hg-space-3); padding: var(--hg-space-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-sm); }
         .tp-play[data-off] .tp-play-table, .tp-play[data-off] .tp-play-css { opacity: 0.45; pointer-events: none; }
     </style>
@@ -69,7 +79,7 @@
     <header class="brandbar topbar">
         <div class="brandbar-inner">
             <a href="./index.html"><img class="brand-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace design system home" width="240" height="40"></a>
-            <p class="brand-meta">Design system · v0</p>
+            <p class="brand-meta">Design system · v1</p>
         </div>
     </header>
     <div class="docs">
@@ -79,106 +89,132 @@
             <header class="section-heading">
                 <p class="section-number">Foundations</p>
                 <h2 id="type-title">Typography</h2>
-                <p>Use Lato for body text and most headings. Use Bison for short display text. This guide shows Oswald when Bison is unavailable. The weights are Lato 400, 700, and 900, and Oswald 500 and 700.</p>
+                <p>Use Lato for hero titles, headings, and body text. Lato weights are 400, 700, and 900. Bison is a bold display face: always set it at 500 and in uppercase. This guide shows Oswald when Bison is unavailable.</p>
             </header>
             <div class="subhead" style="margin-top: 0">
                 <h3>Headings and body text</h3>
-                <p>These are the heading and body sizes on the website today. Each sample shows the 640px and up size.</p>
+                <p>Every size grows in a straight line from its 375px size to its 1280px size, and stays fixed outside that range. Use the token; it holds the whole range. Each sample shows the size at this window's width.</p>
             </div>
-            <div class="table-scroll" role="region" aria-label="Website heading and body sizes" tabindex="0">
+            <div class="table-scroll" role="region" aria-label="Heading and body sizes" tabindex="0">
                 <table class="data-table heading-table">
-                    <caption class="fine muted">Heading and body sizes on the website today</caption>
+                    <caption class="fine muted">v1 heading and body sizes, all Lato</caption>
                     <thead>
                         <tr>
-                            <th scope="col">Tag</th>
-                            <th scope="col">Mobile</th>
-                            <th scope="col">640px and up</th>
+                            <th scope="col">Role</th>
+                            <th scope="col">Use</th>
+                            <th scope="col">375px</th>
+                            <th scope="col">1280px</th>
                             <th scope="col">Weight</th>
                             <th scope="col">Line height</th>
-                            <th scope="col">Lato sample</th>
-                            <th scope="col">Bison sample</th>
+                            <th scope="col">Token</th>
+                            <th scope="col">Sample</th>
+                            <th scope="col">Site today</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr style="--s: 4.5rem; --w: 400; --l: 1.15">
+                        <tr style="--s: var(--hg-type-display); --w: 400; --l: var(--hg-line-display)">
+                            <th scope="row">Display</th>
+                            <td>Hero titles</td>
+                            <td>32px</td>
+                            <td>60px</td>
+                            <td>400</td>
+                            <td>1.1</td>
+                            <td><code>--hg-type-display</code></td>
+                            <td class="sample-cell"><span class="sample sample--lato">Hero title</span></td>
+                            <td class="muted">Bison 36 / 72px, 500</td>
+                        </tr>
+                        <tr style="--s: var(--hg-type-h1); --w: 700; --l: var(--hg-line-h1)">
                             <th scope="row">h1</th>
-                            <td>2.25rem (36px)</td>
-                            <td>4.5rem (72px)</td>
-                            <td>400</td>
+                            <td>Page titles</td>
+                            <td>32px</td>
+                            <td>48px</td>
+                            <td>700</td>
                             <td>1.15</td>
+                            <td><code>--hg-type-h1</code></td>
                             <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                            <td class="muted">36 / 72px, 400, 1.15</td>
                         </tr>
-                        <tr style="--s: 3.75rem; --w: 400; --l: 1.15">
+                        <tr style="--s: var(--hg-type-h2); --w: 700; --l: var(--hg-line-h2)">
                             <th scope="row">h2</th>
-                            <td>2.25rem (36px)</td>
-                            <td>3.75rem (60px)</td>
-                            <td>400</td>
-                            <td>1.15</td>
+                            <td>Section titles</td>
+                            <td>26px</td>
+                            <td>40px</td>
+                            <td>700</td>
+                            <td>1.175</td>
+                            <td><code>--hg-type-h2</code></td>
                             <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                            <td class="muted">36 / 60px, 400, 1.15</td>
                         </tr>
-                        <tr style="--s: 1.875rem; --w: 400; --l: 1.375">
+                        <tr style="--s: var(--hg-type-h3); --w: 700; --l: var(--hg-line-h3)">
                             <th scope="row">h3</th>
-                            <td>1.25rem (20px)</td>
-                            <td>1.875rem (30px)</td>
-                            <td>400</td>
-                            <td>1.375</td>
+                            <td>Subsections</td>
+                            <td>20px</td>
+                            <td>32px</td>
+                            <td>700</td>
+                            <td>1.2</td>
+                            <td><code>--hg-type-h3</code></td>
                             <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                            <td class="muted">20 / 30px, 400, 1.375</td>
                         </tr>
-                        <tr style="--s: 1.5rem; --w: 700; --l: 1.375">
+                        <tr style="--s: var(--hg-type-h4); --w: 700; --l: var(--hg-line-h4)">
                             <th scope="row">h4</th>
-                            <td>1.25rem (20px)</td>
-                            <td>1.5rem (24px)</td>
+                            <td>Card titles</td>
+                            <td>18px</td>
+                            <td>24px</td>
                             <td>700</td>
-                            <td>1.375</td>
+                            <td>1.225</td>
+                            <td><code>--hg-type-h4</code></td>
                             <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                            <td class="muted">Bison 20 / 24px</td>
                         </tr>
-                        <tr style="--s: 1.25rem; --w: 700; --l: 1.375">
+                        <tr style="--s: var(--hg-type-h5); --w: 700; --l: var(--hg-line-h5)">
                             <th scope="row">h5</th>
-                            <td>1.125rem (18px)</td>
-                            <td>1.25rem (20px)</td>
+                            <td>Small headings</td>
+                            <td>16px</td>
+                            <td>18px</td>
                             <td>700</td>
-                            <td>1.375</td>
+                            <td>1.25</td>
+                            <td><code>--hg-type-h5</code></td>
                             <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                            <td class="muted">Bison 18 / 20px</td>
                         </tr>
-                        <tr style="--s: 1.125rem; --w: 700; --l: 1.375">
+                        <tr style="--s: var(--hg-type-h6); --w: 700; --l: var(--hg-line-h6)">
                             <th scope="row">h6</th>
-                            <td>1rem (16px)</td>
-                            <td>1.125rem (18px)</td>
+                            <td>Labels</td>
+                            <td>14px</td>
+                            <td>16px</td>
                             <td>700</td>
-                            <td>1.375</td>
+                            <td>1.35</td>
+                            <td><code>--hg-type-h6</code></td>
                             <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="sample-cell"><span class="sample sample--bison">Heading</span></td>
+                            <td class="muted">Bison 16 / 18px</td>
                         </tr>
-                        <tr style="--s: 1.125rem; --w: 400; --l: 1.5">
+                        <tr style="--s: var(--hg-type-body); --w: 400; --l: var(--hg-line-body)">
                             <th scope="row">Body</th>
-                            <td>1rem (16px)</td>
-                            <td>1.125rem (18px)</td>
+                            <td>Paragraphs</td>
+                            <td>16px</td>
+                            <td>18px</td>
                             <td>400</td>
-                            <td>1.5</td>
+                            <td>1.4</td>
+                            <td><code>--hg-type-body</code></td>
                             <td class="sample-cell"><span class="sample sample--lato">Body text</span></td>
-                            <td class="muted">Never. Body text is always Lato.</td>
+                            <td class="muted">16 / 18px, 400, 1.5</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted" style="margin-top: var(--hg-space-3)">Letter spacing is always normal; do not add tracking. Body text is always Lato. Either font works for any heading. Today the site uses Lato for h1 to h3 and Bison for h4 to h6, buttons, and hero titles. Bison shows as Oswald here until the Bison licence is settled.</p>
+            <p class="fine muted" style="margin-top: var(--hg-space-3)">Line heights are <code>--hg-line-&lt;role&gt;</code>. Letter spacing is always normal; do not add tracking. Display is a size, not a tag: a hero title keeps its <code>h2</code> (see <a href="./pages.html">Pages</a>). Site today lists mobile and 640px-and-up sizes; the site sets h4 to h6 and hero titles in Bison.</p>
 
 
-            <div class="subhead">
-                <h3>Live preview</h3>
-                <p>The same sizes at any width. Pick a breakpoint or drag the handle: every size steps up at 640px. Lato for h1 to h3 and body, Bison for h4 to h6, as on the site today.</p>
-            </div>
-            <!-- LOCAL ONLY: type playground. Not for commit; remove once values are locked. -->
+            <details class="tp-details">
+            <summary><h3>Live preview and playground</h3></summary>
+            <p>See the scale at any width: pick a breakpoint or drag the handle. v1 shows the tokens above; Site today shows the website now. Change a value to try it; your changes stay in this browser, and Reset to v1 brings back the tokens. Display follows h1: its 375px size matches h1, and its 1280px size is h1 × 1.25.</p>
             <div class="tp-play" data-type-play></div>
             <div class="vp" data-vp data-vp-width="375">
-                <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-type-view="proposed" aria-pressed="true">Proposed</button><button type="button" data-type-view="current" aria-pressed="false">Current</button></div>
+                <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-type-view="proposed" aria-pressed="true">v1</button><button type="button" data-type-view="current" aria-pressed="false">Site today</button></div>
                 <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                     <div class="tp">
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Display (hero title) · 36px, 72px from 640px · Bison</span> · now <span data-live-size>…</span></span><p class="tp-display">Hero title<br>Second line</p></div>
                         <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h1 · 36px, 72px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h1">Heading 1<br>Second line</p></div>
                         <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h2 · 36px, 60px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h2">Heading 2<br>Second line</p></div>
                         <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h3 · 20px, 30px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h3">Heading 3<br>Second line</p></div>
@@ -190,33 +226,20 @@
                 </div></div></div>
             </div>
 
+            </details>
+
             <div class="subhead">
-                <h3>Type scale</h3>
+                <h3>Other text sizes</h3>
+                <p>Two fixed sizes sit outside the heading scale: <code>--hg-type-lead</code> and <code>--hg-type-small</code>, with line heights <code>--hg-line-lead</code> and <code>--hg-line-small</code>.</p>
             </div>
             <dl class="type-specimens">
-                <div style="--size: var(--hg-type-display); --leading: var(--hg-line-display)">
-                    <dt class="spec muted">Display · 72px</dt>
-                    <dd class="display">Display</dd>
-                </div>
-                <div style="--size: var(--hg-type-title); --leading: var(--hg-line-display)">
-                    <dt class="spec muted">Title · 36px</dt>
-                    <dd>Title</dd>
-                </div>
-                <div style="--size: var(--hg-type-heading); --leading: var(--hg-line-heading)">
-                    <dt class="spec muted">Heading · 24px</dt>
-                    <dd><strong>Heading</strong></dd>
-                </div>
-                <div style="--size: var(--hg-type-lead); --leading: var(--hg-line-heading)">
+                <div style="--size: var(--hg-type-lead); --leading: var(--hg-line-lead)">
                     <dt class="spec muted">Lead · 20px</dt>
-                    <dd>Lead text</dd>
-                </div>
-                <div style="--size: var(--hg-type-body); --leading: var(--hg-line-body)">
-                    <dt class="spec muted">Body · 16px</dt>
-                    <dd>Body text</dd>
+                    <dd>Intro text and large controls</dd>
                 </div>
                 <div style="--size: var(--hg-type-small); --leading: var(--hg-line-small)">
                     <dt class="spec muted">Small · 14px</dt>
-                    <dd>Small text</dd>
+                    <dd>Captions, meta, and fine print</dd>
                 </div>
             </dl>
         </section>
@@ -235,7 +258,7 @@
         });
     </script>
     <script>
-        // LOCAL ONLY: type playground. Drives the live preview with fluid sizes:
+        // Type playground. Drives the live preview with fluid sizes:
         // each size grows in a straight line from its min (at the "from" width) to its max (at the "to" width).
         // Inside the preview, cqw stands in for vw. Settings persist in localStorage.
         (function () {
@@ -244,14 +267,16 @@
             if (!root || !tp) return;
             var KEY = 'hg-type-playground-v2';
             var ROLES = [
-                // Proposed defaults (Nathan's playground settings, Dec 10): all Lato, 375px to 1280px.
-                { id: 'h1', cls: 'tp-h1', font: 'lato', min: 32, max: 48, weight: 600, lh: 1.15, ls: 0 },
-                { id: 'h2', cls: 'tp-h2', font: 'lato', min: 26, max: 40, weight: 600, lh: 1.175, ls: 0 },
-                { id: 'h3', cls: 'tp-h3', font: 'lato', min: 20, max: 32, weight: 600, lh: 1.2, ls: 0 },
-                { id: 'h4', cls: 'tp-h4', font: 'lato', min: 18, max: 24, weight: 600, lh: 1.225, ls: 0 },
-                { id: 'h5', cls: 'tp-h5', font: 'lato', min: 16, max: 18, weight: 600, lh: 1.25, ls: 0 },
-                { id: 'h6', cls: 'tp-h6', font: 'lato', min: 14, max: 16, weight: 600, lh: 1.3, ls: 0 },
-                { id: 'body', cls: 'tp-body', font: 'lato', min: 16, max: 18, weight: 400, lh: 1.3, ls: 0 }
+                // v1 values; keep them in step with the type tokens in tokens.css. All Lato, 375px to 1280px.
+                // Display is for hero titles. Its sizes follow h1: min = h1 min, max = h1 max × 1.25.
+                { id: 'display', cls: 'tp-display', font: 'lato', min: 32, max: 60, weight: 400, lh: 1.1, ls: 0, link: { role: 'h1', scale: 1.25 } },
+                { id: 'h1', cls: 'tp-h1', font: 'lato', min: 32, max: 48, weight: 700, lh: 1.15, ls: 0 },
+                { id: 'h2', cls: 'tp-h2', font: 'lato', min: 26, max: 40, weight: 700, lh: 1.175, ls: 0 },
+                { id: 'h3', cls: 'tp-h3', font: 'lato', min: 20, max: 32, weight: 700, lh: 1.2, ls: 0 },
+                { id: 'h4', cls: 'tp-h4', font: 'lato', min: 18, max: 24, weight: 700, lh: 1.225, ls: 0 },
+                { id: 'h5', cls: 'tp-h5', font: 'lato', min: 16, max: 18, weight: 700, lh: 1.25, ls: 0 },
+                { id: 'h6', cls: 'tp-h6', font: 'lato', min: 14, max: 16, weight: 700, lh: 1.35, ls: 0 },
+                { id: 'body', cls: 'tp-body', font: 'lato', min: 16, max: 18, weight: 400, lh: 1.4, ls: 0 }
             ];
             var CONTROLS = [
                 { key: 'min', label: 'Min size', min: 10, max: 120, step: 1, unit: 'px' },
@@ -261,14 +286,24 @@
                 { key: 'ls', label: 'Letter spacing', min: -0.1, max: 0.2, step: 0.005, unit: 'em' }
             ];
             var FONTS = { lato: 'var(--hg-font-body)', bison: 'var(--hg-font-display)' };
+            // The v1 weights. Lato loads only these, and Bison is a bold face that is always 500, so the slider snaps to them.
+            var WEIGHTS = { lato: [400, 700, 900], bison: [500] };
+            function snapWeight(font, w) {
+                return WEIGHTS[font].reduce(function (best, x) { return Math.abs(x - w) < Math.abs(best - w) ? x : best; });
+            }
             function defaults() {
-                return { on: true, from: 375, to: 1280, roles: ROLES.map(function (r) {
+                return { on: true, from: 375, to: 1280, text: '', roles: ROLES.map(function (r) {
                     return { id: r.id, font: r.font, min: r.min, max: r.max, weight: r.weight, lh: r.lh, ls: r.ls };
                 }) };
             }
             var state;
             try { state = JSON.parse(localStorage.getItem(KEY)) || defaults(); } catch (e) { state = defaults(); }
-            if (!state.roles || state.roles.length !== ROLES.length) state = defaults();
+            if (!state.roles) state = defaults();
+            // Match saved roles by id, so adding a role keeps the rest of the saved settings.
+            state.roles = ROLES.map(function (role, i) {
+                return state.roles.find(function (r) { return r.id === role.id; }) || defaults().roles[i];
+            });
+            state.roles.forEach(function (r) { r.weight = snapWeight(r.font, r.weight); });
 
             function round(n, d) { var f = Math.pow(10, d); return Math.round(n * f) / f; }
             function fmt(key, v) { return key === 'ls' ? round(v, 3) : key === 'lh' ? round(v, 3) : v; }
@@ -287,11 +322,27 @@
                 return 'clamp(' + round(lo / 16, 4) + 'rem, ' + round(base / 16, 4) + 'rem + ' + round(slope * 100, 4) + 'vw, ' + round(hi / 16, 4) + 'rem)';
             }
 
-            // Proposed / Current buttons in the preview bar: Proposed applies the playground, Current shows the site today.
+            // v1 / Site today buttons in the preview bar: v1 applies the playground values, Site today shows the website now.
             document.querySelectorAll('[data-type-view]').forEach(function (button) {
                 button.addEventListener('click', function () { state.on = button.dataset.typeView === 'proposed'; apply(); });
             });
+            var sliders = {};
+            function roleName(id) { return id === 'body' ? 'Body' : id === 'display' ? 'Display' : id; }
+            function linkSizes() {
+                ROLES.forEach(function (role, i) {
+                    if (!role.link) return;
+                    var r = state.roles[i];
+                    var base = state.roles.find(function (x) { return x.id === role.link.role; });
+                    r.min = base.min;
+                    r.max = Math.round(base.max * role.link.scale);
+                    ['min', 'max'].forEach(function (key) {
+                        var s = sliders[r.id] && sliders[r.id][key];
+                        if (s) { s.input.value = r[key]; s.show(); }
+                    });
+                });
+            }
             function apply() {
+                linkSizes();
                 root.toggleAttribute('data-off', !state.on);
                 document.querySelectorAll('[data-type-view]').forEach(function (button) {
                     button.setAttribute('aria-pressed', String((button.dataset.typeView === 'proposed') === state.on));
@@ -312,9 +363,15 @@
                     if (spec) {
                         if (!spec.dataset.site) spec.dataset.site = spec.textContent;
                         spec.textContent = state.on
-                            ? (role.id === 'body' ? 'Body' : role.id) + ' · ' + r.min + '→' + r.max + 'px from ' + state.from + ' to ' + state.to + ' · ' + (r.font === 'bison' ? 'Bison' : 'Lato') + ' ' + r.weight
+                            ? roleName(role.id) + (role.link ? ' (hero title)' : '') + ' · ' + r.min + '→' + r.max + 'px from ' + state.from + ' to ' + state.to + ' · ' + (r.font === 'bison' ? 'Bison' : 'Lato') + ' ' + r.weight
                             : spec.dataset.site;
                     }
+                });
+                // Heading text: the box replaces every heading sample in both views; empty shows the default labels.
+                tp.querySelectorAll('.tp-h1, .tp-h2, .tp-h3, .tp-h4, .tp-h5, .tp-h6').forEach(function (el) {
+                    if (!('sample' in el.dataset)) el.dataset.sample = el.innerHTML;
+                    if (state.text && state.text.trim()) { el.textContent = state.text; el.style.whiteSpace = 'pre-line'; }
+                    else { el.innerHTML = el.dataset.sample; el.style.whiteSpace = ''; }
                 });
                 css.value = cssText();
                 try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
@@ -322,7 +379,8 @@
             function cssText() {
                 var lines = ['/* Fluid type: min at ' + state.from + 'px wide, max at ' + state.to + 'px wide. */'];
                 state.roles.forEach(function (r) {
-                    var sel = r.id === 'body' ? 'body' : r.id;
+                    var sel = r.id === 'body' ? 'body' : r.id === 'display' ? '.text-display' : r.id;
+                    if (r.id === 'display') lines.push('/* Hero titles: h1 min to h1 max × 1.25. */');
                     lines.push(sel + ' {');
                     lines.push('    font-family: ' + (r.font === 'bison' ? 'var(--hg-font-display)' : 'var(--hg-font-body)') + ';');
                     if (r.font === 'bison') lines.push('    text-transform: uppercase;');
@@ -363,7 +421,7 @@
                 var actions = document.createElement('span');
                 actions.className = 'tp-play-actions';
                 var reset = document.createElement('button');
-                reset.type = 'button'; reset.className = 'button button--secondary button--sm'; reset.textContent = 'Reset to proposed';
+                reset.type = 'button'; reset.className = 'button button--secondary button--sm'; reset.textContent = 'Reset to v1';
                 reset.addEventListener('click', function () { state = defaults(); build(); apply(); });
                 var copy = document.createElement('button');
                 copy.type = 'button'; copy.className = 'button button--primary button--sm'; copy.textContent = 'Copy CSS';
@@ -374,6 +432,17 @@
                 bar.appendChild(actions);
                 root.appendChild(bar);
 
+                var textLabel = document.createElement('label');
+                textLabel.className = 'tp-play-text';
+                textLabel.textContent = 'Heading text';
+                var text = document.createElement('textarea');
+                text.rows = 2;
+                text.placeholder = 'Type a real heading to test wrapping. Enter adds a line break. Empty shows "Heading 1, Second line".';
+                text.value = state.text || '';
+                text.addEventListener('input', function () { state.text = text.value; apply(); });
+                textLabel.appendChild(text);
+                root.appendChild(textLabel);
+
                 var scroll = document.createElement('div');
                 scroll.className = 'table-scroll';
                 var table = document.createElement('table');
@@ -382,17 +451,34 @@
                 var body = document.createElement('tbody');
                 state.roles.forEach(function (r) {
                     var tr = document.createElement('tr');
-                    var th = document.createElement('th'); th.scope = 'row'; th.textContent = r.id === 'body' ? 'Body' : r.id; tr.appendChild(th);
+                    var th = document.createElement('th'); th.scope = 'row'; th.textContent = roleName(r.id); tr.appendChild(th);
+                    var role = ROLES.find(function (x) { return x.id === r.id; });
+                    sliders[r.id] = {};
                     var fontTd = document.createElement('td');
                     var sel = document.createElement('select');
                     sel.innerHTML = '<option value="lato">Lato</option><option value="bison">Bison</option>';
                     sel.value = r.font;
                     sel.setAttribute('aria-label', th.textContent + ' font');
-                    sel.addEventListener('change', function () { r.font = sel.value; apply(); });
+                    var weightSlider;
+                    sel.addEventListener('change', function () {
+                        // Remember the Lato weight so a trip through Bison (always 500) gives it back.
+                        if (r.font === 'lato') r.latoWeight = r.weight;
+                        r.font = sel.value;
+                        r.weight = snapWeight(r.font, r.font === 'lato' && r.latoWeight ? r.latoWeight : r.weight);
+                        weightSlider.input.value = r.weight; weightSlider.input.disabled = r.font === 'bison'; weightSlider.show();
+                        apply();
+                    });
                     fontTd.appendChild(sel); tr.appendChild(fontTd);
                     CONTROLS.forEach(function (c) {
                         var td = document.createElement('td');
-                        var s = slider(c, r[c.key], function (v) { r[c.key] = v; });
+                        var s = slider(c, r[c.key], function (v) {
+                            if (c.key === 'weight') { v = snapWeight(r.font, v); s.input.value = v; }
+                            r[c.key] = v;
+                        });
+                        if (c.key === 'weight') { weightSlider = s; s.input.disabled = r.font === 'bison'; }
+                        // Linked sizes come from another role, so their sliders are read-only.
+                        if (role.link && (c.key === 'min' || c.key === 'max')) { s.input.disabled = true; s.input.title = 'Follows ' + role.link.role + (c.key === 'max' ? ' × ' + role.link.scale : ''); }
+                        sliders[r.id][c.key] = s;
                         s.input.setAttribute('aria-label', th.textContent + ' ' + c.label.toLowerCase());
                         td.appendChild(s.el); tr.appendChild(td);
                     });

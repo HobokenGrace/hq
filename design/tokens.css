@@ -93,17 +93,29 @@
     --hg-font-body: "Lato", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --hg-font-display: "Bison", "Oswald", "Arial Narrow", Impact, sans-serif;
 
-    /* Type scale. */
-    --hg-type-small: 0.875rem;
-    --hg-type-body: 1rem;
+    /* Type scale, v1. Each size grows in a straight line from 375px to 1280px wide (min to max px in the comment).
+       Weights: display and body 400, h1 to h6 700. Display is for hero titles; keep the h2 tag there. */
+    --hg-type-display: clamp(2rem, 1.2749rem + 3.0939vw, 3.75rem); /* 32 to 60px */
+    --hg-type-h1: clamp(2rem, 1.5856rem + 1.768vw, 3rem); /* 32 to 48px */
+    --hg-type-h2: clamp(1.625rem, 1.2624rem + 1.547vw, 2.5rem); /* 26 to 40px */
+    --hg-type-h3: clamp(1.25rem, 0.9392rem + 1.326vw, 2rem); /* 20 to 32px */
+    --hg-type-h4: clamp(1.125rem, 0.9696rem + 0.663vw, 1.5rem); /* 18 to 24px */
+    --hg-type-h5: clamp(1rem, 0.9482rem + 0.221vw, 1.125rem); /* 16 to 18px */
+    --hg-type-h6: clamp(0.875rem, 0.8232rem + 0.221vw, 1rem); /* 14 to 16px */
+    --hg-type-body: clamp(1rem, 0.9482rem + 0.221vw, 1.125rem); /* 16 to 18px */
+    /* Fixed text sizes outside the heading scale: lead for intro text and large controls, small for captions and meta. */
     --hg-type-lead: 1.25rem;
-    --hg-type-heading: 1.5rem;
-    --hg-type-title: 2.25rem;
-    --hg-type-display: 4.5rem;
+    --hg-type-small: 0.875rem;
+    --hg-line-display: 1.1;
+    --hg-line-h1: 1.15;
+    --hg-line-h2: 1.175;
+    --hg-line-h3: 1.2;
+    --hg-line-h4: 1.225;
+    --hg-line-h5: 1.25;
+    --hg-line-h6: 1.35;
+    --hg-line-body: 1.4;
+    --hg-line-lead: 1.375;
     --hg-line-small: 1.5;
-    --hg-line-body: 1.625;
-    --hg-line-heading: 1.375;
-    --hg-line-display: 1.15;
     --hg-weight-regular: 400;
     --hg-weight-bold: 700;
     --hg-weight-black: 900;
