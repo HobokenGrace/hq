@@ -30,17 +30,17 @@ The [Logos page](./logo.html) covers the main [logo](./logo/hg-logo.svg), its [w
 
 ### Email guidance
 
-The README [Email section](./README.md#email) covers the template, the 560px card, header, CTA, system font stacks, and the full shell from the workers PR #47 template (merged 2026-12-07).
+The README [Email section](./README.md#email) covers the template, the 560px card, header, CTA, web font stacks with system fallbacks, and the full shell from the workers PR #47 template (merged 2026-12-07).
 
 ## Changes since the v0 preview
 
 - **Tokens:** `tokens.json` now follows the DTCG 2025.10 format (color, dimension, and duration objects, shadow objects, fontFamily arrays, no `string` type), with a validator under `design/tools/` (`bun design/tools/check-tokens.ts`). Half-step spacing keys are now `0_5` to `7_5`, and build code reads colors from `$value.hex`.
 - **Docs:** The pages and README say v1 instead of v0. Workers PR #47 is marked merged. Root README links are fixed.
-- **Audit:** All guide pages had a link and contrast audit. Clear errors are fixed.
+- **Audit:** All 23 guide pages had a link and contrast audit. It found no broken internal links and no wrong contrast numbers in the docs. Token pairs that miss AA are listed under Known gaps.
 
 ## Decided for v1 (pending scope confirmation)
 
-- **Ship scope:** All 22 guide pages and the tokens ship, with accepted proposals marked as rules. Pending confirmation.
+- **Ship scope:** All 22 guide pages and the tokens ship, and accepted proposals will be marked as rules. Pending confirmation; no page is changed this way yet.
 - **Hero height:** Adopt the shape-based hero height on [Pages](./pages.html). `TBD at scope call`.
 - **Section padding:** Adopt the slant-aware and fluid section padding on [Pages](./pages.html#slants). `TBD at scope call`.
 - **Type playground:** Remove the local type playground from [Typography](./typography.html). `TBD at scope call`.
@@ -67,4 +67,5 @@ Record the hq commit you copied from in the consuming repo.
 - **Bison font:** The repo does not host Bison. The display stack falls back to Oswald.
 - **Draft logos:** Entries marked Draft on the Logos page are not final.
 - **Images:** Example photos are hotlinked from the public site. No image files are in the repo.
+- **Contrast:** These token pairs miss WCAG AA and stay open questions: `link-strong` on `surface-muted` (4.22:1), the secondary button border `#E0E0E0` (1.32:1 on white), the gray logo on `#202526` (2.87:1), and email links `#BC5A12` on the `#F3F3F3` panel (4.11:1).
 - **Email guide page:** The standalone email guide page is removed for now. Email guidance lives in the README.
