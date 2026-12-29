@@ -24,30 +24,10 @@
             font-family: var(--hg-font-display);
             text-transform: uppercase;
         }
-        /* Live preview: the site's heading and body sizes inside the responsive preview (guide.css .vp).
-           @container vp stands in for the site's 640px media query. */
         .tp { display: grid; gap: 20px; padding: 40px 16px; }
         .tp-row { display: grid; gap: 4px; }
         .tp-meta { color: var(--hg-color-text-muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
-        .tp-display { font-family: var(--hg-font-display); font-size: 2.25rem; line-height: 1.15; font-weight: 500; text-transform: uppercase; }
-        .tp-h1, .tp-h2 { font-size: 2.25rem; line-height: 1.15; font-weight: 400; }
-        .tp-h3 { font-size: 1.25rem; line-height: 1.375; font-weight: 400; }
-        .tp-h4 { font-size: 1.25rem; line-height: 1.375; font-weight: 700; }
-        .tp-h5 { font-size: 1.125rem; line-height: 1.375; font-weight: 700; }
-        .tp-h6 { font-size: 1rem; line-height: 1.375; font-weight: 700; }
-        .tp-body { font-size: 1rem; line-height: 1.5; }
-        /* Placeholder paragraphs (lorem ipsum) so long-form reading can be judged at each width. */
         .tp-prose .tp-body + .tp-body { margin-top: 1em; }
-        .tp-h4, .tp-h5, .tp-h6 { font-family: var(--hg-font-display); font-weight: 500; text-transform: uppercase; }
-        @container vp (min-width: 640px) {
-            .tp-display, .tp-h1 { font-size: 4.5rem; }
-            .tp-h2 { font-size: 3.75rem; }
-            .tp-h3 { font-size: 1.875rem; }
-            .tp-h4 { font-size: 1.5rem; }
-            .tp-h5 { font-size: 1.25rem; }
-            .tp-h6 { font-size: 1.125rem; }
-            .tp-body { font-size: 1.125rem; }
-        }
 
         /* Live preview and playground: closed by default. */
         .tp-details { margin-top: var(--hg-space-8); }
@@ -71,7 +51,6 @@
         .tp-play-text textarea { width: 100%; padding: var(--hg-space-2); font: inherit; font-weight: var(--hg-weight-regular); resize: vertical; border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-sm); }
         .tp-ctl input[type=range]:disabled { opacity: 0.4; }
         .tp-play-css { width: 100%; min-height: 9rem; margin-top: var(--hg-space-3); padding: var(--hg-space-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; border: 1px solid var(--hg-color-border-control); border-radius: var(--hg-radius-sm); }
-        .tp-play[data-off] .tp-play-table, .tp-play[data-off] .tp-play-css { opacity: 0.45; pointer-events: none; }
     </style>
 </head>
 <body>
@@ -108,7 +87,6 @@
                             <th scope="col">Line height</th>
                             <th scope="col">Token</th>
                             <th scope="col">Sample</th>
-                            <th scope="col">Site today</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -120,8 +98,7 @@
                             <td>400</td>
                             <td>1.1</td>
                             <td><code>--hg-type-display</code></td>
-                            <td class="sample-cell"><span class="sample sample--lato">Hero title</span></td>
-                            <td class="muted">Bison 36 / 72px, 500</td>
+                            <td class="sample-cell"><span class="sample sample--lato">A place to belong</span></td>
                         </tr>
                         <tr style="--s: var(--hg-type-h1); --w: 700; --l: var(--hg-line-h1)">
                             <th scope="row">h1</th>
@@ -131,8 +108,7 @@
                             <td>700</td>
                             <td>1.15</td>
                             <td><code>--hg-type-h1</code></td>
-                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="muted">36 / 72px, 400, 1.15</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Find your community</span></td>
                         </tr>
                         <tr style="--s: var(--hg-type-h2); --w: 700; --l: var(--hg-line-h2)">
                             <th scope="row">h2</th>
@@ -142,8 +118,7 @@
                             <td>700</td>
                             <td>1.175</td>
                             <td><code>--hg-type-h2</code></td>
-                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="muted">36 / 60px, 400, 1.15</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Find your community</span></td>
                         </tr>
                         <tr style="--s: var(--hg-type-h3); --w: 700; --l: var(--hg-line-h3)">
                             <th scope="row">h3</th>
@@ -153,8 +128,7 @@
                             <td>700</td>
                             <td>1.2</td>
                             <td><code>--hg-type-h3</code></td>
-                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="muted">20 / 30px, 400, 1.375</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Find your community</span></td>
                         </tr>
                         <tr style="--s: var(--hg-type-h4); --w: 700; --l: var(--hg-line-h4)">
                             <th scope="row">h4</th>
@@ -164,8 +138,7 @@
                             <td>700</td>
                             <td>1.225</td>
                             <td><code>--hg-type-h4</code></td>
-                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="muted">Bison 20 / 24px</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Find your community</span></td>
                         </tr>
                         <tr style="--s: var(--hg-type-h5); --w: 700; --l: var(--hg-line-h5)">
                             <th scope="row">h5</th>
@@ -175,8 +148,7 @@
                             <td>700</td>
                             <td>1.25</td>
                             <td><code>--hg-type-h5</code></td>
-                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="muted">Bison 18 / 20px</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Find your community</span></td>
                         </tr>
                         <tr style="--s: var(--hg-type-h6); --w: 700; --l: var(--hg-line-h6)">
                             <th scope="row">h6</th>
@@ -186,8 +158,7 @@
                             <td>700</td>
                             <td>1.35</td>
                             <td><code>--hg-type-h6</code></td>
-                            <td class="sample-cell"><span class="sample sample--lato">Heading</span></td>
-                            <td class="muted">Bison 16 / 18px</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Find your community</span></td>
                         </tr>
                         <tr style="--s: var(--hg-type-body); --w: 400; --l: var(--hg-line-body)">
                             <th scope="row">Body</th>
@@ -197,31 +168,33 @@
                             <td>400</td>
                             <td>1.4</td>
                             <td><code>--hg-type-body</code></td>
-                            <td class="sample-cell"><span class="sample sample--lato">Body text</span></td>
-                            <td class="muted">16 / 18px, 400, 1.5</td>
+                            <td class="sample-cell"><span class="sample sample--lato">Everyone is welcome.</span></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted" style="margin-top: var(--hg-space-3)">Line heights are <code>--hg-line-&lt;role&gt;</code>. Letter spacing is always normal; do not add tracking. Display is a size, not a tag: a hero title keeps its <code>h2</code> (see <a href="./pages.html">Pages</a>). Site today lists mobile and 640px-and-up sizes; the site sets h4 to h6 and hero titles in Bison.</p>
+            <p class="fine muted" style="margin-top: var(--hg-space-3)">Line heights are <code>--hg-line-&lt;role&gt;</code>. Letter spacing is always normal; do not add tracking. Display is a size, not a tag: a hero title keeps its <code>h2</code> (see <a href="./pages.html">Pages</a>).</p>
+            <div class="dd">
+                <figure class="dd-item dd-item--do"><div class="dd-stage"><span style="font-size: var(--hg-type-h3); font-weight: var(--hg-weight-bold)">Find your community</span></div><figcaption><strong>Do</strong> Use normal letter spacing.</figcaption></figure>
+                <figure class="dd-item dd-item--dont"><div class="dd-stage"><span style="font-size: var(--hg-type-h3); font-weight: var(--hg-weight-bold); letter-spacing: .15em">Find your community</span></div><figcaption><strong>Don't</strong> Add tracking.</figcaption></figure>
+            </div>
 
 
             <details class="tp-details">
             <summary><h3>Live preview and playground</h3></summary>
-            <p>Pick a breakpoint or drag the handle. v1 shows the tokens; Site today shows the website. Changes stay in this browser. Reset to v1 restores the tokens. Display matches h1 at 375px and h1 × 1.25 at 1280px.</p>
+            <p>Pick a breakpoint or drag the handle. Changes stay in this browser. Reset to v1 restores the tokens. Display matches h1 at 375px and h1 × 1.25 at 1280px.</p>
             <div class="tp-play" data-type-play></div>
             <div class="vp" data-vp data-vp-width="375">
-                <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-type-view="proposed" aria-pressed="true">v1</button><button type="button" data-type-view="current" aria-pressed="false">Site today</button></div>
                 <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                     <div class="tp">
-                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Display (hero title) · 36px, 72px from 640px · Bison</span> · now <span data-live-size>…</span></span><p class="tp-display">Hero title<br>Second line</p></div>
-                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h1 · 36px, 72px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h1">Heading 1<br>Second line</p></div>
-                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h2 · 36px, 60px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h2">Heading 2<br>Second line</p></div>
-                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h3 · 20px, 30px from 640px</span> · now <span data-live-size>…</span></span><p class="tp-h3">Heading 3<br>Second line</p></div>
-                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h4 · 20px, 24px from 640px · Bison</span> · now <span data-live-size>…</span></span><p class="tp-h4">Heading 4<br>Second line</p></div>
-                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h5 · 18px, 20px from 640px · Bison</span> · now <span data-live-size>…</span></span><p class="tp-h5">Heading 5<br>Second line</p></div>
-                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>h6 · 16px, 18px from 640px · Bison</span> · now <span data-live-size>…</span></span><p class="tp-h6">Heading 6<br>Second line</p></div>
-                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Body · 16px, 18px from 640px</span> · now <span data-live-size>…</span></span><div class="tp-prose"><p class="tp-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p><p class="tp-body">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p><p class="tp-body">Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</p></div></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Type scale</span> · now <span data-live-size>…</span></span><p class="tp-display">A place to belong</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Type scale</span> · now <span data-live-size>…</span></span><p class="tp-h1">Explore Hoboken Grace</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Type scale</span> · now <span data-live-size>…</span></span><p class="tp-h2">Find your community</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Type scale</span> · now <span data-live-size>…</span></span><p class="tp-h3">Friday afternoon prayer</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Type scale</span> · now <span data-live-size>…</span></span><p class="tp-h4">Plan your visit</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Type scale</span> · now <span data-live-size>…</span></span><p class="tp-h5">Join a dinner group</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Type scale</span> · now <span data-live-size>…</span></span><p class="tp-h6">Everyone is welcome</p></div>
+                        <div class="tp-row"><span class="tp-meta"><span data-tp-spec>Type scale</span> · now <span data-live-size>…</span></span><div class="tp-prose"><p class="tp-body">Join us for Friday afternoon prayer at Church Square Park. Come for a few minutes or stay for the whole gathering. Everyone is welcome.</p><p class="tp-body">Dinner groups meet throughout Hoboken to share a meal, build friendships, and explore faith together. Find a group that fits your schedule.</p><p class="tp-body">If you are new, plan a visit and learn what to expect on Sunday. Our team can help you find a seat and answer your questions.</p></div></div>
                     </div>
                 </div></div></div>
             </div>
@@ -322,10 +295,6 @@
                 return 'clamp(' + round(lo / 16, 4) + 'rem, ' + round(base / 16, 4) + 'rem + ' + round(slope * 100, 4) + 'vw, ' + round(hi / 16, 4) + 'rem)';
             }
 
-            // v1 / Site today buttons in the preview bar: v1 applies the playground values, Site today shows the website now.
-            document.querySelectorAll('[data-type-view]').forEach(function (button) {
-                button.addEventListener('click', function () { state.on = button.dataset.typeView === 'proposed'; apply(); });
-            });
             var sliders = {};
             function roleName(id) { return id === 'body' ? 'Body' : id === 'display' ? 'Display' : id; }
             function linkSizes() {
@@ -343,14 +312,9 @@
             }
             function apply() {
                 linkSizes();
-                root.toggleAttribute('data-off', !state.on);
-                document.querySelectorAll('[data-type-view]').forEach(function (button) {
-                    button.setAttribute('aria-pressed', String((button.dataset.typeView === 'proposed') === state.on));
-                });
                 state.roles.forEach(function (r, i) {
                     var role = ROLES[i];
                     tp.querySelectorAll('.' + role.cls).forEach(function (el) {
-                        if (!state.on) { el.removeAttribute('style'); return; }
                         el.style.fontSize = previewSize(r);
                         el.style.fontWeight = r.weight;
                         el.style.lineHeight = r.lh;
@@ -361,13 +325,10 @@
                     var row = tp.querySelectorAll('.tp-row')[i];
                     var spec = row && row.querySelector('[data-tp-spec]');
                     if (spec) {
-                        if (!spec.dataset.site) spec.dataset.site = spec.textContent;
-                        spec.textContent = state.on
-                            ? roleName(role.id) + (role.link ? ' (hero title)' : '') + ' · ' + r.min + '→' + r.max + 'px from ' + state.from + ' to ' + state.to + ' · ' + (r.font === 'bison' ? 'Bison' : 'Lato') + ' ' + r.weight
-                            : spec.dataset.site;
+                        spec.textContent = roleName(role.id) + (role.link ? ' (hero title)' : '') + ' · ' + r.min + '→' + r.max + 'px from ' + state.from + ' to ' + state.to + ' · ' + (r.font === 'bison' ? 'Bison' : 'Lato') + ' ' + r.weight;
                     }
                 });
-                // Heading text: the box replaces every heading sample in both views; empty shows the default labels.
+                // Heading text: the box replaces every heading sample in the preview; empty shows the default samples.
                 tp.querySelectorAll('.tp-h1, .tp-h2, .tp-h3, .tp-h4, .tp-h5, .tp-h6').forEach(function (el) {
                     if (!('sample' in el.dataset)) el.dataset.sample = el.innerHTML;
                     if (state.text && state.text.trim()) { el.textContent = state.text; el.style.whiteSpace = 'pre-line'; }
@@ -421,7 +382,7 @@
                 var actions = document.createElement('span');
                 actions.className = 'tp-play-actions';
                 var reset = document.createElement('button');
-                reset.type = 'button'; reset.className = 'button button--secondary button--sm'; reset.textContent = 'Reset to v1';
+                reset.type = 'button'; reset.className = 'button button--outline button--sm'; reset.textContent = 'Reset to v1';
                 reset.addEventListener('click', function () { state = defaults(); build(); apply(); });
                 var copy = document.createElement('button');
                 copy.type = 'button'; copy.className = 'button button--primary button--sm'; copy.textContent = 'Copy CSS';
@@ -437,7 +398,7 @@
                 textLabel.textContent = 'Heading text';
                 var text = document.createElement('textarea');
                 text.rows = 2;
-                text.placeholder = 'Type a real heading to test wrapping. Enter adds a line break. Empty shows "Heading 1, Second line".';
+                text.placeholder = 'Type a real heading to test wrapping. Enter adds a line break. Leave empty to use the sample headings.';
                 text.value = state.text || '';
                 text.addEventListener('input', function () { state.text = text.value; apply(); });
                 textLabel.appendChild(text);

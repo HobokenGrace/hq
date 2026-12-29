@@ -45,30 +45,30 @@
 
             <div class="topic" id="names">
                 <h3>Names and capitalisation</h3>
-                <p>Site today: headings mix title case and sentence case. CMS section titles are lowercase, displayed uppercase.</p>
+
                 <div class="table-scroll" role="region" aria-label="Fixed names and spellings" tabindex="0">
                     <table class="data-table">
-                        <caption class="fine muted">Fixed names, checked 10 Dec 2026. The logo set is on <a href="./logo.html#department-logos">Logos</a>; the header and footer labels are on the public site.</caption>
+                        <caption class="fine muted">Fixed names. See <a href="./logo.html#department-logos">Logos</a>.</caption>
                         <thead><tr><th scope="col">Write</th><th scope="col">Not</th><th scope="col">Why</th></tr></thead>
                         <tbody>
                             <tr><th scope="row">Hoboken Grace</th><td>Hoboken Grace Church; HG in body copy</td><td>Full name in copy; logo alt: <code>HOBOKEN GRACE</code>. <code>HG</code> is logo shorthand.</td></tr>
-                            <tr><th scope="row">Grace Kids</th><td>Grace kids, GraceKids</td><td>Nav: <strong>Kids</strong>; footer: <strong>Kids &amp; Students</strong>.</td></tr>
-                            <tr><th scope="row">Students</th><td>HG Students in body copy</td><td>Use <strong>Students</strong> until the <strong>HG Students</strong> logo is final (currently Draft).</td></tr>
+                            <tr><th scope="row">Grace Kids</th><td>Grace kids, GraceKids</td><td>Keep the space and capital K.</td></tr>
+                            <tr><th scope="row">Students</th><td>HG Students in body copy</td><td>Use <strong>Students</strong> in body copy.</td></tr>
                             <tr><th scope="row">Engage, Equip, Care, Community</th><td>Lowercase when naming the ministry</td><td>Capitalise ministry names; do not use <strong>Engage</strong> as a verb.</td></tr>
-                            <tr><th scope="row">Dinner Groups, Impact Teams</th><td>Dinner groups, Impact teams</td><td>Programme names in the footer and home copy.</td></tr>
+                            <tr><th scope="row">Dinner Groups, Impact Teams</th><td>Dinner groups, Impact teams</td><td>Program names.</td></tr>
                             <tr><th scope="row">1Day, Vibe, Amplify, Starting Point, Be Rich</th><td>1 Day, 1day, vibe</td><td>Fixed names; <strong>1Day</strong> has no space.</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p><strong>v1 proposal: sentence case for headings, buttons, links, labels, navigation, and page titles.</strong> Proper names keep the capitals in the table. Type labels in sentence case even when Bison or CSS shows them uppercase.</p>
-                <p class="fine muted">Site today: the <a href="https://hobokengrace.com">public home page</a> mixes “Join a group!” and “Join a Group!” and calls weekly content “message” and “series”. Pick one name per thing.</p>
-                <p class="fine muted">Use curly quotes and apostrophes. Body copy is not all caps; display styles may uppercase short labels. Site today: <a href="https://hobokengrace.com/new-here">New Here</a> includes a straight apostrophe.</p>
+                <p><strong>Use sentence case for headings, buttons, links, labels, navigation, and page titles.</strong> Proper names keep the capitals in the table. Type labels in sentence case even when Bison or CSS shows them uppercase.</p>
+                <p class="fine muted">Use one name for each thing.</p>
+                <p class="fine muted">Use curly quotes and apostrophes. Do not set body copy in all caps; display styles may uppercase short labels.</p>
             </div>
 
             <div class="topic" id="actions">
                 <h3>Buttons and links</h3>
-                <p>Site today: most actions use verbs, but some labels are nouns or vague, such as “Learn more”.</p>
-                <p><strong>v1 proposal:</strong></p>
+
+
                 <ul class="rule-list">
                     <li><strong>Actions:</strong> start with a verb. Destination links may use nouns.</li>
                     <li><strong>Name the outcome.</strong> Buttons: three words or fewer. “Learn more” may follow a clear card heading.</li>
@@ -92,28 +92,28 @@
 
             <div class="topic" id="dates">
                 <h3>Dates, times, and places</h3>
-                <p>Site today: event times are Eastern, without a time zone label. Calendar cells use Eastern dates, not the viewer’s time zone. <span class="fine muted">Sources: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/events/format-date.ts">format-date.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/use-event-clock.ts">use-event-clock.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/alternate-dates.ts">alternate-dates.ts</a>.</span></p>
+                <p>Event times and calendar dates use Eastern time, not the viewer’s time zone.</p>
                 <div class="table-scroll" role="region" aria-label="Date, time, and address formats" tabindex="0">
                     <table class="data-table">
-                        <caption class="fine muted">Examples are from <code>format-date.ts</code>, the live events list, and the Friday Afternoon Prayer event page, checked 10 Dec 2026. “Confirmed” means the format comes from the code and the live page; “v1” is a proposal.</caption>
-                        <thead><tr><th scope="col">Format</th><th scope="col">Write</th><th scope="col">Example</th><th scope="col">Status</th></tr></thead>
+                        <caption class="fine muted">Date, time, and address examples.</caption>
+                        <thead><tr><th scope="col">Format</th><th scope="col">Write</th><th scope="col">Example</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row">Full date</th><td>Weekday, full month, day, year</td><td class="format-example">Friday, January 8, 2027</td><td>v1; email uses <strong>Saturday, December 12</strong> without the year</td></tr>
-                            <tr><th scope="row">Short date</th><td>Short weekday, short month, day</td><td class="format-example">Fri, Dec 11</td><td>Confirmed; list rows drop the weekday (<strong>Dec 11</strong>)</td></tr>
-                            <tr><th scope="row">Time</th><td>12-hour clock, always minutes, lowercase</td><td class="format-example">12:00pm</td><td>Confirmed</td></tr>
-                            <tr><th scope="row">Time range</th><td>Spaced hyphen; one meridiem when shared</td><td class="format-example">12:00 - 1:00pm</td><td>Confirmed; <strong>10:30am - 1:00pm</strong> shows both</td></tr>
-                            <tr><th scope="row">Recurring</th><td>Plural weekday, middle dot, time</td><td class="format-example">Sundays · 10:00am</td><td>v1; site prose says <strong>Every Thursday at 7:00pm</strong></td></tr>
-                            <tr><th scope="row">All day</th><td>Short date, middle dot, <strong>All day</strong></td><td class="format-example">Sat, Dec 12 · All day</td><td>Confirmed; range <strong>Feb 6 - 8 · All day</strong></td></tr>
-                            <tr><th scope="row">Address</th><td>Place, spaced en dash, street, city</td><td class="format-example">Hoboken Grace – 409 14th St, Hoboken</td><td>Confirmed; no ZIP, no <strong>NJ</strong></td></tr>
+                            <tr><th scope="row">Full date</th><td>Weekday, full month, day, year</td><td class="format-example">Friday, January 8, 2027</td></tr>
+                            <tr><th scope="row">Short date</th><td>Short weekday, short month, day</td><td class="format-example">Fri, Dec 11</td></tr>
+                            <tr><th scope="row">Time</th><td>12-hour clock, always minutes, lowercase</td><td class="format-example">12:00pm</td></tr>
+                            <tr><th scope="row">Time range</th><td>Spaced hyphen; one meridiem when shared</td><td class="format-example">12:00 - 1:00pm</td></tr>
+                            <tr><th scope="row">Recurring</th><td>Plural weekday, middle dot, time</td><td class="format-example">Sundays · 10:00am</td></tr>
+                            <tr><th scope="row">All day</th><td>Short date, middle dot, <strong>All day</strong></td><td class="format-example">Sat, Dec 12 · All day</td></tr>
+                            <tr><th scope="row">Address</th><td>Place, spaced en dash, street, city</td><td class="format-example">Hoboken Grace – 409 14th St, Hoboken</td></tr>
                         </tbody>
                     </table>
                 </div>
                 <ul class="rule-list">
                     <li><strong>Middle dot:</strong> spaces on both sides.</li>
-                    <li><strong>Event times:</strong> use a spaced hyphen, not an en dash.</li>
+                    <li><strong>Event times:</strong> use a spaced hyphen, not an en dash. Show both meridiems when they differ.</li>
                     <li><strong>Year:</strong> include it outside the current Eastern year; use it at the end of an all-day range and on both ends across years.</li>
-                    <li><strong>Timed multi-day events:</strong> repeat the date at each end.</li>
-                    <li><strong>Address:</strong> omit ZIP and NJ in events; keep both in the footer. Include other states and countries. (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/presentation.ts">presentation.ts</a>)</li>
+                    <li><strong>Multi-day events:</strong> repeat timed dates at each end. Repeat the month in all-day ranges across months.</li>
+                    <li><strong>Address:</strong> omit ZIP and NJ in events; keep both in the footer. Include other states and countries. </li>
                     <li><strong>Footer service times:</strong> group under a day heading and use the serial comma.</li>
                     <li><strong>Email:</strong> use “Saturday, December 12 at 4pm to 5:30pm”, not the web format. See <a href="./README.md">README</a>.</li>
                 </ul>
@@ -121,7 +121,7 @@
 
             <div class="topic" id="numbers">
                 <h3>Numbers, contact details, and punctuation</h3>
-                <p><strong>v1 proposal:</strong> the phone format, serial comma, and ampersand use are confirmed on the site; the rest are rules to adopt.</p>
+
                 <div class="table-scroll" role="region" aria-label="Numbers, phone, email, and punctuation rules" tabindex="0">
                     <table class="data-table">
                         <caption class="visually-hidden">Rules for numbers, contact details, and punctuation, with examples.</caption>
@@ -133,18 +133,18 @@
                             <tr><th scope="row">Serial comma</th><td>Use it in a list of three or more.</td><td>8:30am, 10:00am, &amp; 11:30am; skills, talents, and passions</td></tr>
                             <tr><th scope="row">Ampersand</th><td>Use <strong>&amp;</strong> in fixed names and tight labels; write <strong>and</strong> in sentences.</td><td>Kids &amp; Students; Location &amp; Times; come and see</td></tr>
                             <tr><th scope="row">Ranges</th><td>En dash, no spaces, for numbers, pages, and years. Event date strings keep their spaced hyphen.</td><td>10–20 people; 2024–2026; <strong>Feb 6 - 8</strong></td></tr>
-                            <tr><th scope="row">Dashes in prose</th><td>Spaced en dash for an aside, as the event copy does. Do not use an em dash in body copy.</td><td>All are welcome – meet us in the prayer room.</td></tr>
+                            <tr><th scope="row">Dashes in prose</th><td>Spaced en dash for an aside, . Do not use an em dash in body copy.</td><td>All are welcome – meet us in the prayer room.</td></tr>
                             <tr><th scope="row">Exclamation</th><td>At most one per page, never repeated. Prefer a period.</td><td>Hear more stories.</td></tr>
                             <tr><th scope="row">Ellipsis</th><td>Use the single character, not three periods.</td><td>Sending…; Checking registration availability…</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p class="fine muted">Sources checked 10 Dec 2026: home, event pages, and footer. 555 and example.com are reserved examples.</p>
+                <p class="fine muted">555 and example.com are reserved for examples.</p>
             </div>
 
             <div class="topic" id="voice">
                 <h3>Voice and tone</h3>
-                <p><strong>v1 proposal: warm, plain, and direct.</strong> Address one person as <strong>you</strong>; speak as <strong>we</strong>. Assume no church knowledge. Explain or link unfamiliar terms; welcome questions. Invite without pressure. Say what happens next.</p>
+                <p><strong>Warm, plain, and direct.</strong> Address one person as <strong>you</strong>; speak as <strong>we</strong>. Assume no church knowledge. Explain or link unfamiliar terms; welcome questions. Invite without pressure. Say what happens next.</p>
                 <div class="pairs">
                     <div class="pair">
                         <p class="do"><span>Do</span>We’re glad you’re here.</p>
@@ -164,7 +164,7 @@
                     </div>
                 </div>
                 <ul class="rule-list">
-                    <li>Use contractions: <strong>we’re</strong>, <strong>you’ll</strong>, <strong>it’s</strong>. The site uses them.</li>
+                    <li>Use contractions: <strong>we’re</strong>, <strong>you’ll</strong>, <strong>it’s</strong>. </li>
                     <li>Prefer the active voice and name the actor: <strong>We’ll email you a reminder</strong>, not <strong>A reminder will be sent</strong>.</li>
                     <li>One idea per sentence; split sentences that need a second read.</li>
                     <li>Do not use urgency, guilt, or “should”. Tell people what is available and let them choose.</li>
@@ -174,7 +174,7 @@
 
             <div class="topic" id="forms">
                 <h3>Form and error messages</h3>
-                <p>Use the page’s voice and say what happens after submission. Placement, sizes, and errors:  <a href="./forms.html#forms">Forms</a>; <strong>v1 proposal:</strong></p>
+                <p>Use the page’s voice and say what happens after submission. Placement, sizes, and errors:  <a href="./forms.html#forms">Forms</a>.</p>
                 <div class="table-scroll" role="region" aria-label="Form label, helper, error, and button wording" tabindex="0">
                     <table class="data-table">
                         <caption class="visually-hidden">What each part of a form says.</caption>
@@ -202,7 +202,7 @@
 
             <div class="topic" id="plain">
                 <h3>Plain language and accessibility</h3>
-                <p><strong>v1 proposal:</strong></p>
+
                 <ul class="rule-list">
                     <li><strong>Skimmers:</strong> lead with the point. Web paragraphs: two or three sentences.</li>
                     <li><strong>Headings:</strong> describe the section; avoid “More”, “Info”, and “Learn more”. See <a href="./accessibility.html#checklist">Accessibility</a>.</li>
@@ -211,7 +211,7 @@
                     <li><strong>Alt text:</strong> describe purpose in context, not “image of”. See <a href="./imagery.html#alt">Photography and imagery</a>.</li>
                     <li><strong>Avoid long all-caps strings.</strong> Use sentence case and let display styles uppercase them.</li>
                 </ul>
-                <p class="fine muted">Sources checked 10 Dec 2026: public pages home, New Here, Events, and the Friday Afternoon Prayer event; web at <code>8145e80</code> (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx">Header</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx">Footer</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/events/format-date.ts">format-date.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/presentation.ts">presentation.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetails.tsx">EventDetails.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDetailActions.tsx">EventDetailActions.tsx</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/use-event-clock.ts">use-event-clock.ts</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/alternate-dates.ts">alternate-dates.ts</a>); <a href="./logo.html#department-logos">Logos</a>; <a href="./buttons.html#links">Buttons and links</a>; <a href="./forms.html#forms">Forms</a>; <a href="./imagery.html#alt">Photography and imagery</a>.</p>
+
             </div>
         </section>
         </main>

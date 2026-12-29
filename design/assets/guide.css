@@ -216,7 +216,7 @@ h1 {
 }
 /* A topic on a component page: a subheading and its demos, with no box around it.
    Demos keep their own frames (diagram, table, preview); .panel is only a backdrop, as on Logos. */
-.topic + .topic { margin-top: var(--hg-space-8); }
+.topic + .topic, .dd + .topic { margin-top: var(--hg-space-8); }
 .two-up > .topic + .topic { margin-top: 0; }
 .topic > h3 { margin-bottom: var(--hg-space-3); }
 .topic > .fine { margin-bottom: var(--hg-space-3); }
@@ -297,13 +297,16 @@ button.logo-stage:focus-visible::after,
 }
 .button--primary:hover:not(:disabled),
 .button--primary.is-hover:not(:disabled) { background: var(--hg-color-primary-hover); }
-.button--secondary {
-    background: var(--hg-color-secondary);
-    color: var(--hg-color-on-secondary);
-    border-color: var(--hg-color-secondary-border);
+.button--secondary { background: var(--hg-color-secondary); color: var(--hg-color-on-secondary); border-color: var(--hg-color-secondary); }
+.button--outline {
+    background: var(--hg-color-outline);
+    color: var(--hg-color-on-outline);
+    border-color: var(--hg-color-outline-border);
 }
 .button--secondary:hover:not(:disabled),
-.button--secondary.is-hover:not(:disabled) { background: var(--hg-color-secondary-hover); }
+.button--secondary.is-hover:not(:disabled) { background: var(--hg-color-secondary-hover); border-color: var(--hg-color-secondary-hover); }
+.button--outline:hover:not(:disabled),
+.button--outline.is-hover:not(:disabled) { background: var(--hg-color-outline-hover); }
 .button--ghost { background: transparent; color: var(--hg-color-text); border-color: transparent; }
 .button--ghost:hover:not(:disabled),
 .button--ghost.is-hover:not(:disabled) { background: var(--hg-color-surface-muted); }
@@ -311,7 +314,9 @@ button.logo-stage:focus-visible::after,
 .button--primary:active:not(:disabled),
 .button--primary.is-pressed:not(:disabled) { background: var(--hg-color-primary-pressed); }
 .button--secondary:active:not(:disabled),
-.button--secondary.is-pressed:not(:disabled) { background: var(--hg-color-secondary-pressed); }
+.button--secondary.is-pressed:not(:disabled) { background: var(--hg-color-secondary-pressed); border-color: var(--hg-color-secondary-pressed); }
+.button--outline:active:not(:disabled),
+.button--outline.is-pressed:not(:disabled) { background: var(--hg-color-outline-pressed); }
 .button--ghost:active:not(:disabled),
 .button--ghost.is-pressed:not(:disabled) { background: var(--hg-color-ghost-pressed); }
 .button--sm { font-size: var(--hg-type-small); }
@@ -404,7 +409,7 @@ button.logo-stage:focus-visible::after,
     width: 0;
     height: 2px;
     background: currentColor;
-    transition: width var(--hg-duration-200) var(--hg-ease-in);
+    transition: width var(--hg-duration-150) var(--hg-ease-in);
 }
 .nav-link:hover::after, .nav-link.is-hover::after { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .nav-link::after { transition: none; } }

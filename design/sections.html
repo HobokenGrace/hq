@@ -11,14 +11,14 @@
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
-        /* Section pairs. Same names as the site: colors-a to colors-h. */
+        /* Section pairs: colors-a to colors-h. */
 
-        /* Anatomy: a real section on the right, notes on the left. Gap rows use the site's real px values. */
+        /* Anatomy: section on the right, measurements on the left. */
         .anatomy {
             --mark: #d6336c;
             display: grid;
             grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr);
-            /* Proposed side padding at the reader's window width: 16px at 375px, 32px from 1280px. */
+            /* Fluid side padding: 16px at 375px, 32px from 1280px. */
             --ax: clamp(16px, calc(16px + 16 * (100vw - 375px) / 905), 32px);
             container-type: inline-size;
             container-name: demo;
@@ -201,7 +201,7 @@
     <div class="docs">
         <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
         <main id="main" class="content">
-        <section class="guide-section" id="sections" aria-labelledby="sections-title" data-view="proposed">
+        <section class="guide-section" id="sections" aria-labelledby="sections-title">
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="sections-title">Sections</h2>
@@ -209,10 +209,10 @@
             </header>
 
             <h3 class="subhead">Anatomy of a section</h3>
-            <p class="fine muted">Based on <code>TextSection</code>; all sections share this frame.</p>
+            <p class="fine muted">All sections share this frame.</p>
             <figure class="anatomy-figure">
                 <div class="anatomy">
-                    <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Background text</span>
+                    <div class="anatomy-section pair-a" aria-hidden="true"><span class="anatomy-bgtext">Community</span>
                         <div class="vp-guides">
                             <div class="vp-guide-pad" style="top: 0; left: 0; right: 0; height: 48px"><span>48px</span></div>
                             <div class="vp-guide-pad vp-guide-pad--side" style="top: 48px; bottom: 48px; left: 0; width: var(--ax, 32px)"><span data-anatomy-ax>32px</span></div>
@@ -225,23 +225,23 @@
                     <p style="grid-row: 2" class="anatomy-note anatomy-note--gap"><span>Title margin · 40px</span></p>
                     <div class="anatomy-gap" style="grid-row: 2; height: 40px" data-gap="40" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 3" class="anatomy-note"><span>Title · h2 · 36px, 60px from 640px</span></p>
-                    <div class="anatomy-cell" style="grid-row: 3"><p class="demo-title">Title</p></div>
+                    <div class="anatomy-cell" style="grid-row: 3"><p class="demo-title">Find your community</p></div>
                     <p style="grid-row: 4" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
                     <div class="anatomy-gap" style="grid-row: 4; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 5" class="anatomy-note"><span>Subtitle · h3 · 20px, 30px from 640px</span></p>
-                    <div class="anatomy-cell" style="grid-row: 5"><p class="demo-sub">Subtitle</p></div>
+                    <div class="anatomy-cell" style="grid-row: 5"><p class="demo-sub">Life is better together</p></div>
                     <p style="grid-row: 6" class="anatomy-note anatomy-note--gap"><span>24px</span></p>
                     <div class="anatomy-gap" style="grid-row: 6; height: 24px" data-gap="24" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 7" class="anatomy-note"><span>Text · 16px, 18px from 640px</span></p>
-                    <div class="anatomy-cell" style="grid-row: 7"><p class="demo-body">Body text</p></div>
+                    <div class="anatomy-cell" style="grid-row: 7"><p class="demo-body">Find a group in Hoboken.</p></div>
                     <p style="grid-row: 8" class="anatomy-note anatomy-note--gap"><span>32px</span></p>
                     <div class="anatomy-gap" style="grid-row: 8; height: 32px" data-gap="32" aria-hidden="true"><i></i><i></i></div>
                     <p style="grid-row: 9" class="anatomy-note"><span>Actions · lg buttons, 42px tall</span></p>
-                    <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a><a class="button button--secondary button--display button--lg" href="#sections">Secondary</a></div></div>
+                    <div class="anatomy-cell" style="grid-row: 9"><div class="demo-actions"><a class="button button--primary button--display button--lg" href="#sections">Find a group</a><a class="button button--outline button--display button--lg" href="#sections">Plan a visit</a></div></div>
                     <p style="grid-row: 10" class="anatomy-note anatomy-note--gap"><span>Section padding · 48px bottom</span></p>
                     <div class="anatomy-gap anatomy-gap--pad" style="grid-row: 10; height: 48px" aria-hidden="true"></div>
                 </div>
-                <figcaption class="fine muted">A text section in <code>colors-a</code>, at the site's real spacing. Sides follow the proposal at your window width: 16px at 375px, growing to 32px at 1280px (today the site uses 32px everywhere); the container is 768px, 1280px, or full width, placed left, center, or right. Optional blocks: a background image, the faded background text (top left), and a countdown above the title. Leave out any block and the space above it goes with it.</figcaption>
+                <figcaption class="fine muted">A text section in <code>colors-a</code>. Sides grow from 16px at 375px to 32px at 1280px. Center the 768px, 1280px, or full-width container. Optional blocks: background image, faded background text, and countdown. Removing a block also removes its space above.</figcaption>
             </figure>
 
             <h3 class="subhead">The shell</h3>
@@ -252,12 +252,12 @@
                         <tr><th scope="col">Part</th><th scope="col">Setting</th><th scope="col">Default</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Padding</td><td>48px top and bottom · 32px sides. Proposed: sides 16px at 375px, growing to 32px at 1280px; a top slant adds a quarter of the rise and a bottom slant the full rise (see <a href="./pages.html#slants">Slants</a>)</td><td><code>py-12 px-8</code></td></tr>
+                        <tr><td>Padding</td><td>48px top and bottom; sides grow from 16px at 375px to 32px at 1280px. A top slant adds a quarter of the rise; a bottom slant adds the full rise (see <a href="./pages.html#slants">Slants</a>)</td><td>Fluid sides</td></tr>
                         <tr><td>Max width</td><td>Narrow 768px · wide 1280px · full 100%</td><td><code>wide</code></td></tr>
                         <tr><td>Height</td><td>As tall as the content, or at least the screen height below 1024px</td><td><code>auto</code></td></tr>
                         <tr><td>Color pair</td><td>Background and text color, <code>colors-a</code> to <code>colors-h</code></td><td><code>colors-a</code></td></tr>
                         <tr><td>Anchor</td><td>Optional <code>id</code> on the outer box, used by links</td><td>None</td></tr>
-                        <tr><td>Container position</td><td>Proposed: always centered. Left or center sets the text alignment inside it. The site also allows placing the container left or right today.</td><td><code>center</code></td></tr>
+                        <tr><td>Container position</td><td>Always centered; left or center sets text alignment inside it.</td><td><code>center</code></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -266,7 +266,7 @@
             <h3 class="subhead">Building blocks</h3>
             <div class="table-scroll">
                 <table class="data-table spec-table spec-table--wide">
-                    <caption class="fine muted">The slots, in order. Sizes are the site defaults.</caption>
+                    <caption class="fine muted">The slots, in order.</caption>
                     <thead>
                         <tr><th scope="col">Block</th><th scope="col">What it is</th><th scope="col">Element</th><th scope="col">Size</th><th scope="col">Space above</th></tr>
                     </thead>
@@ -281,10 +281,10 @@
                     </tbody>
                 </table>
             </div>
-            <p class="fine muted note">Spacing uses heading margins and <code>mt-6</code> and <code>mt-8</code>. Heroes add a badge; two-column sections add media.</p>
+            <p class="fine muted note">Heroes add a badge; two-column sections add media.</p>
 
             <h3 class="subhead">Color pairs</h3>
-            <p class="fine">Put body text on a, c, f, or h. Pairs b, d, e, and g are legacy pairs for large text only.</p>
+            <p class="fine">Put body text on a, c, f, or h. Use pairs b, d, e, and g for large text only.</p>
             <ul class="pairs">
                 <li class="pair"><div class="pair-face pair-a">Aa</div><div class="pair-meta"><b>a · light</b>White, dark text</div></li>
                 <li class="pair"><div class="pair-face pair-b">Aa</div><div class="pair-meta"><b>b · light</b>White, orange text</div></li>
@@ -297,40 +297,39 @@
             </ul>
 
             <div class="dd">
-                <figure class="dd-item dd-item--do"><div class="dd-stage" style="background: var(--hg-scheme-a-background); color: var(--hg-scheme-a-text)">Body text</div><figcaption><strong>Do</strong> Use pair a for body text.</figcaption></figure>
-                <figure class="dd-item dd-item--dont"><div class="dd-stage" style="background: var(--hg-scheme-b-background); color: var(--hg-scheme-b-text)">Body text</div><figcaption><strong>Don't</strong> Use pair b for body text.</figcaption></figure>
+                <figure class="dd-item dd-item--do"><div class="dd-stage" style="background: var(--hg-scheme-a-background); color: var(--hg-scheme-a-text)">Find a group in Hoboken.</div><figcaption><strong>Do</strong> Use pair a for body text.</figcaption></figure>
+                <figure class="dd-item dd-item--dont"><div class="dd-stage" style="background: var(--hg-scheme-b-background); color: var(--hg-scheme-b-text)">Find a group in Hoboken.</div><figcaption><strong>Don't</strong> Use pair b for body text.</figcaption></figure>
             </div>
 
             <h3 class="subhead">Examples</h3>
-            <p class="fine muted">Real sections at the site's sizes. Pick a breakpoint or drag the handle: titles grow at 640px, buttons stop stacking at 640px, and two columns sit side by side from 1024px. Text comes first; flip it to put media first.</p>
+            <p class="fine muted">Section examples. Pick a breakpoint or drag the handle: titles grow at 640px, buttons stop stacking at 640px, and two columns sit side by side from 1024px. Text comes first; flip it to put media first.</p>
             <div class="vp" data-vp data-vp-guides data-vp-width="1280">
-                    <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button><button type="button" data-view-set="current" aria-pressed="false">Current</button></div>
                 <div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                     <section class="sx pair-a" aria-label="Example: text section, left, colors-a">
                         <span class="sx-tag">text · left · wide · colors-a</span>
                         <div class="sx-in">
-                            <p class="sx-title"><span class="sx-bg" aria-hidden="true">Background text</span>Title</p>
-                            <p class="sx-sub">Subtitle</p>
-                            <p class="sx-text">Body text</p>
-                            <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a><a class="button button--secondary button--display button--lg" href="#sections">Secondary</a></div>
+                            <p class="sx-title"><span class="sx-bg" aria-hidden="true">Community</span>Find your community</p>
+                            <p class="sx-sub">Life is better together</p>
+                            <p class="sx-text">Find a group in Hoboken.</p>
+                            <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Find a group</a><a class="button button--outline button--display button--lg" href="#sections">Plan a visit</a></div>
                         </div>
                     </section>
                     <section class="sx pair-c sx--narrow sx--center" aria-label="Example: text section, centered, colors-c">
                         <span class="sx-tag">text · center · narrow · colors-c</span>
                         <div class="sx-in">
-                            <p class="sx-title">Title</p>
-                            <p class="sx-text">Body text</p>
-                            <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a></div>
+                            <p class="sx-title">Find your community</p>
+                            <p class="sx-text">Find a group in Hoboken.</p>
+                            <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Find a group</a></div>
                         </div>
                     </section>
                     <section class="sx pair-a" aria-label="Example: two columns, text left, colors-a">
                         <span class="sx-tag">two columns · text left · colors-a</span>
                         <div class="sx-in sx-cols">
                             <div>
-                                <p class="sx-title">Title</p>
-                                <p class="sx-sub">Subtitle</p>
-                                <p class="sx-text">Body text</p>
-                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a></div>
+                                <p class="sx-title">Find your community</p>
+                                <p class="sx-sub">Life is better together</p>
+                                <p class="sx-text">Find a group in Hoboken.</p>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Find a group</a></div>
                             </div>
                             <div class="sx-media">Image or video · 16:9</div>
                         </div>
@@ -339,10 +338,10 @@
                         <span class="sx-tag">two columns · media left · colors-c</span>
                         <div class="sx-in sx-cols sx-cols--flip">
                             <div>
-                                <p class="sx-title">Title</p>
-                                <p class="sx-sub">Subtitle</p>
-                                <p class="sx-text">Body text</p>
-                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Primary</a><a class="button button--secondary button--display button--lg" href="#sections">Secondary</a></div>
+                                <p class="sx-title">Find your community</p>
+                                <p class="sx-sub">Life is better together</p>
+                                <p class="sx-text">Find a group in Hoboken.</p>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sections">Find a group</a><a class="button button--outline button--display button--lg" href="#sections">Plan a visit</a></div>
                             </div>
                             <div class="sx-media">Image or video · 16:9</div>
                         </div>

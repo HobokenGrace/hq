@@ -50,12 +50,9 @@
 
             <div class="topic" id="icon-set">
                 <h3>Icon set</h3>
-                <p><strong>Site today:</strong> <a href="https://github.com/HobokenGrace/hgmain/tree/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/svgs">Local SVGs</a> mix Font Awesome and a 24×24 filled set.</p>
-                <p style="margin-top: var(--hg-space-4)"><strong>v1 proposal:</strong> use <a href="https://lucide.dev">Lucide</a> for UI icons; replace the 24×24 set as pages change. Use one family on a screen; don't mix families in one control.</p>
+                <p>Use <a href="https://lucide.dev">Lucide</a> for UI icons. Use one family on a screen; don't mix families in one control.</p>
                 <p class="fine muted">24×24 viewBox; 2px stroke; round caps and joins; <code>stroke="currentColor"</code>. Strokes scale at 16px and 20px; React's <a href="https://lucide.dev/guide/react/basics/stroke-width"><code>nonScalingStroke</code></a> keeps them constant.</p>
                 <p class="fine muted">Packages: <a href="https://lucide.dev/guide/lucide"><code>lucide</code></a> (JS), <a href="https://lucide.dev/guide/react"><code>lucide-react</code></a> (React), <a href="https://github.com/lucide-icons/lucide/tree/main/packages/lucide-static"><code>lucide-static</code></a> (SVG). The <a href="https://github.com/lucide-icons/lucide/blob/main/LICENSE">ISC license</a> requires copyright and permission notices; listed Feather-derived icons also carry MIT terms.</p>
-                <p class="fine muted"><strong>Open question:</strong> <a href="https://lucide.dev/guide/version-1">Lucide v1 removed brand icons</a>. Which set should supply social marks?</p>
-                <p class="fine muted">Site today: Font Awesome Free is CC BY 4.0; see <code>NOTICE.md</code>. Confirm the 24×24 set's missing source and licence before reuse.</p>
             </div>
 
             <div class="topic" id="sizes">
@@ -67,10 +64,10 @@
                     <div class="size" role="listitem" style="--s: 24px"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>24px · large</span></div>
                 </div>
 
-                <p class="row-label" style="margin-top: var(--hg-space-4)">v1 proposal</p>
-                <div class="table-scroll" role="region" aria-label="Proposed icon sizes" tabindex="0">
+
+                <div class="table-scroll" role="region" aria-label="Icon sizes" tabindex="0">
                     <table class="data-table">
-                        <caption class="visually-hidden">Proposed icon sizes for inline use, standalone use, and buttons.</caption>
+                        <caption class="visually-hidden">Icon sizes for inline use, standalone use, and buttons.</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Use</th>
@@ -85,7 +82,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="icon-line">Label <svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> label, and a <a class="link-strong link-strong--icon" href="#sizes"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>Link</span></a></p>
+                <p class="icon-line">Events <svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> and a <a class="link-strong link-strong--icon" href="#sizes"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>View events</span></a></p>
                 <p class="fine muted">Match button icon size to button size. Don't use 12px, 28px, or 32px in new work.</p>
             </div>
 
@@ -93,28 +90,28 @@
                 <h3>Icons with text</h3>
                 <p class="fine muted">Use icons to support labels, not replace them.</p>
                 <div class="button-row">
-                    <button class="button button--primary button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg> Label</button>
-                    <button class="button button--secondary button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> Label</button>
+                    <button class="button button--primary button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg> View events</button>
+                    <button class="button button--outline button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> Join a group</button>
                 </div>
                 <p class="row-label">Link</p>
-                <a class="link-strong link-strong--icon" href="#icons-with-text"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>Link</span></a>
+                <a class="link-strong link-strong--icon" href="#icons-with-text"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>View events</span></a>
                 <p class="fine muted" style="margin-top: var(--hg-space-2)">Only the link text underlines on hover.</p>
             </div>
 
             <div class="topic" id="icon-only">
                 <h3>Icon-only buttons</h3>
-                <p class="fine muted">Name icon-only buttons; use a 44px target. Site today: header buttons are 40×40.</p>
+                <p class="fine muted">Name icon-only buttons; use a 44px target.</p>
                 <div class="button-row">
                     <button class="button button--primary button--icon icon-button" type="button" aria-label="Add"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg></button>
-                    <button class="button button--secondary button--icon icon-button" type="button" aria-label="Search"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg></button>
+                    <button class="button button--outline button--icon icon-button" type="button" aria-label="Search"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg></button>
                     <button class="button button--ghost button--icon icon-button" type="button" aria-label="Calendar"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg></button>
                 </div>
-                <p class="fine muted" style="margin-top: var(--hg-space-2)">Hide decorative icons with <code>aria-hidden="true"</code>; put <code>aria-label</code> on the button, not the SVG. <strong>Known gap:</strong> modal close and carousel arrows lack names. See <a href="./buttons.html">Buttons and links</a> and <a href="./layout.html">target sizes</a>.</p>
+                <p class="fine muted" style="margin-top: var(--hg-space-2)">Hide decorative icons with <code>aria-hidden="true"</code>; put <code>aria-label</code> on the button, not the SVG. See <a href="./buttons.html">Buttons and links</a> and <a href="./layout.html">target sizes</a>.</p>
             </div>
 
             <div class="topic" id="color">
                 <h3>Color</h3>
-                <p class="fine muted"><strong>v1 proposal:</strong> carousel arrows follow text color.</p>
+                <p class="fine muted">Carousel arrows follow text color.</p>
                 <div class="icon-tiles">
                     <div class="icon-tile"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Text</div>
                     <div class="icon-tile icon-tile--muted"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Muted text</div>
@@ -134,12 +131,16 @@
                     <figure class="dd-item dd-item--do"><div class="dd-stage"><button class="button button--primary button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg> Events</button></div><figcaption><strong>Do</strong> Put icons before labels.</figcaption></figure>
                     <figure class="dd-item dd-item--dont"><div class="dd-stage"><button class="button button--primary button--icon-start" type="button">Events <svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg></button></div><figcaption><strong>Don't</strong> Put non-arrow icons after labels.</figcaption></figure>
                 </div>
-                <p class="fine muted">Put arrows after labels. Don't use an unclear icon alone.</p>
+                <div class="dd">
+                    <figure class="dd-item dd-item--do"><div class="dd-stage"><button class="button button--primary button--icon-end" type="button">Explore groups <svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button></div><figcaption><strong>Do</strong> Put arrows after labels.</figcaption></figure>
+                    <figure class="dd-item dd-item--dont"><div class="dd-stage"><button class="button button--primary button--icon-start" type="button"><svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg> Explore groups</button></div><figcaption><strong>Don't</strong> Put arrows before labels.</figcaption></figure>
+                </div>
+                <p class="fine muted">Don't use an unclear icon alone.</p>
             </div>
 
             <div class="topic" id="common-icons">
                 <h3>Common icons</h3>
-                <p class="fine muted"><strong>v1 proposal:</strong> Lucide equivalents of common site icons.</p>
+
                 <ul class="icon-cards">
                     <li class="icon-card"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><strong>Calendar</strong></li>
                     <li class="icon-card"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><strong>Magnifying glass</strong></li>
@@ -148,7 +149,7 @@
                     <li class="icon-card"><svg aria-hidden="true" class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg><strong>People group</strong></li>
                 </ul>
 
-                <p class="fine muted">Icons drawn on this page: <a href="https://unpkg.com/lucide-static@1.96.0/icons/">lucide-static 1.96.0</a>. Site sources at 8145e80: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Action/index.tsx#L384">Action</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L116">Header</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L84">Search</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L13">EventActions</a>.</p>
+                <p class="fine muted">Icons drawn on this page: <a href="https://unpkg.com/lucide-static@1.96.0/icons/">lucide-static 1.96.0</a>.</p>
             </div>
         </section>
         </main>

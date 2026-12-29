@@ -18,11 +18,11 @@ The guide lives at `brand.hobokengrace.org` (deploy link not yet confirmed; see 
 - **Motion:** Tailwind's names, `--hg-duration-150`, `-200`, and `-300`, and `--hg-ease-in-out`, `-in`, and `-out`.
 - `bun design/tools/check-tokens.ts` checks that every `--hg-*` name in the guide and docs is defined in `tokens.css`.
 
-### Guide pages (22)
+### Guide pages (19)
 
 - **Foundations:** [Colors](./colors.html), [Logos](./logo.html), [Typography](./typography.html), [Icons](./icons.html), [Motion](./motion.html), [Corners, depth, and spacing](./layout.html), [Accessibility](./accessibility.html)
-- **Components:** [Buttons and links](./buttons.html), [Cards](./cards.html), [Forms](./forms.html), [Badges and notices](./badges.html), [Tables](./tables.html), [Navigation](./navigation.html), [Accordions, tabs, dialogs](./disclosure.html), [Loading, empty, error](./states.html)
-- **Patterns:** [Sections](./sections.html), [Pages](./pages.html), [Events](./events.html), [Messages and series](./messages.html), [People and staff](./people.html)
+- **Components:** [Buttons and links](./buttons.html), [Cards and lists](./cards.html), [Forms](./forms.html), [Badges and notices](./badges.html), [Tables](./tables.html), [Navigation](./navigation.html), [Accordions, tabs, dialogs](./disclosure.html), [Loading, empty, error](./states.html)
+- **Patterns:** [Sections](./sections.html), [Pages](./pages.html)
 - **Content:** [Writing and voice](./writing.html), [Photography and imagery](./imagery.html)
 
 ### Logo library

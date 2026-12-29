@@ -3,3 +3,4 @@ wrangler.jsonc
 .wrangler
 tools/
 RELEASE-NOTES.md
+PROPOSAL.md

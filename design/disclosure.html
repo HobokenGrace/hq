@@ -97,14 +97,12 @@
             <header class="section-heading">
                 <p class="section-number">Components</p>
                 <h2 id="disclosure-title">Accordions, tabs, dialogs</h2>
-                <p>Today the site has an FAQ accordion, Read more, a full-screen media modal, a carousel, and a dismissible banner. It has no tabs or tooltip component. Use an accordion for short answers, disclosure for long text, dialog for one task, and tooltip for a hint. Anatomy lists describe v1.</p>
-                <p class="fine muted">Confirmed on the website at <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec">8145e80</a>. Motion uses the <a href="./motion.html#tokens">timing tokens</a>; keyboard rules are in the <a href="./accessibility.html#focus-keyboard">Accessibility checklist</a>.</p>
+                <p>Use an accordion for short answers, disclosure for long text, dialog for one task, and tooltip for a hint.</p>
+                <p class="fine muted">See <a href="./motion.html#tokens">timing tokens</a> and the <a href="./accessibility.html#focus-keyboard">keyboard checklist</a>.</p>
             </header>
 
             <div class="topic" id="accordion">
                 <h3>Accordion (FAQ)</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/FaqSection/index.tsx#L108-L162">FaqSection L108–162</a> (question L116–134, answer L136–158, divider L159).</p>
-                <p>Site today: FAQ rows are not buttons. Closed answers remain focusable; <code>aria-expanded</code> and <code>aria-controls</code> are missing.</p>
                 <ol>
                     <li><strong>Item.</strong> One question and answer, closed by a 1px divider at 25% opacity.</li>
                     <li><strong>Question row.</strong> 24px semibold text with 20px above and below; the full row is the target.</li>
@@ -114,47 +112,41 @@
                 <div class="demo-box">
                     <div class="acc" data-acc>
                         <div class="acc-item is-open">
-                            <h4><button class="acc-q" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">Question<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button></h4>
-                            <div class="acc-panel" id="faq-a1"><div><div class="acc-a"><p>Answer text. Answer text, answer text, answer text.</p></div></div></div>
+                            <h4><button class="acc-q" type="button" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">Where do we meet?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button></h4>
+                            <div class="acc-panel" id="faq-a1"><div><div class="acc-a"><p>We meet in Hoboken. Visit the events page for details.</p></div></div></div>
                         </div>
                         <div class="acc-item">
-                            <h4><button class="acc-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">Question<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button></h4>
-                            <div class="acc-panel" id="faq-a2" inert><div><div class="acc-a"><p>Answer text with a <a href="#accordion">Link</a>. Tab now: the closed answer is skipped.</p></div></div></div>
+                            <h4><button class="acc-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">Where do we meet?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button></h4>
+                            <div class="acc-panel" id="faq-a2" inert><div><div class="acc-a"><p>Find a <a href="#accordion">group in Hoboken</a> and meet your neighbors.</p></div></div></div>
                         </div>
                     </div>
                 </div>
-                <p class="fine muted">Site today also allows several open. The demo adds <code>inert</code>; its bold token replaces the site's semibold.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Use a button inside the heading</strong></div><p><code>&lt;h3&gt;&lt;button aria-expanded aria-controls&gt;</code>. Use <code>h4</code> under a section <code>h3</code>.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Allow several open in an FAQ</strong></div><p>Use single-open only for a chooser with one-line answers. The site already allows several.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Hide closed answers from AT</strong></div><p>Grid-row animation keeps text exposed. Add <code>inert</code> while closed, or use <code>hidden</code> without animation. Never leave closed links focusable.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Use a button inside the heading</strong></div><p><code>&lt;h3&gt;&lt;button aria-expanded aria-controls&gt;</code>. Use <code>h4</code> under a section <code>h3</code>.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Allow several open in an FAQ</strong></div><p>Use single-open only for a chooser with one-line answers. </p></li>
+                    <li class="rule"><div class="rule-head"><strong>Hide closed answers from AT</strong></div><p>Grid-row animation keeps text exposed. Add <code>inert</code> while closed, or use <code>hidden</code> without animation. Never leave closed links focusable.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="read-more">
                 <h3>Read more / expand</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventDescription.tsx#L94-L255">EventDescription L94–255</a>.</p>
-                <p>Site today: five lines with a three-line fade. The 44px button is 14px bold with a 12px chevron. It changes “Read more” to “Show less”, supports reduced motion, and disappears when text fits.</p>
                 <div class="demo-box">
                     <div class="read" data-read>
                         <div class="read-body" id="read-body">
-                            <p>Body text. Body text, body text, body text, body text, body text, body text, body text, body text. Body text, body text, body text, body text, body text, body text. Body text, body text, body text, body text, body text, body text. Body text, body text, body text, body text, body text, body text, body text.</p>
-                            <p>Body text, body text, body text, body text, body text, body text. Body text, body text, body text, body text.</p>
+                            <p>Join us for an afternoon of prayer in Hoboken. We will gather in Church Square Park and make time to listen, reflect, and pray together. Everyone is welcome, whether this is your first visit or you have been part of the community for years.</p><p>Bring a chair or blanket and dress for the weather. Our team will be there to welcome you and help you find the group. We look forward to seeing you there.</p>
                             <span class="read-fade" aria-hidden="true"></span>
                         </div>
                         <button class="read-btn" type="button" aria-expanded="false" aria-controls="read-body" data-read-btn><span data-read-label>Read more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button>
                     </div>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Change the label, keep the state</strong></div><p>“Read more” becomes “Show less”. Sync <code>aria-expanded</code> and keep the button in place so readers can close it without scrolling.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Fade into the surface; keep required text out</strong></div><p>The fade ends in <code>--hg-color-surface</code>; on a dark section it must end in that section's colour. Keep prices, dates, safety notes, and consent text outside the disclosure.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Change the label, keep the state</strong></div><p>“Read more” becomes “Show less”. Sync <code>aria-expanded</code> and keep the button in place so readers can close it without scrolling.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Fade into the surface; keep required text out</strong></div><p>The fade ends in <code>--hg-color-surface</code>; on a dark section it must end in that section's colour. Keep prices, dates, safety notes, and consent text outside the disclosure.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="dialog">
                 <h3>Dialog / modal</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Modal/index.tsx#L20-L84">Modal L20–84</a>. The search panel is not a dialog: it is an absolute panel under the header, it moves focus to the input, closes on an outside click, and has no Escape or focus return (<a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L57-L79">Search L57–79</a>); see <a href="./navigation.html#search">Navigation</a>.</p>
-                <p>Site today: a full-screen media modal. It lacks dialog semantics, a close-button name, focus management, and focus return. <span class="fine muted">Sources: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/svgs/close.tsx#L3">svgs/close.tsx L3</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Modal/index.tsx#L66-L73">L66–73</a>.</span></p>
                 <ol>
                     <li><strong>Overlay and panel.</strong> Dark scrim; the page behind is inert. White panel, 8px radius, 1px border, 24px padding, flat.</li>
                     <li><strong>Title.</strong> One line that names the task, tied to the dialog with <code>aria-labelledby</code>.</li>
@@ -166,35 +158,33 @@
                     <dialog class="dialog" id="demo-dialog" aria-labelledby="dialog-title">
                         <div class="dialog-inner">
                             <div class="dialog-head">
-                                <h4 id="dialog-title">Title</h4>
+                                <h4 id="dialog-title">Save your changes?</h4>
                                 <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.293 6.707l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0L12 13.414l5.293 5.293c.391.391 1.024.391 1.414 0s.391-1.024 0-1.414L13.414 12l5.293-5.293c.391-.391.391-1.024 0-1.414s-1.024-.391-1.414 0L12 10.586 6.707 5.293c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414z"/></svg></button>
                             </div>
-                            <p>Body text. Keep it short; the dialog asks for one decision.</p>
+                            <p>Your changes will be saved to this event.</p>
                             <div class="dialog-actions">
-                                <button class="button button--secondary" type="button" data-dialog-close>Cancel</button>
+                                <button class="button button--outline" type="button" data-dialog-close>Cancel</button>
                                 <button class="button button--primary" type="button" data-dialog-close>Save</button>
                             </div>
                         </div>
                     </dialog>
                 </div>
-                <p class="fine muted">The demo uses <code>&lt;dialog&gt;</code>, <code>showModal()</code>, and <code>body:has(dialog[open])</code> to lock scroll. v1 sizes: compact 400px, standard 560px, wide 720px. Below 640px, use full width with 16px margins. Today media uses full screen.</p>
+                <p class="fine muted">The demo uses <code>&lt;dialog&gt;</code>, <code>showModal()</code>, and <code>body:has(dialog[open])</code> to lock scroll. v1 sizes: compact 400px, standard 560px, wide 720px. Below 640px, use full width with 16px margins.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Use native &lt;dialog&gt;</strong></div><p>It supplies the top layer, the backdrop, inert page content, Escape, and a focus trap. Do not rebuild those with a fixed div. Add a name and return focus in the close handler.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>One task, opened by a user</strong></div><p>Do not stack dialogs or open one on page load. Put news and cookie notices in the banner or page. Scroll the dialog, not the page.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Use native &lt;dialog&gt;</strong></div><p>It supplies the top layer, the backdrop, inert page content, Escape, and a focus trap. Do not rebuild those with a fixed div. Add a name and return focus in the close handler.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>One task, opened by a user</strong></div><p>Do not stack dialogs or open one on page load. Put news and cookie notices in the banner or page. Scroll the dialog, not the page.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="tabs">
                 <h3>Tabs</h3>
-                <p>Site today: no tabs at <code>8145e80</code>. Events use separate views. <span class="fine muted">Sources: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventAlternateView.tsx"><code>EventAlternateView.tsx</code></a>.</span></p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Do not introduce tabs</strong></div><p>Use an accordion for a few short answers, or links and separate pages when each view is a destination. If tabs are ever justified for views of one data set, use <code>tablist</code>/<code>tab</code>/<code>tabpanel</code>, <code>aria-selected</code>, roving <code>tabindex</code>, Left/Right/Home/End, and a panel kept in the DOM.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Do not introduce tabs</strong></div><p>Use an accordion for a few short answers, or links and separate pages when each view is a destination. If tabs are ever justified for views of one data set, use <code>tablist</code>/<code>tab</code>/<code>tabpanel</code>, <code>aria-selected</code>, roving <code>tabindex</code>, Left/Right/Home/End, and a panel kept in the DOM.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="tooltip">
                 <h3>Tooltip</h3>
-                <p class="fine muted">Site today: no tooltip component. Native <code>title</code> does not show on keyboard focus. The guide uses <code>data-tip</code> on hover and <code>:focus-visible</code>. <span class="fine muted">Sources: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L65">EventActions L65</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L77">L77</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L83">L83</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L111">header menu buttons</a> · <a href="./assets/guide.css">guide.css L241–259</a>.</span></p>
                 <div class="demo-box">
                     <span class="tip-wrap">
                         <button class="icon-btn" type="button" aria-label="Copy link" aria-describedby="tip-copy" data-tip-trigger><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M6.8 4.4l1.1-1.1a3 3 0 0 1 4.2 4.2l-1.1 1.1M9.2 11.6l-1.1 1.1a3 3 0 0 1-4.2-4.2l1.1-1.1"/></svg></button>
@@ -203,15 +193,13 @@
                 </div>
                 <p class="fine muted">Hover or Tab to the button. The tooltip is tied with <code>aria-describedby</code>, so it is also read on focus. Press Escape to dismiss it.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Supplementary only</strong></div><p>Show required labels, instructions, and errors on the page, not only in a tooltip. No links or buttons inside.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Hover and focus, not title</strong></div><p>Wire the trigger with <code>aria-describedby</code>, give the tip <code>role="tooltip"</code>, show it on hover and keyboard focus, hide it on blur and Escape, and use <code>--hg-duration-150</code>. Keep the 4px radius and dark surface. <code>title</code> is hover-only, unstyled, and announced inconsistently; keep the control's <code>aria-label</code> instead.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Supplementary only</strong></div><p>Show required labels, instructions, and errors on the page, not only in a tooltip. No links or buttons inside.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Hover and focus, not title</strong></div><p>Wire the trigger with <code>aria-describedby</code>, give the tip <code>role="tooltip"</code>, show it on hover and keyboard focus, hide it on blur and Escape, and use <code>--hg-duration-150</code>. Keep the 4px radius and dark surface. <code>title</code> is hover-only, unstyled, and announced inconsistently; keep the control's <code>aria-label</code> instead.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="carousel">
                 <h3>Carousel</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx#L17-L72">Carousel L17–72</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/carousel.css"><code>carousel.css</code></a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/public/js/main.js#L50-L85"><code>main.js</code> L50–85</a> (Glide setup; the hover pause is Glide's default). Autoplay: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryLayout/index.tsx#L72-L78">StoryLayout L72–78</a>.</p>
-                <p>Site today: arrows and bullets lack accessible names. Story slides autoplay every 5 seconds; focus does not pause them and there is no Pause control. <span class="fine muted">Sources: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx#L52-L59">L52–59</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx#L60-L68">L60–68</a>.</span></p>
                 <ol>
                     <li><strong>Track and slides.</strong> The window that clips the slides; v1 shows one slide per view on phones.</li>
                     <li><strong>Arrows.</strong> Previous and next, 44px, at the sides. The name goes on the button.</li>
@@ -221,9 +209,9 @@
                 <div class="demo-box">
                     <div class="car" role="group" aria-roledescription="carousel" aria-label="Example carousel" data-carousel>
                         <div class="car-slides">
-                            <div class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><strong>Title</strong><span>Text</span></div>
-                            <div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden><strong>Title</strong><span>Text</span></div>
-                            <div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" hidden><strong>Title</strong><span>Text</span></div>
+                            <div class="car-slide" role="group" aria-roledescription="slide" aria-label="1 of 3"><strong>Friday prayer</strong><span>Hoboken</span></div>
+                            <div class="car-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden><strong>Community groups</strong><span>Hoboken</span></div>
+                            <div class="car-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" hidden><strong>Sunday gathering</strong><span>Hoboken</span></div>
                         </div>
                         <div class="car-controls">
                             <div class="car-arrows">
@@ -231,54 +219,33 @@
                                 <button class="car-arrow" type="button" data-car-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.707 18.707l6-6c.391-.391.391-1.024 0-1.414l-6-6c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0z"/></svg></button>
                             </div>
                             <div class="car-dots" role="group" aria-label="Choose slide">
-                                <button class="car-dot" type="button" data-car-dot="0" aria-label="Slide 1: Title" aria-current="true"></button>
-                                <button class="car-dot" type="button" data-car-dot="1" aria-label="Slide 2: Title"></button>
-                                <button class="car-dot" type="button" data-car-dot="2" aria-label="Slide 3: Title"></button>
+                                <button class="car-dot" type="button" data-car-dot="0" aria-label="Slide 1: Friday prayer" aria-current="true"></button>
+                                <button class="car-dot" type="button" data-car-dot="1" aria-label="Slide 2: Community groups"></button>
+                                <button class="car-dot" type="button" data-car-dot="2" aria-label="Slide 3: Sunday gathering"></button>
                             </div>
                         </div>
                         <p class="visually-hidden" aria-live="polite" data-car-status>Slide 1 of 3</p>
                     </div>
                 </div>
-                <p class="fine muted">The demo does not autoplay. Its buttons are named and 44px; the status line announces slide changes. Today's arrows and bullets lack names.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>No autoplay without a pause</strong></div><p>If it must move, show a Pause control, stop on hover and focus, stop when the tab is hidden, and start paused under <code>prefers-reduced-motion</code>. See <a href="./motion.html#donts">Motion</a> and the <a href="./accessibility.html#motion">Accessibility checklist</a>.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Name the controls; keep the art still</strong></div><p>Put “Previous slide” and “Next slide” on the buttons and <code>aria-hidden</code> on the chevrons. Each bullet reads “Slide 2 of 3: Title”. Switch slides instantly under reduced motion; the site's 300ms control transitions can stay.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>No autoplay without a pause</strong></div><p>If it must move, show a Pause control, stop on hover and focus, stop when the tab is hidden, and start paused under <code>prefers-reduced-motion</code>. See <a href="./motion.html#donts">Motion</a> and the <a href="./accessibility.html#motion">Accessibility checklist</a>.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Name the controls; keep the art still</strong></div><p>Put “Previous slide” and “Next slide” on the buttons and <code>aria-hidden</code> on the chevrons. Each bullet reads “Slide 2 of 3: Title”. Switch slides instantly under reduced motion; 300ms control transitions can stay.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="banner">
                 <h3 id="banner-title" tabindex="-1">Banner dismissal</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Banners/index.tsx#L199-L236">Banners L199–236</a>; label L108–112.</p>
-                <p>Site today: sticky banners use “Dismiss banner: {message}”. The close target is about 36px; dismissal resets on reload.</p>
                 <div class="demo-box">
                     <div class="banner" data-banner>
-                        <p>Message with a <a href="#banner">Link</a>.</p>
-                        <button class="banner-dismiss" type="button" aria-label="Dismiss banner: Message with a link" data-banner-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.293 6.707l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0L12 13.414l5.293 5.293c.391.391 1.024.391 1.414 0s.391-1.024 0-1.414L13.414 12l5.293-5.293c.391-.391.391-1.024 0-1.414s-1.024-.391-1.414 0L12 10.586 6.707 5.293c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414z"/></svg></button>
+                        <p>Friday prayer is in Church Square Park. <a href="#banner">Event details</a>.</p>
+                        <button class="banner-dismiss" type="button" aria-label="Dismiss banner: Friday prayer is in Church Square Park" data-banner-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.293 6.707l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0L12 13.414l5.293 5.293c.391.391 1.024.391 1.414 0s.391-1.024 0-1.414L13.414 12l5.293-5.293c.391-.391.391-1.024 0-1.414s-1.024-.391-1.414 0L12 10.586 6.707 5.293c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414z"/></svg></button>
                     </div>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Keep the name, grow the target</strong></div><p>Use the message in the label and 44px for the button, then move focus to the next banner or the page heading. Decide how long “dismissed” lasts; page state is predictable, a silent forever is not. Never auto-hide on a timer.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Keep the name, grow the target</strong></div><p>Use the message in the label and 44px for the button, then move focus to the next banner or the page heading. Decide how long “dismissed” lasts; page state is predictable, a silent forever is not. Never auto-hide on a timer.</p></li>
                 </ul>
             </div>
 
-            <div class="topic" id="gaps">
-                <h3>Accessibility gaps to fix</h3>
-                <p class="fine muted">Confirmed at <code>8145e80</code>. One list for a fix pass.</p>
-                <div class="table-scroll" role="region" aria-label="Accessibility gaps in show-and-hide components" tabindex="0">
-                    <table class="data-table">
-                        <caption class="visually-hidden">Component, gap, and source line.</caption>
-                        <thead><tr><th scope="col">Component</th><th scope="col">Gap</th><th scope="col">Source</th></tr></thead>
-                        <tbody>
-                            <tr><th scope="row">FAQ</th><td>A clickable <code>h3</code>, not a button; no state attributes, so keyboard users cannot open it. Closed answers are clipped, not inert.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/FaqSection/index.tsx#L116-L158">FaqSection L116–158</a></td></tr>
-                            <tr><th scope="row">Modal</th><td>No dialog role or name, no focus move, trap, or return; scroll lock overwrites the previous body value. The close button has no name: the label and <code>aria-hidden</code> passed to the icon at L72 are dropped by the SVG component.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Modal/index.tsx#L20-L84">Modal L20–84</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Modal/index.tsx#L66-L73">L66–73</a></td></tr>
-                            <tr><th scope="row">Carousel arrows</th><td>No accessible name: the <code>aria-label</code> passed to the SVG component (L54, L57) is dropped, and the button has none.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx#L52-L59">Carousel L52–59</a></td></tr>
-                            <tr><th scope="row">Carousel bullets</th><td>Empty buttons; the dot is drawn by CSS, so there is no name or state.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx#L60-L68">Carousel L60–68</a></td></tr>
-                            <tr><th scope="row">Carousel autoplay</th><td>Stories advance every 5s. Hover pauses them; an arrow press pauses for good. Keyboard focus does not pause, and there is no Pause control.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/layouts/StoryLayout/index.tsx#L72-L78">StoryLayout L72–78</a></td></tr>
-                            <tr><th scope="row">Tooltip</th><td>No component. <code>title</code> does not show on keyboard focus.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventActions.tsx#L65">EventActions L65</a></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
         </section>
         </main>
     </div>

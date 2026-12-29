@@ -18,7 +18,6 @@
         .rule { padding: var(--hg-space-3) var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
         .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
         .rule p { margin-top: 2px; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
-        .chip--v1 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
 
         .skel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--hg-space-4); }
         .load-card { display: grid; align-content: start; gap: var(--hg-space-2); min-height: 15rem; padding: var(--hg-space-3); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
@@ -58,28 +57,19 @@
                 <p class="section-number">Components</p>
                 <h2 id="states-title">Loading, empty, error</h2>
                 <p>Keep the page usable. Say what happened and what to do next.</p>
-                <p class="fine muted">Confirmed on the website at <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec">8145e80</a>. Field errors are on <a href="./forms.html#forms">Forms</a>, the error notice is on <a href="./badges.html#badges">Badges and notices</a>, motion follows <a href="./motion.html#reduced-motion">Motion</a>, and the words follow <a href="./writing.html#forms">Writing</a>.</p>
+                <p class="fine muted">Field errors are on <a href="./forms.html#forms">Forms</a>, the error notice is on <a href="./badges.html#badges">Badges and notices</a>, motion follows <a href="./motion.html#reduced-motion">Motion</a>, and the words follow <a href="./writing.html#forms">Writing</a>.</p>
             </header>
 
             <div class="topic" id="loading">
                 <h3>Loading</h3>
-                <p>Today the site uses skeletons, blurred images, and short wait messages, not spinners. Keep these patterns.</p>
+                <p>Use skeletons, blurred images, and short wait messages, not spinners.</p>
 
-                <h4 class="mini-head">Today on the site</h4>
-                <div class="table-scroll" role="region" aria-label="Loading states on the current site" tabindex="0">
-                    <table class="data-table">
-                        <caption class="visually-hidden">Loading patterns on the current site, with sources.</caption>
-                        <thead><tr><th scope="col">Pattern</th><th scope="col">Today</th><th scope="col">Source</th></tr></thead>
-                        <tbody><tr><th scope="row">Site today</th><td>Skeletons, blurred images and short wait messages; no spinner. Giving reserves 728px on phones, 682px from 640px, with a Pushpay fallback.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L259-L291"><code>PushpayEmbed</code> L259–291</a></td></tr></tbody>
-                    </table>
-                </div>
-
-                <h4 class="mini-head">v1 rules</h4>
+                <h4 class="mini-head">Rules</h4>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Reserve the space the content will take</strong></div><p>Set final height and width before data arrives. The giving form reserves 728px and 682px; a shorter skeleton causes a jump.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Shape the skeleton like the content</strong></div><p>Use lines for text, a 16:9 block for artwork, and field-sized rectangles for forms. No generic spinner. Under about 300ms, keep existing content or show nothing.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Announce the wait once</strong></div><p>Set <code>aria-busy="true"</code> on the loading region and use one <code>role="status"</code> (<code>aria-live="polite"</code>) line, not one per bar. Clear <code>aria-busy</code> when content arrives.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Stand still under reduced motion</strong></div><p>Pulse is the only loading loop. Under <code>prefers-reduced-motion: reduce</code>, stop it; keep the bars and layout.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Reserve the space the content will take</strong></div><p>Set final height and width before data arrives. The giving form reserves 728px and 682px; a shorter skeleton causes a jump.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Shape the skeleton like the content</strong></div><p>Use lines for text, a 16:9 block for artwork, and field-sized rectangles for forms. No generic spinner. Under about 300ms, keep existing content or show nothing.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Announce the wait once</strong></div><p>Set <code>aria-busy="true"</code> on the loading region and use one <code>role="status"</code> (<code>aria-live="polite"</code>) line, not one per bar. Clear <code>aria-busy</code> when content arrives.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Stand still under reduced motion</strong></div><p>Pulse is the only loading loop. Under <code>prefers-reduced-motion: reduce</code>, stop it; keep the bars and layout.</p></li>
                 </ul>
 
                 <div class="demo-box">
@@ -96,30 +86,21 @@
                         <figure>
                             <div class="load-card">
                                 <div class="load-media">16:9</div>
-                                <p class="fine muted">Date</p>
-                                <p><strong>Title</strong></p>
+                                <p class="fine muted">Dec 12 · 4:00–5:30pm</p>
+                                <p><strong>Friday afternoon prayer</strong></p>
                             </div>
                             <figcaption class="fine muted" style="margin-top: var(--hg-space-2)">Loaded: the same box, so nothing moves.</figcaption>
                         </figure>
                     </div>
                 </div>
-                <p class="fine muted">The pulse copies the site’s <code>animate-pulse</code>. Set Reduce motion in your operating system and reload: the bars stay, the motion stops.</p>
+                <p class="fine muted">Set Reduce motion and reload: the bars stay; the pulse stops.</p>
             </div>
 
             <div class="topic" id="empty">
                 <h3>Empty</h3>
-                <p>Today empty states use one sentence in a live region. The feed also has a heading and a way back.</p>
 
-                <h4 class="mini-head">Today on the site</h4>
-                <div class="table-scroll" role="region" aria-label="Empty states on the current site" tabindex="0">
-                    <table class="data-table">
-                        <caption class="visually-hidden">Empty state wording on the current site, with sources.</caption>
-                        <thead><tr><th scope="col">Screen</th><th scope="col">Wording</th><th scope="col">Source</th></tr></thead>
-                        <tbody><tr><th scope="row">Site today</th><td>Empty results use one sentence; the feed also offers a way back.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventList.tsx#L131-L133"><code>EventList</code> L131–133</a></td></tr></tbody>
-                    </table>
-                </div>
 
-                <h4 class="mini-head">v1 anatomy</h4>
+                <h4 class="mini-head">Anatomy</h4>
                 <ol>
                     <li><strong>Title.</strong> Name the situation in one short line. “No upcoming events found.” works because it says what is missing.</li>
                     <li><strong>Line.</strong> Say why it is empty and when it fills. Keep it true: do not promise events that are not scheduled.</li>
@@ -128,15 +109,15 @@
                 <div class="demo-box">
                     <div class="empty-demo">
                         <p class="empty-title">No upcoming events found.</p>
-                        <p class="muted">Line: why the list is empty, and when it fills.</p>
-                        <a class="button button--secondary" href="#empty">Action</a>
+                        <p class="muted">Check back for upcoming events.</p>
+                        <a class="button button--outline" href="#empty">Browse all events</a>
                     </div>
                 </div>
-                <p class="fine muted">The title is the site’s wording. The line and action are placeholders for what each screen supplies. The site’s one-line state is already a live region; v1 adds the title and the action without removing it.</p>
+
 
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>An empty result is not an error</strong></div><p>A successful request with no results gets an empty state, not red text. A failure gets an error.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Keep it where the content would be</strong></div><p>Use the section’s own padding and width, so the page does not collapse. When the state changes after a filter or search, announce it with <code>role="status"</code>; on first load, one visible sentence is enough.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>An empty result is not an error</strong></div><p>A successful request with no results gets an empty state, not red text. A failure gets an error.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Keep it where the content would be</strong></div><p>Use the section’s own padding and width, so the page does not collapse. When the state changes after a filter or search, announce it with <code>role="status"</code>; on first load, one visible sentence is enough.</p></li>
                 </ul>
                 <div class="dd">
                     <figure class="dd-item dd-item--do"><div class="dd-stage"><p>No upcoming events found.</p></div><figcaption><strong>Do</strong> Use neutral text for empty results.</figcaption></figure>
@@ -149,23 +130,14 @@
                 <p>Use one message at the failure. Keep the page working and name the next step.</p>
 
                 <h4 class="mini-head">Field errors</h4>
-                <p>Errors under a field use the 2px error border and the linked message on <a href="./forms.html#forms">Forms</a>. The words are on <a href="./writing.html#forms">Writing</a>. Do not restyle them here. Today the site’s forms return one plain message in <code>role="alert"</code>, keeps the input, and does not mark the field with <code>aria-invalid</code>: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx#L60-L84"><code>FormBlock</code> L60–84</a>.</p>
+                <p>Use a 2px error border and linked message from <a href="./forms.html#forms">Forms</a>. See <a href="./writing.html#forms">Writing</a> for wording.</p>
 
-                <h4 class="mini-head">Today on the site</h4>
-                <div class="table-scroll" role="region" aria-label="Error states on the current site" tabindex="0">
-                    <table class="data-table">
-                        <caption class="visually-hidden">Error states on the current site, with sources.</caption>
-                        <thead><tr><th scope="col">Failure</th><th scope="col">Today</th><th scope="col">Source</th></tr></thead>
-                        <tbody><tr><th scope="row">Site today</th><td>Forms retain input on failure; registration fails closed; the 404 has no recovery link.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/index.tsx#L20-L20"><code>FormBlock</code> L20, L76–77, L129–134</a></td></tr></tbody>
-                    </table>
-                </div>
-
-                <h4 class="mini-head">v1 rules</h4>
+                <h4 class="mini-head">Rules</h4>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Say what happened, then what to do</strong></div><p>Name the failure in one line and give one next step: try again, use the link below, go to the home page. Never show a code, exception text, or “Oops”. The 404 number is the one place a number is the message.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Reuse the notice, one per failure</strong></div><p>For a section or embed failure, use the error notice from <a href="./badges.html#badges">Badges and notices</a>. Do not stack notices or repeat the site header’s banner. Keep the failed block’s space if it returns.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Match the live region to the moment</strong></div><p>Use <code>role="alert"</code> when the error appears after an action, as the form does. Use <code>role="status"</code> when the message may already be on screen, as the event and feed states do. One region per message, never both.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Keep focus and input</strong></div><p>Do not reset the form or move focus unless the control that held focus is gone. If it is gone, move focus to the message and give it <code>tabindex="-1"</code>, as the event status line does.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Say what happened, then what to do</strong></div><p>Name the failure in one line and give one next step: try again, use the link below, go to the home page. Never show a code, exception text, or “Oops”. The 404 number is the one place a number is the message.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Reuse the notice, one per failure</strong></div><p>For a section or embed failure, use the error notice from <a href="./badges.html#badges">Badges and notices</a>. Do not stack notices or repeat the site header’s banner. Keep the failed block’s space if it returns.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Match the live region to the moment</strong></div><p>Use <code>role="alert"</code> when the error appears after an action, as the form does. Use <code>role="status"</code> when the message may already be on screen, as the event and feed states do. One region per message, never both.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Keep focus and input</strong></div><p>Do not reset the form or move focus unless the control that held focus is gone. If it is gone, move focus to the message and give it <code>tabindex="-1"</code>, as the event status line does.</p></li>
                 </ul>
 
                 <figure class="demo-box">
@@ -179,30 +151,20 @@
                         <p>Sorry, we couldn’t find that page.</p>
                         <a class="button button--primary" href="#error">Go to the home page</a>
                     </div>
-                    <figcaption class="fine muted">The 404 text is the site’s. The action is the v1 addition: the live page has none, and its headings jump from <code>h1</code> to <code>h3</code>.</figcaption>
+                    <figcaption class="fine muted">A 404 page offers a way home.</figcaption>
                 </figure>
             </div>
 
             <div class="topic" id="embeds">
                 <h3>Offline and slow embeds</h3>
-                <p>Keep the task and a fallback visible when an embed is slow, blocked, or offline. Today only giving has a fallback link.</p>
+                <p>Keep the task and fallback visible when an embed is slow, blocked, or offline.</p>
 
-                <h4 class="mini-head">Today on the site</h4>
-                <div class="table-scroll" role="region" aria-label="Embed loading and failure states" tabindex="0">
-                    <table class="data-table embeds-table">
-                        <caption class="visually-hidden">What each third-party embed shows while loading and if it fails.</caption>
-                        <thead><tr><th scope="col">Embed</th><th scope="col">While loading</th><th scope="col">If it fails</th><th scope="col">Source</th></tr></thead>
-                        <tbody><tr><th scope="row">Site today</th><td colspan="2">Giving has a fallback link. Registration can leave an empty failed frame; YouTube can leave a black player.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/EmbedGivingSection/PushpayEmbed.tsx#L259-L291"><code>PushpayEmbed</code> L259–291</a></td></tr></tbody>
-                    </table>
-                </div>
-
-                <h4 class="mini-head">v1 rules</h4>
+                <h4 class="mini-head">Rules</h4>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Put the fallback outside the frame</strong></div><p>Keep a visible task link outside the frame, beside or below it: “Give on Pushpay”, “Register on Tally”, “Watch on YouTube”.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Hold the frame’s height</strong></div><p>Reserve the rendered height, not the collapsed one. Giving already holds 728px and 682px; Tally starts at 800px and changes height later. Growing from a short frame moves everything below it.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Fail closed and load on demand</strong></div><p>If the status is unknown, say “Registration is currently unavailable.” rather than showing a form that cannot save. Load the player only when asked, keep the iframe title, and never make a third party the only path to the task.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Put the fallback outside the frame</strong></div><p>Keep a visible task link outside the frame, beside or below it: “Give on Pushpay”, “Register on Tally”, “Watch on YouTube”.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Hold the frame’s height</strong></div><p>Reserve the rendered height, not the collapsed one. Reserve 728px for giving on phones and 682px from 640px; start Tally at 800px and adjust its height. Growing from a short frame moves everything below it.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Fail closed and load on demand</strong></div><p>If the status is unknown, say “Registration is currently unavailable.” rather than showing a form that cannot save. Load the player only when asked, keep the iframe title, and never make a third party the only path to the task.</p></li>
                 </ul>
-                <p class="fine muted">Registration details are on <a href="./events.html#event-registration">Events</a>.</p>
             </div>
         </section>
         </main>

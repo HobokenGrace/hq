@@ -13,13 +13,7 @@
     <style>
         /* Page preview, drawn inside the responsive preview (guide.css .vp). 1cqw is 1% of the
            preview window, like 1vw on the site. Heights are shortened; widths and slants are real. */
-        /* Current: the rise is 6vw at every width; a top slant sets the top padding to 1.5 times the rise.
-           Proposed: 5vw up to 800px, then capped at 40px. A top slant pads the top by a quarter of the rise plus
-           the normal 48px; a bottom slant pads the bottom by the full rise plus 48px (both views); a flat edge keeps 48px. */
-        .pv { --slant: 6cqw; --slant-pad: 9cqw; }
-        [data-view="proposed"] .pv { --slant: min(5cqw, 2.5rem); --slant-pad: calc(min(5cqw, 2.5rem) / 4 + 48px); }
-        [data-view="current"] .pv-s--top .sx-bg { top: 0; }
-        @container vp (min-width: 800px) { [data-view="current"] .pv-s--top .sx-bg { top: -1.5rem; } }
+        .pv { --slant: min(5cqw, 2.5rem); --slant-pad: calc(min(5cqw, 2.5rem) / 4 + 48px); }
         .pv-s {
             position: relative;
             display: flex;
@@ -40,7 +34,7 @@
         .pv-s--header > * { width: auto; margin: 0; }
         .pv-s--hero { justify-content: flex-end; min-height: 280px; background: linear-gradient(160deg, #3a3f40, #202526); color: #fff; }
         .pv-s--footer { min-height: 120px; border-top: 1px solid var(--hg-color-border); }
-        /* Invisible ruler: its height is the current rise, read by the script below for the label. */
+        /* Invisible ruler: its height is the slant rise, read by the script below for the label. */
         .pv-ruler { position: absolute; width: 0; height: var(--slant); }
         .demo-figure { margin-top: var(--hg-space-4); }
         /* Sample page: header and footer around real sections (guide.css .sx). */
@@ -62,14 +56,10 @@
         .sp-hero { --h60: calc(var(--vp-h, 800px) * 0.6); box-sizing: border-box; min-height: clamp(33.33cqw, var(--h60), 125cqw); }
         @container vp (min-width: 480px) { .sp-hero { min-height: clamp(33.33cqw, var(--h60), 1320px - 150cqw); } }
         @container vp (min-width: 640px) { .sp-hero { min-height: clamp(min(33.33cqw, 640px), var(--h60), min(56.25cqw, 1080px)); } }
-        /* Current: 70% of the screen, then at least 560px (or 60%) from 1024px. */
-        [data-view="current"] .sp-hero { min-height: calc(var(--vp-h, 800px) * 0.7); }
-        @container vp (min-width: 1024px) { [data-view="current"] .sp-hero { min-height: max(560px, calc(var(--vp-h, 800px) * 0.6)); } }
         /* Trial readout: the photo's current shape, width to height. */
         .sp-ratio { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 2px 6px; border-radius: var(--hg-radius-sm); background: rgba(0, 0, 0, 0.55); color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
         .sx--narrow-in { max-width: 768px; }
         .demo-figure figcaption { margin-top: var(--hg-space-3); }
-        .chip--proposal { border-color: var(--hg-color-info); color: var(--hg-color-info); }
 
         /* Color rhythm strip: the real home page order. */
         .rhythm { display: flex; flex-wrap: wrap; gap: 4px; padding: 0; margin: var(--hg-space-3) 0 0; list-style: none; }
@@ -105,7 +95,6 @@
         .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
         .rule-head strong { font-size: 1rem; }
         .rule p { color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
-        .chip--target { border-color: var(--hg-color-warning); color: var(--hg-color-warning); }
         .status-key { margin-top: var(--hg-space-3); }
 
         .keyword {
@@ -144,7 +133,7 @@
     <div class="docs">
         <nav class="sidebar" data-sidebar aria-label="Design system pages"><noscript><a href="./index.html">All pages</a></noscript></nav>
         <main id="main" class="content">
-        <section class="guide-section" id="pages" aria-labelledby="pages-title" data-view="proposed">
+        <section class="guide-section" id="pages" aria-labelledby="pages-title">
             <header class="section-heading">
                 <p class="section-number">Website</p>
                 <h2 id="pages-title">Pages</h2>
@@ -152,37 +141,36 @@
             </header>
 
             <h3 class="subhead" id="sample-page">Page anatomy</h3>
-            <p class="fine muted">Resize the preview. Proposed caps the centered content at 1280px and slants at 40px. Current uses a 6% slant. The frame stops at 1920px.</p>
+            <p class="fine muted">Resize the preview. Content is centered within 1280px; the frame stops at 1920px.</p>
             <figure class="demo-figure">
                 <div class="vp" data-vp data-vp-guides data-vp-width="1440">
-                    <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button><button type="button" data-view-set="current" aria-pressed="false">Current</button></div>
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame pv">
-                        <header class="sp-header pair-a"><span class="sx-tag">header · colors-a · sticky</span><div class="sx-in"><strong>Logo</strong><span class="sp-nav"><span>Link</span><span>Link</span><span>Link</span><a class="button button--primary button--display button--sm" href="#sample-page">Action</a></span></div></header>
+                        <header class="sp-header pair-a"><span class="sx-tag">header · colors-a · sticky</span><div class="sx-in"><strong>Hoboken Grace</strong><span class="sp-nav"><span>Events</span><span>Events</span><span>Events</span><a class="button button--primary button--display button--sm" href="#sample-page">Learn more</a></span></div></header>
                         <section class="sx sx--photo sp-hero" aria-label="Sample: hero with background photo">
                             <span class="sx-tag">hero · photo · flat bottom</span>
                             <div class="sx-photo" aria-hidden="true">Background photo</div><span class="sp-ratio" data-photo-ratio aria-hidden="true"></span>
                             <div class="sx-in">
-                                <p class="sx-title">Title</p>
-                                <p class="sx-sub">Subtitle</p>
-                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Primary</a></div>
+                                <p class="sx-title">Find your place</p>
+                                <p class="sx-sub">You belong here</p>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Plan a visit</a></div>
                             </div>
                         </section>
                         <section class="sx pair-a pv-s--bottom" aria-label="Sample: text section with background text">
                             <span class="sx-tag">text · colors-a · bottom slant · background text</span>
                             <div class="sx-in">
-                                <p class="sx-title"><span class="sx-bg" aria-hidden="true">Background text</span>Title</p>
-                                <p class="sx-sub">Subtitle</p>
-                                <p class="sx-text">Body text</p>
-                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Primary</a><a class="button button--secondary button--display button--lg" href="#sample-page">Secondary</a></div>
+                                <p class="sx-title"><span class="sx-bg" aria-hidden="true">Community</span>Find your place</p>
+                                <p class="sx-sub">You belong here</p>
+                                <p class="sx-text">Join us in Hoboken this week.</p>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Plan a visit</a><a class="button button--outline button--display button--lg" href="#sample-page">Outline</a></div>
                             </div>
                         </section>
                         <section class="sx pair-c pv-s--top pv-s--bottom" aria-label="Sample: two columns, text left">
                             <span class="sx-tag">two columns · colors-c · both slants · background text</span>
                             <div class="sx-in sx-cols">
                                 <div>
-                                    <p class="sx-title"><span class="sx-bg" aria-hidden="true">Background text</span>Title</p>
-                                    <p class="sx-text">Body text</p>
-                                    <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Primary</a></div>
+                                    <p class="sx-title"><span class="sx-bg" aria-hidden="true">Community</span>Find your place</p>
+                                    <p class="sx-text">Join us in Hoboken this week.</p>
+                                    <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Plan a visit</a></div>
                                 </div>
                                 <div class="sx-media">Image or video · 16:9</div>
                             </div>
@@ -191,27 +179,27 @@
                             <span class="sx-tag">photo band · both slants</span>
                             <div class="sx-photo" aria-hidden="true">Background photo</div><span class="sp-ratio" data-photo-ratio aria-hidden="true"></span>
                             <div class="sx-in sx--narrow-in">
-                                <p class="sx-title">Title</p>
-                                <p class="sx-text">Body text</p>
-                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Primary</a></div>
+                                <p class="sx-title">Find your place</p>
+                                <p class="sx-text">Join us in Hoboken this week.</p>
+                                <div class="sx-actions"><a class="button button--primary button--display button--lg" href="#sample-page">Plan a visit</a></div>
                             </div>
                         </section>
                         <section class="sx pair-e sx--center pv-s--top pv-s--bottom" aria-label="Sample: orange featured band">
                             <span class="sx-tag">featured band · colors-e · both slants</span>
                             <div class="sx-in">
-                                <p class="sx-title">Title</p>
-                                <p class="sx-text">Body text</p>
-                                <div class="sx-actions"><a class="button button--secondary button--display button--lg" href="#sample-page">Action</a></div>
+                                <p class="sx-title">Find your place</p>
+                                <p class="sx-text">Join us in Hoboken this week.</p>
+                                <div class="sx-actions"><a class="button button--outline button--display button--lg" href="#sample-page">Learn more</a></div>
                             </div>
                         </section>
                         <section class="sx pair-a sx--center pv-s--top" aria-label="Sample: closing text section">
                             <span class="sx-tag">text · colors-a · top slant</span>
                             <div class="sx-in">
-                                <p class="sx-title">Title</p>
-                                <p class="sx-text">Body text</p>
+                                <p class="sx-title">Find your place</p>
+                                <p class="sx-text">Join us in Hoboken this week.</p>
                             </div>
                         </section>
-                        <footer class="sp-footer pair-c"><span class="sx-tag">footer · colors-c · flat</span><div class="sx-in"><strong>Logo</strong><span class="sp-nav"><span>Link</span><span>Link</span><span>Link</span></span><small>Fine print</small></div></footer>
+                        <footer class="sp-footer pair-a"><span class="sx-tag">footer · colors-a · flat</span><div class="sx-in"><strong>Hoboken Grace</strong><span class="sp-nav"><span>Events</span><span>Groups</span><span>Contact</span></span><small>Hoboken Grace · Hoboken, NJ</small></div></footer>
                     </div></div></div>
                 </div>
                 <figcaption class="fine muted">Sections own their color and padding; the page owns the order and the seams. Drag past 1280px to see the content stay centered while the color bands and photos keep filling the frame. Past 1920px the frame stops, so photos and slants never stretch further.</figcaption>
@@ -221,86 +209,82 @@
             <p class="fine">Slants run from high left to low right.</p>
             <figure class="demo-figure">
                 <div class="vp" data-vp data-vp-guides data-vp-width="1440">
-                    <div class="vp-tools" role="group" aria-label="Version"><button type="button" data-view-set="proposed" aria-pressed="true">Proposed</button><button type="button" data-view-set="current" aria-pressed="false">Current</button></div>
                     <div class="vp-stage"><div class="vp-screen"><div class="vp-frame pv pv-seam" role="img" aria-label="Close-up of one seam: a white section with a bottom slant meeting a dark section with a top slant">
                         <div class="pv-s pair-a pv-s--bottom"><span class="pv-ruler" aria-hidden="true"></span><span>Upper section</span><small>bottom slant · rise <span data-slant-px>…</span></small></div>
-                        <div class="pv-s pair-c pv-s--top"><span>Lower section</span><small>top slant · top padding: 1.5 × rise today, rise ÷ 4 + 48px proposed</small></div>
+                        <div class="pv-s pair-c pv-s--top"><span>Lower section</span><small>top slant · top padding: rise ÷ 4 + 48px</small></div>
                     </div></div></div>
                 </div>
-                <figcaption class="fine muted">Current: the rise is 6% of the window, 86px at 1440px and 23px at 390px, so the angle stays about 3.4° and the seam eats more height as the screen grows. Proposed: 5% up to 800px, then the rise holds at 40px, so wide screens get a flatter seam and more room for content.</figcaption>
+                <figcaption class="fine muted">The slant rises 5% of the window, capped at 40px from 800px.</figcaption>
             </figure>
             <ul class="rules" style="margin-top: var(--hg-space-4)">
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>One slope, never mirrored</strong></div>
-                    <p>Every seam falls from left to right by 6vw. Do not flip the direction, change the angle, or zigzag between sections.</p>
+                    <div class="rule-head"><strong>One slope, never mirrored</strong></div>
+                    <p>Every seam falls from left to right. Do not flip it or zigzag between sections.</p>
                     <div class="dd">
                         <figure class="dd-item dd-item--do"><div class="dd-stage" style="background: var(--hg-scheme-c-background); padding: 0; overflow: hidden"><div aria-hidden="true" style="width: 100%; height: 7rem; background: var(--hg-scheme-a-background); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%)"></div></div><figcaption><strong>Do</strong> Slant down to the right.</figcaption></figure>
                         <figure class="dd-item dd-item--dont"><div class="dd-stage" style="background: var(--hg-scheme-c-background); padding: 0; overflow: hidden"><div aria-hidden="true" style="width: 100%; height: 7rem; background: var(--hg-scheme-a-background); clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%)"></div></div><figcaption><strong>Don't</strong> Mirror the slant.</figcaption></figure>
                     </div>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Cap the rise on wide screens</strong></div>
-                    <p>Use 5vw up to 800px, then hold the rise at 40px: <code>min(5vw, 2.5rem)</code>. Phones get a slightly gentler seam, 19px instead of 23px at 390px. On a 1440px screen the seam drops from 86px to 40px.</p>
+                    <div class="rule-head"><strong>Cap the rise on wide screens</strong></div>
+                    <p>Use 5vw up to 800px, then cap the rise at 40px: <code>min(5vw, 2.5rem)</code>.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Pad each slanted edge by its rise</strong></div>
-                    <p>A flat edge keeps 48px. A top slant adds a quarter of the rise: <code>calc(min(5vw, 2.5rem) / 4 + 3rem)</code>, 53px at 375px and 58px from 800px. A bottom slant adds the full rise, so the text clears the whole cut: <code>calc(min(5vw, 2.5rem) + 3rem)</code>, 67px at 375px and 88px from 800px. Today a top slant sets 9vw on top only, 130px at 1440px and 35px at 390px, so the gap under the seam shrinks on phones.</p>
+                    <div class="rule-head"><strong>Pad each slanted edge by its rise</strong></div>
+                    <p>A flat edge keeps 48px. A top slant adds a quarter of the rise: <code>calc(min(5vw, 2.5rem) / 4 + 3rem)</code>, 53px at 375px and 58px from 800px. A bottom slant adds the full rise, so the text clears the whole cut: <code>calc(min(5vw, 2.5rem) + 3rem)</code>, 67px at 375px and 88px from 800px.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Narrow the side padding on phones</strong></div>
-                    <p>Sides grow in a straight line from 16px at 375px to 32px at 1280px, like the proposed type: <code>clamp(1rem, 1rem + 16 * (100vw - 375px) / 905, 2rem)</code>. Today every section uses 32px (<code>px-8</code>), which takes 17% of a 375px phone. The header and footer use the same sides so the content edge lines up.</p>
+                    <div class="rule-head"><strong>Narrow the side padding on phones</strong></div>
+                    <p>Sides grow in a straight line from 16px at 375px to 32px at 1280px, using: <code>clamp(1rem, 1rem + 16 * (100vw - 375px) / 905, 2rem)</code>. The header and footer use the same sides so the content edge lines up.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>A seam takes two sections</strong></div>
-                    <p>Pair the upper bottom slant with the lower top slant. The lower section moves up 6vw. Otherwise, use a flat edge.</p>
+                    <div class="rule-head"><strong>A seam takes two sections</strong></div>
+                    <p>Pair the upper bottom slant with the lower top slant. The lower section moves up by the slant rise. Otherwise, use a flat edge.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>Header, hero top, and footer stay flat</strong></div>
+                    <div class="rule-head"><strong>Header, hero top, and footer stay flat</strong></div>
                     <p>Keep the header, hero top, and footer flat.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="chip chip--target">Target</span><strong>Slant only where the color changes</strong></div>
+                    <div class="rule-head"><strong>Slant only where the color changes</strong></div>
                     <p>Use a flat edge between sections of the same color. Save slants for color changes, such as white to dark or dark to orange.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>Leave room for the cut</strong></div>
-                    <p>Site today: top padding is 9vw; bottom-slanted sections need at least 80px (<code>pb-20</code>). Keep faces and words out of cut corners.</p>
+                    <div class="rule-head"><strong>Leave room for the cut</strong></div>
+                    <p>Keep faces and words out of cut corners.</p>
                 </li>
             </ul>
             <p class="fine muted note">In the CMS these are the <strong>Top background slant</strong> and <strong>Bottom background slant</strong> switches on every section. The CSS:</p>
-<pre class="code-block"><code>.bottom-background-slant { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 6vw)); }
-.top-background-slant { clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%); margin-bottom: -1px; }
-.top-background-slant.bottom-background-slant { clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 calc(100% - 6vw)); }
-.top-background-slant.top-background-slant { padding-top: 9vw; }
-.bottom-background-slant + .top-background-slant { margin-top: -6vw; }</code></pre>
-            <p class="fine muted note">The proposal swaps every <code>6vw</code> for <code>min(5vw, 2.5rem)</code> and <code>9vw</code> for <code>min(7.5vw, 3.75rem)</code>.</p>
+<pre class="code-block"><code>.bottom-background-slant { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - min(5vw, 2.5rem))); padding-bottom: calc(min(5vw, 2.5rem) + 3rem); }
+.top-background-slant { clip-path: polygon(0 0, 100% min(5vw, 2.5rem), 100% 100%, 0 100%); padding-top: calc(min(5vw, 2.5rem) / 4 + 3rem); margin-bottom: -1px; }
+.top-background-slant.bottom-background-slant { clip-path: polygon(0 0, 100% min(5vw, 2.5rem), 100% 100%, 0 calc(100% - min(5vw, 2.5rem))); }
+.bottom-background-slant + .top-background-slant { margin-top: calc(-1 * min(5vw, 2.5rem)); }</code></pre>
 
             <h3 class="subhead" id="color-rhythm">Color rhythm</h3>
             <p class="fine">Alternate white (<code>colors-a</code>) and near-black (<code>colors-c</code>); use orange (<code>colors-e</code>) as an accent band.</p>
             <ul class="rhythm" aria-label="Section colors on the home page, top to bottom: c, a, c, c, a, e, c, a, c, c, a, c">
                 <li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-e">e</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li><li class="pair-c">c</li><li class="pair-a">a</li><li class="pair-c">c</li>
             </ul>
-            <p class="fine muted note">The home page today, top to bottom. <span class="keyword">/groups</span> and <span class="keyword">/serve</span> use the same order.</p>
             <ul class="rules" style="margin-top: var(--hg-space-4)">
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>Alternate white and near-black</strong></div>
+                    <div class="rule-head"><strong>Alternate white and near-black</strong></div>
                     <p>Alternate <code>colors-a</code> and <code>colors-c</code>.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>Use orange as a band, not a background</strong></div>
+                    <div class="rule-head"><strong>Use orange as a band, not a background</strong></div>
                     <p>Put <code>colors-e</code> on a full-width featured band, about once per page. White text on orange is for large text only.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>Header and footer are white</strong></div>
+                    <div class="rule-head"><strong>Header and footer are white</strong></div>
                     <p>Both use <code>colors-a</code>. The hero is an image or video, usually over dark.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="chip chip--target">Target</span><strong>Repeat a color only to group</strong></div>
+                    <div class="rule-head"><strong>Repeat a color only to group</strong></div>
                     <p>Join consecutive same-color sections with a flat edge.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="chip chip--target">Target</span><strong>Keep to a, c, and e on pages</strong></div>
-                    <p>Live pages use only these three pairs. Pairs b, d, f, g, and h stay in the CMS for older content.</p>
+                    <div class="rule-head"><strong>Keep to a, c, and e on pages</strong></div>
+                    <p>Use only these three pairs on pages.</p>
                 </li>
             </ul>
 
@@ -311,28 +295,31 @@
             </div>
             <ul class="rules">
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>Start with a hero</strong></div>
-                    <p>Image or video behind a badge, the title, and one or two buttons. Hero height is 70% of the screen on mobile and at least 560px on desktop.</p>
+                    <div class="rule-head"><strong>Start with a hero</strong></div>
+                    <p>Place a badge, title, and one or two buttons over an image or video.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="chip chip--proposal">Proposal</span><strong>Size the hero by its shape</strong></div>
+                    <div class="rule-head"><strong>Size the hero by its shape</strong></div>
                     <p>Aim for 60% of the screen, but never flatter than 3:1, and never taller than 4:5 on phones or 16:9 from 640px. From 480 to 640px the tallest shape blends from 4:5 to 16:9, so the height never jumps. On short, wide screens 3:1 wins over 60%. Tall phones and tablets crop the photo less, and short windows no longer squeeze it into a strip.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>Stack sections full width</strong></div>
+                    <div class="rule-head"><strong>Stack sections full width</strong></div>
                     <p>Each section runs edge to edge. Content sits in a container inside it. No cards around whole sections.</p>
+                    <div class="dd">
+                        <figure class="dd-item dd-item--do"><div class="dd-stage" style="padding: 0"><div style="width: 100%; padding: var(--hg-space-5); background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text)">Find a group</div></div><figcaption><strong>Do</strong> Run sections edge to edge.</figcaption></figure>
+                        <figure class="dd-item dd-item--dont"><div class="dd-stage dd-stage--muted"><div style="width: 80%; padding: var(--hg-space-5); border-radius: var(--hg-radius-lg); background: var(--hg-scheme-c-background); color: var(--hg-scheme-c-text)">Find a group</div></div><figcaption><strong>Don't</strong> Wrap sections in cards.</figcaption></figure>
+                    </div>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="badge">Current</span><strong>Use one h1 per page</strong></div>
-                    <p>Site today: one screen-reader-only page <code>h1</code>; section titles are <code>h2</code>. Do not add another <code>h1</code>.</p>
+                    <div class="rule-head"><strong>Use one h1 per page</strong></div>
+                    <p>Use one visible page <code>h1</code>. Section titles are <code>h2</code>.</p>
                 </li>
                 <li class="rule">
-                    <div class="rule-head"><span class="chip chip--target">Target</span><strong>Make the h1 visible</strong></div>
+                    <div class="rule-head"><strong>Make the h1 visible</strong></div>
                     <p>Hero and section titles should stay h2 in the markup, with a visible h1 from the page shell. The page title should be readable, not only announced.</p>
                 </li>
             </ul>
-            <p class="fine muted status-key">Current: true on the site today. Proposal: a v1 change waiting for review. Target: where we want it to go.</p>
-            <p class="fine muted note">The hero proposal, for <code>HERO_HEIGHT_CLASSES</code> in <code>HeroSection/index.tsx</code>. Each step is <code>clamp(flattest, 60% of the screen, tallest)</code>; <code>clamp()</code> keeps its minimum when the minimum is larger, which is what lets 3:1 win. From 640px the shapes stop growing at the 1920px page frame. Content taller than the rule still grows the hero, and <code>py-12</code> stays.</p>
+            <p class="fine muted note">Hero height for <code>HERO_HEIGHT_CLASSES</code> in <code>HeroSection/index.tsx</code>. Each step is <code>clamp(flattest, 60% of the screen, tallest)</code>; <code>clamp()</code> keeps its minimum when the minimum is larger, which is what lets 3:1 win. From 640px the shapes stop growing at the 1920px page frame. Content taller than the rule still grows the hero, and <code>py-12</code> stays.</p>
 <pre class="code-block"><code>const HERO_HEIGHT_CLASSES = [
     'min-h-[clamp(33.33vw,60dvh,125vw)]',                             // phones: 3:1 to 4:5
     'min-[480px]:min-h-[clamp(33.33vw,60dvh,1320px_-_150vw)]',        // blend: 4:5 at 480px to 16:9 at 640px
@@ -350,22 +337,22 @@
 }</code></pre>
             <div class="table-scroll">
                 <table class="data-table">
-                    <caption class="fine muted">Hero height in px, today and with the proposal. Measured with a badge, title, subtitle, and one button.</caption>
-                    <thead><tr><th scope="col">Screen</th><th scope="col">Today</th><th scope="col">Proposal</th><th scope="col">Set by</th></tr></thead>
+                    <caption class="fine muted">Hero height in px. Measured with a badge, title, subtitle, and one button.</caption>
+                    <thead><tr><th scope="col">Screen</th><th scope="col">Height</th><th scope="col">Set by</th></tr></thead>
                     <tbody>
-                        <tr><td>iPhone 15 · 390 × 844</td><td>591</td><td>488</td><td>4:5</td></tr>
-                        <tr><td>Galaxy Z Fold front · 344 × 882</td><td>617</td><td>430</td><td>4:5</td></tr>
-                        <tr><td>iPhone SE · 375 × 667</td><td>467</td><td>400</td><td>60%</td></tr>
-                        <tr><td>iPad, portrait · 768 × 1024</td><td>717</td><td>432</td><td>16:9</td></tr>
-                        <tr><td>Laptop · 1440 × 900</td><td>560</td><td>540</td><td>60%</td></tr>
-                        <tr><td>Short window · 1440 × 600</td><td>560</td><td>480</td><td>3:1</td></tr>
-                        <tr><td>Desktop · 1920 × 1080</td><td>648</td><td>648</td><td>60%</td></tr>
-                        <tr><td>Ultrawide · 2560 × 950</td><td>570</td><td>640</td><td>3:1 (of the 1920px frame)</td></tr>
+                        <tr><td>iPhone 15 · 390 × 844</td><td>488</td><td>4:5</td></tr>
+                        <tr><td>Galaxy Z Fold front · 344 × 882</td><td>430</td><td>4:5</td></tr>
+                        <tr><td>iPhone SE · 375 × 667</td><td>400</td><td>60%</td></tr>
+                        <tr><td>iPad, portrait · 768 × 1024</td><td>432</td><td>16:9</td></tr>
+                        <tr><td>Laptop · 1440 × 900</td><td>540</td><td>60%</td></tr>
+                        <tr><td>Short window · 1440 × 600</td><td>480</td><td>3:1</td></tr>
+                        <tr><td>Desktop · 1920 × 1080</td><td>648</td><td>60%</td></tr>
+                        <tr><td>Ultrawide · 2560 × 950</td><td>640</td><td>3:1 (of the 1920px frame)</td></tr>
                     </tbody>
                 </table>
             </div>
 
-            <h3 class="subhead">Page types today</h3>
+            <h3 class="subhead">Page types</h3>
             <div class="table-scroll">
                 <table class="data-table types-table">
                     <caption class="fine muted">What sits at the top of each page type.</caption>
@@ -398,7 +385,7 @@
         });
     </script>
     <script>
-        // A typical screen height for a window width, so the hero's 60% (or 70% today) has a screen to
+        // A typical screen height for a window width, so the hero's 60% has a screen to
         // measure against: phones about 390 x 844, tablets 3:4 portrait, then 4:3, 16:10, and 16:9 laptops
         // and desktops, and 1440px tall ultrawides.
         function screenHeight(w) {

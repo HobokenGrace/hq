@@ -11,14 +11,14 @@
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./assets/guide.css">
     <style>
-        /* Header replica. Site values; container queries stand in for the site's media queries. */
+        /* Header preview. Container queries stand in for media queries. */
         .hg-header { padding: 20px 32px; background: var(--hg-scheme-a-background); color: var(--hg-scheme-a-text); }
         .hg-row { display: flex; align-items: center; }
         .hg-logo { display: flex; flex: 0 1 auto; min-width: 0; margin-right: 32px; }
         .hg-logo img { display: block; height: 48px; width: auto; max-width: 100%; object-fit: contain; }
         .hg-nav { display: none; align-items: center; gap: 32px; margin: 0 0 0 auto; padding: 0; list-style: none; }
         .hg-nav a { font-size: 1rem; }
-        .hg-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+        .hg-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
         .hg-icon-btn:focus-visible { outline: 2px solid var(--hg-color-focus); outline-offset: 2px; }
         .hg-menu { margin-left: auto; }
         .hg-search { margin-left: 16px; }
@@ -31,7 +31,7 @@
         .mm-links { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
         .mm-links a { font-size: 1rem; }
 
-        /* Search: two floating panels, 24px apart, right-aligned under the trigger. The site is 6px radius; v1 uses 4px. */
+        /* Search: two floating panels, 24px apart, right-aligned under the trigger. */
         .search-demo { display: flex; flex-direction: column; align-items: flex-end; gap: 24px; padding: var(--hg-space-5); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); background: var(--hg-color-surface-muted); }
         .search-panel, .search-results { width: min(100%, 384px); overflow: hidden; border-radius: var(--hg-radius-sm); background: var(--hg-color-surface); box-shadow: var(--hg-shadow-md); }
         .search-panel input { display: block; box-sizing: border-box; width: 100%; padding: 16px 24px; border: 0; background: var(--hg-color-surface); color: var(--hg-color-text); font: inherit; }
@@ -50,17 +50,17 @@
         .foot-logo { display: block; height: 48px; width: auto; max-width: 100%; }
         .foot-title { margin: 0 0 16px; color: var(--hg-color-accent); font-family: var(--hg-font-display); font-size: 1.875rem; font-weight: 500; line-height: var(--hg-line-display); }
         .foot-links { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-        .foot-links a { color: inherit; text-decoration: none; }
-        .foot-copy { margin-top: 8px; font-size: 0.875rem; opacity: 0.5; }
+        .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+        .foot-copy { margin-top: 8px; font-size: 0.875rem; color: var(--hg-color-text-muted); }
 
         /* Back link and pagination replicas. */
         .back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border-radius: var(--hg-radius-sm); color: inherit; font-size: 0.875rem; font-weight: 700; text-transform: uppercase; text-decoration: none; }
         .back-link:hover { color: var(--hg-color-primary); }
         .back-link:focus-visible { outline: 2px solid var(--hg-color-focus); outline-offset: 2px; }
-        .pager { display: flex; flex-wrap: nowrap; justify-content: center; gap: 16px; margin: 0; padding: 0; list-style: none; }
+        .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 0; padding: 0; list-style: none; }
         .pager a, .pager span { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 16px; border-radius: var(--hg-radius-sm); background: var(--hg-color-surface-muted); color: var(--hg-color-text); font-family: var(--hg-font-display); font-size: 1.5rem; text-decoration: none; }
         .pager a:hover { opacity: 0.8; }
-        .pager .is-current, .pager .is-disabled { opacity: 0.25; }
+        .pager [aria-current="page"] { background: var(--hg-color-secondary); color: var(--hg-color-surface); }
         .pager .ellipsis { min-width: 0; padding: 0 4px; background: none; font-family: var(--hg-font-body); font-size: 1rem; }
 
         /* Spacing and rule cards, as on Pages. */
@@ -71,7 +71,6 @@
         .rule { padding: var(--hg-space-3) var(--hg-space-4); border: 1px solid var(--hg-color-border); border-radius: var(--hg-radius-lg); }
         .rule-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hg-space-2); }
         .rule p { margin-top: 2px; color: var(--hg-color-text-muted); font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
-        .chip--v1 { border-color: var(--hg-color-info); color: var(--hg-color-info); }
     </style>
 </head>
 <body>
@@ -94,56 +93,32 @@
 
             <div class="topic" id="header">
                 <h3>Header</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L39-L94">Header L39–94</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L177-L189">nav underline</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css#L384-L394">colors-a</a>. Header labels and classes checked on the rendered home page.</p>
-                <p><strong>Site today:</strong> The header is sticky and white with <code>#202526</code> text. The CMS can change the colors and width.</p>
                 <figure class="demo-figure">
                     <div class="vp" data-vp data-vp-width="1024"><div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
                         <div class="hg-header"><div class="hg-row">
                             <a class="hg-logo" href="#header" aria-label="Hoboken Grace home"><img src="./logo/hg-logo.svg" alt="Hoboken Grace"></a>
                             <ul class="hg-nav" aria-label="Header links, example">
-                                <li><a class="nav-link" href="#header"><span>Link</span></a></li>
-                                <li><a class="nav-link" href="#header"><span>Link</span></a></li>
-                                <li><a class="nav-link" href="#header"><span>Link</span></a></li>
-                                <li><a class="nav-link" href="#header"><span>Link</span></a></li>
-                                <li><a class="nav-link" href="#header"><span>Link</span></a></li>
-                                <li><a class="nav-link" href="#header"><span>Link</span></a></li>
+                                <li><a class="nav-link" href="#header"><span>New here</span></a></li>
+                                <li><a class="nav-link" href="#header"><span>About</span></a></li>
+                                <li><a class="nav-link" href="#header"><span>Messages</span></a></li>
+                                <li><a class="nav-link" href="#header"><span>Events</span></a></li>
+                                <li><a class="nav-link" href="#header"><span>Groups</span></a></li>
+                                <li><a class="nav-link" href="#header"><span>Give</span></a></li>
                             </ul>
                             <button class="hg-icon-btn hg-menu" type="button" aria-label="Open menu (example)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M3 13h18c.552 0 1-.448 1-1s-.448-1-1-1H3c-.552 0-1 .448-1 1s.448 1 1 1zm0-6h18c.552 0 1-.448 1-1s-.448-1-1-1H3c-.552 0-1 .448-1 1s.448 1 1 1zm0 12h18c.552 0 1-.448 1-1s-.448-1-1-1H3c-.552 0-1 .448-1 1s.448 1 1 1z"/></svg></button>
                             <button class="hg-icon-btn hg-search" type="button" aria-label="Open search (example)"><svg viewBox="0 0 512 512" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208z"/></svg></button>
                         </div></div>
                     </div></div></div></div>
-                    <figcaption class="fine muted">At lg (1024px): logo, primary links, search. The site shows seven top-level links; this demo uses six <code>Link</code> roles.</figcaption>
+                    <figcaption class="fine muted">Header at lg (1024px).</figcaption>
                 </figure>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Sticky, white, unchanged on scroll</strong></div><p>The header stays at <code>top-0</code> with the same colors and no border or shadow.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>About 84–88px at every width</strong></div><p>Site today: about 84–88px tall. A CMS height can override the logo cap.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>One row, with a hard link cap</strong></div><p>Site today: desktop shows at most 7 primary links. Extra links appear only on mobile. With 3 or fewer primary links and no secondary links, mobile navigation is absent.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Nav link style comes from Buttons and links</strong></div><p>Use the <a href="./buttons.html#links">Nav link</a>. Site today does not mark the current page.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Add the landmark and the current page</strong></div><p>Wrap the list in <code>&lt;nav aria-label="Main"&gt;</code>, set <code>aria-current="page"</code> on the active link, and keep every target at least 44px tall.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Nav link style comes from Buttons and links</strong></div><p>Use the <a href="./buttons.html#links">Nav link</a>.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Add the landmark and the current page</strong></div><p>Wrap the list in <code>&lt;nav aria-label="Main"&gt;</code>, set <code>aria-current="page"</code> on the active link, and keep every target at least 44px tall.</p></li>
                 </ul>
-                <p class="row-label">Top-level header links today</p>
-                <div class="table-scroll">
-                    <table class="data-table">
-                        <caption class="fine muted">From the rendered home page at 8145e80. The labels live in the Sanity <code>siteSettings</code> header field; the repo has no production header link data.</caption>
-                        <thead><tr><th scope="col">#</th><th scope="col">Label</th><th scope="col">Href</th></tr></thead>
-                        <tbody>
-                            <tr><td>1</td><td>New Here</td><td><code>/new-here</code></td></tr>
-                            <tr><td>2</td><td>About</td><td><code>/about</code></td></tr>
-                            <tr><td>3</td><td>Watch</td><td><code>/messages</code></td></tr>
-                            <tr><td>4</td><td>Events</td><td><code>/#events</code></td></tr>
-                            <tr><td>5</td><td>Engage</td><td><code>/#groups</code></td></tr>
-                            <tr><td>6</td><td>Kids</td><td><code>/#kids</code></td></tr>
-                            <tr><td>7</td><td>Give</td><td><code>/give</code></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="fine muted note">Site today: Give is a nav link, not a filled CTA. See <a href="./pages.html">Pages</a> for page anatomy and header/footer color.</p>
             </div>
 
             <div class="topic" id="mobile-menu">
                 <h3>Mobile menu</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L97-L169">Header L97–169</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Action/index.tsx#L292-L294">Action L292–294</a>.</p>
-                <p><strong>Site today:</strong> Below lg, a 40×40 button opens a full-screen menu. Submenus are always open.</p>
                 <div class="two-up" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));">
                     <figure class="demo-figure">
                         <div class="vp" data-vp data-vp-width="375"><div class="vp-stage"><div class="vp-screen"><div class="vp-frame">
@@ -163,129 +138,94 @@
                                     <button class="hg-icon-btn" type="button" aria-label="Close menu (example)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor"><path d="M5.293 6.707l5.293 5.293-5.293 5.293c-.391.391-.391 1.024 0 1.414s1.024.391 1.414 0L12 13.414l5.293 5.293c.391.391 1.024.391 1.414 0s.391-1.024 0-1.414L13.414 12l5.293-5.293c.391-.391.391-1.024 0-1.414s-1.024-.391-1.414 0L12 10.586 6.707 5.293c-.391-.391-1.024-.391-1.414 0s-.391 1.024 0 1.414z"/></svg></button>
                                 </div>
                                 <ul class="mm-links" aria-label="Menu links, example">
-                                    <li><a class="nav-link" href="#mobile-menu"><span>Link</span></a></li>
-                                    <li><a class="nav-link" href="#mobile-menu"><span>Link</span></a></li>
-                                    <li><a class="nav-link" href="#mobile-menu"><span>Link</span></a></li>
-                                    <li><a class="nav-link" href="#mobile-menu"><span>Link</span></a></li>
-                                    <li><a class="nav-link" href="#mobile-menu"><span>Link</span></a></li>
-                                    <li><a class="nav-link" href="#mobile-menu"><span>Link</span></a></li>
+                                    <li><a class="nav-link" href="#mobile-menu"><span>New here</span></a></li>
+                                    <li><a class="nav-link" href="#mobile-menu"><span>About</span></a></li>
+                                    <li><a class="nav-link" href="#mobile-menu"><span>Messages</span></a></li>
+                                    <li><a class="nav-link" href="#mobile-menu"><span>Events</span></a></li>
+                                    <li><a class="nav-link" href="#mobile-menu"><span>Groups</span></a></li>
+                                    <li><a class="nav-link" href="#mobile-menu"><span>Give</span></a></li>
                                 </ul>
                             </div>
                         </div></div></div></div>
-                        <figcaption class="fine muted">xs, open: a full-screen panel, shown in place. The site uses seven primary links and 24px between rows.</figcaption>
+                        <figcaption class="fine muted">Full-screen menu at xs, with 24px between rows.</figcaption>
                     </figure>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No dialog semantics or focus work</strong></div><p>No dialog name or role, expanded state, focus management, or Escape.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No scroll lock</strong></div><p>The menu scrolls, but the page behind it does not lock.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>40×40 buttons with no ring</strong></div><p>The 40×40 trigger and close buttons have no visible focus ring.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Make it a modal menu</strong></div><p>Add <code>aria-expanded</code> and <code>aria-controls</code>, <code>role="dialog" aria-modal="true"</code>, a name, focus on the first link, a trap, Escape, a scroll lock, and focus return. Use 44px buttons with the 2px focus ring.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Make it a modal menu</strong></div><p>Add <code>aria-expanded</code> and <code>aria-controls</code>, <code>role="dialog" aria-modal="true"</code>, a name, focus on the first link, a trap, Escape, a scroll lock, and focus return. Use 44px buttons with the 2px focus ring.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="search">
                 <h3>Search</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L81-L192">Search L81–192</a>. Outside-click and focus handling: L57–79.</p>
-                <p><strong>Site today:</strong> A 40×40 button opens the header search panel.</p>
                 <div class="search-demo">
                     <button class="hg-icon-btn" type="button" aria-label="Open search (example)"><svg viewBox="0 0 512 512" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208z"/></svg></button>
                     <div class="search-panel">
                         <label class="visually-hidden" for="search-example">Search</label>
-                        <input id="search-example" type="text" value="Label" placeholder="Search Hoboken Grace">
+                        <input id="search-example" type="text" value="prayer" placeholder="Search Hoboken Grace">
                     </div>
                     <ul class="search-results" aria-label="Search results, example">
-                        <li><a href="#search"><span class="search-path">/path</span><strong>Title</strong><span class="fine muted">Date · Text</span></a></li>
-                        <li><a href="#search"><span class="search-path">/path</span><strong>Title</strong><span class="fine muted">Text</span></a></li>
+                        <li><a href="#search"><span class="search-path">/events/prayer</span><strong>Friday afternoon prayer</strong><span class="fine muted">Dec 12 · Church Square Park</span></a></li>
+                        <li><a href="#search"><span class="search-path">/groups</span><strong>Find a dinner group</strong><span class="fine muted">Meet neighbors over a meal</span></a></li>
                     </ul>
                 </div>
-                <p class="fine muted note">The site has no visible input label and no <code>aria-controls</code>; the demo adds a hidden label. The site uses a 6px radius and <code>drop-shadow-xl</code>; v1 uses <code>sm</code> (4px) and <code>shadow-md</code>.</p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Typing searches after 300ms</strong></div><p>Results show a path, title, optional date, and excerpt. Enter does nothing.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Outside click closes; Escape does not</strong></div><p>Opening focuses the input. Outside click closes the panel; Escape and focus return are missing.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No results announcement</strong></div><p>No live result count or empty-state announcement. The input has only a placeholder.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Label it and let Escape exit</strong></div><p>Add a label, <code>aria-controls</code>, an Escape handler with focus return, and a polite live region with the result count. Keep the 300ms debounce and the outside click. Make the trigger 44px.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Label it and let Escape exit</strong></div><p>Add a label, <code>aria-controls</code>, an Escape handler with focus return, and a polite live region with the result count. Keep the 300ms debounce and the outside click. Make the trigger 44px.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="footer">
                 <h3>Footer</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx#L125-L270">Footer L125–270</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx#L75-L86">link list</a>.</p>
-                <p><strong>Site today:</strong> Four link groups and a brand block. The grid has 1, 2, 3, then 10 columns. No privacy or terms link.</p>
                 <div class="foot">
                     <div class="foot-grid">
                         <div>
                             <img class="foot-logo" src="./logo/hg-logo.svg" alt="Hoboken Grace">
-                            <p class="fine">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+                            <p class="fine">A community learning to love God and our neighbors.</p>
                             <p class="foot-copy">© 2026 Hoboken Grace</p>
                         </div>
-                        <div><p class="foot-title">Title</p><ul class="foot-links"><li><a href="#footer">Link</a></li><li><a href="#footer">Link</a></li><li><a href="#footer">Link</a></li></ul></div>
-                        <div><p class="foot-title">Title</p><ul class="foot-links"><li><a href="#footer">Link</a></li><li><a href="#footer">Link</a></li><li><a href="#footer">Link</a></li></ul></div>
-                        <div><p class="foot-title">Title</p><ul class="foot-links"><li><a href="#footer">Link</a></li><li><a href="#footer">Link</a></li><li><a href="#footer">Link</a></li></ul></div>
+                        <div><p class="foot-title">Visit</p><ul class="foot-links"><li><a href="#footer">Plan a visit</a></li><li><a href="#footer">Service times</a></li><li><a href="#footer">Directions</a></li></ul></div>
+                        <div><p class="foot-title">Connect</p><ul class="foot-links"><li><a href="#footer">Find a group</a></li><li><a href="#footer">Events</a></li><li><a href="#footer">Give</a></li></ul></div>
+                        <div><p class="foot-title">Resources</p><ul class="foot-links"><li><a href="#footer">Messages</a></li><li><a href="#footer">Prayer</a></li><li><a href="#footer">Contact</a></li></ul></div>
                     </div>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Social links are text, not icons</strong></div><p>Social links are text. Contact links include email and phone.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Small targets and weak copyright</strong></div><p>Links are about 20px tall. Copyright contrast is about 3.1:1 on white, below 4.5:1.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No footer nav landmark</strong></div><p>Put the three link groups in <code>&lt;nav aria-label="Footer"&gt;</code>.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Fix targets, contrast, and new tabs</strong></div><p>Use 44px rows, <code>--hg-color-text-muted</code> for the copyright, and add a visible or hidden “opens another site” note. External links open a new tab today; <code>mailto:</code> and <code>tel:</code> do too, which is wrong.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Footer landmark</strong></div><p>Put the three link groups in <code>&lt;nav aria-label="Footer"&gt;</code>.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Fix targets, contrast, and new tabs</strong></div><p>Use 44px rows, <code>--hg-color-text-muted</code> for the copyright, and add a visible or hidden “opens another site” note. Do not open <code>mailto:</code> or <code>tel:</code> links in a new tab.</p></li>
                 </ul>
+                <div class="dd">
+                    <figure class="dd-item dd-item--do"><div class="dd-stage"><span style="color: var(--hg-color-text-muted)">© 2026 Hoboken Grace</span></div><figcaption><strong>Do</strong> Use the muted text token.</figcaption></figure>
+                    <figure class="dd-item dd-item--dont"><div class="dd-stage"><span style="color: var(--hg-color-text); opacity: .5">© 2026 Hoboken Grace</span></div><figcaption><strong>Don't</strong> Fade copyright text.</figcaption></figure>
+                </div>
             </div>
 
             <div class="topic" id="back-links">
                 <h3>Back links</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventBackLink.tsx#L16-L34">EventBackLink L16–34</a>, <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/list-navigation.ts#L33-L58">list-navigation</a>.</p>
                 <p>Dated events use a 44px return link with a 16px arrow and 8px gap. It returns to the list with its filters.</p>
-                <p><a class="back-link" href="#back-links"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Label</span></a></p>
+                <p><a class="back-link" href="#back-links"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>All events</span></a></p>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Name the destination</strong></div><p>Use “All events” or the list title, not “Back”.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Good target and focus</strong></div><p>Reuse the 44px target, hidden arrow, and 2px focus ring.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Fall back without browser history</strong></div><p>If the origin is unknown, return to the events list with current filters, not browser history.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Name the destination</strong></div><p>Use “All events” or the list title, not “Back”.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Good target and focus</strong></div><p>Reuse the 44px target, hidden arrow, and 2px focus ring.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Fall back without browser history</strong></div><p>If the origin is unknown, return to the events list with current filters, not browser history.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="pagination">
                 <h3>Pagination</h3>
-                <p class="fine muted">Source: <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/utils/FeedLayoutPagination.tsx#L41-L135">FeedLayoutPagination L41–135</a>.</p>
-                <p>Site today: feeds show pagination at 2+ pages, with up to 11 items. Page 1 uses the base path; later pages use <code>/page/N</code>.</p>
-                <p class="row-label">Today, page 3 of 12</p>
+                <p>Show pagination at 2+ pages, with up to 11 items. Page 1 uses the base path; later pages use <code>/page/N</code>.</p>
+                <p class="row-label">Page 3 of 12</p>
                 <div class="table-scroll">
-                    <div class="pager">
-                        <span class="is-disabled">←</span><a href="#pagination">1</a><a href="#pagination">2</a><span class="is-current">3</span><a href="#pagination">4</a><a href="#pagination">5</a><span class="ellipsis">…</span><a href="#pagination">12</a><a href="#pagination">→</a>
-                    </div>
+                    <nav aria-label="Pagination"><ul class="pager" style="list-style: none; padding: 0"><li><a href="#pagination" aria-label="Previous page">←</a></li><li><a href="#pagination">1</a></li><li><a href="#pagination">2</a></li><li><a href="#pagination" aria-current="page">3</a></li><li><a href="#pagination">4</a></li><li><a href="#pagination">5</a></li><li><span class="ellipsis">…</span></li><li><a href="#pagination">12</a></li><li><a href="#pagination" aria-label="Next page">→</a></li></ul></nav>
                 </div>
                 <ul class="rules">
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Current and disabled look the same</strong></div><p>Both are faded. The current page has no <code>aria-current</code> and contrast is about 1.6:1.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>Bare arrows and no landmark</strong></div><p>Arrows have no descriptive labels; pagination has no landmark or list.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="badge">Current</span><strong>No wrap on phones</strong></div><p>Nine or more items overflow at 375px. The site does not scroll the row.</p></li>
-                    <li class="rule"><div class="rule-head"><span class="chip chip--v1">v1</span><strong>Mark the current page and wrap</strong></div><p>Use <code>&lt;nav aria-label="Pagination"&gt;</code> with a list, <code>aria-current="page"</code>, named arrows, 44px targets, and wrapping at small widths. Use the secondary button from <a href="./buttons.html">Buttons</a>, not the gray palette fill.</p></li>
+                    <li class="rule"><div class="rule-head"><strong>Mark the current page and wrap</strong></div><p>Use <code>&lt;nav aria-label="Pagination"&gt;</code> with a list, <code>aria-current="page"</code>, named arrows, 44px targets, and wrapping at small widths. Use the outline button from <a href="./buttons.html">Buttons</a>.</p></li>
                 </ul>
             </div>
 
             <div class="topic" id="breadcrumbs">
                 <h3>Breadcrumbs</h3>
-                <p>Site today: no breadcrumbs. <code>src/components</code> at 8145e80 has no breadcrumb component; dated events use a back link.</p>
-                <p class="fine muted">v1: not needed now. The header, page title, and back link locate the page. If a future detail page needs a visible path, use <code>&lt;nav aria-label="Breadcrumb"&gt;</code> with an ordered list, <code>/</code> separators, 44px targets, and <code>aria-current="page"</code> on the last item. Do not repeat the page title in the breadcrumb and the h1.</p>
+                <p class="fine muted">If a detail page needs a visible path, use <code>&lt;nav aria-label="Breadcrumb"&gt;</code> with an ordered list, <code>/</code> separators, 44px targets, and <code>aria-current="page"</code> on the last item. Do not repeat the page title in the breadcrumb and the h1.</p>
             </div>
-
-            <h3 class="subhead" id="gaps">Accessibility gaps</h3>
-            <div class="table-scroll">
-                <table class="data-table">
-                    <caption class="fine muted">Confirmed at 8145e80. Line numbers link to the source.</caption>
-                    <thead><tr><th scope="col">Area</th><th scope="col">Gap</th><th scope="col">Source</th></tr></thead>
-                    <tbody>
-                        <tr><td>Header</td><td>No <code>&lt;nav&gt;</code> landmark and no current-page state; the list is a plain <code>ul</code>.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L67-L93">Header L67–93</a></td></tr>
-                        <tr><td>Header</td><td>Skip link is <code>sr-only</code> and <code>Link</code> sends <code>#main</code> to a new tab (<code>target="_blank"</code>).</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L54-L56">Header L54–56</a>; <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Link/index.tsx#L7-L21">Link L7–21</a></td></tr>
-                        <tr><td>Header</td><td>Desktop caps primary links at 7; extra links exist only in the mobile menu, which is hidden at lg.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L74">Header L74</a></td></tr>
-                        <tr><td>Mobile menu</td><td>No <code>aria-expanded</code>, dialog name, focus move, trap, Escape, scroll lock, or focus return.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L109-L168">Header L109–168</a></td></tr>
-                        <tr><td>Mobile menu</td><td>Trigger and close are 40×40 and use <code>focus:outline-none</code>.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Header/index.tsx#L109-L141">Header L109–141</a></td></tr>
-                        <tr><td>Search</td><td>Input has no label; no Escape or focus return; no <code>aria-controls</code>; results are not announced.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Search/index.tsx#L83-L192">Search L83–192</a></td></tr>
-                        <tr><td>Footer</td><td>No nav landmarks; links about 20px tall; copyright about 3.1:1.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx#L75-L86">Footer L75–86</a>; <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/sections/Footer/index.tsx#L188-L191">Footer L188–191</a></td></tr>
-                        <tr><td>Pagination</td><td>No nav label or <code>aria-current</code>; bare arrows; current page at 25% opacity; no wrap.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/utils/FeedLayoutPagination.tsx#L41-L135">FeedLayoutPagination L41–135</a></td></tr>
-                        <tr><td>Back link</td><td>Passes: 44px target, hidden arrow, 2px focus ring.</td><td><a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/events/EventBackLink.tsx#L25-L33">EventBackLink L25–33</a></td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="fine muted note">All source links use website commit <code>8145e80</code>. Desktop submenus open on hover only. Do not enable them without focus and click states. <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Action/index.tsx#L328-L403">Source</a>.</p>
+            <h3 class="subhead" id="gaps">Accessibility</h3>
+            <p>Give navigation landmarks, visible focus, 44px targets, and descriptive labels.</p>
         </section>
         </main>
     </div>

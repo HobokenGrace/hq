@@ -37,17 +37,6 @@
         .checklist .src { display: block; margin-top: 2px; font-size: var(--hg-type-small); line-height: var(--hg-line-small); }
         .check-group { margin-top: var(--hg-space-6); font-size: var(--hg-type-body); line-height: var(--hg-line-body); }
         .check-group:first-of-type { margin-top: var(--hg-space-4); }
-        .v1 {
-            display: inline-block;
-            padding: 0 4px;
-            border: 1px solid var(--hg-color-border-control);
-            border-radius: var(--hg-radius-sm);
-            color: var(--hg-color-text-muted);
-            font-size: 12px;
-            font-weight: var(--hg-weight-bold);
-            line-height: 1.5;
-            vertical-align: 1px;
-        }
         .methods { display: grid; gap: var(--hg-space-3); margin: var(--hg-space-3) 0 0; padding-inline-start: var(--hg-space-5); }
         .methods li { padding-inline-start: var(--hg-space-1); }
     </style>
@@ -72,20 +61,20 @@
 
             <div class="topic" id="target">
                 <h3>Target</h3>
-                <p><strong>v1 proposal: WCAG 2.2 level AA.</strong> This sets a build and test target, not a claim of current conformance.</p>
+                <p><strong>WCAG 2.2 level AA.</strong></p>
                 <p class="fine muted">AA asks for 4.5:1 body text, 3:1 large text and UI parts, 24×24px targets, and reflow at 400% zoom. Large text starts at 24px regular or 18.67px bold. The house rules go further: 44px targets, a 2px focus ring, and plain labels.</p>
             </div>
 
             <div class="topic" id="checklist">
+                <span id="gaps" aria-hidden="true"></span>
                 <h3>Checklist</h3>
-                <p>Items marked <span class="v1">v1</span> are AA requirements not previously stated in the guide.</p>
 
                 <h4 class="check-group" id="color-contrast">Color and contrast</h4>
                 <ul class="checklist" aria-labelledby="color-contrast">
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Body text is at least 4.5:1. Large text and UI parts are at least 3:1.</strong><span class="src"><a href="./sections.html#sections">Sections</a> · <a href="./README.md">README</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Put body text on section pairs a, c, f, and h. Use b, d, e, and g for large text only.</strong> <span class="why">The legacy pairs do not reach 4.5:1 for body text.</span><span class="src"><a href="./sections.html#sections">Sections</a></span></p></li>
+                        <p><strong>Put body text on section pairs a, c, f, and h. Use b, d, e, and g for large text only.</strong> <span class="why">Pairs b, d, e, and g do not reach 4.5:1 for body text.</span><span class="src"><a href="./sections.html#sections">Sections</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Keep accent orange for large text, fills, icons, and rules.</strong> <span class="why">It is 3.52:1 on white, below 4.5:1 for body text.</span><span class="src"><a href="./colors.html#colors">Colors</a> · <a href="./sections.html#sections">Sections</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
@@ -111,7 +100,7 @@
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Write short labels in plain English and sentence case.</strong><span class="src"><a href="./writing.html">Writing and voice</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Text resizes to 200% and reflows at 400% zoom without loss.</strong> <span class="v1">v1</span> <span class="why">People who enlarge text must not lose content or sideways scroll.</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
+                        <p><strong>Text resizes to 200% and reflows at 400% zoom without loss.</strong> <span class="why">People who enlarge text must not lose content or sideways scroll.</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
                 </ul>
 
                 <h4 class="check-group" id="focus-keyboard">Focus and keyboard</h4>
@@ -121,7 +110,7 @@
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Never remove the outline. Replace it with a visible ring.</strong><span class="src"><a href="./layout.html#shadow">Corners, depth, spacing</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>Keep focus clear of the sticky header.</strong> <span class="v1">v1</span><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
+                        <p><strong>Keep focus clear of the sticky header.</strong><span class="src"><a href="#how-to-check">How to check</a></span></p></li>
                 </ul>
 
                 <h4 class="check-group" id="targets">Targets</h4>
@@ -130,8 +119,6 @@
                         <p><strong>Standalone links, checkbox rows, and icon-only buttons are at least 44px tall.</strong> <span class="why">AA asks for 24px; the house rule is 44px because hands and pointers miss small targets.</span><span class="src"><a href="./forms.html#forms">Forms</a> · <a href="./icons.html#icon-only">Icons</a></span></p></li>
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Buttons get an invisible hit area 20% taller and 4px wider on each side.</strong> <span class="why">The target grows without changing the look. Keep the 8px gap so neighbors do not overlap.</span><span class="src"><a href="./buttons.html#buttons">Buttons and links</a></span></p></li>
-                    <li><span class="box" aria-hidden="true"></span>
-                        <p><strong>The email “Share event” link is the one documented exception. Do not copy it.</strong> <span class="why">It is under 44px tall; review it.</span><span class="src"><a href="./README.md">README</a></span></p></li>
                 </ul>
 
                 <h4 class="check-group" id="forms">Forms</h4>
@@ -155,6 +142,11 @@
                     <li><span class="box" aria-hidden="true"></span>
                         <p><strong>Use the white logo on dark backgrounds.</strong> <span class="why">The gray logo is about 2.9:1 on #202526, below the 3:1 UI minimum.</span><span class="src"><a href="./logo.html#logo">Logos</a> · <a href="./README.md">README</a></span></p></li>
                 </ul>
+
+                <div class="dd">
+                    <figure class="dd-item dd-item--do"><div class="dd-stage dd-stage--dark"><img src="./logo/hoboken-grace/hoboken-grace-logo-white.svg" alt="White Hoboken Grace logo" width="160"></div><figcaption><strong>Do</strong> Use the white logo on dark.</figcaption></figure>
+                    <figure class="dd-item dd-item--dont"><div class="dd-stage dd-stage--dark"><img src="./logo/hoboken-grace/hoboken-grace-logo-grey.svg" alt="Gray Hoboken Grace logo" width="160"></div><figcaption><strong>Don't</strong> Use the low-contrast gray logo.</figcaption></figure>
+                </div>
 
                 <h4 class="check-group" id="motion">Motion</h4>
                 <ul class="checklist" aria-labelledby="motion">
@@ -191,28 +183,6 @@
                 </ol>
             </div>
 
-            <div class="topic" id="gaps">
-                <h3>Known gaps today</h3>
-                <p class="fine muted">Documented or confirmed gaps from the guide and December 2026 home page, checked against source at 8145e80. Not a full audit.</p>
-                <div class="table-scroll" role="region" aria-label="Known accessibility gaps" tabindex="0">
-                    <table class="data-table">
-                        <caption class="visually-hidden">Accessibility gaps in the guide and the current home page</caption>
-                        <thead><tr><th scope="col">Gap</th><th scope="col">What we found</th><th scope="col">Source</th></tr></thead>
-                        <tbody>
-                            <tr><th scope="row">Secondary button edge</th><td>#E0E0E0 on white: 1.32:1, below 3:1.</td><td><a href="./README.md">README</a> · <a href="./buttons.html#buttons">Buttons</a></td></tr>
-                            <tr><th scope="row">Email share target</th><td>The “Share event” link in event emails is under 44px tall.</td><td><a href="./README.md">README</a></td></tr>
-                            <tr><th scope="row">Focus removed</th><td>Header, fields, carousel arrows and bullets lack focus outlines.</td><td><a href="./layout.html#shadow">Layout</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/css/main.css">main.css</a> · Snapshot</td></tr>
-                            <tr><th scope="row">Icon controls</th><td>Carousel bullets, arrows and modal close lack accessible names; 27 bullets on the December 2026 home page.</td><td>Snapshot · <a href="./icons.html#icon-only">Icons</a> · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx">Carousel</a></td></tr>
-                            <tr><th scope="row">Header targets</th><td>Header search and menu: 40×40; house rule: 44px. Events app: 44×44.</td><td><a href="./icons.html#icon-only">Icons</a></td></tr>
-                            <tr><th scope="row">Image alt text</th><td>9 images have placeholder alt text; story links inherit it. Background images have no alt.</td><td>Snapshot · <a href="./imagery.html#alt">Imagery</a></td></tr>
-                            <tr><th scope="row">Skip link</th><td>Skip link opens a new tab and stays hidden on focus.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/atoms/Link/index.tsx">Link</a></td></tr>
-                            <tr><th scope="row">Landmarks</th><td>Two <code>main</code> elements, one inside the other, and no <code>nav</code> landmark around the header links.</td><td>Snapshot</td></tr>
-                            <tr><th scope="row">Autoplay</th><td>Stories autoplay every 5 seconds; focus does not pause them and there is no Pause control.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/Carousel/index.tsx">Carousel</a></td></tr>
-                            <tr><th scope="row">Signup labels</th><td>All 3 signup fields lack visible labels; names have <code>aria-label</code>, email an <code>sr-only</code> label.</td><td>Snapshot · <a href="https://github.com/HobokenGrace/hgmain/blob/8145e80236f5dc5e7dc8b1fc1a5d145dc92718ec/src/components/molecules/FormBlock/TextFormControl/index.tsx">TextFormControl</a></td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
         </section>
         </main>
     </div>

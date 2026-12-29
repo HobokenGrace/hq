@@ -5,8 +5,8 @@
         ['Start', [['index.html', 'Overview'], ['accessibility.html', 'Accessibility']]],
         ['Brand', [['colors.html', 'Colors'], ['logo.html', 'Logos'], ['imagery.html', 'Photography and imagery'], ['writing.html', 'Writing and voice']]],
         ['Foundations', [['typography.html', 'Typography'], ['icons.html', 'Icons'], ['motion.html', 'Motion'], ['layout.html', 'Corners, depth, spacing']]],
-        ['Components', [['buttons.html', 'Buttons and links'], ['cards.html', 'Cards'], ['forms.html', 'Forms'], ['badges.html', 'Badges and notices'], ['tables.html', 'Tables'], ['navigation.html', 'Navigation'], ['disclosure.html', 'Accordions, tabs, dialogs'], ['states.html', 'Loading, empty, error']]],
-        ['Website', [['sections.html', 'Sections'], ['pages.html', 'Pages'], ['events.html', 'Events'], ['messages.html', 'Messages and series'], ['people.html', 'People and staff']]]
+        ['Components', [['buttons.html', 'Buttons and links'], ['cards.html', 'Cards and lists'], ['forms.html', 'Forms'], ['badges.html', 'Badges and notices'], ['tables.html', 'Tables'], ['navigation.html', 'Navigation'], ['disclosure.html', 'Accordions, tabs, dialogs'], ['states.html', 'Loading, empty, error']]],
+        ['Website', [['sections.html', 'Sections'], ['pages.html', 'Pages']]]
     ];
     var nav = document.querySelector('[data-sidebar]');
     if (!nav) return;
